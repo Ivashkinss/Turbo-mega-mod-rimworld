@@ -115,6 +115,8 @@ namespace TurboMegaMod
                 NameTriple want = BuildName(hd);
                 NameTriple have = r.pawn.Name as NameTriple;
                 if (have == null || have.First != want.First || have.Nick != want.Nick || have.Last != want.Last) r.pawn.Name = want;
+                // A look added to the def later reaches heroes already living in older saves.
+                if (hd.appearance != null && !r.pawn.Dead) hd.appearance.ApplyTo(r.pawn);
             }
             if (Find.FactionManager == null) return;
             foreach (Faction f in Find.FactionManager.AllFactionsListForReading)
@@ -186,6 +188,7 @@ namespace TurboMegaMod
                 forcedXenotype: xeno,
                 developmentalStages: DevelopmentalStage.Adult));
             pawn.Name = BuildName(def);
+            if (def.appearance != null) def.appearance.ApplyTo(pawn);
             if (pawn.story != null)
             {
                 if (def.childhood != null) pawn.story.Childhood = def.childhood;

@@ -218,3 +218,7 @@ Antigravity 31% (−7% за 1,5 ч — урезаем), Claude 50% (сброс �
   - `54` — церемония повышения и форма ранга.
 - Ждёт Codex: `EquipmentApparelReview`.
 - Ждут решения пользователя: Иден, ПАМ, Ник Валентайн.
+
+**Снимок 21.11 днём:** у Antigravity лимит снова 100% (сброс через ~7 дней), Codex 5%, Claude 17% (сброс в вс 22.11 15:00), Neon 84%.
+- Решение: объём (встраивание ответов Neon, арт, игровые прогоны) снова идёт через Antigravity. Claude только ставит задачи, проверяет и выпускает.
+- В очереди для Antigravity: `NeonApparelArt` (50+51), `NeonVehicles` (52), `NeonTrafficInteraction` (53), `NeonRankCeremony` (54), `NeonHeroAppearance` (55), `NeonFactionIcons` (56). Пока в папке ответа ничего нет, задача пропускается. Ответы Neon кладутся в `Delegation/StoryContent/{ApparelArt,Vehicles,Traffic,RankCeremony,HeroAppearance,FactionIcons}`.

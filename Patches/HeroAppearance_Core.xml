@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Unique looks of named heroes from core defs only. DLC parts are in HeroAppearance_DLC.xml.
+     Full set is planned in Delegation/Hydrogen/55-Neon-HeroAppearance-PROMPT.md. -->
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_dean_winchester"]</xpath>
+    <value>
+      <appearance>
+        <hair>Messy</hair>
+        <beard>Stubble</beard>
+        <headType>Male_AverageNormal</headType>
+        <bodyType>Male</bodyType>
+        <hairColor>(0.33,0.24,0.15,1)</hairColor>
+      </appearance>
+    </value>
+  </Operation>
+</Patch>

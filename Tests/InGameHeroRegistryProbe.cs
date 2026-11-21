@@ -303,6 +303,16 @@ public sealed class HeroRegistryProbe : MapComponent
             // The mod itself now drops relations to pawns the GC removed before every save (SaveHygiene); after it
             // no hero or player pawn may keep one. The reload test checks the save has no unresolved references.
             facts.Add("saveHygieneRemoved=" + SaveHygiene.CleanDanglingRelations());
+            HeroDef deanDef = DefDatabase<HeroDef>.GetNamedSilentFail("TMM_Hero_dean_winchester");
+            if (deanDef != null && deanDef.appearance != null)
+            {
+                // A throwaway pawn: the check must not add a registry record (counts are verified after reload).
+                Pawn dean = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist, null, PawnGenerationContext.NonPlayer, -1, true, false, false, false, false, 1f, false, true, false, true, true, false, false, false, false, 0f, 0f, null, 1f, null, null, null, null, null, null, null, Gender.Male));
+                deanDef.appearance.ApplyTo(dean);
+                C("HeroAppearanceApplied", dean != null && dean.story != null && dean.story.hairDef == deanDef.appearance.hair && dean.style != null && dean.style.beardDef == deanDef.appearance.beard,
+                    "hair=" + deanDef.appearance.hair + ", beard=" + deanDef.appearance.beard,
+                    dean == null || dean.story == null ? "null" : ("hair=" + dean.story.hairDef + ", beard=" + (dean.style != null ? dean.style.beardDef.ToStringSafe() : "-")));
+            }
             int ownDangling = CleanDanglingRelations(reg);
             C("NoDanglingRelationsOnHeroesOrPlayer", ownDangling == 0, 0, ownDangling + " " + string.Join("; ", ownDanglingNames.ToArray()));
             GameDataSaveLoader.SaveGame("TMM-HeroRegistry");

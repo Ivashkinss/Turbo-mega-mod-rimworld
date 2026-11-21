@@ -1750,6 +1750,84 @@
       "note": "Integrate Neon's equipment system: paper-doll tab, weapon and apparel mod slots, backpacks, power armor layer, Colt silver bullets."
     },
     {
+      "id": "NeonApparelArt",
+      "state": "pending",
+      "assignee": "gemini",
+      "kind": "implement",
+      "taskFile": "Delegation/NeonApparelArt/TASK.md",
+      "outputDir": "Tools/Build/GeminiNeonApparelArt",
+      "expectedOutputs": [
+        "REPORT.md"
+      ],
+      "createdUtc": "2026-11-21T11:40:00Z",
+      "note": "Integrate a Neon answer once its folder has files; blocked (skip) while empty."
+    },
+    {
+      "id": "NeonVehicles",
+      "state": "pending",
+      "assignee": "gemini",
+      "kind": "implement",
+      "taskFile": "Delegation/NeonVehicles/TASK.md",
+      "outputDir": "Tools/Build/GeminiNeonVehicles",
+      "expectedOutputs": [
+        "REPORT.md"
+      ],
+      "createdUtc": "2026-11-21T11:40:00Z",
+      "note": "Integrate a Neon answer once its folder has files; blocked (skip) while empty."
+    },
+    {
+      "id": "NeonTrafficInteraction",
+      "state": "pending",
+      "assignee": "gemini",
+      "kind": "implement",
+      "taskFile": "Delegation/NeonTrafficInteraction/TASK.md",
+      "outputDir": "Tools/Build/GeminiNeonTrafficInteraction",
+      "expectedOutputs": [
+        "REPORT.md"
+      ],
+      "createdUtc": "2026-11-21T11:40:00Z",
+      "note": "Integrate a Neon answer once its folder has files; blocked (skip) while empty."
+    },
+    {
+      "id": "NeonRankCeremony",
+      "state": "pending",
+      "assignee": "gemini",
+      "kind": "implement",
+      "taskFile": "Delegation/NeonRankCeremony/TASK.md",
+      "outputDir": "Tools/Build/GeminiNeonRankCeremony",
+      "expectedOutputs": [
+        "REPORT.md"
+      ],
+      "createdUtc": "2026-11-21T11:40:00Z",
+      "note": "Integrate a Neon answer once its folder has files; blocked (skip) while empty."
+    },
+    {
+      "id": "NeonHeroAppearance",
+      "state": "pending",
+      "assignee": "gemini",
+      "kind": "implement",
+      "taskFile": "Delegation/NeonHeroAppearance/TASK.md",
+      "outputDir": "Tools/Build/GeminiNeonHeroAppearance",
+      "expectedOutputs": [
+        "REPORT.md"
+      ],
+      "createdUtc": "2026-11-21T11:40:00Z",
+      "note": "Integrate a Neon answer once its folder has files; blocked (skip) while empty."
+    },
+    {
+      "id": "NeonFactionIcons",
+      "state": "pending",
+      "assignee": "gemini",
+      "kind": "implement",
+      "taskFile": "Delegation/NeonFactionIcons/TASK.md",
+      "outputDir": "Tools/Build/GeminiNeonFactionIcons",
+      "expectedOutputs": [
+        "REPORT.md"
+      ],
+      "createdUtc": "2026-11-21T11:40:00Z",
+      "note": "Integrate a Neon answer once its folder has files; blocked (skip) while empty."
+    },
+    {
       "id": "EquipmentApparelReview",
       "state": "pending",
       "assignee": "codex",
