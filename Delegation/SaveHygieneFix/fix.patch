@@ -1,0 +1,84 @@
+﻿diff --git a/Source/HeroRegistry.cs b/Source/HeroRegistry.cs
+index 0b5c4cd..c7c9f48 100644
+--- a/Source/HeroRegistry.cs
++++ b/Source/HeroRegistry.cs
+@@ -17,6 +17,8 @@ namespace TurboMegaMod
+         public Pawn pawn;
+         public int deathTick = -1;
+         public bool known = false;
++        public bool appearanceApplied = false; // the def's look is applied once; later changes by the player are kept
++        public string lastAutoName;            // the last name set automatically, so a player's rename is never overwritten
+ 
+         public void ExposeData()
+         {
+@@ -24,6 +26,8 @@ namespace TurboMegaMod
+             Scribe_Values.Look(ref state, "state", HeroState.Unspawned);
+             Scribe_Values.Look(ref deathTick, "deathTick", -1);
+             Scribe_Values.Look(ref known, "known", false);
++            Scribe_Values.Look(ref appearanceApplied, "appearanceApplied", false);
++            Scribe_Values.Look(ref lastAutoName, "lastAutoName");
+             // A discarded (Missing) pawn is not saved anywhere, so its reference is dropped to keep the save clean.
+             if (Scribe.mode == LoadSaveMode.Saving && pawn != null && pawn.Discarded) pawn = null;
+             Scribe_References.Look(ref pawn, "pawn");
+@@ -114,9 +118,18 @@ namespace TurboMegaMod
+                 if (r == null || r.pawn == null || hd == null || hd.nameFirst.NullOrEmpty()) continue;
+                 NameTriple want = BuildName(hd);
+                 NameTriple have = r.pawn.Name as NameTriple;
+-                if (have == null || have.First != want.First || have.Nick != want.Nick || have.Last != want.Last) r.pawn.Name = want;
+-                // A look added to the def later reaches heroes already living in older saves.
+-                if (hd.appearance != null && !r.pawn.Dead) hd.appearance.ApplyTo(r.pawn);
++                string haveFull = have != null ? have.ToStringFull : (r.pawn.Name != null ? r.pawn.Name.ToStringFull : null);
++                // Translate the name only while it is still the automatic one: a name the player gave the hero stays.
++                // Saves from before this field existed get one migration from the English default.
++                bool auto = r.lastAutoName == null || haveFull == r.lastAutoName;
++                if (auto && (have == null || have.First != want.First || have.Nick != want.Nick || have.Last != want.Last)) r.pawn.Name = want;
++                if (auto) r.lastAutoName = want.ToStringFull;
++                // The def's look is applied once (also to heroes in older saves); a later haircut by the player is kept.
++                if (!r.appearanceApplied && !r.pawn.Dead)
++                {
++                    if (hd.appearance != null) hd.appearance.ApplyTo(r.pawn);
++                    r.appearanceApplied = true;
++                }
+             }
+             if (Find.FactionManager == null) return;
+             foreach (Faction f in Find.FactionManager.AllFactionsListForReading)
+diff --git a/Source/SaveHygiene.cs b/Source/SaveHygiene.cs
+index 2aa6951..ec45203 100644
+--- a/Source/SaveHygiene.cs
++++ b/Source/SaveHygiene.cs
+@@ -57,13 +57,17 @@ namespace TurboMegaMod
+                 for (int j = 0; j < rels.Count; j++)
+                 {
+                     DirectPawnRelation r = rels[j];
+-                    if (r != null && (r.otherPawn == null || r.otherPawn.Discarded || !saved.Contains(r.otherPawn))) dead.Add(r);
++                    // Only confirmed dead references are removed: the other pawn is gone (null), discarded by the GC, or vanished
++                    // (destroyed while alive, so nothing will save it). A pawn merely missing from our traversal may still be saved
++                    // by a holder we do not see (quest drop pods, vehicle passengers, other mods), so it is only reported.
++                    if (r == null) continue;
++                    if (r.otherPawn == null || r.otherPawn.Discarded || (r.otherPawn.Destroyed && !r.otherPawn.Dead)) dead.Add(r);
++                    else if (!saved.Contains(r.otherPawn) && Prefs.DevMode) Log.Message("[TMM] SaveHygiene: relation of " + p.LabelShort + " to " + r.otherPawn.LabelShort + " not seen in known holders (kept).");
+                 }
+                 for (int j = 0; j < dead.Count; j++)
+                 {
+-                    try { p.relations.RemoveDirectRelation(dead[j]); }
+-                    catch { rels.Remove(dead[j]); }
+-                    removed++;
++                    try { p.relations.RemoveDirectRelation(dead[j]); removed++; }
++                    catch (Exception ex) { Log.Warning("[TMM] SaveHygiene: could not remove a relation of " + p.LabelShort + ": " + ex.Message); }
+                 }
+             }
+             removed += CleanRelationshipRecords(saved);
+@@ -92,12 +96,10 @@ namespace TurboMegaMod
+                     System.Collections.IEnumerable refs = AccessTools.Property(rec.GetType(), "References").GetValue(rec, null) as System.Collections.IEnumerable;
+                     if (refs == null) continue;
+                     List<Pawn> gone = new List<Pawn>();
+-                    foreach (object o in refs) { Pawn rp = o as Pawn; if (rp != null && (rp.Discarded || !saved.Contains(rp))) gone.Add(rp); }
++                    foreach (object o in refs) { Pawn rp = o as Pawn; if (rp != null && (rp.Discarded || (rp.Destroyed && !rp.Dead))) gone.Add(rp); }
+                     System.Reflection.MethodInfo remove = AccessTools.Method(rec.GetType(), "RemoveReference");
+                     foreach (Pawn g in gone) { remove.Invoke(rec, new object[] { g }); removed++; }
+                 }
+-                System.Reflection.MethodInfo cleanup = AccessTools.Method(records.GetType(), "CleanupUnusedRecords");
+-                if (cleanup != null) cleanup.Invoke(records, null);
+             }
+             catch (Exception ex) { Log.Warning("[TMM] SaveHygiene: relationship records skipped: " + ex.Message); }
+             return removed;

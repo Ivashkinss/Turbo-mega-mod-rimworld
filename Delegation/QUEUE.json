@@ -1750,6 +1750,20 @@
       "note": "Integrate Neon's equipment system: paper-doll tab, weapon and apparel mod slots, backpacks, power armor layer, Colt silver bullets."
     },
     {
+      "id": "SaveHygieneFix",
+      "state": "pending",
+      "assignee": "gemini",
+      "kind": "implement",
+      "afterTask": "NeonApparelArt",
+      "taskFile": "Delegation/SaveHygieneFix/TASK.md",
+      "outputDir": "Tools/Build/GeminiSaveHygieneFix",
+      "expectedOutputs": [
+        "REPORT.md"
+      ],
+      "createdUtc": "2026-11-21T13:10:00Z",
+      "note": "Apply Claude's patch for Codex VehiclesSaveHygieneReview; tests for player haircut/rename persistence and VF passenger relations."
+    },
+    {
       "id": "VehicleCaravanCheck",
       "state": "pending",
       "assignee": "gemini",
@@ -1882,7 +1896,7 @@
     },
     {
       "id": "VehiclesSaveHygieneReview",
-      "state": "pending",
+      "state": "reviewed",
       "assignee": "codex",
       "kind": "accept",
       "taskFile": "Delegation/VehiclesSaveHygieneReview/TASK.md",
