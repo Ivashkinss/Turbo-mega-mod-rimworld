@@ -1818,7 +1818,7 @@
     },
     {
       "id": "NeonApparelArt",
-      "state": "assigned",
+      "state": "reviewed",
       "assignee": "gemini",
       "kind": "implement",
       "taskFile": "Delegation/NeonApparelArt/TASK.md",
@@ -1831,7 +1831,7 @@
     },
     {
       "id": "NeonApparelArt2",
-      "state": "hold",
+      "state": "pending",
       "assignee": "gemini",
       "kind": "implement",
       "afterTask": "NeonApparelArt",
