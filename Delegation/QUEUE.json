@@ -1834,6 +1834,7 @@
     {
       "id": "NeonSynthModels",
       "state": "pending",
+      "inputNote": "UNBLOCKED 22.11: Neon 57 arrived in Delegation/StoryContent/Synths/57_1..57_4.md (SynthGenes.cs, xenotypes, genes, head/body types, backstories, synth heroes, RU, 4 xenotype icons + 30 head/body SVG). All XML parses, and every new texPath has its SVG. Gene icons reuse vanilla paths (fine for now; add to ART-BACKLOG). Your earlier 'blocked' state is stale; take the task.",
       "assignee": "gemini",
       "kind": "implement",
       "taskFile": "Delegation/NeonSynthModels/TASK.md",
@@ -1874,6 +1875,7 @@
     {
       "id": "NeonVehicles",
       "state": "pending",
+      "inputNote": "Prompt 52 complete: 52_1..52_8 (6 vehicles, 3 turrets, research, builds, RU, 21 SVG). All 27 code blocks parse as XML (checked by Claude 21.11).",
       "assignee": "gemini",
       "kind": "implement",
       "taskFile": "Delegation/NeonVehicles/TASK.md",
@@ -1913,6 +1915,7 @@
     {
       "id": "NeonHeroAppearance",
       "state": "pending",
+      "inputNote": "Prompt 55 complete (checked by Claude 22.11): 55_1+55_2 are halves of Patches/HeroAppearance_Core.xml (82 heroes, concatenate into one file); 55_3 Patches/HeroAppearance_DLC.xml; 55_4 Defs/StyleItemDefs/Hairs_TMM.xml + 6 hair SVG (TMM_Hair_CastielMessy, TMM_Hair_SamWinchester); 55_5 Tattoos_TMM.xml + 3 SVG (TMM_Tattoo_BattleScar, Ideology-gated) + RU DefInjected. Check that MayRequire on a DefInjected entry does not raise an error; drop it if it does. Hair/tattoo SVG are white/light grey and go through svg_to_png at the vanilla hair texture size.",
       "assignee": "gemini",
       "kind": "implement",
       "taskFile": "Delegation/NeonHeroAppearance/TASK.md",
@@ -1924,8 +1927,23 @@
       "note": "Integrate a Neon answer once its folder has files; blocked (skip) while empty."
     },
     {
+      "id": "NeonGeneIcons",
+      "state": "pending",
+      "assignee": "gemini",
+      "kind": "implement",
+      "afterTask": "NeonSynthModels",
+      "taskFile": "Delegation/NeonGeneIcons/TASK.md",
+      "outputDir": "Tools/Build/GeminiNeonGeneIcons",
+      "expectedOutputs": [
+        "REPORT.md"
+      ],
+      "createdUtc": "2026-11-22T10:30:00Z",
+      "note": "Integrate Neon 58 (66 own icons for genes, abilities, xenotypes) once Delegation/StoryContent/GeneIcons has files; blocked (skip) while empty."
+    },
+    {
       "id": "NeonFactionIcons",
       "state": "pending",
+      "inputNote": "UNBLOCKED 22.11: Neon 56 arrived in Delegation/StoryContent/FactionIcons/56_1.md: all 15 faction icons as SVG, all parse. Your earlier 'blocked: waiting for Neon' state is stale; take the task.",
       "assignee": "gemini",
       "kind": "implement",
       "taskFile": "Delegation/NeonFactionIcons/TASK.md",
