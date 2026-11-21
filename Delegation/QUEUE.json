@@ -1982,8 +1982,8 @@
     },
     {
       "id": "NeonFactionIcons",
-      "state": "in_progress",
-      "inputNote": "Taken by Claude 22.11 (user asked Claude to take work). Antigravity: do not take.",
+      "state": "accepted",
+      "inputNote": "Done by Claude 22.11: 15 PNG 128 in Textures/World/TMM/FactionIcons (all opaque pixels white), factionIconPath in all 15 FactionDefs (Minutemen vanilla Town icon removed); FactionHierarchy FullSet passed, no texture errors. Antigravity: do not take.",
       "assignee": "claude",
       "kind": "implement",
       "taskFile": "Delegation/NeonFactionIcons/TASK.md",

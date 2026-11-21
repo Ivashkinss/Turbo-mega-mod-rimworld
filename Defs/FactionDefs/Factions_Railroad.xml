@@ -2,6 +2,7 @@
 <Defs>
   <FactionDef ParentName="OutlanderFactionBase">
     <defName>TMM_RailroadFaction</defName>
+    <factionIconPath>World/TMM/FactionIcons/TMM_RailroadFaction</factionIconPath>
     <label>Railroad</label>
     <description>A secret network of agents smuggling escaped synths to freedom, hunted by the Institute and distrusted by everyone.</description>
     <pawnSingular>agent</pawnSingular>

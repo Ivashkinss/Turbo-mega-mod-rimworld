@@ -2,6 +2,7 @@
 <Defs>
   <FactionDef ParentName="OutlanderFactionBase" MayRequire="Ludeon.RimWorld.Biotech">
     <defName>TMM_FriendlyMutantsFaction</defName>
+    <factionIconPath>World/TMM/FactionIcons/TMM_FriendlyMutantsFaction</factionIconPath>
     <label>friendly super mutants</label>
     <description>Thinking super mutants who kept their minds after the FEV. They live apart from their savage kin, trade and protect travellers, and are slowly learning to trust humans.</description>
     <pawnSingular>super mutant</pawnSingular>

@@ -2,6 +2,7 @@
 <Defs>
   <FactionDef ParentName="OutlanderFactionBase">
     <defName>TMM_MenOfLettersFaction</defName>
+    <factionIconPath>World/TMM/FactionIcons/TMM_MenOfLettersFaction</factionIconPath>
     <label>British Men of Letters</label>
     <description>An old British order of scholars and hunters who keep the world's monsters under control — with ruthless efficiency and no tolerance for amateurs.</description>
     <pawnSingular>man of letters</pawnSingular>

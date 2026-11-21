@@ -2,6 +2,7 @@
 <Defs>
   <FactionDef ParentName="OutlanderFactionBase">
     <defName>TMM_VaultTecFaction</defName>
+    <factionIconPath>World/TMM/FactionIcons/TMM_VaultTecFaction</factionIconPath>
     <label>Vault-Tec</label>
     <description>The corporation that built the Vaults, still run by a council of overseers who treat survivors as experiments and customers.</description>
     <pawnSingular>vault dweller</pawnSingular>

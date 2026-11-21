@@ -2,6 +2,7 @@
 <Defs>
   <FactionDef ParentName="OutlanderFactionBase">
     <defName>TMM_InstituteFaction</defName>
+    <factionIconPath>World/TMM/FactionIcons/TMM_InstituteFaction</factionIconPath>
     <label>Institute</label>
     <description>A hidden underground order of scientists who build synthetic humans and see the surface as a lost cause.</description>
     <pawnSingular>scientist</pawnSingular>

@@ -2,6 +2,7 @@
 <Defs>
   <FactionDef ParentName="PirateBandBase">
     <defName>TMM_EnclaveFaction</defName>
+    <factionIconPath>World/TMM/FactionIcons/TMM_EnclaveFaction</factionIconPath>
     <label>Enclave</label>
     <description>The heirs of the pre-war government: power-armored, ruthless and convinced that only pure humans deserve the future.</description>
     <pawnSingular>enclave soldier</pawnSingular>

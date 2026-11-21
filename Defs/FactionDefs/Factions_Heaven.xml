@@ -4,6 +4,7 @@
 <Defs>
   <FactionDef ParentName="OutlanderFactionBase" MayRequire="Ludeon.RimWorld.Biotech">
     <defName>TMM_HeavenFaction</defName>
+    <factionIconPath>World/TMM/FactionIcons/TMM_HeavenFaction</factionIconPath>
     <label>host of Heaven</label>
     <description>Angels in human vessels, soldiers and clerks of a Heaven whose Father has gone silent. They follow the archangels' orders and "the plan", and look down on humans as tools — though some of them have learned to care.</description>
     <pawnSingular>angel</pawnSingular>

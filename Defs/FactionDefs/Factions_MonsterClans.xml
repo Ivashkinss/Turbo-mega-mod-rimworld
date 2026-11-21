@@ -3,6 +3,7 @@
 <Defs>
   <FactionDef ParentName="PirateBandBase" MayRequire="Ludeon.RimWorld.Biotech">
     <defName>TMM_MonsterClansFaction</defName>
+    <factionIconPath>World/TMM/FactionIcons/TMM_MonsterClansFaction</factionIconPath>
     <label>monster clans</label>
     <description>Vampire nests and leviathan packs that prey on humans from the shadows, answering to their Alphas and to the ancient things that made them.</description>
     <pawnSingular>monster</pawnSingular>

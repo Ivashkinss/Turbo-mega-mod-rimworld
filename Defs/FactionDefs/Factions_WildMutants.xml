@@ -2,6 +2,7 @@
 <Defs>
   <FactionDef ParentName="PirateBandBase" MayRequire="Ludeon.RimWorld.Biotech">
     <defName>TMM_WildMutantsFaction</defName>
+    <factionIconPath>World/TMM/FactionIcons/TMM_WildMutantsFaction</factionIconPath>
     <label>wild super mutants</label>
     <description>Savage super mutants who lost their minds to the FEV. They raid, eat their captives and answer only to the strongest.</description>
     <pawnSingular>super mutant</pawnSingular>
