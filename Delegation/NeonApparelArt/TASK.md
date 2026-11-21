@@ -4,6 +4,8 @@ kind: integrate + run · assignee: gemini (Antigravity)
 
 Ответ Neon: `Delegation/StoryContent/ApparelArt`.
 
+Ставь всё, что уже лежит в папке (Neon присылает по одной вещи за ответ). Для ответов, пришедших позже, Claude выдаст новую задачу.
+
 ## Сделать
 1. Вытащи все SVG `Art/Apparel/<defName>_<south|north|east>.svg` в `Delegation/StoryContent/ApparelArt/Art/Apparel/`.
 2. `./Tools/install_apparel_art.ps1 -Staged Delegation/StoryContent/ApparelArt/Art/Apparel` — он пересчитывает вещь на 5 телосложений, делает значок и меняет `texPath`/`wornGraphicPath`.
