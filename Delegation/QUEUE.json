@@ -1953,6 +1953,20 @@
       "note": "Run after Codex reset (Tue 24.11). Antigravity's SaveHygieneFix deviated from Claude's conservative patch (still removes relations to unheld, unspawned non-world pawns); Codex decides."
     },
     {
+      "id": "NeonRaceBodies",
+      "state": "pending",
+      "assignee": "gemini",
+      "kind": "implement",
+      "afterTask": "NeonGeneIcons",
+      "taskFile": "Delegation/NeonRaceBodies/TASK.md",
+      "outputDir": "Tools/Build/GeminiNeonRaceBodies",
+      "expectedOutputs": [
+        "REPORT.md"
+      ],
+      "createdUtc": "2026-11-22T11:40:00Z",
+      "note": "Integrate Neon 59 once Delegation/StoryContent/RaceBodies has files; blocked (skip) while empty."
+    },
+    {
       "id": "NeonGeneIcons",
       "state": "pending",
       "assignee": "gemini",
@@ -1968,9 +1982,9 @@
     },
     {
       "id": "NeonFactionIcons",
-      "state": "pending",
-      "inputNote": "UNBLOCKED 22.11: Neon 56 arrived in Delegation/StoryContent/FactionIcons/56_1.md: all 15 faction icons as SVG, all parse. Your earlier 'blocked: waiting for Neon' state is stale; take the task.",
-      "assignee": "gemini",
+      "state": "in_progress",
+      "inputNote": "Taken by Claude 22.11 (user asked Claude to take work). Antigravity: do not take.",
+      "assignee": "claude",
       "kind": "implement",
       "taskFile": "Delegation/NeonFactionIcons/TASK.md",
       "outputDir": "Tools/Build/GeminiNeonFactionIcons",
