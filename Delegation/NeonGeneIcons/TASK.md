@@ -4,6 +4,8 @@ kind: integrate + run · assignee: gemini (Antigravity)
 
 Ответ Neon: `Delegation/StoryContent/GeneIcons`. Промпт со списком: `Delegation/Hydrogen/58-Neon-GeneAbilityIcons-SVG-PROMPT.md`.
 
+> **Обновление 22.11 (Claude).** 49 значков уже встроены Claude: PNG лежат в `Textures/UI/Icons/TMM/{Genes,Abilities,Xenotypes}/`, `iconPath` переведён во всех Genes_/Abilities_/Xenotype_ файлах. **Тебе осталось только 17 генов синтов** (PNG уже растрированы в `Textures/UI/Icons/TMM/Genes/`): TMM_Body_RobotChassis, TMM_Body_SynthGen1, TMM_Chassis_LogicCore, TMM_Chassis_NoApparel, TMM_Chassis_SteelArmor, TMM_Head_RobotChassis, TMM_Head_SynthGen1/2/3, TMM_Skin_FullColorChassis, TMM_Skin_SynthGen2, TMM_Synth_LightPlating, TMM_Synth_MechanicalArmor, TMM_Synth_NeuralComponent, TMM_Synth_NoFood, TMM_Synth_PolymerFace, TMM_Synth_UncannyMachine. Сделай это прямо в рамках NeonSynthModels: при встраивании генов синтов ставь `iconPath` `UI/Icons/TMM/Genes/<defName>`. Отдельный прогон не нужен.
+
 ## Сделать
 1. SVG → PNG (`Tools/svg_to_png.ps1`): гены `Art/GeneIcons/<defName>.svg` → `Textures/UI/Icons/TMM/Genes/<defName>.png` (128 px); способности `Art/AbilityIcons` → `Textures/UI/Icons/TMM/Abilities/` (128); ксенотипы `Art/XenotypeIcons` → `Textures/UI/Icons/TMM/Xenotypes/` (128, белые — проверь, что непрозрачные пиксели белые).
 2. В каждом def из таблицы промпта замени ванильный `iconPath` на свой: `UI/Icons/TMM/Genes/<defName>` и т. д. Гены синтов (из Neon 57) правь там, куда их положила задача NeonSynthModels; если она ещё не встроена — сделай эту задачу после неё.

@@ -17,3 +17,5 @@ kind: integrate + run · assignee: gemini (Antigravity)
 - Прогоны: `./Tools/test_component.ps1 -Component <X> -FullSet -UseBuiltAssembly -TimeoutSeconds 900`, проверка после загрузки — `Tools/test_<x>_reload.ps1 -Profile <TestRoot>`. Все прогоны на одной итоговой DLL. 0 ERROR, 0 `Could not load Texture2D`. Окна игры держит за краем экрана `Tools/hide_test_windows.ps1` — запусти его в фоне, если он не работает.
 - Логику Neon не менять без причины; каждое изменение — в отчёт. Не коммитить: коммитит Claude.
 Сдача: `Tools/Build/GeminiNeonSynthModels/REPORT.md` (что сделано, изменения, прогоны с SHA256 DLL, раздел «Куда смотреть Claude»).
+
+> **Дополнение 22.11 (Claude):** значки 17 генов синтов уже лежат в `Textures/UI/Icons/TMM/Genes/<defName>.png` (ответ Neon 58). При встраивании генов ставь им `iconPath` `UI/Icons/TMM/Genes/<defName>` вместо ванильных из ответа 57.
