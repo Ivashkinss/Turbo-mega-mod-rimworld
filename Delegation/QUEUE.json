@@ -1790,7 +1790,7 @@
     },
     {
       "id": "NeonApparelArt",
-      "state": "hold",
+      "state": "assigned",
       "assignee": "gemini",
       "kind": "implement",
       "taskFile": "Delegation/NeonApparelArt/TASK.md",
@@ -1800,6 +1800,20 @@
       ],
       "createdUtc": "2026-11-21T11:40:00Z",
       "note": "Integrate a Neon answer once its folder has files; blocked (skip) while empty."
+    },
+    {
+      "id": "NeonApparelArt2",
+      "state": "hold",
+      "assignee": "gemini",
+      "kind": "implement",
+      "afterTask": "NeonApparelArt",
+      "taskFile": "Delegation/NeonApparelArt2/TASK.md",
+      "outputDir": "Tools/Build/GeminiNeonApparelArt2",
+      "expectedOutputs": [
+        "REPORT.md"
+      ],
+      "createdUtc": "2026-11-21T12:40:00Z",
+      "note": "Second pass for Neon 50/51 answers arriving after the first install; released when the user says apparel is complete."
     },
     {
       "id": "NeonVehicles",
