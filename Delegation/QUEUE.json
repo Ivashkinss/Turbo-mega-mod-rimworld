@@ -1764,6 +1764,20 @@
       "note": "Apply Claude's patch for Codex VehiclesSaveHygieneReview; tests for player haircut/rename persistence and VF passenger relations."
     },
     {
+      "id": "EquipmentApparelFix",
+      "state": "pending",
+      "assignee": "gemini",
+      "kind": "implement",
+      "afterTask": "SaveHygieneFix",
+      "taskFile": "Delegation/EquipmentApparelFix/TASK.md",
+      "outputDir": "Tools/Build/GeminiEquipmentApparelFix",
+      "expectedOutputs": [
+        "REPORT.md"
+      ],
+      "createdUtc": "2026-11-21T13:30:00Z",
+      "note": "Fix all P1 of Codex EquipmentApparelReview (signature gear, module removal/install, charges, execution)."
+    },
+    {
       "id": "VehicleCaravanCheck",
       "state": "pending",
       "assignee": "gemini",
@@ -1909,7 +1923,7 @@
     },
     {
       "id": "EquipmentApparelReview",
-      "state": "pending",
+      "state": "reviewed",
       "assignee": "codex",
       "kind": "accept",
       "taskFile": "Delegation/EquipmentApparelReview/TASK.md",
