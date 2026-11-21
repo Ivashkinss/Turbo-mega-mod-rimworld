@@ -1927,8 +1927,21 @@
       "note": "Integrate a Neon answer once its folder has files; blocked (skip) while empty."
     },
     {
-      "id": "SaveHygieneRecheck",
+      "id": "SaveHygieneFix2",
       "state": "pending",
+      "assignee": "gemini",
+      "kind": "implement",
+      "taskFile": "Delegation/SaveHygieneFix2/TASK.md",
+      "outputDir": "Tools/Build/GeminiSaveHygieneFix2",
+      "expectedOutputs": [
+        "REPORT.md"
+      ],
+      "createdUtc": "2026-11-22T11:10:00Z",
+      "note": "Priority: take before Neon* integrations. Apply Codex diff (remove only null/Discarded) + old-save migration for HeroRegistry name/appearance."
+    },
+    {
+      "id": "SaveHygieneRecheck",
+      "state": "reviewed",
       "assignee": "codex",
       "kind": "accept",
       "taskFile": "Delegation/SaveHygieneRecheck/TASK.md",
