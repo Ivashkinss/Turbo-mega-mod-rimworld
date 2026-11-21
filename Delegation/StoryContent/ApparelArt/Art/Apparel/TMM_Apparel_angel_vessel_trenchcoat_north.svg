@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="avt_n_coat" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#d9c8aa"/>
+      <stop offset="48%" stop-color="#baa582"/>
+      <stop offset="100%" stop-color="#917d5e"/>
+    </linearGradient>
+    <linearGradient id="avt_n_yoke" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e3d5ba"/>
+      <stop offset="60%" stop-color="#c2ae8c"/>
+      <stop offset="100%" stop-color="#9c8767"/>
+    </linearGradient>
+    <linearGradient id="avt_n_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4d3f2c" stop-opacity="0.44"/>
+      <stop offset="24%" stop-color="#4d3f2c" stop-opacity="0"/>
+      <stop offset="76%" stop-color="#4d3f2c" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#4d3f2c" stop-opacity="0.44"/>
+    </linearGradient>
+    <linearGradient id="avt_n_belt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#b59f7c"/>
+      <stop offset="55%" stop-color="#8c7758"/>
+      <stop offset="100%" stop-color="#6b593f"/>
+    </linearGradient>
+    <linearGradient id="avt_n_trim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7a6449"/>
+      <stop offset="50%" stop-color="#9e8564"/>
+      <stop offset="100%" stop-color="#66523a"/>
+    </linearGradient>
+    <linearGradient id="avt_n_slit_in" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#191d24"/>
+      <stop offset="50%" stop-color="#2c3340"/>
+      <stop offset="100%" stop-color="#14181f"/>
+    </linearGradient>
+    <linearGradient id="avt_n_weather" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5c4b36" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#4a3b28" stop-opacity="0.38"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Main weathered beige trenchcoat back silhouette (fits Duster_Male_north) -->
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L144,288 L148,304 L148,320 L148,336 L144,352 L140,368 L136,384 L132,400 L140,416 L176,432 L344,432 L380,416 L384,400 L380,384 L376,368 L372,352 L368,336 L368,320 L368,304 L372,288 L376,272 L412,256 L408,240 L400,224 L388,208 L372,192 L348,176 L312,160 Z"
+        fill="url(#avt_n_coat)"/>
+
+  <!-- Side depth shading & lower hem weathering -->
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L148,320 L132,400 L140,416 L176,432 L344,432 L380,416 L384,400 L368,320 L376,272 L412,256 L400,224 L372,192 L348,176 L312,160 Z"
+        fill="url(#avt_n_shade)"/>
+  <path d="M134,368 L378,368 L384,400 L380,416 L344,432 L176,432 L140,416 L132,400 Z"
+        fill="url(#avt_n_weather)"/>
+
+  <!-- Sleeve seams & weathered cuff tabs -->
+  <path d="M156,216 L142,272" stroke="#121519" stroke-width="6" stroke-linecap="round"/>
+  <path d="M356,216 L370,272" stroke="#121519" stroke-width="6" stroke-linecap="round"/>
+  <path d="M110,238 L146,254 L140,270 L102,254 Z" fill="url(#avt_n_belt)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M402,238 L366,254 L372,270 L410,254 Z" fill="url(#avt_n_belt)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Rumpled lower cotton drape folds & center back walking vent -->
+  <path d="M192,344 L174,424" stroke="#756145" stroke-width="5" stroke-linecap="round" opacity="0.72"/>
+  <path d="M320,344 L338,424" stroke="#756145" stroke-width="5" stroke-linecap="round" opacity="0.72"/>
+  <path d="M256,268 L256,356" stroke="#756145" stroke-width="4.5" stroke-linecap="round" opacity="0.7"/>
+  <!-- Overlapping center back walking vent -->
+  <path d="M256,354 L268,430 L246,430 Z" fill="#826e52" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Back storm-shield yoke draped across upper back -->
+  <path d="M164,180 L348,180 L360,262 Q256,288 152,262 Z"
+        fill="url(#avt_n_yoke)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Reinforced vertical wing slits across the upper back (for manifestation of celestial wings) -->
+  <!-- Left shoulder-blade reinforced wing slit -->
+  <g>
+    <!-- Reinforced stitched welt frame -->
+    <rect x="190" y="196" width="38" height="92" rx="10" fill="url(#avt_n_trim)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Vertical overlapping slit opening -->
+    <path d="M209,204 L217,224 L217,260 L209,280 L201,260 L201,224 Z" fill="url(#avt_n_slit_in)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Subtle faint pale-blue celestial glint inside slit seam -->
+    <line x1="209" y1="214" x2="209" y2="270" stroke="#9fd4f5" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+    <!-- Reinforced top & bottom bar-tack rivets -->
+    <circle cx="209" cy="202" r="4" fill="#d9c8aa" stroke="#121519" stroke-width="3"/>
+    <circle cx="209" cy="282" r="4" fill="#d9c8aa" stroke="#121519" stroke-width="3"/>
+  </g>
+
+  <!-- Right shoulder-blade reinforced wing slit -->
+  <g>
+    <!-- Reinforced stitched welt frame -->
+    <rect x="284" y="196" width="38" height="92" rx="10" fill="url(#avt_n_trim)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Vertical overlapping slit opening -->
+    <path d="M303,204 L311,224 L311,260 L303,280 L295,260 L295,224 Z" fill="url(#avt_n_slit_in)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Subtle faint pale-blue celestial glint inside slit seam -->
+    <line x1="303" y1="214" x2="303" y2="270" stroke="#9fd4f5" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+    <!-- Reinforced top & bottom bar-tack rivets -->
+    <circle cx="303" cy="202" r="4" fill="#d9c8aa" stroke="#121519" stroke-width="3"/>
+    <circle cx="303" cy="282" r="4" fill="#d9c8aa" stroke="#121519" stroke-width="3"/>
+  </g>
+
+  <!-- Rumpled folded cotton collar at back of neck -->
+  <path d="M204,160 L312,160 L322,190 Q256,204 190,190 Z"
+        fill="url(#avt_n_yoke)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M208,176 Q256,184 304,176" fill="none" stroke="#857154" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Shoulder epaulets visible from behind -->
+  <path d="M194,172 L148,194 L158,208 L198,188 Z" fill="url(#avt_n_yoke)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M318,172 L364,194 L354,208 L314,188 Z" fill="url(#avt_n_yoke)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Rumpled, slightly drooping waist belt across the back with loops -->
+  <path d="M148,314 Q256,326 368,314 L368,338 Q256,350 148,338 Z"
+        fill="url(#avt_n_belt)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <rect x="192" y="310" width="14" height="36" rx="3" fill="url(#avt_n_yoke)" stroke="#121519" stroke-width="4.5"/>
+  <rect x="306" y="310" width="14" height="36" rx="3" fill="url(#avt_n_yoke)" stroke="#121519" stroke-width="4.5"/>
+  <!-- Small loosely knotted tie-cinch wrinkle at center back belt -->
+  <path d="M242,322 L270,322 L266,344 L246,344 Z" fill="url(#avt_n_yoke)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L144,288 L148,304 L148,320 L148,336 L144,352 L140,368 L136,384 L132,400 L140,416 L176,432 L344,432 L380,416 L384,400 L380,384 L376,368 L372,352 L368,336 L368,320 L368,304 L372,288 L376,272 L412,256 L408,240 L400,224 L388,208 L372,192 L348,176 L312,160 Z"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="dit_s_leather" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#3c414a"/>
+      <stop offset="42%" stop-color="#272b32"/>
+      <stop offset="100%" stop-color="#181b20"/>
+    </linearGradient>
+    <linearGradient id="dit_s_lapel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4e5561"/>
+      <stop offset="50%" stop-color="#30353e"/>
+      <stop offset="100%" stop-color="#1d2026"/>
+    </linearGradient>
+    <linearGradient id="dit_s_sleeve_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#121519" stop-opacity="0.5"/>
+      <stop offset="26%" stop-color="#121519" stop-opacity="0"/>
+      <stop offset="74%" stop-color="#121519" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#121519" stop-opacity="0.5"/>
+    </linearGradient>
+    <linearGradient id="dit_s_belt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#333840"/>
+      <stop offset="50%" stop-color="#1e2228"/>
+      <stop offset="100%" stop-color="#14171c"/>
+    </linearGradient>
+    <linearGradient id="dit_s_metal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c2ccd6"/>
+      <stop offset="50%" stop-color="#7c8794"/>
+      <stop offset="100%" stop-color="#454d57"/>
+    </linearGradient>
+    <linearGradient id="dit_s_crimson" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ad2331"/>
+      <stop offset="60%" stop-color="#7d1420"/>
+      <stop offset="100%" stop-color="#4a0a12"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Heavy charcoal-black leather trenchcoat silhouette (fits Duster_Male_south, open V-neck & subtle lower hem vent) -->
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L144,288 L148,304 L148,320 L148,336 L144,352 L140,368 L136,384 L132,400 L140,416 L176,432 L242,432 L256,398 L270,432 L344,432 L380,416 L384,400 L380,384 L376,368 L372,352 L368,336 L368,320 L368,304 L372,288 L376,272 L412,256 L408,240 L400,224 L388,208 L372,192 L348,176 L312,160 L292,164 L256,228 L220,164 Z"
+        fill="url(#dit_s_leather)"/>
+
+  <!-- Subtle cylindrical shadow across sleeves and outer flanks -->
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L148,320 L132,400 L140,416 L176,432 L242,432 L256,398 L270,432 L344,432 L380,416 L384,400 L368,320 L376,272 L412,256 L400,224 L372,192 L348,176 L312,160 L292,164 L256,228 L220,164 Z"
+        fill="url(#dit_s_sleeve_shade)"/>
+
+  <!-- Subtle dark crimson silk lining glimpsed along inner lower hem slit -->
+  <polygon points="242,432 256,398 248,396 232,432" fill="url(#dit_s_crimson)"/>
+  <polygon points="270,432 256,398 264,396 280,432" fill="url(#dit_s_crimson)"/>
+
+  <!-- Soft leather sheen on upper shoulder yoke and outer skirt folds -->
+  <path d="M168,186 C150,198 134,218 122,244" fill="none" stroke="#5c6573" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+  <path d="M344,186 C362,198 378,218 390,244" fill="none" stroke="#5c6573" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- Shoulder storm epaulets with gunmetal buttons -->
+  <path d="M196,170 L150,190 L158,206 L202,188 Z" fill="url(#dit_s_lapel)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M316,170 L362,190 L354,206 L310,188 Z" fill="url(#dit_s_lapel)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="192" cy="180" r="4.5" fill="url(#dit_s_metal)" stroke="#121519" stroke-width="3"/>
+  <circle cx="320" cy="180" r="4.5" fill="url(#dit_s_metal)" stroke="#121519" stroke-width="3"/>
+
+  <!-- Right-side asymmetric trenchcoat storm flap (gun flap) -->
+  <path d="M294,198 L348,204 L344,264 L274,256 Z" fill="url(#dit_s_lapel)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M282,250 L338,256" fill="none" stroke="#a82230" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/>
+
+  <!-- Double-breasted front overlap seam & center skirt split -->
+  <path d="M256,228 L256,398" stroke="#121519" stroke-width="6" stroke-linecap="round"/>
+  <path d="M236,342 L226,426" stroke="#121519" stroke-width="4.5" stroke-linecap="round" opacity="0.7"/>
+  <path d="M276,342 L286,426" stroke="#121519" stroke-width="4.5" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Double-breasted gunmetal trenchcoat buttons -->
+  <g fill="url(#dit_s_metal)" stroke="#121519" stroke-width="3.5">
+    <circle cx="228" cy="272" r="6"/>
+    <circle cx="284" cy="272" r="6"/>
+    <circle cx="228" cy="298" r="6"/>
+    <circle cx="284" cy="298" r="6"/>
+    <circle cx="228" cy="364" r="6"/>
+    <circle cx="284" cy="364" r="6"/>
+  </g>
+
+  <!-- High popped leather collar & dramatic wide notched lapels -->
+  <!-- Left lapel -->
+  <path d="M204,160 L220,164 L256,228 L244,274 L184,258 L200,232 L176,222 L192,174 Z"
+        fill="url(#dit_s_lapel)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Right lapel -->
+  <path d="M312,160 L292,164 L256,228 L268,274 L328,258 L312,232 L336,222 L320,174 Z"
+        fill="url(#dit_s_lapel)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Signature dark crimson thread stitching along the lapels -->
+  <path d="M198,176 L186,216 L210,228 L196,250 L240,263"
+        fill="none" stroke="#ba2535" stroke-width="4" stroke-dasharray="9 6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M314,176 L326,216 L302,228 L316,250 L272,263"
+        fill="none" stroke="#ba2535" stroke-width="4" stroke-dasharray="9 6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Sleeve seam & leather cuff tabs -->
+  <path d="M158,214 L142,272" stroke="#121519" stroke-width="6" stroke-linecap="round"/>
+  <path d="M354,214 L370,272" stroke="#121519" stroke-width="6" stroke-linecap="round"/>
+  <path d="M110,238 L146,254 L140,270 L102,254 Z" fill="url(#dit_s_belt)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M402,238 L366,254 L372,270 L410,254 Z" fill="url(#dit_s_belt)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Diagonal slash hip pockets with crimson bar-tack accent -->
+  <path d="M160,356 L194,378" stroke="#121519" stroke-width="6" stroke-linecap="round"/>
+  <path d="M352,356 L318,378" stroke="#121519" stroke-width="6" stroke-linecap="round"/>
+  <path d="M164,366 L190,383" stroke="#a82230" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"/>
+  <path d="M348,366 L322,383" stroke="#a82230" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"/>
+
+  <!-- Heavy cinched leather waist belt & rectangular gunmetal buckle -->
+  <rect x="148" y="312" width="216" height="28" rx="5" fill="url(#dit_s_belt)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Belt loops -->
+  <rect x="184" y="308" width="14" height="36" rx="3" fill="url(#dit_s_lapel)" stroke="#121519" stroke-width="4.5"/>
+  <rect x="314" y="308" width="14" height="36" rx="3" fill="url(#dit_s_lapel)" stroke="#121519" stroke-width="4.5"/>
+  <!-- Center gunmetal buckle -->
+  <rect x="238" y="307" width="36" height="38" rx="6" fill="none" stroke="#121519" stroke-width="11" stroke-linejoin="round"/>
+  <rect x="238" y="307" width="36" height="38" rx="6" fill="none" stroke="url(#dit_s_metal)" stroke-width="5.5" stroke-linejoin="round"/>
+  <line x1="256" y1="309" x2="256" y2="343" stroke="#c2ccd6" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Skirt hem dark crimson subtle inner seam stitch -->
+  <path d="M150,414 L234,424" fill="none" stroke="#9e1e2c" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/>
+  <path d="M362,414 L278,424" fill="none" stroke="#9e1e2c" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L144,288 L148,304 L148,320 L148,336 L144,352 L140,368 L136,384 L132,400 L140,416 L176,432 L242,432 L256,398 L270,432 L344,432 L380,416 L384,400 L380,384 L376,368 L372,352 L368,336 L368,320 L368,304 L372,288 L376,272 L412,256 L408,240 L400,224 L388,208 L372,192 L348,176 L312,160 L292,164 L256,228 L220,164 Z"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="dcs_n_cloth" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#353b45"/>
+      <stop offset="48%" stop-color="#22262d"/>
+      <stop offset="100%" stop-color="#16191f"/>
+    </linearGradient>
+    <linearGradient id="dcs_n_collar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#454d59"/>
+      <stop offset="100%" stop-color="#222730"/>
+    </linearGradient>
+    <linearGradient id="dcs_n_shirt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#eef0f3"/>
+      <stop offset="100%" stop-color="#c2c8d1"/>
+    </linearGradient>
+    <linearGradient id="dcs_n_crimson" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c42b3a"/>
+      <stop offset="60%" stop-color="#8f1823"/>
+      <stop offset="100%" stop-color="#570c14"/>
+    </linearGradient>
+    <linearGradient id="dcs_n_silver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eef3f8"/>
+      <stop offset="55%" stop-color="#aeb8c4"/>
+      <stop offset="100%" stop-color="#6b7582"/>
+    </linearGradient>
+    <linearGradient id="dcs_n_side_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14171c" stop-opacity="0.58"/>
+      <stop offset="28%" stop-color="#14171c" stop-opacity="0"/>
+      <stop offset="72%" stop-color="#14171c" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#14171c" stop-opacity="0.58"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Main tailored black suit back silhouette (fits ShirtBasic_Male_north) -->
+  <path d="M204,176 L166,192 L154,208 L152,224 L150,240 L150,256 L150,272 L154,288 L158,304 L162,320 L170,336 L174,352 L174,368 L178,384 L178,402 L192,418 L320,418 L332,402 L334,384 L334,368 L338,352 L342,336 L348,320 L354,304 L358,288 L362,272 L362,256 L362,240 L358,224 L356,208 L344,192 L308,176 Z"
+        fill="url(#dcs_n_cloth)"/>
+
+  <!-- Subtle edge volume shading -->
+  <path d="M204,176 L166,192 L154,208 L150,256 L158,304 L170,336 L178,402 L192,418 L320,418 L332,402 L342,336 L354,304 L362,256 L356,208 L344,192 L308,176 Z"
+        fill="url(#dcs_n_side_shade)"/>
+
+  <!-- Crisp white dress shirt collar rim peeking at back of neck -->
+  <path d="M214,174 L298,174 L294,184 L218,184 Z"
+        fill="url(#dcs_n_shirt)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Tailored black suit back collar band -->
+  <path d="M204,178 Q256,188 308,178 L314,196 Q256,208 198,196 Z"
+        fill="url(#dcs_n_collar)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Subtle upper shoulder highlight ridge -->
+  <path d="M174,198 Q256,210 338,198" fill="none" stroke="#4c5563" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Tailored vertical center-back & princess seams -->
+  <line x1="256" y1="202" x2="256" y2="352" stroke="#121519" stroke-width="5" stroke-linecap="round"/>
+  <path d="M206,206 Q216,278 210,360" fill="none" stroke="#15191f" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M306,206 Q296,278 302,360" fill="none" stroke="#15191f" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Center-back tailored vent showing a flash of crimson silk lining -->
+  <polygon points="256,350 268,416 244,416" fill="url(#dcs_n_crimson)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Jacket lower hem stitch line -->
+  <line x1="184" y1="402" x2="244" y2="402" stroke="#121519" stroke-width="4" stroke-linecap="round"/>
+  <line x1="268" y1="402" x2="328" y2="402" stroke="#121519" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Arm / sleeve back seam lines -->
+  <path d="M186,232 L182,326" stroke="#121519" stroke-width="6" stroke-linecap="round"/>
+  <path d="M326,232 L330,326" stroke="#121519" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- White French dress cuffs at sleeve ends -->
+  <path d="M158,314 L182,318 L184,336 L168,336 Z"
+        fill="url(#dcs_n_shirt)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M354,314 L330,318 L328,336 L344,336 Z"
+        fill="url(#dcs_n_shirt)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Silver cufflinks -->
+  <circle cx="171" cy="326" r="6" fill="url(#dcs_n_silver)" stroke="#121519" stroke-width="4"/>
+  <circle cx="341" cy="326" r="6" fill="url(#dcs_n_silver)" stroke="#121519" stroke-width="4"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M204,176 L166,192 L154,208 L152,224 L150,240 L150,256 L150,272 L154,288 L158,304 L162,320 L170,336 L174,352 L174,368 L178,384 L178,402 L192,418 L320,418 L332,402 L334,384 L334,368 L338,352 L342,336 L348,320 L354,304 L358,288 L362,272 L362,256 L362,240 L358,224 L356,208 L344,192 L308,176 Z"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

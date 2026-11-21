@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="t60_n_steel" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#96a1ac"/>
+      <stop offset="48%" stop-color="#66707a"/>
+      <stop offset="100%" stop-color="#3a4148"/>
+    </linearGradient>
+    <linearGradient id="t60_n_plate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#aab4bf"/>
+      <stop offset="50%" stop-color="#727d87"/>
+      <stop offset="100%" stop-color="#424a52"/>
+    </linearGradient>
+    <linearGradient id="t60_n_dark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#383f45"/>
+      <stop offset="100%" stop-color="#1c2024"/>
+    </linearGradient>
+    <linearGradient id="t60_n_core" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2cd66"/>
+      <stop offset="55%" stop-color="#c4942b"/>
+      <stop offset="100%" stop-color="#735312"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Heavy T-60 back silhouette (fits PowerArmor_Male_north) -->
+  <path d="M216,160 L176,176 L160,192 L148,208 L136,224 L132,240 L128,256 L124,272 L120,288 L136,304 L168,320 L168,336 L156,352 L152,368 L156,384 L160,400 L164,416 L168,432 L348,432 L352,416 L356,400 L360,384 L364,368 L360,352 L344,336 L348,320 L372,304 L392,288 L388,272 L384,256 L380,240 L376,224 L360,208 L348,192 L332,176 L300,160 Z"
+        fill="url(#t60_n_dark)"/>
+
+  <!-- Forearm armor plates -->
+  <path d="M132,246 L176,254 L178,320 L136,304 L120,288 Z"
+        fill="url(#t60_n_steel)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M380,246 L336,254 L334,320 L372,304 L392,288 Z"
+        fill="url(#t60_n_steel)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Rear armored leg & glute plates -->
+  <path d="M156,348 L252,348 L252,430 L168,430 L156,384 Z"
+        fill="url(#t60_n_steel)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M356,348 L260,348 L260,430 L348,430 L360,384 Z"
+        fill="url(#t60_n_steel)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <line x1="164" y1="392" x2="246" y2="392" stroke="#121519" stroke-width="5.5"/>
+  <line x1="266" y1="392" x2="348" y2="392" stroke="#121519" stroke-width="5.5"/>
+
+  <!-- Lower waist hydraulic belt frame -->
+  <rect x="168" y="320" width="176" height="28" rx="4" fill="url(#t60_n_steel)" stroke="#121519" stroke-width="6"/>
+
+  <!-- Heavy T-60 rear power reactor housing & twin hydraulic cylinder packs -->
+  <path d="M186,184 L326,184 L338,236 L330,318 L182,318 L174,236 Z"
+        fill="url(#t60_n_plate)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+
+  <!-- Twin vertical cooling cylinder canisters flanking spine -->
+  <rect x="190" y="200" width="38" height="106" rx="12" fill="url(#t60_n_steel)" stroke="#121519" stroke-width="5.5"/>
+  <rect x="284" y="200" width="38" height="106" rx="12" fill="url(#t60_n_steel)" stroke="#121519" stroke-width="5.5"/>
+  <!-- Cooling grill vents on canisters -->
+  <g stroke="#121519" stroke-width="4.5" stroke-linecap="round">
+    <line x1="198" y1="224" x2="220" y2="224"/>
+    <line x1="198" y1="242" x2="220" y2="242"/>
+    <line x1="198" y1="260" x2="220" y2="260"/>
+    <line x1="292" y1="224" x2="314" y2="224"/>
+    <line x1="292" y1="242" x2="314" y2="242"/>
+    <line x1="292" y1="260" x2="314" y2="260"/>
+  </g>
+
+  <!-- Central circular T-60 Fusion Core port & rotary valve -->
+  <circle cx="256" cy="248" r="30" fill="url(#t60_n_dark)" stroke="#121519" stroke-width="6"/>
+  <circle cx="256" cy="248" r="18" fill="url(#t60_n_core)" stroke="#121519" stroke-width="5"/>
+  <circle cx="256" cy="248" r="7" fill="#3a4148" stroke="#121519" stroke-width="4"/>
+
+  <!-- Upper rear exhaust manifold & neck guard -->
+  <path d="M210,162 L302,162 L314,196 L198,196 Z"
+        fill="url(#t60_n_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="224" y="170" width="24" height="18" rx="4" fill="url(#t60_n_dark)" stroke="#121519" stroke-width="4.5"/>
+  <rect x="264" y="170" width="24" height="18" rx="4" fill="url(#t60_n_dark)" stroke="#121519" stroke-width="4.5"/>
+
+  <!-- Massive T-60 rear pauldrons -->
+  <path d="M204,166 L160,188 L136,222 L128,258 L178,266 L194,212 Z"
+        fill="url(#t60_n_plate)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+  <path d="M142,226 L186,236" stroke="#121519" stroke-width="5.5" stroke-linecap="round"/>
+
+  <path d="M308,166 L352,188 L376,222 L384,258 L334,266 L318,212 Z"
+        fill="url(#t60_n_plate)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+  <path d="M370,226 L326,236" stroke="#121519" stroke-width="5.5" stroke-linecap="round"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M216,160 L176,176 L160,192 L148,208 L136,224 L132,240 L128,256 L124,272 L120,288 L136,304 L168,320 L168,336 L156,352 L152,368 L156,384 L160,400 L164,416 L168,432 L348,432 L352,416 L356,400 L360,384 L364,368 L360,352 L344,336 L348,320 L372,304 L392,288 L388,272 L384,256 L380,240 L376,224 L360,208 L348,192 L332,176 L300,160 Z"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

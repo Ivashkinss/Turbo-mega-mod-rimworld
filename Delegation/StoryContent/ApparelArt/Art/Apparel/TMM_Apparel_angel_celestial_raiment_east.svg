@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="acr_e_tunic" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#e5e9f0"/>
+      <stop offset="50%" stop-color="#c3cdd9"/>
+      <stop offset="100%" stop-color="#8f9db0"/>
+    </linearGradient>
+    <linearGradient id="acr_e_plate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#e6ecf5"/>
+      <stop offset="100%" stop-color="#9caac0"/>
+    </linearGradient>
+    <linearGradient id="acr_e_sleeve" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9caac0"/>
+      <stop offset="45%" stop-color="#f2f5fa"/>
+      <stop offset="100%" stop-color="#8f9db0"/>
+    </linearGradient>
+    <linearGradient id="acr_e_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fae29c"/>
+      <stop offset="48%" stop-color="#d4aa48"/>
+      <stop offset="100%" stop-color="#87651c"/>
+    </linearGradient>
+    <linearGradient id="acr_e_under" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#404d61"/>
+      <stop offset="100%" stop-color="#222a36"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Main celestial vestment profile silhouette (fits Duster_Male_east, facing right) -->
+  <path d="M224,160 L196,176 L172,192 L160,208 L148,224 L144,240 L136,256 L152,272 L160,288 L160,304 L164,320 L168,336 L168,352 L164,368 L160,384 L156,400 L152,416 L148,432 L140,448 L136,464 L144,464 L196,448 L312,432 L312,416 L316,400 L320,384 L324,368 L332,352 L336,336 L344,320 L348,304 L356,288 L360,272 L324,256 L300,240 L288,224 L276,208 L268,192 L268,176 L288,160 Z"
+        fill="url(#acr_e_tunic)"/>
+
+  <!-- Dark celestial-slate inner tabard trim peeking at front hem -->
+  <path d="M294,336 L336,336 L320,384 L312,432 L286,434 Z" fill="url(#acr_e_under)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Gold trim along sweeping bottom vestment hem -->
+  <path d="M150,446 L198,434 L306,420" fill="none" stroke="url(#acr_e_gold)" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Profile side of chestplate & gold gorget collar -->
+  <path d="M262,174 L288,160 L268,176 L268,192 L288,224 L324,256 L360,272 L346,316 L262,316 Z"
+        fill="url(#acr_e_plate)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M276,222 L336,268" fill="none" stroke="url(#acr_e_gold)" stroke-width="6" stroke-linecap="round"/>
+  <!-- Etched Enochian strokes along chestplate profile -->
+  <path d="M292,258 L312,262 L302,282 L326,286" fill="none" stroke="#b38a32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Gold-bordered back wing-slit edge visible on upper back -->
+  <path d="M196,178 L166,204 L154,258 L178,266 L196,216 L210,186 Z"
+        fill="#283140" stroke="url(#acr_e_gold)" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M196,178 L166,204 L154,258 L178,266 L196,216 L210,186 Z"
+        fill="none" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- High gold gorget collar -->
+  <path d="M224,160 L288,160 L272,188 L216,184 Z" fill="url(#acr_e_gold)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Armored hip tasset plate in profile -->
+  <path d="M210,330 L318,324 L310,382 L206,386 Z" fill="url(#acr_e_plate)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M214,358 L312,352" fill="none" stroke="url(#acr_e_gold)" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Golden waist belt wrapping torso -->
+  <path d="M164,312 L346,308 L338,334 L168,338 Z" fill="url(#acr_e_gold)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <polygon points="318,304 338,322 318,340 298,322" fill="url(#acr_e_plate)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Armored white-and-gold side sleeve & sculpted pauldron -->
+  <path d="M214,210 C204,244 206,286 216,320 L272,320 C278,284 276,244 264,210 Z"
+        fill="url(#acr_e_sleeve)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Gold-trimmed vambrace cuff -->
+  <rect x="214" y="290" width="58" height="24" rx="5" fill="url(#acr_e_gold)" stroke="#121519" stroke-width="5.5"/>
+  <!-- Layered winged shoulder pauldron -->
+  <path d="M206,186 C228,176 262,180 278,200 L284,244 L242,256 L198,242 Z"
+        fill="url(#acr_e_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M204,226 L242,240 L278,226" fill="none" stroke="url(#acr_e_gold)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M214,204 L242,216 L270,204" fill="none" stroke="#121519" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M224,160 L196,176 L172,192 L160,208 L148,224 L144,240 L136,256 L152,272 L160,288 L160,304 L164,320 L168,336 L168,352 L164,368 L160,384 L156,400 L152,416 L148,432 L140,448 L136,464 L144,464 L196,448 L312,432 L312,416 L316,400 L320,384 L324,368 L332,352 L336,336 L344,320 L348,304 L356,288 L360,272 L324,256 L300,240 L288,224 L276,208 L268,192 L268,176 L288,160 Z"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

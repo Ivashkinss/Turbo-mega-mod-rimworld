@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="avt_e_coat" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#d9c8aa"/>
+      <stop offset="50%" stop-color="#baa582"/>
+      <stop offset="100%" stop-color="#8f7a5b"/>
+    </linearGradient>
+    <linearGradient id="avt_e_lapel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e3d5ba"/>
+      <stop offset="58%" stop-color="#c2ae8c"/>
+      <stop offset="100%" stop-color="#998464"/>
+    </linearGradient>
+    <linearGradient id="avt_e_sleeve" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#968162"/>
+      <stop offset="42%" stop-color="#d6c4a5"/>
+      <stop offset="100%" stop-color="#8a7557"/>
+    </linearGradient>
+    <linearGradient id="avt_e_belt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#b59f7c"/>
+      <stop offset="55%" stop-color="#8c7758"/>
+      <stop offset="100%" stop-color="#6b593f"/>
+    </linearGradient>
+    <linearGradient id="avt_e_suit" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#353b45"/>
+      <stop offset="100%" stop-color="#171a21"/>
+    </linearGradient>
+    <linearGradient id="avt_e_shirt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2f4f7"/>
+      <stop offset="100%" stop-color="#cad1d9"/>
+    </linearGradient>
+    <linearGradient id="avt_e_tie" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4570ab"/>
+      <stop offset="100%" stop-color="#1d3457"/>
+    </linearGradient>
+    <linearGradient id="avt_e_weather" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5c4b36" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#4a3b28" stop-opacity="0.38"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rumpled beige trenchcoat profile silhouette (fits Duster_Male_east, facing right) -->
+  <path d="M224,160 L196,176 L172,192 L160,208 L148,224 L144,240 L136,256 L152,272 L160,288 L160,304 L164,320 L168,336 L168,352 L164,368 L160,384 L156,400 L152,416 L148,432 L140,448 L136,464 L144,464 L196,448 L312,432 L312,416 L316,400 L320,384 L324,368 L332,352 L336,336 L344,320 L348,304 L356,288 L360,272 L324,256 L300,240 L288,224 L276,208 L268,192 L268,176 L288,160 Z"
+        fill="url(#avt_e_coat)"/>
+
+  <!-- Weathered lower hem shading -->
+  <path d="M160,376 L322,376 L312,432 L196,448 L144,464 L136,464 L156,400 Z"
+        fill="url(#avt_e_weather)"/>
+
+  <!-- Peek of white shirt, loose blue tie & dark suit along front chest opening (right edge) -->
+  <path d="M276,162 L288,160 L268,176 L268,192 L288,224 L324,256 L360,272 L352,296 L320,280 L282,238 L264,194 Z"
+        fill="url(#avt_e_suit)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M276,164 L286,162 L268,176 L268,192 L288,224 L318,252 L302,256 L274,218 L266,184 Z"
+        fill="url(#avt_e_shirt)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Loose blue tie slipping slightly forward -->
+  <path d="M270,188 L282,216 L312,248 L336,262 L324,274 L298,252 L274,216 Z"
+        fill="url(#avt_e_tie)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Flowing rumpled cotton folds along long coattail -->
+  <path d="M202,344 L172,444" stroke="#756145" stroke-width="5" stroke-linecap="round" opacity="0.72"/>
+  <path d="M254,344 L242,434" stroke="#756145" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+  <path d="M166,396 Q192,390 218,402" fill="none" stroke="#756145" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Back storm-yoke capelet & profile view of reinforced upper-back wing slit -->
+  <path d="M224,160 L196,176 L172,192 L160,208 L148,224 L144,240 L136,256 L184,268 L224,256 L234,184 Z"
+        fill="url(#avt_e_lapel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Reinforced wing slit visible along upper back edge -->
+  <path d="M196,188 L178,208 L164,254 L182,260 L196,214 L208,196 Z"
+        fill="#826c50" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M196,196 L182,216 L173,252" fill="none" stroke="#191d24" stroke-width="6" stroke-linecap="round"/>
+  <path d="M196,198 L184,218 L176,248" fill="none" stroke="#9fd4f5" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+
+  <!-- Rumpled beige collar & wide front lapel facing right -->
+  <path d="M224,160 L276,160 L264,186 L284,228 L334,274 L306,288 L280,262 L262,218 L234,196 L216,180 Z"
+        fill="url(#avt_e_lapel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Dark horn buttons near front right edge -->
+  <circle cx="332" cy="298" r="5.5" fill="#4f402e" stroke="#121519" stroke-width="3.5"/>
+  <circle cx="316" cy="364" r="5.5" fill="#4f402e" stroke="#121519" stroke-width="3.5"/>
+
+  <!-- Loosely hanging/drooping trenchcoat waist belt wrapping profile -->
+  <path d="M164,316 Q256,326 346,312 L338,338 Q252,350 168,342 Z"
+        fill="url(#avt_e_belt)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Belt loop & dangling loose belt end -->
+  <rect x="200" y="312" width="14" height="36" rx="3" fill="url(#avt_e_lapel)" stroke="#121519" stroke-width="4.5"/>
+  <path d="M282,334 L276,396 L298,400 L306,332 Z" fill="url(#avt_e_belt)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Slanted hip pocket -->
+  <path d="M254,358 L288,374" stroke="#121519" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Rumpled beige cotton side sleeve with elbow creases & wrist cuff tab -->
+  <path d="M214,202 C202,238 204,282 214,318 L272,318 C278,280 278,238 264,202 C252,190 226,190 214,202 Z"
+        fill="url(#avt_e_sleeve)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Elbow rumple lines -->
+  <path d="M216,256 Q238,266 264,254" fill="none" stroke="#786448" stroke-width="4.5" stroke-linecap="round" opacity="0.75"/>
+  <path d="M218,274 Q240,282 262,272" fill="none" stroke="#786448" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+  <!-- Wrist cuff strap -->
+  <rect x="214" y="294" width="58" height="18" rx="4" fill="url(#avt_e_belt)" stroke="#121519" stroke-width="5"/>
+  <circle cx="256" cy="303" r="4.5" fill="#4f402e" stroke="#121519" stroke-width="3"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M224,160 L196,176 L172,192 L160,208 L148,224 L144,240 L136,256 L152,272 L160,288 L160,304 L164,320 L168,336 L168,352 L164,368 L160,384 L156,400 L152,416 L148,432 L140,448 L136,464 L144,464 L196,448 L312,432 L312,416 L316,400 L320,384 L324,368 L332,352 L336,336 L344,320 L348,304 L356,288 L360,272 L324,256 L300,240 L288,224 L276,208 L268,192 L268,176 L288,160 Z"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

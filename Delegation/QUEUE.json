@@ -1750,6 +1750,45 @@
       "note": "Integrate Neon's equipment system: paper-doll tab, weapon and apparel mod slots, backpacks, power armor layer, Colt silver bullets."
     },
     {
+      "id": "VehicleCaravanCheck",
+      "state": "pending",
+      "assignee": "gemini",
+      "kind": "implement",
+      "taskFile": "Delegation/VehicleCaravanCheck/TASK.md",
+      "outputDir": "Tools/Build/GeminiVehicleCaravanCheck",
+      "expectedOutputs": [
+        "REPORT.md"
+      ],
+      "createdUtc": "2026-11-21T12:20:00Z",
+      "note": "See TASK.md."
+    },
+    {
+      "id": "MeleeAnimBeerError",
+      "state": "pending",
+      "assignee": "gemini",
+      "kind": "implement",
+      "taskFile": "Delegation/MeleeAnimBeerError/TASK.md",
+      "outputDir": "Tools/Build/GeminiMeleeAnimBeerError",
+      "expectedOutputs": [
+        "REPORT.md"
+      ],
+      "createdUtc": "2026-11-21T12:20:00Z",
+      "note": "See TASK.md."
+    },
+    {
+      "id": "NeonSynthModels",
+      "state": "pending",
+      "assignee": "gemini",
+      "kind": "implement",
+      "taskFile": "Delegation/NeonSynthModels/TASK.md",
+      "outputDir": "Tools/Build/GeminiNeonSynthModels",
+      "expectedOutputs": [
+        "REPORT.md"
+      ],
+      "createdUtc": "2026-11-21T12:20:00Z",
+      "note": "See TASK.md."
+    },
+    {
       "id": "NeonApparelArt",
       "state": "hold",
       "assignee": "gemini",

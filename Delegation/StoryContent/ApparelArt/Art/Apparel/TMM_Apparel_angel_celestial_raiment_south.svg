@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="acr_s_tunic" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#e5e9f0"/>
+      <stop offset="50%" stop-color="#c6cfdb"/>
+      <stop offset="100%" stop-color="#96a3b5"/>
+    </linearGradient>
+    <linearGradient id="acr_s_plate" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#e8edf5"/>
+      <stop offset="85%" stop-color="#c3cddb"/>
+      <stop offset="100%" stop-color="#9aa7ba"/>
+    </linearGradient>
+    <linearGradient id="acr_s_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fae29c"/>
+      <stop offset="45%" stop-color="#d4aa48"/>
+      <stop offset="100%" stop-color="#87651c"/>
+    </linearGradient>
+    <linearGradient id="acr_s_under" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#404d61"/>
+      <stop offset="100%" stop-color="#222a36"/>
+    </linearGradient>
+    <linearGradient id="acr_s_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3a4557" stop-opacity="0.34"/>
+      <stop offset="24%" stop-color="#3a4557" stop-opacity="0"/>
+      <stop offset="76%" stop-color="#3a4557" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#3a4557" stop-opacity="0.34"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Main tailored vestment outer silhouette (fits Duster_Male_south) -->
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L144,288 L148,304 L148,320 L148,336 L144,352 L140,368 L136,384 L132,400 L140,416 L176,432 L344,432 L380,416 L384,400 L380,384 L376,368 L372,352 L368,336 L368,320 L368,304 L372,288 L376,272 L412,256 L408,240 L400,224 L388,208 L372,192 L348,176 L312,160 Z"
+        fill="url(#acr_s_tunic)"/>
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L148,320 L132,400 L140,416 L176,432 L344,432 L380,416 L384,400 L368,320 L376,272 L412,256 L400,224 L372,192 L348,176 L312,160 Z"
+        fill="url(#acr_s_shade)"/>
+
+  <!-- Dark celestial-slate tailored under-tabard showing through lower split -->
+  <path d="M220,336 L292,336 L300,430 L212,430 Z" fill="url(#acr_s_under)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Gold vertical tabard trim & geometric Enochian center line -->
+  <path d="M256,340 L256,426" stroke="url(#acr_s_gold)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M242,374 L256,360 L270,374 L256,388 Z" fill="none" stroke="url(#acr_s_gold)" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M244,404 L268,404" stroke="url(#acr_s_gold)" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- White-and-gold sweeping vestment skirt halves -->
+  <path d="M148,324 L224,330 L214,432 L176,432 L140,416 L132,400 L144,352 Z"
+        fill="url(#acr_s_tunic)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M368,324 L288,330 L298,432 L344,432 L380,416 L384,400 L372,352 Z"
+        fill="url(#acr_s_tunic)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Gold hem trim along skirt borders -->
+  <path d="M144,402 L178,418 L214,418" fill="none" stroke="url(#acr_s_gold)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M368,402 L334,418 L298,418" fill="none" stroke="url(#acr_s_gold)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Gold-trimmed vambrace sleeve cuffs -->
+  <path d="M110,236 L146,252 L140,270 L102,254 Z" fill="url(#acr_s_gold)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M402,236 L366,252 L372,270 L410,254 Z" fill="url(#acr_s_gold)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Layered armored hip tassets over tunic -->
+  <path d="M150,318 L224,328 L216,380 L166,374 L144,352 Z" fill="url(#acr_s_plate)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M362,318 L288,328 L296,380 L346,374 L368,352 Z" fill="url(#acr_s_plate)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M156,348 L216,356" fill="none" stroke="url(#acr_s_gold)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M356,348 L296,356" fill="none" stroke="url(#acr_s_gold)" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Layered gleaming white-and-gold chest cuirass -->
+  <path d="M182,174 L330,174 L348,214 L344,274 L318,314 L256,330 L194,314 L168,274 L164,214 Z"
+        fill="url(#acr_s_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Articulated lower abdominal fauld plates -->
+  <path d="M180,262 Q256,284 332,262" fill="none" stroke="#121519" stroke-width="5" stroke-linecap="round"/>
+  <path d="M190,288 Q256,308 322,288" fill="none" stroke="#121519" stroke-width="5" stroke-linecap="round"/>
+  <!-- Gold edging along cuirass & gorget collar -->
+  <path d="M204,160 L256,178 L312,160 L322,184 Q256,204 190,184 Z"
+        fill="url(#acr_s_gold)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M182,216 L256,246 L330,216" fill="none" stroke="url(#acr_s_gold)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Etched Enochian geometric sigil markings on chestplate (pure vector strokes) -->
+  <g fill="none" stroke="#b38a32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="256,200 272,222 256,244 240,222" fill="url(#acr_s_gold)" stroke="#121519" stroke-width="4"/>
+    <path d="M210,206 L224,206 L218,220 L230,220"/>
+    <path d="M302,206 L288,206 L294,220 L282,220"/>
+    <path d="M226,274 L240,280 M286,274 L272,280"/>
+    <path d="M256,250 L256,300"/>
+  </g>
+
+  <!-- Layered sculpted angel-wing shoulder pauldrons -->
+  <path d="M198,166 L154,182 L124,212 L114,242 L156,252 L176,220 L194,190 Z"
+        fill="url(#acr_s_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M188,184 L138,214 L132,238" fill="none" stroke="url(#acr_s_gold)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M150,206 L176,222" fill="none" stroke="#121519" stroke-width="4.5" stroke-linecap="round"/>
+
+  <path d="M314,166 L358,182 L388,212 L398,242 L356,252 L336,220 L318,190 Z"
+        fill="url(#acr_s_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M324,184 L374,214 L380,238" fill="none" stroke="url(#acr_s_gold)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M362,206 L336,222" fill="none" stroke="#121519" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Ornate golden waist girdle & central celestial clasp -->
+  <path d="M148,308 Q256,326 364,308 L366,334 Q256,352 146,334 Z"
+        fill="url(#acr_s_gold)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <polygon points="256,304 282,326 256,350 230,326" fill="url(#acr_s_plate)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <polygon points="256,314 268,326 256,338 244,326" fill="url(#acr_s_gold)" stroke="#121519" stroke-width="4"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L144,288 L148,304 L148,320 L148,336 L144,352 L140,368 L136,384 L132,400 L140,416 L176,432 L344,432 L380,416 L384,400 L380,384 L376,368 L372,352 L368,336 L368,320 L368,304 L372,288 L376,272 L412,256 L408,240 L400,224 L388,208 L372,192 L348,176 L312,160 Z"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

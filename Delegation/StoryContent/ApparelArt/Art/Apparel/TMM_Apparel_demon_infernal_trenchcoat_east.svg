@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="dit_e_leather" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#3c414a"/>
+      <stop offset="48%" stop-color="#252930"/>
+      <stop offset="100%" stop-color="#171a20"/>
+    </linearGradient>
+    <linearGradient id="dit_e_lapel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4e5561"/>
+      <stop offset="55%" stop-color="#2f343d"/>
+      <stop offset="100%" stop-color="#1c2026"/>
+    </linearGradient>
+    <linearGradient id="dit_e_sleeve" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1d2026"/>
+      <stop offset="42%" stop-color="#3a404a"/>
+      <stop offset="100%" stop-color="#191c22"/>
+    </linearGradient>
+    <linearGradient id="dit_e_belt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#333840"/>
+      <stop offset="50%" stop-color="#1e2228"/>
+      <stop offset="100%" stop-color="#14171c"/>
+    </linearGradient>
+    <linearGradient id="dit_e_metal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c2ccd6"/>
+      <stop offset="50%" stop-color="#7c8794"/>
+      <stop offset="100%" stop-color="#454d57"/>
+    </linearGradient>
+    <linearGradient id="dit_e_crimson" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ad2331"/>
+      <stop offset="60%" stop-color="#7d1420"/>
+      <stop offset="100%" stop-color="#4a0a12"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Heavy leather trenchcoat profile silhouette (fits Duster_Male_east, facing right) -->
+  <path d="M224,160 L196,176 L172,192 L160,208 L148,224 L144,240 L136,256 L152,272 L160,288 L160,304 L164,320 L168,336 L168,352 L164,368 L160,384 L156,400 L152,416 L148,432 L140,448 L136,464 L144,464 L196,448 L312,432 L312,416 L316,400 L320,384 L324,368 L332,352 L336,336 L344,320 L348,304 L356,288 L360,272 L324,256 L300,240 L288,224 L276,208 L268,192 L268,176 L288,160 Z"
+        fill="url(#dit_e_leather)"/>
+
+  <!-- Glimpse of dark crimson lining along lower back vent and sweeping bottom hem -->
+  <polygon points="140,448 136,464 144,464 196,448 186,434" fill="url(#dit_e_crimson)"/>
+
+  <!-- Flowing vertical leather folds along the long coattail -->
+  <path d="M204,344 L176,444" stroke="#14171c" stroke-width="5" stroke-linecap="round"/>
+  <path d="M254,344 L244,436" stroke="#14171c" stroke-width="5" stroke-linecap="round"/>
+  <path d="M180,264 C166,220 178,190 206,174" fill="none" stroke="#596270" stroke-width="4.5" stroke-linecap="round" opacity="0.45"/>
+
+  <!-- Back storm-yoke rain capelet visible on left/back shoulder -->
+  <path d="M224,160 L196,176 L172,192 L160,208 L148,224 L144,240 L136,256 L178,266 L224,254 L236,184 Z"
+        fill="url(#dit_e_lapel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Crimson stitching along storm-yoke hem -->
+  <path d="M148,248 L216,248" fill="none" stroke="#ba2535" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"/>
+
+  <!-- Prominent popped collar & sharp front leather lapel facing right -->
+  <path d="M224,160 L288,160 L268,176 L268,192 L288,224 L324,256 L354,274 L314,284 L292,262 L270,224 L234,196 L216,180 Z"
+        fill="url(#dit_e_lapel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Signature dark crimson thread stitching along the profile lapel & collar -->
+  <path d="M224,174 L262,174 L276,216 L316,268 L342,272"
+        fill="none" stroke="#ba2535" stroke-width="4" stroke-dasharray="9 6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Gunmetal double-breasted buttons near front edge -->
+  <circle cx="332" cy="296" r="5.5" fill="url(#dit_e_metal)" stroke="#121519" stroke-width="3.5"/>
+  <circle cx="316" cy="364" r="5.5" fill="url(#dit_e_metal)" stroke="#121519" stroke-width="3.5"/>
+
+  <!-- Heavy cinched leather waist belt wrapping profile -->
+  <path d="M164,316 L346,310 L338,338 L168,342 Z"
+        fill="url(#dit_e_belt)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Belt loop & side gunmetal buckle near front -->
+  <rect x="206" y="310" width="14" height="36" rx="3" fill="url(#dit_e_lapel)" stroke="#121519" stroke-width="4.5"/>
+  <rect x="302" y="307" width="28" height="34" rx="5" fill="none" stroke="#121519" stroke-width="10" stroke-linejoin="round"/>
+  <rect x="302" y="307" width="28" height="34" rx="5" fill="none" stroke="url(#dit_e_metal)" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Slanted hip pocket with crimson stitch -->
+  <path d="M266,358 L302,374" stroke="#121519" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M264,368 L296,382" stroke="#a82230" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"/>
+
+  <!-- Heavy leather side sleeve with epaulet & belted cuff -->
+  <path d="M214,202 C202,238 204,282 214,318 L272,318 C278,280 278,238 264,202 C252,190 226,190 214,202 Z"
+        fill="url(#dit_e_sleeve)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Sleeve leather cuff strap & buckle -->
+  <rect x="214" y="294" width="58" height="18" rx="4" fill="url(#dit_e_belt)" stroke="#121519" stroke-width="5"/>
+  <rect x="248" y="292" width="16" height="22" rx="3" fill="url(#dit_e_metal)" stroke="#121519" stroke-width="4"/>
+
+  <!-- Subtle dark crimson stitch along lower sweeping hem -->
+  <path d="M164,442 L302,422" fill="none" stroke="#9e1e2c" stroke-width="4" stroke-dasharray="10 7" stroke-linecap="round"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M224,160 L196,176 L172,192 L160,208 L148,224 L144,240 L136,256 L152,272 L160,288 L160,304 L164,320 L168,336 L168,352 L164,368 L160,384 L156,400 L152,416 L148,432 L140,448 L136,464 L144,464 L196,448 L312,432 L312,416 L316,400 L320,384 L324,368 L332,352 L336,336 L344,320 L348,304 L356,288 L360,272 L324,256 L300,240 L288,224 L276,208 L268,192 L268,176 L288,160 Z"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>
