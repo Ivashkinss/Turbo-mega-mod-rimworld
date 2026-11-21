@@ -1927,6 +1927,19 @@
       "note": "Integrate a Neon answer once its folder has files; blocked (skip) while empty."
     },
     {
+      "id": "SaveHygieneRecheck",
+      "state": "pending",
+      "assignee": "codex",
+      "kind": "accept",
+      "taskFile": "Delegation/SaveHygieneRecheck/TASK.md",
+      "outputDir": "Tools/Build/CodexSaveHygieneRecheck",
+      "expectedOutputs": [
+        "REPORT.md"
+      ],
+      "createdUtc": "2026-11-22T10:45:00Z",
+      "note": "Run after Codex reset (Tue 24.11). Antigravity's SaveHygieneFix deviated from Claude's conservative patch (still removes relations to unheld, unspawned non-world pawns); Codex decides."
+    },
+    {
       "id": "NeonGeneIcons",
       "state": "pending",
       "assignee": "gemini",
