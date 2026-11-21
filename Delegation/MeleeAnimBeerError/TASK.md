@@ -5,9 +5,10 @@ kind: implement + run · assignee: gemini (Antigravity)
 21.11 в прогоне `SignatureGear` встроенный Melee Animation написал ERROR: `Failed to find random verb for weapon 'Beer689' on pawn Semyon`. Пешка держала пиво как оружие. Повторно не воспроизвелось.
 
 ## Сделать
-1. Найди, кто даёт пешке пиво в руки как оружие: генерация пешек фракций/гостей Hospitality/наш код (`Source/`), Odyssey, VEF. Поиск по логам `TestRuns/*/stdout.log` за неделю (`Beer` рядом с `equipment`/`Primary`), чтение кода.
-2. Если источник — наш код: исправь. Если Melee Animation (встроенный, `Components/MeleeAnimation`) — добавь в наш мод безопасный Harmony-префикс, который пропускает анимацию для оружия без verb'ов ближнего боя, вместо ERROR.
-3. Напиши, как воспроизвести (если удалось).
+В ванильной RimWorld колонист может драться подручными вещами (бутылка пива, кусок дерева и т. п.) — это не баг генерации. Ошибку выдаёт встроенный Melee Animation (`Components/MeleeAnimation`): у таких вещей нет своих инструментов ближнего боя, и он не находит «random verb».
+1. Найди в Melee Animation метод, который пишет `Failed to find random verb for weapon` (Cecil по его DLL в `Components/MeleeAnimation/.../Assemblies`, `Tools/cecil_methods.ps1` с указанием сборки или `check_assembly_refs`/свой скрипт по образцу).
+2. В нашем моде добавь Harmony-патч совместимости (новый `Source/MeleeAnimationCompat.cs`, `[StaticConstructorOnStartup]`, патч только если тип найден): для подручного оружия без собственных `tools` анимация берёт обычный удар пешки (кулак/базовый verb) или тихо пропускает выбор анимации — без ERROR в логе, без поломки боя.
+3. Тест: колонист с пивом и с куском дерева в руках бьёт противника в ближнем бою — урон наносится, ошибок нет. Добавь сценарий в пробу `MeleeAnimation` (или новую короткую).
 ## Проверка
 `MeleeAnimation` fresh, `SignatureGear` и `Hospitality` fresh — 0 ошибок.
 ## Общие правила
