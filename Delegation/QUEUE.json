@@ -1751,7 +1751,7 @@
     },
     {
       "id": "SaveHygieneFix",
-      "state": "pending",
+      "state": "done",
       "assignee": "gemini",
       "kind": "implement",
       "afterTask": "NeonApparelArt",
@@ -1765,7 +1765,7 @@
     },
     {
       "id": "EquipmentApparelFix",
-      "state": "pending",
+      "state": "done",
       "assignee": "gemini",
       "kind": "implement",
       "afterTask": "SaveHygieneFix",
@@ -1779,7 +1779,7 @@
     },
     {
       "id": "NightChangesFix",
-      "state": "pending",
+      "state": "done",
       "assignee": "gemini",
       "kind": "implement",
       "afterTask": "EquipmentApparelFix",
@@ -1793,7 +1793,7 @@
     },
     {
       "id": "LegendaryFix",
-      "state": "pending",
+      "state": "done",
       "assignee": "gemini",
       "kind": "implement",
       "afterTask": "NightChangesFix",
