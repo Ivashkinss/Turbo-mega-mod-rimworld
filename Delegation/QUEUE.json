@@ -1917,7 +1917,8 @@
     },
     {
       "id": "NeonHeroAppearance",
-      "state": "pending",
+      "reviewNote": "Accepted by Claude 22.11: Core + DLC appearance for 82 heroes, 2 new hairs and BattleScar tattoo; portraits of 6 heroes checked; HeroRegistry 149/149 + reload 19/19.",
+      "state": "accepted",
       "inputNote": "Prompt 55 complete (checked by Claude 22.11): 55_1+55_2 are halves of Patches/HeroAppearance_Core.xml (82 heroes, concatenate into one file); 55_3 Patches/HeroAppearance_DLC.xml; 55_4 Defs/StyleItemDefs/Hairs_TMM.xml + 6 hair SVG (TMM_Hair_CastielMessy, TMM_Hair_SamWinchester); 55_5 Tattoos_TMM.xml + 3 SVG (TMM_Tattoo_BattleScar, Ideology-gated) + RU DefInjected. Check that MayRequire on a DefInjected entry does not raise an error; drop it if it does. Hair/tattoo SVG are white/light grey and go through svg_to_png at the vanilla hair texture size.",
       "assignee": "gemini",
       "kind": "implement",
