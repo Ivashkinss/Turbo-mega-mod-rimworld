@@ -409,6 +409,9 @@ namespace TurboMegaMod
             HeroRegistry reg = HeroRegistry.Instance;
             HeroRecord rec = reg != null ? reg.RecordFor(heroDef) : null;
             if (rec != null && rec.signatureGearApplied) return;
+            // Replacing starting gear is allowed only for a hero the player does not own (fresh faction generation).
+            // A player's pawn keeps every item: signature gear goes only into free compatible slots (Codex, 22.11).
+            bool mayReplace = pawn.Faction == null || !pawn.Faction.IsPlayer;
 
             string key1 = heroDef.defName;
             string key2 = null;
@@ -427,9 +430,10 @@ namespace TurboMegaMod
             {
                 ThingDef apDef = DefDatabase<ThingDef>.GetNamedSilentFail(apparelDefName);
                 string reason;
-                if (apDef != null && CanPawnUseSignatureItem(pawn, apDef, out reason))
+                bool fits = apDef != null && pawn.apparel.CanWearWithoutDroppingAnything(apDef);
+                if (apDef != null && (fits || mayReplace) && CanPawnUseSignatureItem(pawn, apDef, out reason))
                 {
-                    if (!pawn.apparel.CanWearWithoutDroppingAnything(apDef))
+                    if (!fits)
                     {
                         List<Apparel> worn = new List<Apparel>(pawn.apparel.WornApparel);
                         for (int i = 0; i < worn.Count; i++)
@@ -459,7 +463,7 @@ namespace TurboMegaMod
                 string reason;
                 if (wDef != null && CanPawnUseSignatureItem(pawn, wDef, out reason))
                 {
-                    if (pawn.equipment.Primary != null && pawn.equipment.Primary.def != wDef)
+                    if (mayReplace && pawn.equipment.Primary != null && pawn.equipment.Primary.def != wDef)
                     {
                         pawn.equipment.DestroyEquipment(pawn.equipment.Primary);
                     }

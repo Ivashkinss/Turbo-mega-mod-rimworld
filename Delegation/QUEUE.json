@@ -1982,6 +1982,7 @@
         "REPORT.md"
       ],
       "createdUtc": "2026-11-22T12:50:00Z",
+      "claudeNote": "Item 6 (signature gear on existing pawns) was done by Claude at 13:40 in Source/SignatureGear.cs. Skip it and do not edit that file. Claude rebuilt the DLL at about 13:42; if your test run overlapped that, rerun it.",
       "note": "Priority: the remaining P1s from Codex FixesRecheck (Colt charges, silver in ExposeData and on exceptions, nested SplitOff, pawn rollback retry, signature gear on existing pawns, slot atomicity, per-hit module scope). Blocks 0.17."
     },    {
       "id": "FixesRecheck",
