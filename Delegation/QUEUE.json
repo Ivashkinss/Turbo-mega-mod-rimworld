@@ -2062,8 +2062,8 @@
       "note": "Integrate Neon 61 once Delegation/StoryContent/FactionEvents has files; blocked (skip) while empty."
     },    {
       "id": "NeonVehicleRaids",
-      "state": "pending",
-      "assignee": "gemini",
+      "state": "accepted",
+      "assignee": "claude",
       "kind": "implement",
       "afterTask": "VertibirdFlightCheck",
       "taskFile": "Delegation/NeonVehicleRaids/TASK.md",
@@ -2072,7 +2072,7 @@
         "REPORT.md"
       ],
       "createdUtc": "2026-11-22T04:20:00Z",
-      "note": "Integrate Neon 60 once Delegation/StoryContent/VehicleRaids has files; blocked (skip) while empty."
+      "note": "Done by Claude 22.11. Neon 60 integrated: vehicle raids (Gunners technicals drive in and dismount into an assault) and visits (Minutemen cargo hauler trader). Fixes: IReadOnlyList compile error; NPC vehicle destroyed while still spawned (VF DisembarkAll error); probe frame limit raised; UI report added; component VehicleRaid registered. VehicleRaid, VehicleFramework, WorldTraffic and FactionHierarchy passed. Not reviewed: the 40 CHECK VF reflection points (they null-guard). Codex review recommended before 0.17."
     },    {
       "id": "VertibirdFlightCheck",
       "state": "accepted",
