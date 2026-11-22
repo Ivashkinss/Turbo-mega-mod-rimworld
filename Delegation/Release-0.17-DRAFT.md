@@ -3,6 +3,8 @@
 Применять к README только то, что принято: отчёт Antigravity прочитан, Codex дал ПРИНЯТЬ там, где он проверял, общий прогон зелёный. Строки ниже — готовый текст для README, по разделам.
 
 ## Перед выпуском
+- [ ] Antigravity: AtomicityFix (без п.6 — сделан Claude), TrafficInteractionFix, NeonVehicleRaids.
+- [ ] Codex: FinalRecheck017 (снять hold после двух исправлений) — «0.17 можно выпускать».
 - [ ] SaveHygieneFix2 сделан и (во вторник) перепроверен Codex — иначе откатить SaveHygiene/HeroRegistry-миграцию из выпуска.
 - [ ] Встроены и прогнаны: NeonTrafficInteraction, NeonRankCeremony, NeonHeroAppearance, NeonSynthModels (+17 значков генов), NeonRaceBodies.
 - [ ] Общий прогон (как в 0.16) на одной DLL, 0 ERROR.
