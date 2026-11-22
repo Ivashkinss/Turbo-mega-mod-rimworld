@@ -2035,8 +2035,8 @@
     },
     {
       "id": "NeonRaceBodies",
-      "state": "pending",
-      "assignee": "gemini",
+      "state": "accepted",
+      "assignee": "claude",
       "kind": "implement",
       "afterTask": "NeonGeneIcons",
       "taskFile": "Delegation/NeonRaceBodies/TASK.md",
@@ -2045,7 +2045,7 @@
         "REPORT.md"
       ],
       "createdUtc": "2026-11-22T11:40:00Z",
-      "note": "Claude did the art (all PNG except the female super mutant) plus the archive and basin on 22.11. What remains is code: generalize SuperMutantBody into Gene_ForceBodyType with GeneCustomBodyExtension, then add Neon's ghoul, leviathan and female super mutant XML. See TASK.md."
+      "note": "Done by Claude 22.11. SuperMutantBody generalized into Gene_ForceBodyType with GeneCustomBodyExtension (bodyType, femaleBodyType, apparelBodyType); Gene_SuperMutantBody keeps working and gives women TMM_SuperMutantFemale; bodies are not changed on load. Ghoul and leviathan bodies, genes, patches, RU added. Ghoul, Leviathan and SuperMutant xenotypes and SupernaturalGenes FullSet passed. Not verified: an in-game portrait of each body."
     },
     {
       "id": "NeonGeneIcons",
