@@ -10,7 +10,7 @@
 
 ## Статус проверок Claude (22.11, ночь)
 - Принято: NeonVehicles, VehicleCaravanCheck, MeleeAnimBeerError, NeonApparelArt2, NeonHeroAppearance, NeonTrafficInteraction (ещё ждёт Codex TrafficInteractionReview), значки фракций и генов, архив и бассейн (сделал Claude).
-- Claude 22.11 сделал сам: LegendaryDedupeFix (P1), SignatureGearMigration, NeonRaceBodies, NeonRankCeremony (Antigravity завис), NeonSynthModels (тесты идут).
+- Claude 22.11 сделал сам: LegendaryDedupeFix (P1), SignatureGearMigration, NeonRaceBodies, NeonRankCeremony (Antigravity завис), NeonSynthModels (тесты зелёные, проверка Ника в игре). Вся принятая работа Antigravity закоммичена (a5c6147).
 - Ждут Antigravity: VertibirdFlightCheck, NeonVehicleRaids (когда придёт Neon 60).
 - Ждут Codex (вторник): FixesRecheck (SaveHygieneFix2, Night, Legendary, Equipment), затем TrafficInteractionReview.
 - Если полёт винтокрыла в 1.7 не работает, в README писать «винтокрылы есть у фракций», а постройку винтокрылов игроком убрать из 0.17.
