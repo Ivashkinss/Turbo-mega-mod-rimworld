@@ -1972,7 +1972,7 @@
       "note": "Hold until AtomicityFix and TrafficInteractionFix are done. Claude sets this to pending. Final gate before the 0.17 release."
     },    {
       "id": "TrafficInteractionFix",
-      "state": "hold",
+      "state": "accepted",
       "assignee": "gemini",
       "kind": "implement",
       "afterTask": "AtomicityFix",
@@ -1985,7 +1985,7 @@
       "note": "Codex rejected traffic trade/attack: 5 P1s (non-atomic trade, mission silver tradable, attack removes route before success, no free tile, diplomacy/truce). Blocks 0.17 unless the feature is disabled."
     },    {
       "id": "AtomicityFix",
-      "state": "pending",
+      "state": "accepted",
       "assignee": "gemini",
       "kind": "implement",
       "taskFile": "Delegation/AtomicityFix/TASK.md",
@@ -2049,7 +2049,7 @@
     },
     {
       "id": "NeonInstituteRelay",
-      "state": "hold",
+      "state": "accepted",
       "assignee": "gemini",
       "kind": "implement",
       "afterTask": "NeonFactionEvents",
@@ -2063,7 +2063,7 @@
     },
     {
       "id": "NeonFactionEvents",
-      "state": "hold",
+      "state": "accepted",
       "assignee": "gemini",
       "kind": "implement",
       "afterTask": "NeonVehicleRaids",
