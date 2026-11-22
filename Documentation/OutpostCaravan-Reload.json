@@ -25,7 +25,7 @@
                                                 {
                                                     "name":  "RealTrip_FoodConsumedNaturally",
                                                     "passed":  true,
-                                                    "expected":  "\u003c 2",
+                                                    "expected":  "\u003c 1",
                                                     "actual":  "0"
                                                 },
                                                 {
@@ -42,8 +42,8 @@
     "mapActivity":  {
                         "mapLoaded":  true,
                         "observedActiveSeconds":  30,
-                        "framesAdvanced":  2948,
-                        "ticksAdvanced":  30721,
+                        "framesAdvanced":  2924,
+                        "ticksAdvanced":  44611,
                         "newsWindowsDismissedInTest":  0
                     },
     "runtimeErrors":  0,
@@ -52,7 +52,7 @@
     "isolatedFixtureSave":  true,
     "userSaveTested":  false,
     "compatibilityReload":  false,
-    "freshAssemblySha256":  "fb4a1e750520fb0e3df6857c4cbe86403968f3326ac0e67f1ae6cf7198e93b9b",
-    "productionAssemblySha256":  "fb4a1e750520fb0e3df6857c4cbe86403968f3326ac0e67f1ae6cf7198e93b9b",
+    "freshAssemblySha256":  "2ae6cd2a37abce55ab12fcdcf78541a00b3f18339195fad6706cddad14efc2a5",
+    "productionAssemblySha256":  "2ae6cd2a37abce55ab12fcdcf78541a00b3f18339195fad6706cddad14efc2a5",
     "passed":  true
 }

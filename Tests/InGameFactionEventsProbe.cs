@@ -270,10 +270,11 @@ namespace TurboMegaMod
                     int delta = Math.Max(100, -fac.PlayerGoodwill + 25);
                     fac.TryAffectGoodwillWith(Faction.OfPlayer, delta, false, false, null, null);
                 }
-                else if (spec.requiresLowGoodwill && fac.PlayerGoodwill >= -50 && !fac.def.permanentEnemy)
+                else if (spec.requiresLowGoodwill && (fac.PlayerGoodwill >= -50 || !fac.HostileTo(Faction.OfPlayer)) && !fac.def.permanentEnemy)
                 {
                     int delta = -80 - fac.PlayerGoodwill; // below -75: hostile, as raid events need
                     fac.TryAffectGoodwillWith(Faction.OfPlayer, delta, false, false, null, null);
+                    if (!fac.HostileTo(Faction.OfPlayer)) fac.SetRelationDirect(Faction.OfPlayer, FactionRelationKind.Hostile, false, null, null);
                 }
 
                 EnsureColonistCount(map, 4);

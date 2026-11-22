@@ -4,8 +4,8 @@
     "fullUserModSet":  true,
     "gameVersion":  "1.7.5000 rev1275",
     "localization":  {
-                         "keyed":  3456,
-                         "scalarFields":  4224,
+                         "keyed":  3636,
+                         "scalarFields":  4282,
                          "grammarLines":  94,
                          "displayPatches":  12,
                          "passed":  true,
@@ -16,8 +16,8 @@
     "mapActivity":  {
                         "mapLoaded":  true,
                         "observedActiveSeconds":  30,
-                        "framesAdvanced":  1890,
-                        "ticksAdvanced":  8476,
+                        "framesAdvanced":  3872,
+                        "ticksAdvanced":  14366,
                         "newsWindowsDismissedInTest":  0
                     },
     "settingsUi":  {
@@ -42,15 +42,15 @@
     "gpuLost":  false,
     "visualUiVerified":  false,
     "stoppedByTest":  true,
-    "productionAssemblySha256":  "a2f3be511f9cb8dbcf40fa80c261b9547e06ce6c19ecf8f7e01d5668ca00a479",
+    "productionAssemblySha256":  "2ae6cd2a37abce55ab12fcdcf78541a00b3f18339195fad6706cddad14efc2a5",
     "heroRegistry":  {
                          "passed":  true,
                          "checksCount":  150,
                          "stage":  1,
                          "facts":  [
-                                       "leaderLetter=Р’С‹СЃС€РёР№ РљРѕРЅСЃСѓР» С„СЂР°РєС†РёРё РџСѓСЂРїСѓСЂРЅС‹Р№ РЎРѕРІРµС‚ СѓРјРµСЂ РЈРјРµСЂ Р’С‹СЃС€РёР№ РљРѕРЅСЃСѓР» С„СЂР°РєС†РёРё \u003ccolor=#00BFFFFF\u003eРџСѓСЂРїСѓСЂРЅС‹Р№ РЎРѕРІРµС‚\u003c/color\u003e, \u003ccolor=#D09B61FF\u003eLead Probe\u003c/color\u003e.  \u003ccolor=#D09B61FF\u003eSecond Probe\u003c/color\u003e РѕС‚РЅС‹РЅРµ РЅРѕРІС‹Р№ Р’С‹СЃС€РёР№ РљРѕРЅСЃСѓР».",
-                                       "secondId=Human19993",
-                                       "thirdId=Human19998",
+                                       "leaderLetter=Р­РєР·РѕС…СЂРѕРјРѕРІС‹Р№ РЎРµРєСЂРµС‚Р°СЂСЊ С„СЂР°РєС†РёРё РҐРёРЅР»РѕСЂ РќС‚Р»РµСЂ СѓРјРµСЂ РЈРјРµСЂ Р­РєР·РѕС…СЂРѕРјРѕРІС‹Р№ РЎРµРєСЂРµС‚Р°СЂСЊ С„СЂР°РєС†РёРё \u003ccolor=#00BFFFFF\u003eРҐРёРЅР»РѕСЂ РќС‚Р»РµСЂ\u003c/color\u003e, \u003ccolor=#D09B61FF\u003eLead Probe\u003c/color\u003e.  \u003ccolor=#D09B61FF\u003eSecond Probe\u003c/color\u003e РѕС‚РЅС‹РЅРµ РЅРѕРІС‹Р№ Р­РєР·РѕС…СЂРѕРјРѕРІС‹Р№ РЎРµРєСЂРµС‚Р°СЂСЊ.",
+                                       "secondId=Human18579",
+                                       "thirdId=Human18585",
                                        "saveHygieneRemoved=0",
                                        "saveHygieneRemoved=0"
                                    ],
@@ -65,7 +65,7 @@
                                             "name":  "TestFactionPresent",
                                             "passed":  true,
                                             "expected":  "OutlanderCivil",
-                                            "actual":  "РџСѓСЂРїСѓСЂРЅС‹Р№ РЎРѕРІРµС‚"
+                                            "actual":  "РҐРёРЅР»РѕСЂ РќС‚Р»РµСЂ"
                                         },
                                         {
                                             "name":  "MinutemenHeroesLoadedFromXml",
@@ -784,8 +784,8 @@
                                         {
                                             "name":  "SecondCallSamePawn",
                                             "passed":  true,
-                                            "expected":  "Human675",
-                                            "actual":  "Human675"
+                                            "expected":  "Human463",
+                                            "actual":  "Human463"
                                         },
                                         {
                                             "name":  "NameApplied",
@@ -803,7 +803,7 @@
                                             "name":  "LeaderInFactionAndWorld",
                                             "passed":  true,
                                             "expected":  "faction+world",
-                                            "actual":  "РџСѓСЂРїСѓСЂРЅС‹Р№ РЎРѕРІРµС‚/True"
+                                            "actual":  "РҐРёРЅР»РѕСЂ РќС‚Р»РµСЂ/True"
                                         },
                                         {
                                             "name":  "FactionLeaderIsHero",
@@ -845,7 +845,7 @@
                                             "name":  "FifthAcceptedByCasket",
                                             "passed":  true,
                                             "expected":  "True",
-                                            "actual":  "CryptosleepCasket20029"
+                                            "actual":  "CryptosleepCasket18611"
                                         },
                                         {
                                             "name":  "SixthInFlightHolder",
@@ -869,7 +869,7 @@
                                             "name":  "LeaderLetterNamesSuccessor",
                                             "passed":  true,
                                             "expected":  "letter about Lead Probe naming Second Probe",
-                                            "actual":  "Р’С‹СЃС€РёР№ РљРѕРЅСЃСѓР» С„СЂР°РєС†РёРё РџСѓСЂРїСѓСЂРЅС‹Р№ РЎРѕРІРµС‚ СѓРјРµСЂ РЈРјРµСЂ Р’С‹СЃС€РёР№ РљРѕРЅСЃСѓР» С„СЂР°РєС†РёРё \u003ccolor=#00BFFFFF\u003eРџСѓСЂРїСѓСЂРЅС‹Р№ РЎРѕРІРµС‚\u003c/color\u003e, \u003ccolor=#"
+                                            "actual":  "Р­РєР·РѕС…СЂРѕРјРѕРІС‹Р№ РЎРµРєСЂРµС‚Р°СЂСЊ С„СЂР°РєС†РёРё РҐРёРЅР»РѕСЂ РќС‚Р»РµСЂ СѓРјРµСЂ РЈРјРµСЂ Р­РєР·РѕС…СЂРѕРјРѕРІС‹Р№ РЎРµРєСЂРµС‚Р°СЂСЊ С„СЂР°РєС†РёРё \u003ccolor=#00BFFFFF\u003eРҐРёРЅР»РѕСЂ РќС‚Р»РµСЂ\u003c/colo"
                                         },
                                         {
                                             "name":  "DeadLeaderStateDead",
@@ -904,7 +904,7 @@
                                         {
                                             "name":  "CapturedHeroSamePawn",
                                             "passed":  true,
-                                            "expected":  "Human19998",
+                                            "expected":  "Human18585",
                                             "actual":  "checked"
                                         },
                                         {

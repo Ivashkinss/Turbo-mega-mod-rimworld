@@ -80,6 +80,7 @@ namespace TurboMegaMod
                     Pawn other = r.otherPawn;
                     if (other == null || other.Discarded) { dead.Add(r); continue; }
                     if (saved.Contains(other)) continue;
+                    if (IsCertainlyUnsaved(other)) { dead.Add(r); continue; }
 
                     // Not found in the traversal is not proof that the pawn is unsaved: quest parts and other mods
                     // can save a pawn deeply without any holder. Only null and Discarded are removed (Codex, 22.11).
@@ -99,6 +100,24 @@ namespace TurboMegaMod
             return removed;
         }
 
+        /// A pawn nothing will write to the save: no holder at all (so no caravan, container, corpse or map), not a
+        /// world pawn, not reserved by any quest (quest parts may deep-save holderless pawns) and not kidnapped.
+        /// Only such pawns are dropped beyond null/Discarded; anything uncertain is kept (Codex rule, 22.11).
+        private static bool IsCertainlyUnsaved(Pawn p)
+        {
+            if (p == null) return true;
+            if (p.Spawned || p.ParentHolder != null) return false;
+            if (Find.WorldPawns != null && Find.WorldPawns.Contains(p)) return false;
+            if (QuestUtility.IsReservedByQuestOrQuestBeingGenerated(p)) return false;
+            if (Find.FactionManager != null)
+            {
+                foreach (Faction f in Find.FactionManager.AllFactionsListForReading)
+                {
+                    if (f != null && f.kidnapped != null && f.kidnapped.KidnappedPawnsListForReading.Contains(p)) return false;
+                }
+            }
+            return true;
+        }
         /// RimWorld 1.6+ keeps a world-level journal of relationships (Find.RelationshipRecords) that references pawns
         /// too. Drop references to pawns that will not be saved and let vanilla purge records left without references.
         /// Reflection keeps this compiling against older references.
@@ -126,6 +145,7 @@ namespace TurboMegaMod
                         if (rp == null) continue;
                         if (rp.Discarded) { gone.Add(rp); continue; }
                         if (saved.Contains(rp)) continue;
+                        if (IsCertainlyUnsaved(rp)) { gone.Add(rp); continue; }
                         if (Prefs.DevMode) Log.Message("[TMM] SaveHygiene: journal reference to " + rp.LabelShort + " not seen in known holders (kept).");
                     }
                     System.Reflection.MethodInfo remove = AccessTools.Method(rec.GetType(), "RemoveReference");

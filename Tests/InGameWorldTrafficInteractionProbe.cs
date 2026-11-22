@@ -539,6 +539,16 @@ namespace TurboMegaMod
                     if (expectedEnemyIds.Contains(mp.thingIDNumber) && seenEnemyIds.Add(mp.thingIDNumber))
                     {
                         matchedEnemies++;
+                        // A raider may start a combat-drug job at once, which moves the dose from inventory to its hands.
+                        Thing carried = mp.carryTracker != null ? mp.carryTracker.CarriedThing : null;
+                        if (carried != null && !carried.Destroyed)
+                        {
+                            postAttackEnemyCargoStacks += carried.stackCount;
+                            string cName = carried.def != null ? carried.def.defName : "unknown";
+                            int curC;
+                            postItems.TryGetValue(cName, out curC);
+                            postItems[cName] = curC + carried.stackCount;
+                        }
                         if (mp.inventory != null && mp.inventory.innerContainer != null)
                         {
                             IList<Thing> inv = mp.inventory.innerContainer.InnerListForReading;

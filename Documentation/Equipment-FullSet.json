@@ -4,8 +4,8 @@
     "fullUserModSet":  true,
     "gameVersion":  "1.7.5000 rev1275",
     "localization":  {
-                         "keyed":  3455,
-                         "scalarFields":  4156,
+                         "keyed":  3636,
+                         "scalarFields":  4282,
                          "grammarLines":  94,
                          "displayPatches":  12,
                          "passed":  true,
@@ -16,8 +16,8 @@
     "mapActivity":  {
                         "mapLoaded":  true,
                         "observedActiveSeconds":  30,
-                        "framesAdvanced":  4053,
-                        "ticksAdvanced":  1777,
+                        "framesAdvanced":  4245,
+                        "ticksAdvanced":  1784,
                         "newsWindowsDismissedInTest":  0
                     },
     "settingsUi":  {
@@ -40,16 +40,16 @@
     "gpuLost":  false,
     "visualUiVerified":  false,
     "stoppedByTest":  true,
-    "productionAssemblySha256":  "9f058dc0b535090170bb45e31209b81dc5d8d82ec32bb2b0331048f14e98ecc6",
+    "productionAssemblySha256":  "2ae6cd2a37abce55ab12fcdcf78541a00b3f18339195fad6706cddad14efc2a5",
     "equipment":  {
                       "passed":  true,
-                      "checksCount":  12,
+                      "checksCount":  13,
                       "checks":  [
                                      {
                                          "name":  "Backpack_IncreasesCarryingCapacity",
                                          "passed":  true,
-                                         "expected":  "carry\u003e125, kg\u003e65",
-                                         "actual":  "carry=75-\u003e145, kg=35-\u003e135"
+                                         "expected":  "carry\u003e117, kg\u003e65",
+                                         "actual":  "carry=67-\u003e129, kg=35-\u003e135"
                                      },
                                      {
                                          "name":  "WeaponMod_InstallJobSucceeded",
@@ -61,7 +61,7 @@
                                          "name":  "WeaponMod_HolyWaterTriggersOnHit",
                                          "passed":  true,
                                          "expected":  "holy water burn on the shot demon",
-                                         "actual":  "burn=True, dmg=34.0"
+                                         "actual":  "burn=True, dmg=42.0"
                                      },
                                      {
                                          "name":  "WeaponMod_ChargesDecreased",
@@ -73,7 +73,7 @@
                                          "name":  "WeaponMod_HolyWaterHurtsDemonMoreThanHuman",
                                          "passed":  true,
                                          "expected":  "demon \u003e= 1.4 x human for the same holy water hit",
-                                         "actual":  "demon=24.0(dead=False), human=8.0"
+                                         "actual":  "demon=12.0(dead=False), human=8.0"
                                      },
                                      {
                                          "name":  "WeaponMod_RemoveJobReturnsItem",
@@ -104,6 +104,12 @@
                                          "passed":  true,
                                          "expected":  "charges=29 (deducted 1 for multipart hit)",
                                          "actual":  "29"
+                                     },
+                                     {
+                                         "name":  "Equipment_HitWithoutWeaponScopeDoesNotDeduct",
+                                         "passed":  true,
+                                         "expected":  "30",
+                                         "actual":  "30"
                                      },
                                      {
                                          "name":  "Equipment_ProjectileAfterWeaponSwapDoesNotDeductFromNewWeapon",

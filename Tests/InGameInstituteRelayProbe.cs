@@ -320,7 +320,7 @@ namespace TurboMegaMod
             // Let power grid tick for a few real ticks so PowerOn becomes true.
             int powerWaitUntil = Find.TickManager.TicksGame + 30;
             int powerFrames = 0;
-            while ((!padA.PowerOn || !padB.PowerOn) && Find.TickManager.TicksGame < powerWaitUntil + 120 && powerFrames < 600)
+            while ((!padA.PowerOn || !padB.PowerOn) && Find.TickManager.TicksGame < powerWaitUntil + 120 && powerFrames < 8000) // hidden window: few ticks per frame
             {
                 EnsureUnpausedFast();
                 powerFrames++;

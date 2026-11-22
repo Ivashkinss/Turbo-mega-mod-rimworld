@@ -88,14 +88,14 @@
                                               {
                                                   "name":  "SameSecondAfterLoad",
                                                   "passed":  true,
-                                                  "expected":  "Human19993",
-                                                  "actual":  "Human19993"
+                                                  "expected":  "Human18579",
+                                                  "actual":  "Human18579"
                                               },
                                               {
                                                   "name":  "FourthSurvivesTwoDays",
                                                   "passed":  true,
                                                   "expected":  "alive record",
-                                                  "actual":  "Human20005"
+                                                  "actual":  "Human18588"
                                               },
                                               {
                                                   "name":  "FourthHaircutStillPreserved",
@@ -118,8 +118,8 @@
                                               {
                                                   "name":  "SecondSurvivesDayAndGC",
                                                   "passed":  true,
-                                                  "expected":  "Human19993",
-                                                  "actual":  "Human19993"
+                                                  "expected":  "Human18579",
+                                                  "actual":  "Human18579"
                                               },
                                               {
                                                   "name":  "NoDuplicateRecords",
@@ -135,8 +135,8 @@
     "mapActivity":  {
                         "mapLoaded":  true,
                         "observedActiveSeconds":  30,
-                        "framesAdvanced":  1159,
-                        "ticksAdvanced":  18245,
+                        "framesAdvanced":  2855,
+                        "ticksAdvanced":  23282,
                         "newsWindowsDismissedInTest":  0
                     },
     "runtimeErrors":  0,
@@ -145,7 +145,7 @@
     "isolatedFixtureSave":  true,
     "userSaveTested":  false,
     "compatibilityReload":  false,
-    "freshAssemblySha256":  "a2f3be511f9cb8dbcf40fa80c261b9547e06ce6c19ecf8f7e01d5668ca00a479",
-    "productionAssemblySha256":  "a2f3be511f9cb8dbcf40fa80c261b9547e06ce6c19ecf8f7e01d5668ca00a479",
+    "freshAssemblySha256":  "2ae6cd2a37abce55ab12fcdcf78541a00b3f18339195fad6706cddad14efc2a5",
+    "productionAssemblySha256":  "2ae6cd2a37abce55ab12fcdcf78541a00b3f18339195fad6706cddad14efc2a5",
     "passed":  true
 }

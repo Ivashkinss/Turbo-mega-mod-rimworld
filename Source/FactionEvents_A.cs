@@ -1146,14 +1146,14 @@ namespace TurboMegaMod
             Faction enclave = FactionEventHelper.FindActiveFaction(FactionDefName);
             if (enclave == null) return false;
             if (!parms.forced && enclave.PlayerGoodwill >= -50) return false;
-            return true;
+            return enclave.HostileTo(Faction.OfPlayer); // the drop is a raid: only a hostile Enclave can send it
         }
 
         protected override bool TryExecuteWorker(IncidentParms parms)
         {
             Map map = parms.target as Map;
             Faction enclave = FactionEventHelper.FindActiveFaction(FactionDefName);
-            if (map == null || enclave == null) return false;
+            if (map == null || enclave == null || !enclave.HostileTo(Faction.OfPlayer)) return false;
 
             float pts = parms.points > 250f ? parms.points : StorytellerUtility.DefaultThreatPointsNow(map);
             bool ok = FactionEventHelper.TriggerEnemyRaid(map, enclave, pts, PawnsArrivalModeDefOf.EdgeDrop);
