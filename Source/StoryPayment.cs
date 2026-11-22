@@ -50,8 +50,15 @@ namespace TurboMegaMod
         /// </summary>
         public static Action<Thing, Thing> TestSimulatePostSplitOffHandler;
 
-        public static Thing s_lastSplitPiece;
-        public static bool s_trackingSplitPiece;
+        public sealed class SplitOffFrame
+        {
+            public Thing source;
+            public Thing result;
+        }
+
+        public static readonly Stack<SplitOffFrame> s_splitFrames = new Stack<SplitOffFrame>();
+        public static Thing s_lastSplitPiece { get { return s_splitFrames.Count > 0 ? s_splitFrames.Peek().result : null; } }
+        public static bool s_trackingSplitPiece { get { return s_splitFrames.Count > 0; } }
 
         /// <summary>
         /// Test-only hook (ONLY active when TestMode.Enabled) to simulate a holder refusing TryAdd
@@ -843,8 +850,8 @@ namespace TurboMegaMod
             }
 
             int before = src.stackCount;
-            s_lastSplitPiece = null;
-            s_trackingSplitPiece = true;
+            var frame = new SplitOffFrame { source = src };
+            s_splitFrames.Push(frame);
             Thing piece = null;
             try
             {
@@ -857,7 +864,7 @@ namespace TurboMegaMod
             }
             catch
             {
-                Thing allocated = piece ?? s_lastSplitPiece;
+                Thing allocated = piece ?? frame.result;
                 int confirmedRefund = 0;
                 if (allocated != null && !allocated.Destroyed)
                 {
@@ -885,8 +892,20 @@ namespace TurboMegaMod
             }
             finally
             {
-                s_trackingSplitPiece = false;
-                s_lastSplitPiece = null;
+                if (s_splitFrames.Count > 0 && s_splitFrames.Peek() == frame)
+                {
+                    s_splitFrames.Pop();
+                }
+                else if (s_splitFrames.Contains(frame))
+                {
+                    var list = new List<SplitOffFrame>(s_splitFrames);
+                    list.Remove(frame);
+                    s_splitFrames.Clear();
+                    for (int k = list.Count - 1; k >= 0; k--)
+                    {
+                        s_splitFrames.Push(list[k]);
+                    }
+                }
             }
         }
 
@@ -1094,11 +1113,18 @@ namespace TurboMegaMod
             }
         }
 
-        public static void Postfix_Thing_SplitOff(Thing __result)
+        public static void Postfix_Thing_SplitOff(Thing __instance, Thing __result)
         {
-            if (StoryPayment.s_trackingSplitPiece)
+            if (StoryPayment.s_splitFrames.Count > 0 && __instance != null)
             {
-                StoryPayment.s_lastSplitPiece = __result;
+                foreach (var frame in StoryPayment.s_splitFrames)
+                {
+                    if (frame.source == __instance)
+                    {
+                        frame.result = __result;
+                        break;
+                    }
+                }
             }
         }
     }

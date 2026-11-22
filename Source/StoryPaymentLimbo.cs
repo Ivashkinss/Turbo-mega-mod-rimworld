@@ -40,8 +40,14 @@ namespace TurboMegaMod
                 Log.Error("[TMM] StoryPayment: no holder accepted " + t.LabelShort + " and the limbo holder is unavailable.");
                 return false;
             }
+            if (t.holdingOwner == limbo.held) return true;
+            // Limbo must not steal an item from another legitimate holder!
+            if (t.holdingOwner != null)
+            {
+                Log.Warning("[TMM] StoryPaymentLimbo.Hold: " + t.LabelShort + " is already held by another owner (" + t.holdingOwner.Owner + "); not taking ownership.");
+                return true;
+            }
             if (t.Spawned) t.DeSpawn(DestroyMode.Vanish);
-            if (t.holdingOwner != null) t.holdingOwner.Remove(t);
             if (!limbo.held.TryAdd(t, false) || t.holdingOwner != limbo.held)
             {
                 Log.Error("[TMM] StoryPayment: limbo holder refused " + t.LabelShort + ".");
@@ -88,11 +94,22 @@ namespace TurboMegaMod
                     // Ensure item is NEVER lost: if not confirmed placed and spawned on map, restore to held immediately!
                     if (!placed || !t.Spawned || t.Map != map)
                     {
-                        if (t.holdingOwner != held)
+                        if (t.holdingOwner == held)
+                        {
+                            // Already in held
+                        }
+                        else if (t.holdingOwner != null)
+                        {
+                            // Legitimate other holder accepted it; do not steal!
+                        }
+                        else if (!t.Destroyed)
                         {
                             if (t.Spawned) t.DeSpawn(DestroyMode.Vanish);
-                            if (t.holdingOwner != null) t.holdingOwner.Remove(t);
-                            held.TryAdd(t, false);
+                            bool reAdded = held.TryAdd(t, false);
+                            if (!reAdded)
+                            {
+                                Log.Error("[TMM] StoryPaymentLimbo: failed to re-add " + t.LabelShort + " to held container!");
+                            }
                         }
                     }
                 }

@@ -608,7 +608,7 @@ namespace TurboMegaMod
                     return;
                 }
 
-                // Silver payment is now CONFIRMED & IRREVERSIBLE — record independently of worker transfers!
+                // Silver payment is now CONFIRMED & IRREVERSIBLE вЂ” record independently of worker transfers!
                 mission.silverDelivered = true;
                 UnprotectMissionSilver(mission);
             }
@@ -1204,10 +1204,8 @@ namespace TurboMegaMod
         public override void ExposeData()
         {
             base.ExposeData();
-            if (Scribe.mode == LoadSaveMode.Saving)
-            {
-                AuditAndCleanupMissions(true);
-            }
+            // Do NOT audit or move things during Scribe serialization (prevents dups and desync).
+            // All audits and item transfers run safely on the game thread during WorldComponentTick().
             Scribe_Collections.Look(ref missions, "missions", LookMode.Deep);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
@@ -2562,37 +2560,56 @@ namespace TurboMegaMod
                     p.inventory.innerContainer.Remove(s);
 
                     bool placed = false;
-                    if (map != null)
+                    try
                     {
-                        IntVec3 cell = IntVec3.Invalid;
-                        if (StoreUtility.TryFindBestBetterStoreCellFor(s, p, map, StoragePriority.Unstored, p.Faction, out cell))
+                        if (map != null)
                         {
-                            placed = GenPlace.TryPlaceThing(s, cell, map, ThingPlaceMode.Near);
-                        }
-                        else
-                        {
-                            IntVec3 nearPos = p.Spawned ? p.Position : DropCellFinder.TradeDropSpot(map);
-                            if (nearPos.IsValid && nearPos.InBounds(map))
+                            IntVec3 cell = IntVec3.Invalid;
+                            if (StoreUtility.TryFindBestBetterStoreCellFor(s, p, map, StoragePriority.Unstored, p.Faction, out cell))
                             {
-                                placed = GenPlace.TryPlaceThing(s, nearPos, map, ThingPlaceMode.Near);
+                                placed = GenPlace.TryPlaceThing(s, cell, map, ThingPlaceMode.Near);
+                            }
+                            else
+                            {
+                                IntVec3 nearPos = p.Spawned ? p.Position : DropCellFinder.TradeDropSpot(map);
+                                if (nearPos.IsValid && nearPos.InBounds(map))
+                                {
+                                    placed = GenPlace.TryPlaceThing(s, nearPos, map, ThingPlaceMode.Near);
+                                }
                             }
                         }
                     }
-
-                    if (placed)
+                    catch (Exception ex)
                     {
-                        totalReturned += count;
+                        TestMode.ReportException("[TMM] ReturnOrSecureMissionSilver: placement failed: ", ex);
+                        placed = false;
                     }
-                    else
+                    finally
                     {
-                        // Could not place on map; try returning to pawn inventory
-                        if (!p.Dead && p.inventory.innerContainer.TryAdd(s, false))
+                        if (placed && (s.Spawned || s.Destroyed)) // merged into an existing map stack counts as returned
                         {
-                            Messages.Message("TMM_OutpostCaravan_SilverKeptByCarrier".Translate(p.LabelShort, count), p, MessageTypeDefOf.NeutralEvent, false);
+                            totalReturned += count;
                         }
                         else
                         {
-                            StoryPaymentLimbo.Hold(s);
+                            // Guaranteed owner: carrier inventory -> map -> Limbo
+                            bool secured = false;
+                            if (p != null && !p.Dead && p.inventory != null && p.inventory.innerContainer != null)
+                            {
+                                if (s.Spawned) s.DeSpawn(DestroyMode.Vanish);
+                                secured = p.inventory.innerContainer.TryAdd(s, false);
+                                if (secured)
+                                {
+                                    Messages.Message("TMM_OutpostCaravan_SilverKeptByCarrier".Translate(p.LabelShort, count), p, MessageTypeDefOf.NeutralEvent, false);
+                                }
+                            }
+                            if (!secured)
+                            {
+                                if (!StoryPaymentLimbo.Hold(s))
+                                {
+                                    Log.Error("[TMM] ReturnOrSecureMissionSilver: failed to secure silver " + s.ThingID + " into Limbo!");
+                                }
+                            }
                         }
                     }
                 }
@@ -2626,31 +2643,37 @@ namespace TurboMegaMod
                         {
                             if (whole.holdingOwner != null) whole.holdingOwner.Remove(whole);
                             bool placed = false;
-                            if (TestMode.Enabled && TestRejectSilverRollbackPlacement != null && TestRejectSilverRollbackPlacement(whole, entry.origPos, map))
+                            try
                             {
-                                placed = false;
-                            }
-                            else if (map != null && entry.origPos.InBounds(map))
-                            {
-                                placed = GenPlace.TryPlaceThing(whole, entry.origPos, map, ThingPlaceMode.Near);
-                            }
-
-                            if (!placed)
-                            {
-                                if (entry.inventoryPawn != null && !entry.inventoryPawn.Dead && entry.inventoryPawn.inventory != null)
+                                if (TestMode.Enabled && TestRejectSilverRollbackPlacement != null && TestRejectSilverRollbackPlacement(whole, entry.origPos, map))
                                 {
-                                    if (TestMode.Enabled && TestRejectInventoryTryAdd != null && TestRejectInventoryTryAdd(entry.inventoryPawn.inventory.innerContainer, whole))
-                                    {
-                                        placed = false;
-                                    }
-                                    else if (entry.inventoryPawn.inventory.innerContainer.TryAdd(whole, false))
-                                    {
-                                        placed = true;
-                                    }
+                                    placed = false;
                                 }
-                                if (!placed)
+                                else if (map != null && entry.origPos.InBounds(map))
                                 {
-                                    StoryPaymentLimbo.Hold(whole);
+                                    placed = GenPlace.TryPlaceThing(whole, entry.origPos, map, ThingPlaceMode.Near);
+                                }
+                            }
+                            finally
+                            {
+                                if (!whole.Destroyed && (!placed || !whole.Spawned))
+                                {
+                                    bool recovered = false;
+                                    if (entry.inventoryPawn != null && !entry.inventoryPawn.Dead && entry.inventoryPawn.inventory != null)
+                                    {
+                                        if (whole.Spawned) whole.DeSpawn(DestroyMode.Vanish);
+                                        if (!(TestMode.Enabled && TestRejectInventoryTryAdd != null && TestRejectInventoryTryAdd(entry.inventoryPawn.inventory.innerContainer, whole)))
+                                        {
+                                            recovered = entry.inventoryPawn.inventory.innerContainer.TryAdd(whole, false);
+                                        }
+                                    }
+                                    if (!recovered)
+                                    {
+                                        if (!StoryPaymentLimbo.Hold(whole))
+                                        {
+                                            Log.Error("[TMM] RollbackSilverPrepJournal: failed to hold whole silver stack in Limbo: " + whole.ThingID);
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -2661,40 +2684,52 @@ namespace TurboMegaMod
                     if (split.holdingOwner != null) split.holdingOwner.Remove(split);
                     if (split.Spawned) split.DeSpawn(DestroyMode.Vanish);
 
-                    if (entry.origStack != null && !entry.origStack.Destroyed && entry.origStack.Spawned && entry.origStack.Map == map)
-                    {
-                        if (entry.origStack.TryAbsorbStack(split, false) && (split.Destroyed || split.stackCount <= 0))
-                        {
-                            continue;
-                        }
-                    }
-
                     bool splitPlaced = false;
-                    if (TestMode.Enabled && TestRejectSilverRollbackPlacement != null && TestRejectSilverRollbackPlacement(split, entry.origPos, map))
+                    try
                     {
-                        splitPlaced = false;
-                    }
-                    else if (map != null && entry.origPos.InBounds(map))
-                    {
-                        splitPlaced = GenPlace.TryPlaceThing(split, entry.origPos, map, ThingPlaceMode.Near);
-                    }
-
-                    if (!splitPlaced)
-                    {
-                        if (entry.inventoryPawn != null && !entry.inventoryPawn.Dead && entry.inventoryPawn.inventory != null)
+                        if (entry.origStack != null && !entry.origStack.Destroyed && entry.origStack.Spawned && entry.origStack.Map == map)
                         {
-                            if (TestMode.Enabled && TestRejectInventoryTryAdd != null && TestRejectInventoryTryAdd(entry.inventoryPawn.inventory.innerContainer, split))
-                            {
-                                splitPlaced = false;
-                            }
-                            else if (entry.inventoryPawn.inventory.innerContainer.TryAdd(split, false))
+                            if (entry.origStack.TryAbsorbStack(split, false) && (split.Destroyed || split.stackCount <= 0))
                             {
                                 splitPlaced = true;
                             }
                         }
+
                         if (!splitPlaced)
                         {
-                            StoryPaymentLimbo.Hold(split);
+                            if (TestMode.Enabled && TestRejectSilverRollbackPlacement != null && TestRejectSilverRollbackPlacement(split, entry.origPos, map))
+                            {
+                                splitPlaced = false;
+                            }
+                            else if (map != null && entry.origPos.InBounds(map))
+                            {
+                                splitPlaced = GenPlace.TryPlaceThing(split, entry.origPos, map, ThingPlaceMode.Near);
+                            }
+                        }
+                    }
+                    finally
+                    {
+                        if (!splitPlaced || (!split.Destroyed && !split.Spawned))
+                        {
+                            if (!split.Destroyed && split.stackCount > 0)
+                            {
+                                bool recovered = false;
+                                if (entry.inventoryPawn != null && !entry.inventoryPawn.Dead && entry.inventoryPawn.inventory != null)
+                                {
+                                    if (split.Spawned) split.DeSpawn(DestroyMode.Vanish);
+                                    if (!(TestMode.Enabled && TestRejectInventoryTryAdd != null && TestRejectInventoryTryAdd(entry.inventoryPawn.inventory.innerContainer, split)))
+                                    {
+                                        recovered = entry.inventoryPawn.inventory.innerContainer.TryAdd(split, false);
+                                    }
+                                }
+                                if (!recovered)
+                                {
+                                    if (!StoryPaymentLimbo.Hold(split))
+                                    {
+                                        Log.Error("[TMM] RollbackSilverPrepJournal: failed to hold split silver in Limbo: " + split.ThingID);
+                                    }
+                                }
+                            }
                         }
                     }
                 }

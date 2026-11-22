@@ -23,7 +23,10 @@ namespace TurboMegaMod
             for (int i = 0; i < args.Length; i++)
             {
                 if (string.Equals(args[i], "-tmm-story-test", StringComparison.OrdinalIgnoreCase) ||
-                    string.Equals(args[i], "-tmm-legendary-probe", StringComparison.OrdinalIgnoreCase))
+                    string.Equals(args[i], "-tmm-legendary-probe", StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(args[i], "-tmm-traffic-interaction-probe", StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(args[i], "-tmm-faction-events-probe", StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(args[i], "-tmm-institute-relay-probe", StringComparison.OrdinalIgnoreCase))
                 {
                     return true;
                 }

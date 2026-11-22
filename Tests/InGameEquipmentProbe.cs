@@ -388,12 +388,12 @@ namespace TurboMegaMod
             }
 
             Pawn meleeTarget = SpawnPawn("TMM_Demon", FindHostileFaction(), origin + new IntVec3(2, 0, 3));
-            EquipmentSlotsBootstrap.s_currentHitId++;
-            EquipmentSlotsBootstrap.s_currentActiveWeapon = club;
-            // Simulate multi-part hit (two PostApplyDamage calls with the same hitId)
+            EquipmentSlotsBootstrap.ActiveDamageSourceScope savedScope = EquipmentSlotsBootstrap.s_currentScope;
+            EquipmentSlotsBootstrap.s_currentScope = new EquipmentSlotsBootstrap.ActiveDamageSourceScope { hitId = 900001, weapon = club };
+            // Simulate multi-part hit (two PostApplyDamage calls within the same weapon scope)
             EquipmentSlotsBootstrap.Postfix_Pawn_PostApplyDamage(meleeTarget, new DamageInfo(DamageDefOf.Blunt, 5f, 0f, -1f, hero, null, club.def), 5f);
             EquipmentSlotsBootstrap.Postfix_Pawn_PostApplyDamage(meleeTarget, new DamageInfo(DamageDefOf.Blunt, 3f, 0f, -1f, hero, null, club.def), 3f);
-            EquipmentSlotsBootstrap.s_currentActiveWeapon = null;
+            EquipmentSlotsBootstrap.s_currentScope = savedScope;
 
             int clubChargesAfter = (clubMods != null && clubMods.InstalledMods.Count > 0) ? clubMods.InstalledMods[0].charges : -1;
             AddCheck("Equipment_MultipartMeleeDeductsExactlyOneCharge", clubChargesAfter == 29, "charges=29 (deducted 1 for multipart hit)", clubChargesAfter.ToString());
@@ -430,9 +430,16 @@ namespace TurboMegaMod
             {
                 bulletFromA.Launch(hero, origin.ToVector3Shifted(), swapTarget, swapTarget, ProjectileHitFlags.All, false, rifleA, null);
                 // Impact target
-                EquipmentSlotsBootstrap.Prefix_Bullet_Impact(bulletFromA);
+                EquipmentSlotsBootstrap.ActiveDamageSourceScope previousScope = null;
+                EquipmentSlotsBootstrap.Prefix_Projectile_Impact(bulletFromA, ref previousScope);
                 swapTarget.TakeDamage(new DamageInfo(DamageDefOf.Bullet, 10f, 0.16f, -1f, hero, null, rifleA.def));
-                EquipmentSlotsBootstrap.Postfix_Bullet_Impact();
+                EquipmentSlotsBootstrap.Finalizer_Projectile_Impact(previousScope);
+                // A hit outside any weapon scope (no confirmed source instance) must not deduct anything.
+                int beforeUnscoped = (modsB != null && modsB.InstalledMods.Count > 0) ? modsB.InstalledMods[0].charges : -1;
+                swapTarget.TakeDamage(new DamageInfo(DamageDefOf.Bullet, 10f, 0.16f, -1f, hero, null, rifleB.def));
+                int afterUnscoped = (modsB != null && modsB.InstalledMods.Count > 0) ? modsB.InstalledMods[0].charges : -1;
+                AddCheck("Equipment_HitWithoutWeaponScopeDoesNotDeduct", beforeUnscoped == afterUnscoped,
+                    beforeUnscoped.ToString(), afterUnscoped.ToString());
                 bulletFromA.Destroy(DestroyMode.Vanish);
             }
 

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -427,6 +427,49 @@ namespace TurboMegaMod
 
             int preAttackGoodwill = npcFaction != null ? npcFaction.PlayerGoodwill : 0;
             int mapsBeforeAttack = Find.Maps != null ? Find.Maps.Count : 0;
+
+            // P1 (Codex): mission silver must never be offered to a traffic trader.
+            {
+                Thing reserved = ThingMaker.MakeThing(ThingDefOf.Silver);
+                reserved.stackCount = 37;
+                Pawn holder = WorldTrafficInteraction.FindBestNegotiator(playerCaravan);
+                if (holder != null && holder.inventory != null && holder.inventory.innerContainer.TryAdd(reserved, false))
+                {
+                    OutpostCaravanManager.RegisterTransientSilverProtection(reserved.ThingID, "probe-mission");
+                    Pawn leaderForCheck = WorldTrafficInteraction.GetOrPrepareTraderLeader(trafficCaravan);
+                    bool offered = false;
+                    if (leaderForCheck != null && leaderForCheck.trader != null)
+                    {
+                        foreach (Thing t in leaderForCheck.trader.ColonyThingsWillingToBuy(holder))
+                            if (t == reserved) { offered = true; break; }
+                    }
+                    report.missionSilverNotOffered = leaderForCheck != null && !offered;
+                    OutpostCaravanManager.UnregisterTransientSilverProtection(reserved.ThingID);
+                    holder.inventory.innerContainer.Remove(reserved);
+                    reserved.Destroy(DestroyMode.Vanish);
+                }
+                else report.notes.Add("Could not stage mission silver check.");
+            }
+
+            // P1 (Codex): a failed battle generation leaves the route, the pawns and the player caravan intact.
+            {
+                PlanetTile tileBefore = playerCaravan.Tile;
+                WorldTrafficInteraction.TestFailAttackMap = true;
+                Map failed = null;
+                try { failed = WorldTrafficInteraction.ExecuteAttack(playerCaravan, trafficCaravan, false); }
+                finally { WorldTrafficInteraction.TestFailAttackMap = false; }
+                WorldTrafficRoute stillRoute = traffic.routes.Contains(route) ? route : null;
+                Caravan holderCaravan = stillRoute != null ? stillRoute.caravan : null;
+                int back = 0;
+                if (holderCaravan != null)
+                    foreach (Pawn ep in expectedEnemyPawns) if (holderCaravan.ContainsPawn(ep)) back++;
+                report.failedAttackRolledBack = failed == null && stillRoute != null && holderCaravan != null
+                    && back == expectedEnemyPawns.Count && playerCaravan.Tile == tileBefore
+                    && WorldTrafficInteraction.IsValidTrafficCaravan(holderCaravan);
+                if (!report.failedAttackRolledBack)
+                    report.notes.Add("Failed attack rollback: route=" + (stillRoute != null) + " pawnsBack=" + back + "/" + expectedEnemyPawns.Count + " tileRestored=" + (playerCaravan.Tile == tileBefore));
+                if (holderCaravan != null && holderCaravan != trafficCaravan) trafficCaravan = holderCaravan;
+            }
 
             // Refresh gizmos before clicking Attack.
             List<Gizmo> preAttackGizmos = playerCaravan.GetGizmos().ToList();
@@ -1048,7 +1091,9 @@ namespace TurboMegaMod
                 && r.goodwillDroppedOrHostile
                 && r.sameEnemiesOnBattleMap
                 && r.enemyCargoRetained
-                && r.reattackBlockedNoDuplicates;
+                && r.reattackBlockedNoDuplicates
+                && r.missionSilverNotOffered
+                && r.failedAttackRolledBack;
         }
 
         private static bool EvaluateUiPassed(UiProbeReport ui, int errorCount)
@@ -1141,6 +1186,8 @@ namespace TurboMegaMod
             AppendJsonBool(sb, "sameEnemiesOnBattleMap", r.sameEnemiesOnBattleMap, true);
             AppendJsonBool(sb, "enemyCargoRetained", r.enemyCargoRetained, true);
             AppendJsonBool(sb, "reattackBlockedNoDuplicates", r.reattackBlockedNoDuplicates, true);
+            AppendJsonBool(sb, "missionSilverNotOffered", r.missionSilverNotOffered, true);
+            AppendJsonBool(sb, "failedAttackRolledBack", r.failedAttackRolledBack, true);
             AppendJsonInt(sb, "errorCount", r.errorCount, true);
             AppendJsonString(sb, "fatalException", r.fatalException, true);
             AppendJsonStringList(sb, "notes", r.notes, true);
@@ -1278,6 +1325,8 @@ namespace TurboMegaMod
             public bool sameEnemiesOnBattleMap;
             public bool enemyCargoRetained;
             public bool reattackBlockedNoDuplicates;
+            public bool missionSilverNotOffered;
+            public bool failedAttackRolledBack;
             public int errorCount;
             public string fatalException = string.Empty;
             public List<string> notes = new List<string>();

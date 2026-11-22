@@ -611,32 +611,63 @@ namespace TurboMegaMod
             CompEquipmentMod modComp = modThing.TryGetComp<CompEquipmentMod>();
             if (modComp == null) return false;
 
-            // Confirm consuming exactly 1 item before writing slot entry
-            bool consumed = false;
-            if (modThing.stackCount > 1)
+            InstalledModEntry entry = new InstalledModEntry
             {
-                Thing split = modThing.SplitOff(1);
-                if (split != null)
+                modDefName = modThing.def.defName,
+                maxCharges = modComp.Props.maxCharges,
+                charges = modComp.Charges,
+                hitPoints = modThing.HitPoints
+            };
+
+            bool wasSplit = false;
+            Thing split = null;
+            try
+            {
+                if (modThing.stackCount > 1)
                 {
+                    split = modThing.SplitOff(1);
+                    if (split == null || split.stackCount != 1) return false;
+                    wasSplit = true;
                     split.Destroy(DestroyMode.Vanish);
-                    consumed = true;
                 }
+                else
+                {
+                    modThing.Destroy(DestroyMode.Vanish);
+                }
+
+                InstalledMods.Add(entry);
+                return true;
             }
-            else if (!modThing.Destroyed)
+            catch (Exception ex)
             {
-                modThing.Destroy(DestroyMode.Vanish);
-                consumed = true;
+                TestMode.ReportException("[TMM] EquipmentSlots: exception during InstallMod: ", ex);
+                // Rollback to actual state
+                if (InstalledMods.Contains(entry))
+                {
+                    InstalledMods.Remove(entry);
+                }
+                if (wasSplit)
+                {
+                    if (!modThing.Destroyed) modThing.stackCount += 1;
+                    else
+                    {
+                        Thing refund = entry.CreateReturnedThing();
+                        if (refund != null && parent != null && parent.MapHeld != null)
+                        {
+                            GenPlace.TryPlaceThing(refund, parent.PositionHeld, parent.MapHeld, ThingPlaceMode.Near);
+                        }
+                    }
+                }
+                else if (modThing.Destroyed)
+                {
+                    Thing refund = entry.CreateReturnedThing();
+                    if (refund != null && parent != null && parent.MapHeld != null)
+                    {
+                        GenPlace.TryPlaceThing(refund, parent.PositionHeld, parent.MapHeld, ThingPlaceMode.Near);
+                    }
+                }
+                return false;
             }
-
-            if (!consumed) return false;
-
-            InstalledModEntry entry = new InstalledModEntry();
-            entry.modDefName = modThing.def.defName;
-            entry.maxCharges = modComp.Props.maxCharges;
-            entry.charges = modComp.Charges;
-            entry.hitPoints = modThing.HitPoints;
-            InstalledMods.Add(entry);
-            return true;
         }
 
         public Thing RemoveMod(int index, Map map, IntVec3 dropPos, Pawn pawn = null)
@@ -649,29 +680,51 @@ namespace TurboMegaMod
             if (returned == null) return null;
 
             bool placed = false;
-            // Confirm placing with a preserved owner (map or pawn inventory) before mutating slot records
-            if (map != null && dropPos.InBounds(map))
+            try
             {
-                placed = GenPlace.TryPlaceThing(returned, dropPos, map, ThingPlaceMode.Near);
-            }
-
-            if (!placed && pawn != null && pawn.inventory != null && pawn.inventory.innerContainer != null)
-            {
-                if (pawn.inventory.innerContainer.CanAcceptAnyOf(returned))
+                if (map != null && dropPos.InBounds(map))
                 {
-                    placed = pawn.inventory.innerContainer.TryAdd(returned, true);
+                    placed = GenPlace.TryPlaceThing(returned, dropPos, map, ThingPlaceMode.Near);
+                }
+
+                if (!placed && pawn != null && pawn.inventory != null && pawn.inventory.innerContainer != null)
+                {
+                    if (pawn.inventory.innerContainer.CanAcceptAnyOf(returned))
+                    {
+                        placed = pawn.inventory.innerContainer.TryAdd(returned, true);
+                    }
+                }
+
+                if (!placed)
+                {
+                    // Placement failed: preserve slot entry and clean up temporary thing
+                    returned.Destroy(DestroyMode.Vanish);
+                    return null;
+                }
+
+                InstalledMods.RemoveAt(index);
+                return returned;
+            }
+            catch (Exception ex)
+            {
+                TestMode.ReportException("[TMM] EquipmentSlots: exception during RemoveMod: ", ex);
+                // Reconcile according to actual state:
+                if (placed && (returned.Spawned || returned.holdingOwner != null))
+                {
+                    // Item was successfully placed in the world or inventory: slot entry MUST be removed
+                    if (InstalledMods.Contains(entry))
+                    {
+                        InstalledMods.Remove(entry);
+                    }
+                    return returned;
+                }
+                else
+                {
+                    // Item was not placed: clean up returned thing and preserve slot entry
+                    if (!returned.Destroyed) returned.Destroy(DestroyMode.Vanish);
+                    return null;
                 }
             }
-
-            if (!placed)
-            {
-                // Placement failed: preserve slot entry and clean up temporary thing
-                returned.Destroy(DestroyMode.Vanish);
-                return null;
-            }
-
-            InstalledMods.RemoveAt(index);
-            return returned;
         }
 
         public override string CompInspectStringExtra()
@@ -773,32 +826,63 @@ namespace TurboMegaMod
             CompEquipmentMod modComp = modThing.TryGetComp<CompEquipmentMod>();
             if (modComp == null) return false;
 
-            // Confirm consuming exactly 1 item before writing slot entry
-            bool consumed = false;
-            if (modThing.stackCount > 1)
+            InstalledModEntry entry = new InstalledModEntry
             {
-                Thing split = modThing.SplitOff(1);
-                if (split != null)
+                modDefName = modThing.def.defName,
+                maxCharges = modComp.Props.maxCharges,
+                charges = modComp.Charges,
+                hitPoints = modThing.HitPoints
+            };
+
+            bool wasSplit = false;
+            Thing split = null;
+            try
+            {
+                if (modThing.stackCount > 1)
                 {
+                    split = modThing.SplitOff(1);
+                    if (split == null || split.stackCount != 1) return false;
+                    wasSplit = true;
                     split.Destroy(DestroyMode.Vanish);
-                    consumed = true;
                 }
+                else
+                {
+                    modThing.Destroy(DestroyMode.Vanish);
+                }
+
+                InstalledMods.Add(entry);
+                return true;
             }
-            else if (!modThing.Destroyed)
+            catch (Exception ex)
             {
-                modThing.Destroy(DestroyMode.Vanish);
-                consumed = true;
+                TestMode.ReportException("[TMM] EquipmentSlots: exception during InstallMod: ", ex);
+                // Rollback to actual state
+                if (InstalledMods.Contains(entry))
+                {
+                    InstalledMods.Remove(entry);
+                }
+                if (wasSplit)
+                {
+                    if (!modThing.Destroyed) modThing.stackCount += 1;
+                    else
+                    {
+                        Thing refund = entry.CreateReturnedThing();
+                        if (refund != null && parent != null && parent.MapHeld != null)
+                        {
+                            GenPlace.TryPlaceThing(refund, parent.PositionHeld, parent.MapHeld, ThingPlaceMode.Near);
+                        }
+                    }
+                }
+                else if (modThing.Destroyed)
+                {
+                    Thing refund = entry.CreateReturnedThing();
+                    if (refund != null && parent != null && parent.MapHeld != null)
+                    {
+                        GenPlace.TryPlaceThing(refund, parent.PositionHeld, parent.MapHeld, ThingPlaceMode.Near);
+                    }
+                }
+                return false;
             }
-
-            if (!consumed) return false;
-
-            InstalledModEntry entry = new InstalledModEntry();
-            entry.modDefName = modThing.def.defName;
-            entry.maxCharges = modComp.Props.maxCharges;
-            entry.charges = modComp.Charges;
-            entry.hitPoints = modThing.HitPoints;
-            InstalledMods.Add(entry);
-            return true;
         }
 
         public Thing RemoveMod(int index, Map map, IntVec3 dropPos, Pawn pawn = null)
@@ -811,29 +895,51 @@ namespace TurboMegaMod
             if (returned == null) return null;
 
             bool placed = false;
-            // Confirm placing with a preserved owner (map or pawn inventory) before mutating slot records
-            if (map != null && dropPos.InBounds(map))
+            try
             {
-                placed = GenPlace.TryPlaceThing(returned, dropPos, map, ThingPlaceMode.Near);
-            }
-
-            if (!placed && pawn != null && pawn.inventory != null && pawn.inventory.innerContainer != null)
-            {
-                if (pawn.inventory.innerContainer.CanAcceptAnyOf(returned))
+                if (map != null && dropPos.InBounds(map))
                 {
-                    placed = pawn.inventory.innerContainer.TryAdd(returned, true);
+                    placed = GenPlace.TryPlaceThing(returned, dropPos, map, ThingPlaceMode.Near);
+                }
+
+                if (!placed && pawn != null && pawn.inventory != null && pawn.inventory.innerContainer != null)
+                {
+                    if (pawn.inventory.innerContainer.CanAcceptAnyOf(returned))
+                    {
+                        placed = pawn.inventory.innerContainer.TryAdd(returned, true);
+                    }
+                }
+
+                if (!placed)
+                {
+                    // Placement failed: preserve slot entry and clean up temporary thing
+                    returned.Destroy(DestroyMode.Vanish);
+                    return null;
+                }
+
+                InstalledMods.RemoveAt(index);
+                return returned;
+            }
+            catch (Exception ex)
+            {
+                TestMode.ReportException("[TMM] EquipmentSlots: exception during RemoveMod: ", ex);
+                // Reconcile according to actual state:
+                if (placed && (returned.Spawned || returned.holdingOwner != null))
+                {
+                    // Item was successfully placed in the world or inventory: slot entry MUST be removed
+                    if (InstalledMods.Contains(entry))
+                    {
+                        InstalledMods.Remove(entry);
+                    }
+                    return returned;
+                }
+                else
+                {
+                    // Item was not placed: clean up returned thing and preserve slot entry
+                    if (!returned.Destroyed) returned.Destroy(DestroyMode.Vanish);
+                    return null;
                 }
             }
-
-            if (!placed)
-            {
-                // Placement failed: preserve slot entry and clean up temporary thing
-                returned.Destroy(DestroyMode.Vanish);
-                return null;
-            }
-
-            InstalledMods.RemoveAt(index);
-            return returned;
         }
 
         public float GetArmorOffset(StatDef stat)
@@ -1257,8 +1363,10 @@ namespace TurboMegaMod
                 return false;
             }
 
+            int initialCharges = ammoComp.Charges;
             Thing splitPiece = null;
             int deducted = 0;
+            bool bulletsConfirmedConsumed = false;
             try
             {
                 if (ammo.stackCount > take)
@@ -1277,48 +1385,71 @@ namespace TurboMegaMod
                     return false;
                 }
 
-                // Bullets successfully deducted from source; now load charges
-                roundsLoaded = ammoComp.ReloadRounds(deducted);
-                if (roundsLoaded == deducted)
+                // Bullets deduction/destruction must be confirmed FIRST before loading any charges
+                splitPiece.Destroy(DestroyMode.Vanish);
+                bulletsConfirmedConsumed = splitPiece.Destroyed;
+
+                if (!bulletsConfirmedConsumed)
                 {
-                    if (!splitPiece.Destroyed) splitPiece.Destroy(DestroyMode.Vanish);
-                    return true;
+                    // If destruction failed, do not load charges and return failure
+                    return false;
                 }
-                else
+
+                // Only after bullets are confirmed destroyed/deducted, load charges
+                roundsLoaded = ammoComp.ReloadRounds(deducted);
+                if (roundsLoaded < deducted)
                 {
-                    // Partial load: refund unused portion
+                    // Partial load: refund unused portion back to ammo / map
                     int refund = deducted - roundsLoaded;
                     if (refund > 0)
                     {
-                        if (splitPiece == ammo)
+                        if (!ammo.Destroyed)
                         {
-                            // Entire stack was selected; split off and destroy the loaded portion
-                            Thing loadedPortion = splitPiece.SplitOff(roundsLoaded);
-                            if (loadedPortion != null && !loadedPortion.Destroyed) loadedPortion.Destroy(DestroyMode.Vanish);
+                            ammo.stackCount += refund;
                         }
                         else
                         {
-                            // Partial stack: refund unused bullets back to ammo
-                            ammo.stackCount += refund;
-                            splitPiece.stackCount -= refund;
-                            if (!splitPiece.Destroyed) splitPiece.Destroy(DestroyMode.Vanish);
+                            Thing refundThing = ThingMaker.MakeThing(ammo.def, ammo.Stuff);
+                            refundThing.stackCount = refund;
+                            if (colt.MapHeld != null)
+                            {
+                                GenPlace.TryPlaceThing(refundThing, colt.PositionHeld, colt.MapHeld, ThingPlaceMode.Near);
+                            }
                         }
                     }
-                    else
-                    {
-                        if (!splitPiece.Destroyed) splitPiece.Destroy(DestroyMode.Vanish);
-                    }
-                    return roundsLoaded > 0;
                 }
+                return roundsLoaded > 0;
             }
             catch (Exception ex)
             {
                 TestMode.ReportException("[TMM] JobDriver_ReloadColt: exception during atomic reload: ", ex);
-                // Rollback: return split piece back to ammo stack
-                if (splitPiece != null && splitPiece != ammo && !splitPiece.Destroyed && !ammo.Destroyed)
+                // Rollback: restore initial charges count
+                ammoComp.SetCharges(initialCharges);
+                // Rollback bullets:
+                if (!bulletsConfirmedConsumed)
                 {
-                    ammo.stackCount += splitPiece.stackCount;
-                    splitPiece.Destroy(DestroyMode.Vanish);
+                    if (splitPiece != null && splitPiece != ammo && !splitPiece.Destroyed && !ammo.Destroyed)
+                    {
+                        ammo.stackCount += splitPiece.stackCount;
+                        splitPiece.Destroy(DestroyMode.Vanish);
+                    }
+                }
+                else
+                {
+                    // Bullets were consumed before exception: refund them back
+                    if (!ammo.Destroyed)
+                    {
+                        ammo.stackCount += deducted;
+                    }
+                    else
+                    {
+                        Thing refundThing = ThingMaker.MakeThing(ammo.def, ammo.Stuff);
+                        refundThing.stackCount = deducted;
+                        if (colt.MapHeld != null)
+                        {
+                            GenPlace.TryPlaceThing(refundThing, colt.PositionHeld, colt.MapHeld, ThingPlaceMode.Near);
+                        }
+                    }
                 }
                 roundsLoaded = 0;
                 return false;
@@ -1363,7 +1494,7 @@ namespace TurboMegaMod
     }
 
     // =========================================================================
-    // WARCRAFT-STYLE EQUIPMENT ITAB (ADDITIVE — DOES NOT REPLACE VANILLA GEAR)
+    // WARCRAFT-STYLE EQUIPMENT ITAB (ADDITIVE вЂ” DOES NOT REPLACE VANILLA GEAR)
     // =========================================================================
 
     public sealed class ITab_TMM_Equipment : ITab
@@ -1417,7 +1548,7 @@ namespace TurboMegaMod
         {
             Text.Font = GameFont.Medium;
             Rect titleRect = new Rect(rect.x, rect.y, rect.width, 30f);
-            Widgets.Label(titleRect, string.Format("{0} — {1}", pawn.LabelShortCap, "TMM_TabEquipment".Translate()));
+            Widgets.Label(titleRect, string.Format("{0} вЂ” {1}", pawn.LabelShortCap, "TMM_TabEquipment".Translate()));
             Text.Font = GameFont.Small;
 
             float topY = rect.y + 34f;
@@ -1911,7 +2042,7 @@ namespace TurboMegaMod
                 sb.AppendLine("--- Modules ---");
                 for (int i = 0; i < wm.InstalledMods.Count; i++)
                 {
-                    sb.AppendLine("• " + wm.InstalledMods[i].DisplayLabel());
+                    sb.AppendLine("вЂў " + wm.InstalledMods[i].DisplayLabel());
                 }
             }
             CompApparelMods am = item.TryGetComp<CompApparelMods>();
@@ -1920,7 +2051,7 @@ namespace TurboMegaMod
                 sb.AppendLine("--- Lining ---");
                 for (int i = 0; i < am.InstalledMods.Count; i++)
                 {
-                    sb.AppendLine("• " + am.InstalledMods[i].DisplayLabel());
+                    sb.AppendLine("вЂў " + am.InstalledMods[i].DisplayLabel());
                 }
             }
             return sb.ToString().TrimEnd();
@@ -1937,7 +2068,11 @@ namespace TurboMegaMod
         private static bool s_applyingModDamage;
         public static int s_currentHitId = 0;
         private static int s_lastProcessedHitId = -1;
-        public static ThingWithComps s_currentActiveWeapon = null;
+        public static ThingWithComps s_currentActiveWeapon
+        {
+            get { return s_currentScope != null ? s_currentScope.weapon : null; }
+            set { if (s_currentScope != null) s_currentScope.weapon = value; }
+        }
 
         static EquipmentSlotsBootstrap()
         {
@@ -2094,12 +2229,21 @@ namespace TurboMegaMod
             }
 
             // 7. Track firing weapon instance and assign unique hit ID on projectile impact
-            MethodInfo bulletImpact = AccessTools.Method(typeof(Bullet), "Impact", new Type[] { typeof(Thing), typeof(bool) }); // CHECK API
+            MethodInfo projectileImpact = AccessTools.Method(typeof(Projectile), "Impact", new Type[] { typeof(Thing), typeof(bool) }); // CHECK API
+            if (projectileImpact != null)
+            {
+                harmony.Patch(projectileImpact,
+                    prefix: new HarmonyMethod(typeof(EquipmentSlotsBootstrap), "Prefix_Projectile_Impact"),
+                    finalizer: new HarmonyMethod(typeof(EquipmentSlotsBootstrap), "Finalizer_Projectile_Impact"));
+            }
+            // Bullet.Impact calls base.Impact (closing the scope above) BEFORE it applies damage, so the override needs
+            // its own scope around the whole call. Scopes nest: the inner base call restores this one on exit.
+            MethodInfo bulletImpact = AccessTools.DeclaredMethod(typeof(Bullet), "Impact", new Type[] { typeof(Thing), typeof(bool) });
             if (bulletImpact != null)
             {
                 harmony.Patch(bulletImpact,
-                    prefix: new HarmonyMethod(typeof(EquipmentSlotsBootstrap), "Prefix_Bullet_Impact"),
-                    postfix: new HarmonyMethod(typeof(EquipmentSlotsBootstrap), "Postfix_Bullet_Impact"));
+                    prefix: new HarmonyMethod(typeof(EquipmentSlotsBootstrap), "Prefix_Projectile_Impact"),
+                    finalizer: new HarmonyMethod(typeof(EquipmentSlotsBootstrap), "Finalizer_Projectile_Impact"));
             }
 
             // 8. Track striking weapon instance and assign unique hit ID on melee attacks
@@ -2108,37 +2252,59 @@ namespace TurboMegaMod
             {
                 harmony.Patch(meleeDamage,
                     prefix: new HarmonyMethod(typeof(EquipmentSlotsBootstrap), "Prefix_MeleeDamage"),
-                    postfix: new HarmonyMethod(typeof(EquipmentSlotsBootstrap), "Postfix_MeleeDamage"));
+                    finalizer: new HarmonyMethod(typeof(EquipmentSlotsBootstrap), "Finalizer_MeleeDamage"));
             }
         }
 
-        public static void Prefix_Bullet_Impact(Bullet __instance)
+        public sealed class ActiveDamageSourceScope
         {
-            s_currentHitId++;
+            public int hitId;
+            public ThingWithComps weapon;
+        }
+
+        public static ActiveDamageSourceScope s_currentScope = null;
+        private static int s_scopeSequence = 1;
+
+        public static void Prefix_Projectile_Impact(Projectile __instance, ref ActiveDamageSourceScope __state)
+        {
+            __state = s_currentScope;
+            int nextId = ++s_scopeSequence;
+            ThingWithComps weapon = null;
             if (__instance != null)
             {
                 FieldInfo eqField = AccessTools.Field(typeof(Projectile), "equipment");
-                s_currentActiveWeapon = eqField != null ? eqField.GetValue(__instance) as ThingWithComps : null;
+                if (eqField != null)
+                {
+                    weapon = eqField.GetValue(__instance) as ThingWithComps;
+                }
+                if (weapon == null)
+                {
+                    FieldInfo launcherField = AccessTools.Field(typeof(Projectile), "launcher");
+                    if (launcherField != null)
+                    {
+                        weapon = launcherField.GetValue(__instance) as ThingWithComps;
+                    }
+                }
             }
+            s_currentScope = new ActiveDamageSourceScope { hitId = nextId, weapon = weapon };
         }
 
-        public static void Postfix_Bullet_Impact()
+        public static void Finalizer_Projectile_Impact(ActiveDamageSourceScope __state)
         {
-            s_currentActiveWeapon = null;
+            s_currentScope = __state;
         }
 
-        public static void Prefix_MeleeDamage(Verb_MeleeAttackDamage __instance)
+        public static void Prefix_MeleeDamage(Verb_MeleeAttackDamage __instance, ref ActiveDamageSourceScope __state)
         {
-            s_currentHitId++;
-            if (__instance != null)
-            {
-                s_currentActiveWeapon = __instance.EquipmentSource;
-            }
+            __state = s_currentScope;
+            int nextId = ++s_scopeSequence;
+            ThingWithComps weapon = __instance != null ? __instance.EquipmentSource : null;
+            s_currentScope = new ActiveDamageSourceScope { hitId = nextId, weapon = weapon };
         }
 
-        public static void Postfix_MeleeDamage()
+        public static void Finalizer_MeleeDamage(ActiveDamageSourceScope __state)
         {
-            s_currentActiveWeapon = null;
+            s_currentScope = __state;
         }
 
         public static void Postfix_Pawn_PostApplyDamage(Pawn __instance, DamageInfo dinfo, float totalDamageDealt)
@@ -2149,27 +2315,16 @@ namespace TurboMegaMod
             if (dinfo.Def == null || !dinfo.Def.ExternalViolenceFor(__instance)) return;
             if (dinfo.Weapon == null) return; // Unarmed or fists must never trigger weapon module charges!
 
-            // Deduct charge only once per confirmed hit event (multi-part attacks share the same s_currentHitId)
-            if (s_currentHitId != 0 && s_lastProcessedHitId == s_currentHitId) return;
-            s_lastProcessedHitId = s_currentHitId;
+            // Only deduct from a confirmed active weapon instance scope (no global fallback or picking by Def!)
+            if (s_currentScope == null || s_currentScope.weapon == null) return;
+            if (s_currentScope.hitId != 0 && s_lastProcessedHitId == s_currentScope.hitId) return;
+            s_lastProcessedHitId = s_currentScope.hitId;
 
             Pawn attacker = dinfo.Instigator as Pawn;
             if (attacker == null) return;
 
-            // Only deduct from the specific weapon instance that fired or struck!
-            ThingWithComps weapon = null;
-            if (s_currentActiveWeapon != null)
-            {
-                if (s_currentActiveWeapon.def == dinfo.Weapon)
-                {
-                    weapon = s_currentActiveWeapon;
-                }
-            }
-            else
-            {
-                weapon = FindAttackerWeapon(attacker, dinfo.Weapon);
-            }
-            if (weapon == null) return;
+            ThingWithComps weapon = s_currentScope.weapon;
+            if (weapon.def != dinfo.Weapon) return;
 
             CompWeaponMods mods = weapon.GetComp<CompWeaponMods>();
             if (mods == null || mods.InstalledMods.Count == 0) return;
@@ -2201,27 +2356,6 @@ namespace TurboMegaMod
             {
                 s_applyingModDamage = false;
             }
-        }
-
-        private static ThingWithComps FindAttackerWeapon(Pawn attacker, ThingDef weaponDef)
-        {
-            if (attacker == null) return null;
-            if (attacker.equipment != null && attacker.equipment.Primary != null)
-            {
-                if (weaponDef == null || attacker.equipment.Primary.def == weaponDef)
-                {
-                    return attacker.equipment.Primary;
-                }
-            }
-            if (weaponDef != null && attacker.inventory != null && attacker.inventory.innerContainer != null)
-            {
-                for (int i = 0; i < attacker.inventory.innerContainer.Count; i++)
-                {
-                    ThingWithComps twc = attacker.inventory.innerContainer[i] as ThingWithComps;
-                    if (twc != null && twc.def == weaponDef) return twc;
-                }
-            }
-            return null;
         }
 
         public static void Postfix_MassUtility_Capacity(Pawn p, StringBuilder explanation, ref float __result)

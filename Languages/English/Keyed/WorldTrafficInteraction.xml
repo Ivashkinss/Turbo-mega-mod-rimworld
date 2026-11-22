@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TMM_TrafficTrade>Trade with {0}</TMM_TrafficTrade>
   <TMM_TrafficTradeDesc>Open trade with this passing faction caravan using its real carried cargo.\n\n{0}</TMM_TrafficTradeDesc>
@@ -9,4 +9,10 @@
   <TMM_TrafficTooltip>Faction: {0}\nCrew: {1}\nEstimated cargo: ~{2} kg</TMM_TrafficTooltip>
   <TMM_TrafficNoNegotiator>No colonist capable of social negotiation in this caravan.</TMM_TrafficNoNegotiator>
   <TMM_TrafficNoTraderKind>This caravan has no compatible trader profile.</TMM_TrafficNoTraderKind>
+  <TMM_TrafficAttackBlockedGone>The caravan is no longer here.</TMM_TrafficAttackBlockedGone>
+  <TMM_TrafficAttackBlockedTruce>{0} is under a temporary truce. Attacking now would break the story agreement.</TMM_TrafficAttackBlockedTruce>
+  <TMM_TrafficAttackBlockedDiplomacy>Relations with {0} cannot be broken right now, so there would be no fight.</TMM_TrafficAttackBlockedDiplomacy>
+  <TMM_TrafficAttackBlockedNoTile>There is no open ground nearby for a battle. Move off the settlement tile first.</TMM_TrafficAttackBlockedNoTile>
+  <TMM_TrafficAttackFailed>The ambush could not be set up. Both caravans stay as they were.</TMM_TrafficAttackFailed>
+  <TMM_TrafficTradeStale>The deal fell through: the caravans have parted or the goods have changed. Nothing was exchanged.</TMM_TrafficTradeStale>
 </LanguageData>

@@ -11,7 +11,7 @@ namespace TurboMegaMod
     /// Snapshot of a free world pawn's state captured BEFORE any mutation during StoryPawnTransfer.
     /// Supports null original faction, guest/host status, faction leadership, and WorldPawns membership.
     /// </summary>
-    public sealed class PawnTransferSnapshot
+    public sealed class PawnTransferSnapshot : IExposable
     {
         public Pawn pawn;
         public Faction origFaction;
@@ -20,6 +20,17 @@ namespace TurboMegaMod
         public bool origHasGuest;
         public Faction origHostFaction;
         public GuestStatus origGuestStatus;
+
+        public void ExposeData()
+        {
+            Scribe_References.Look(ref pawn, "pawn");
+            Scribe_References.Look(ref origFaction, "origFaction");
+            Scribe_Values.Look(ref origWasLeader, "origWasLeader");
+            Scribe_Values.Look(ref origInWorldPawns, "origInWorldPawns");
+            Scribe_Values.Look(ref origHasGuest, "origHasGuest");
+            Scribe_References.Look(ref origHostFaction, "origHostFaction");
+            Scribe_Values.Look(ref origGuestStatus, "origGuestStatus");
+        }
     }
 
     /// <summary>
@@ -27,17 +38,27 @@ namespace TurboMegaMod
     /// a shared Lord after spawning the hero) to roll back the hero cleanly if a subsequent step fails,
     /// or to finalize irreversible leadership replacement once the whole group is confirmed.
     /// </summary>
-    public sealed class PawnTransferHandle
+    public sealed class PawnTransferHandle : IExposable
     {
-        private readonly PawnTransferSnapshot snapshot;
-        private readonly List<StoryPawnTransfer.TransferStep> journal;
+        private PawnTransferSnapshot snapshot;
+        private List<StoryPawnTransfer.TransferStep> journal;
         private bool rolledBack;
         private bool leadershipFinalized;
+
+        public PawnTransferHandle() { }
 
         internal PawnTransferHandle(PawnTransferSnapshot snapshot, List<StoryPawnTransfer.TransferStep> journal)
         {
             this.snapshot = snapshot;
             this.journal = journal;
+        }
+
+        public void ExposeData()
+        {
+            Scribe_Deep.Look(ref snapshot, "snapshot");
+            Scribe_Collections.Look(ref journal, "journal", LookMode.Value);
+            Scribe_Values.Look(ref rolledBack, "rolledBack");
+            Scribe_Values.Look(ref leadershipFinalized, "leadershipFinalized");
         }
 
         public Pawn Pawn
@@ -371,23 +392,34 @@ namespace TurboMegaMod
             return GenSpawn.Spawn(pawn, cell, map, WipeMode.Vanish);
         }
 
-        private static readonly List<PawnTransferHandle> s_pendingRollbacks = new List<PawnTransferHandle>();
-        public static List<PawnTransferHandle> PendingRollbacks { get { return s_pendingRollbacks; } }
+        private static readonly List<PawnTransferHandle> s_fallbackPendingRollbacks = new List<PawnTransferHandle>();
+        public static List<PawnTransferHandle> PendingRollbacks
+        {
+            get
+            {
+                if (StoryPawnTransferManager.Instance != null && StoryPawnTransferManager.Instance.PendingRollbacks != null)
+                {
+                    return StoryPawnTransferManager.Instance.PendingRollbacks;
+                }
+                return s_fallbackPendingRollbacks;
+            }
+        }
         public static Func<Pawn, bool> TestPassToWorldOverride;
 
         public static void RetryPendingRollbacks()
         {
-            for (int i = s_pendingRollbacks.Count - 1; i >= 0; i--)
+            List<PawnTransferHandle> list = PendingRollbacks;
+            for (int i = list.Count - 1; i >= 0; i--)
             {
-                PawnTransferHandle h = s_pendingRollbacks[i];
+                PawnTransferHandle h = list[i];
                 if (h == null || h.IsRolledBack)
                 {
-                    s_pendingRollbacks.RemoveAt(i);
+                    list.RemoveAt(i);
                     continue;
                 }
                 if (h.Rollback())
                 {
-                    s_pendingRollbacks.RemoveAt(i);
+                    list.RemoveAt(i);
                 }
             }
         }
@@ -526,16 +558,16 @@ namespace TurboMegaMod
                 {
                     Log.Error("[TMM] StoryPawnTransfer: post-rollback verification failed for " + pawn.LabelShort);
                 }
-                if (handle != null && !s_pendingRollbacks.Contains(handle))
+                if (handle != null && !PendingRollbacks.Contains(handle))
                 {
-                    s_pendingRollbacks.Add(handle);
+                    PendingRollbacks.Add(handle);
                 }
             }
             else
             {
                 if (handle != null)
                 {
-                    s_pendingRollbacks.Remove(handle);
+                    PendingRollbacks.Remove(handle);
                 }
             }
             return allOk;
@@ -564,6 +596,42 @@ namespace TurboMegaMod
             if (HeroRegistry.Instance != null)
             {
                 HeroRegistry.Instance.NotifyEncountered(pawn);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Persisted WorldComponent managing pending StoryPawnTransfer rollbacks and retrying them periodically on world tick.
+    /// </summary>
+    public sealed class StoryPawnTransferManager : WorldComponent
+    {
+        public static StoryPawnTransferManager Instance { get; private set; }
+        private List<PawnTransferHandle> pendingRollbacks = new List<PawnTransferHandle>();
+
+        public List<PawnTransferHandle> PendingRollbacks { get { return pendingRollbacks; } }
+
+        public StoryPawnTransferManager(World world) : base(world)
+        {
+            Instance = this;
+        }
+
+        public override void WorldComponentTick()
+        {
+            base.WorldComponentTick();
+            if (Find.TickManager.TicksGame % 250 == 0)
+            {
+                StoryPawnTransfer.RetryPendingRollbacks();
+            }
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Collections.Look(ref pendingRollbacks, "pendingRollbacks", LookMode.Deep);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (pendingRollbacks == null) pendingRollbacks = new List<PawnTransferHandle>();
+                pendingRollbacks.RemoveAll(h => h == null || h.IsRolledBack || h.Pawn == null || h.Pawn.Destroyed);
             }
         }
     }
