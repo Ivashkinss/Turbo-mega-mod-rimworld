@@ -4,8 +4,8 @@
     "fullUserModSet":  true,
     "gameVersion":  "1.7.5000 rev1275",
     "localization":  {
-                         "keyed":  3444,
-                         "scalarFields":  4111,
+                         "keyed":  3456,
+                         "scalarFields":  4224,
                          "grammarLines":  94,
                          "displayPatches":  12,
                          "passed":  true,
@@ -16,8 +16,8 @@
     "mapActivity":  {
                         "mapLoaded":  true,
                         "observedActiveSeconds":  30,
-                        "framesAdvanced":  3557,
-                        "ticksAdvanced":  1711,
+                        "framesAdvanced":  3972,
+                        "ticksAdvanced":  1684,
                         "newsWindowsDismissedInTest":  0
                     },
     "settingsUi":  {
@@ -40,10 +40,10 @@
     "gpuLost":  false,
     "visualUiVerified":  false,
     "stoppedByTest":  true,
-    "productionAssemblySha256":  "a606f7301ae0ddbf5eaa1a0221b6a52d2e6e49f6b8d7370fa9e166a29184694a",
+    "productionAssemblySha256":  "ba932568d6a69bc191cc7fde117f327f05d544c98c1133ca98a2606f1be24f41",
     "vehicleFramework":  {
                              "passed":  true,
-                             "checksCount":  27,
+                             "checksCount":  31,
                              "checks":  [
                                             {
                                                 "name":  "DefLoaded_TMM_Vehicle_Impala",
@@ -73,7 +73,7 @@
                                             {
                                                 "name":  "Spawned_TMM_Vehicle_Impala",
                                                 "passed":  true,
-                                                "actual":  "(135, 0, 148)"
+                                                "actual":  "(134, 0, 149)"
                                             },
                                             {
                                                 "name":  "Impala_CanMoveAndBoarded",
@@ -83,17 +83,17 @@
                                             {
                                                 "name":  "Spawned_TMM_Vehicle_GunnerTechnical",
                                                 "passed":  true,
-                                                "actual":  "(150, 0, 135)"
+                                                "actual":  "(139, 0, 132)"
                                             },
                                             {
                                                 "name":  "Spawned_TMM_Vehicle_CargoHauler",
                                                 "passed":  true,
-                                                "actual":  "(110, 0, 154)"
+                                                "actual":  "(118, 0, 125)"
                                             },
                                             {
                                                 "name":  "Spawned_TMM_Vehicle_Vertibird",
                                                 "passed":  true,
-                                                "actual":  "(132, 0, 89)"
+                                                "actual":  "(114, 0, 110)"
                                             },
                                             {
                                                 "name":  "Vertibird_EngineStartedAndLauncherReady",
@@ -103,7 +103,7 @@
                                             {
                                                 "name":  "Spawned_TMM_Vehicle_VertibirdEnclave",
                                                 "passed":  true,
-                                                "actual":  "(153, 0, 111)"
+                                                "actual":  "(138, 0, 85)"
                                             },
                                             {
                                                 "name":  "VehiclesAssemblyLoaded",
@@ -133,17 +133,17 @@
                                             {
                                                 "name":  "HunterTruckSpawned",
                                                 "passed":  true,
-                                                "actual":  "spawned=False pos=(145, 0, 126)"
+                                                "actual":  "spawned=False pos=(137, 0, 141)"
                                             },
                                             {
                                                 "name":  "HunterTruckSurvivesTicks",
                                                 "passed":  true,
-                                                "actual":  "440"
+                                                "actual":  "471"
                                             },
                                             {
                                                 "name":  "HunterTruckDrives",
                                                 "passed":  true,
-                                                "actual":  "boarded=True passBoarded=True canMove=True dest=(162, 0, 130) moved=5"
+                                                "actual":  "boarded=True passBoarded=True canMove=True dest=(147, 0, 141) moved=10"
                                             },
                                             {
                                                 "name":  "HunterTruckHasFuelComp",
@@ -153,7 +153,7 @@
                                             {
                                                 "name":  "VehicleCaravanFormed",
                                                 "passed":  true,
-                                                "actual":  "arrived at tile=57621,0 (moving=False) fuelBefore=79.97231 fuelAfter=79.93947"
+                                                "actual":  "arrived at tile=69229,0 (moving=False) fuelBefore=79.97231 fuelAfter=79.93947"
                                             },
                                             {
                                                 "name":  "VehicleCaravanDepartedMap",
@@ -163,12 +163,32 @@
                                             {
                                                 "name":  "VehicleCaravanArrivedAtDestination",
                                                 "passed":  true,
-                                                "actual":  "arrived=True tile=57621,0 dest=57621,0"
+                                                "actual":  "arrived=True tile=69229,0 dest=69229,0"
                                             },
                                             {
                                                 "name":  "VehicleCaravanConsumedFuel",
                                                 "passed":  true,
                                                 "actual":  "before=79.97231 after=79.93947 delta=0.03283691"
+                                            },
+                                            {
+                                                "name":  "Vertibird_LeftMapOnLaunch",
+                                                "passed":  true,
+                                                "actual":  "launched from 69230,0 to 13761,0 fuel=239.9623; landed as caravan at 13761,0 after 281 ticks"
+                                            },
+                                            {
+                                                "name":  "Vertibird_FlewAsWorldObject",
+                                                "passed":  true,
+                                                "actual":  "launched from 69230,0 to 13761,0 fuel=239.9623; landed as caravan at 13761,0 after 281 ticks"
+                                            },
+                                            {
+                                                "name":  "Vertibird_LandedAsCaravanAtDestination",
+                                                "passed":  true,
+                                                "actual":  "launched from 69230,0 to 13761,0 fuel=239.9623; landed as caravan at 13761,0 after 281 ticks"
+                                            },
+                                            {
+                                                "name":  "Vertibird_FlightConsumedFuel",
+                                                "passed":  true,
+                                                "actual":  "before=239.9623 after=239.7175"
                                             },
                                             {
                                                 "name":  "PassengerRelativeRelationBeforeSave",

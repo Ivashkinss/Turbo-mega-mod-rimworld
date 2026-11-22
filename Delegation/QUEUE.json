@@ -2024,8 +2024,8 @@
       "note": "Integrate Neon 60 once Delegation/StoryContent/VehicleRaids has files; blocked (skip) while empty."
     },    {
       "id": "VertibirdFlightCheck",
-      "state": "pending",
-      "assignee": "gemini",
+      "state": "accepted",
+      "assignee": "claude",
       "kind": "run",
       "taskFile": "Delegation/VertibirdFlightCheck/TASK.md",
       "outputDir": "Tools/Build/GeminiVertibirdFlightCheck",
@@ -2033,7 +2033,7 @@
         "REPORT.md"
       ],
       "createdUtc": "2026-11-22T03:20:00Z",
-      "note": "NeonVehicles was reviewed by Claude: art and defs are good, but vertibird flight is untested. Take this after SaveHygieneFix2."
+      "note": "Done by Claude 22.11. The vertibird really flies in 1.7: CompVehicleLauncher.Launch with ArrivalAction_LandToCaravan to a neighbour tile; it leaves the map, flies as AerialVehicleInFlight and lands as a caravan after 281 ticks. VF fresh and reload passed, 0 unresolved references. Balance: one tile cost only 0.25 of 240 fuel. Not tested: a save made mid-flight."
     },
     {
       "id": "NeonRaceBodies",

@@ -13,7 +13,7 @@
 - Claude 22.11 сделал сам: LegendaryDedupeFix (P1), SignatureGearMigration, NeonRaceBodies, NeonRankCeremony (Antigravity завис), NeonSynthModels (тесты зелёные, проверка Ника в игре). Вся принятая работа Antigravity закоммичена (a5c6147).
 - Ждут Antigravity: VertibirdFlightCheck, NeonVehicleRaids (когда придёт Neon 60).
 - Ждут Codex (вторник): FixesRecheck (SaveHygieneFix2, Night, Legendary, Equipment), затем TrafficInteractionReview.
-- Если полёт винтокрыла в 1.7 не работает, в README писать «винтокрылы есть у фракций», а постройку винтокрылов игроком убрать из 0.17.
+- Полёт винтокрыла в 1.7 проверен (VertibirdFlightCheck): взлёт, перелёт, посадка караваном. Расход топлива на перелёт мизерный (0,25 из 240) — баланс.
 - Баланс, на который стоит посмотреть: у пикапа `worldSpeedMultiplier` поднят до 4.0 ради скорости теста, а расход топлива около 0,05 за клетку (80 топлива хватает примерно на 1500 клеток).
 
 ## README: «Что уже есть и работает»

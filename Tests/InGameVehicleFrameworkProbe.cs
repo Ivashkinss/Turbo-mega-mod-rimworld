@@ -27,6 +27,13 @@ namespace TurboMegaMod
         private int m_ticks;
         private int m_spawnTick = -1;
         private Thing m_vehicle;
+        // Vertibird real flight (VertibirdFlightCheck): launch to a neighbour tile and land as a caravan.
+        private Thing m_vtb;
+        private PlanetTile m_vtbDest = PlanetTile.Invalid;
+        private int m_vtbLaunchTick = -1;
+        private bool m_vtbLeftMap, m_vtbInFlight, m_vtbArrived;
+        private float m_vtbFuelBefore = -1f, m_vtbFuelAfter = -1f;
+        private string m_vtbNote = "not launched";
         private IntVec3 m_startPos = IntVec3.Invalid;
         private IntVec3 m_dest = IntVec3.Invalid;
         private string m_driveNote = "not started";
@@ -186,7 +193,11 @@ namespace TurboMegaMod
             if (m_ticks == 120) TestNewVehicles();
             if (m_ticks == 200) StartWorldCaravan();
             if (m_ticks > 200) UpdateCaravan();
-            if ((m_caravanArrived && m_ticks >= m_caravanArrivedTick + 30) || m_ticks >= 3500) FinishFresh();
+            if (m_ticks == 250) LaunchVertibird();
+            if (m_ticks > 250) UpdateFlight();
+            bool truckDone = m_caravanArrived && m_ticks >= m_caravanArrivedTick + 30;
+            bool flightDone = m_vtbArrived || m_vtbLaunchTick < 0 && m_ticks > 260 || m_vtbLaunchTick >= 0 && m_ticks >= m_vtbLaunchTick + 8000;
+            if ((truckDone && flightDone) || m_ticks >= 9000) FinishFresh();
         }
 
         /// Refuel, put a colonist in the driver's seat, start the engine and drive about 15 cells.
@@ -286,6 +297,60 @@ namespace TurboMegaMod
             {
                 m_caravanNote = "StartWorldCaravan ex: " + ex.GetBaseException().Message + " at " + ex.StackTrace;
             }
+        }
+
+        private void LaunchVertibird()
+        {
+            try
+            {
+                if (m_vtb == null || !m_vtb.Spawned) { m_vtbNote = "no spawned vertibird"; return; }
+                PlanetTile from = map.Tile;
+                List<PlanetTile> neighbors = new List<PlanetTile>();
+                Find.WorldGrid.GetTileNeighbors(from, neighbors);
+                foreach (PlanetTile t in neighbors)
+                    if (t != m_destTile && !Find.World.Impassable(t) && Find.WorldObjects.MapParentAt(t) == null) { m_vtbDest = t; break; }
+                if (!m_vtbDest.Valid) { m_vtbNote = "no free neighbour tile"; return; }
+
+                ThingComp launcher = ((ThingWithComps)m_vtb).AllComps.FirstOrDefault(c => c.GetType().Name == "CompVehicleLauncher");
+                if (launcher == null) { m_vtbNote = "no CompVehicleLauncher"; return; }
+                Type tdType = AccessTools.TypeByName("SmashTools.Targeting.TargetData`1").MakeGenericType(typeof(GlobalTargetInfo));
+                object td = Activator.CreateInstance(tdType);
+                FieldInfo targetsField = AccessTools.Field(tdType, "targets");
+                List<GlobalTargetInfo> targets = targetsField.GetValue(td) as List<GlobalTargetInfo>;
+                if (targets == null) { targets = new List<GlobalTargetInfo>(); targetsField.SetValue(td, targets); }
+                targets.Add(new GlobalTargetInfo(m_vtbDest));
+                object arrival = Activator.CreateInstance(AccessTools.TypeByName("Vehicles.World.ArrivalAction_LandToCaravan"), new object[] { m_vtb });
+                m_vtbFuelBefore = GetFuel(m_vtb);
+                AccessTools.Method(launcher.GetType(), "Launch").Invoke(launcher, new object[] { td, arrival });
+                m_vtbLaunchTick = m_ticks;
+                m_vtbNote = "launched from " + from + " to " + m_vtbDest + " fuel=" + m_vtbFuelBefore;
+            }
+            catch (Exception ex) { m_vtbNote = "launch ex: " + ex.GetBaseException().Message; }
+        }
+
+        private void UpdateFlight()
+        {
+            if (m_vtbLaunchTick < 0 || m_vtb == null || m_vtbArrived) return;
+            try
+            {
+                if (!m_vtb.Spawned) m_vtbLeftMap = true;
+                if (!m_vtbInFlight && Find.WorldObjects.AllWorldObjects.Any(o => o.GetType().Name == "AerialVehicleInFlight")) m_vtbInFlight = true;
+                Pawn vp = m_vtb as Pawn;
+                foreach (Caravan c in Find.WorldObjects.Caravans)
+                {
+                    if (vp != null && c.ContainsPawn(vp))
+                    {
+                        if (c.Tile == m_vtbDest)
+                        {
+                            m_vtbArrived = true;
+                            m_vtbFuelAfter = GetFuel(m_vtb);
+                            m_vtbNote += "; landed as caravan at " + c.Tile + " after " + (m_ticks - m_vtbLaunchTick) + " ticks";
+                        }
+                        break;
+                    }
+                }
+            }
+            catch (Exception ex) { m_vtbNote += "; update ex: " + ex.GetBaseException().Message; m_vtbArrived = true; }
         }
 
         private void UpdateCaravan()
@@ -446,6 +511,7 @@ namespace TurboMegaMod
                         c => GenAdj.OccupiedRect(c, Rot4.North, new IntVec2(5, 7)).All(x => x.InBounds(map) && x.Standable(map) && x.GetFirstPawn(map) == null && x.GetEdifice(map) == null), out cell))
                         cell = map.Center + new IntVec3(0, 0, -20);
                     Thing vtb = (Thing)spawn.Invoke(null, new object[] { vtbDef, cell, map, Faction.OfPlayer, (Rot4?)Rot4.North, false });
+                    m_vtb = vtb;
                     Check("Spawned_TMM_Vehicle_Vertibird", vtb != null && vtb.Spawned, vtb != null ? vtb.Position.ToString() : "null");
 
                     if (vtb != null)
@@ -541,6 +607,12 @@ namespace TurboMegaMod
             if (m_fuelAfterCaravan < 0f) m_fuelAfterCaravan = GetFuel(truck);
             bool fuelConsumed = m_fuelAfterCaravan > 0f && m_fuelBeforeCaravan > 0f && m_fuelAfterCaravan < m_fuelBeforeCaravan;
             Check("VehicleCaravanConsumedFuel", fuelConsumed, "before=" + m_fuelBeforeCaravan + " after=" + m_fuelAfterCaravan + " delta=" + (m_fuelBeforeCaravan - m_fuelAfterCaravan));
+
+            Check("Vertibird_LeftMapOnLaunch", m_vtbLeftMap, m_vtbNote);
+            Check("Vertibird_FlewAsWorldObject", m_vtbInFlight, m_vtbNote);
+            Check("Vertibird_LandedAsCaravanAtDestination", m_vtbArrived && m_vtbNote.Contains("landed"), m_vtbNote);
+            Check("Vertibird_FlightConsumedFuel", m_vtbFuelBefore > 0f && m_vtbFuelAfter >= 0f && m_vtbFuelAfter < m_vtbFuelBefore,
+                "before=" + m_vtbFuelBefore + " after=" + m_vtbFuelAfter);
 
             Pawn relPawn = map.mapPawns.AllPawns.FirstOrDefault(p => p.Name != null && p.Name.ToStringFull.Contains("VFRelative"));
             Pawn passPawn = FindPassenger(truck);
