@@ -15,6 +15,7 @@ namespace TurboMegaMod
         public Caravan caravan;
         public Settlement origin, destination;
         public int created, deadline, retryAt, retries;
+        public int relayJumpAt; // Institute relay: tick when the charging caravan reappears at its target (0 = not charging)
         public bool patrol, returning, stranded;
         public void ExposeData()
         {
@@ -28,6 +29,7 @@ namespace TurboMegaMod
             Scribe_Values.Look(ref patrol, "patrol");
             Scribe_Values.Look(ref returning, "returning");
             Scribe_Values.Look(ref stranded, "stranded");
+            Scribe_Values.Look(ref relayJumpAt, "relayJumpAt");
         }
     }
 
@@ -268,7 +270,19 @@ namespace TurboMegaMod
                     if (caravan.Tile == target.Tile) { Retire(route, target); continue; }
                     changedTarget = true;
                 }
-                if (changedTarget) { caravan.pather.StopDead(); route.retryAt = now; route.retries = 0; }
+                if (changedTarget) { caravan.pather.StopDead(); route.retryAt = now; route.retries = 0; route.relayJumpAt = 0; }
+                // Factions with relay technology (FactionTeleportExtension) do not walk: the caravan charges in place, then
+                // reappears on the target tile; the next pass sees it there and retires the route through the normal path.
+                FactionTeleportExtension relay = InstituteRelayFx.GetTeleportExtension(caravan.Faction);
+                if (relay != null && relay.allowWorldJumps && target != null && target.Tile.Valid && target.Tile.Layer == caravan.Tile.Layer)
+                {
+                    if (route.relayJumpAt <= 0) { route.relayJumpAt = now + Math.Max(250, relay.teleportDelayTicks); caravan.pather.StopDead(); continue; }
+                    if (now < route.relayJumpAt) continue;
+                    route.relayJumpAt = 0;
+                    caravan.pather.StopDead();
+                    caravan.Tile = target.Tile;
+                    continue;
+                }
                 if (caravan.pather.Moving || now < route.retryAt) continue;
                 route.retryAt = now + Retry;
                 if (target == null || !caravan.pather.StartPath(target.Tile, null, true, false))
