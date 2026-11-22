@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="rac_s_coat" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#8c6a4e"/>
+      <stop offset="50%" stop-color="#694c35"/>
+      <stop offset="100%" stop-color="#422e1f"/>
+    </linearGradient>
+    <linearGradient id="rac_s_lapel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9e7a5c"/>
+      <stop offset="55%" stop-color="#75563c"/>
+      <stop offset="100%" stop-color="#4d3726"/>
+    </linearGradient>
+    <linearGradient id="rac_s_weave" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#465261"/>
+      <stop offset="55%" stop-color="#2c3540"/>
+      <stop offset="100%" stop-color="#1c2229"/>
+    </linearGradient>
+    <linearGradient id="rac_s_patch1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9c8665"/>
+      <stop offset="100%" stop-color="#6b5940"/>
+    </linearGradient>
+    <linearGradient id="rac_s_patch2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6d735b"/>
+      <stop offset="100%" stop-color="#464b3a"/>
+    </linearGradient>
+    <linearGradient id="rac_s_belt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4d3424"/>
+      <stop offset="100%" stop-color="#291a11"/>
+    </linearGradient>
+    <linearGradient id="rac_s_brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d9bd73"/>
+      <stop offset="100%" stop-color="#785c24"/>
+    </linearGradient>
+    <linearGradient id="rac_s_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1c140e" stop-opacity="0.46"/>
+      <stop offset="22%" stop-color="#1c140e" stop-opacity="0"/>
+      <stop offset="78%" stop-color="#1c140e" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#1c140e" stop-opacity="0.46"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Unassuming brown wasteland heavy coat silhouette (fits Duster_Male_south) -->
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L144,288 L148,304 L148,320 L148,336 L144,352 L140,368 L136,384 L132,400 L140,416 L176,432 L344,432 L380,416 L384,400 L380,384 L376,368 L372,352 L368,336 L368,320 L368,304 L372,288 L376,272 L412,256 L408,240 L400,224 L388,208 L372,192 L348,176 L312,160 Z"
+        fill="url(#rac_s_coat)"/>
+
+  <!-- Volume shading -->
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L148,320 L132,400 L140,416 L176,432 L344,432 L380,416 L384,400 L368,320 L376,272 L412,256 L400,224 L372,192 L348,176 L312,160 Z"
+        fill="url(#rac_s_shade)"/>
+
+  <!-- Secret ultra-dense ballistic-weave lining peeking inside parted coat front & chest V -->
+  <path d="M214,164 L298,164 L294,430 L218,430 Z"
+        fill="url(#rac_s_weave)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Woven ballistic Kevlar diamond-grid texture visible on the secret lining -->
+  <g stroke="#5b6a7d" stroke-width="4" opacity="0.55" stroke-linecap="round">
+    <line x1="224" y1="186" x2="288" y2="232"/>
+    <line x1="224" y1="218" x2="288" y2="264"/>
+    <line x1="288" y1="186" x2="224" y2="232"/>
+    <line x1="288" y1="218" x2="224" y2="264"/>
+    <line x1="230" y1="362" x2="282" y2="404"/>
+    <line x1="282" y1="362" x2="230" y2="404"/>
+  </g>
+
+  <!-- Main rugged brown coat overlapping front panels -->
+  <path d="M168,176 L204,160 L224,228 L244,296 L242,366 L222,430 L176,430 L140,416 L132,400 L148,320 L140,272 Z"
+        fill="url(#rac_s_coat)"/>
+  <path d="M348,176 L312,160 L288,228 L268,296 L270,366 L290,430 L344,430 L380,416 L384,400 L368,320 L376,272 Z"
+        fill="url(#rac_s_coat)"/>
+
+  <!-- Parted coat edges showing folded-back dark ballistic-weave inner lining strip -->
+  <path d="M244,296 L242,366 L222,430" fill="none" stroke="#121519" stroke-width="6" stroke-linecap="round"/>
+  <path d="M268,296 L270,366 L290,430" fill="none" stroke="#121519" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Wide rustic worn lapels with subtle ballistic-weave underside trim -->
+  <path d="M204,160 L224,166 L242,248 L244,296 L186,258 L198,232 L176,220 L190,174 Z"
+        fill="url(#rac_s_lapel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M312,160 L288,166 L270,248 L268,296 L326,258 L314,232 L336,220 L322,174 Z"
+        fill="url(#rac_s_lapel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Sewn wasteland fabric patches (unassuming civilian look) -->
+  <!-- Tan patch on right shoulder -->
+  <polygon points="326,184 366,196 356,232 318,220" fill="url(#rac_s_patch1)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M332,190 L330,198 M352,196 L350,204 M324,218 L332,222" stroke="#d9ccb4" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Olive-drab patch on lower left skirt -->
+  <polygon points="154,358 214,364 208,408 148,400" fill="url(#rac_s_patch2)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M164,362 L164,370 M198,365 L198,373 M160,396 L160,404 M194,400 L194,408" stroke="#d9ccb4" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Large worn utility coat pockets -->
+  <path d="M300,350 L362,346 L364,400 L298,404 Z" fill="url(#rac_s_lapel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M300,362 Q331,372 362,360" fill="none" stroke="#121519" stroke-width="5"/>
+  <!-- Tiny discreet Railroad lantern chalk mark stitched onto right pocket corner -->
+  <circle cx="332" cy="382" r="8" fill="#d9b25c" stroke="#121519" stroke-width="4"/>
+
+  <!-- Sleeve seams & folded cuffs revealing ballistic weave lining -->
+  <path d="M158,216 L142,272" stroke="#121519" stroke-width="6" stroke-linecap="round"/>
+  <path d="M354,216 L370,272" stroke="#121519" stroke-width="6" stroke-linecap="round"/>
+  <path d="M110,238 L146,254 L140,270 L102,254 Z" fill="url(#rac_s_weave)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M402,238 L366,254 L372,270 L410,254 Z" fill="url(#rac_s_weave)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Worn leather wasteland waist belt with brass buckle -->
+  <rect x="148" y="310" width="216" height="26" rx="5" fill="url(#rac_s_belt)" stroke="#121519" stroke-width="5.5"/>
+  <rect x="238" y="306" width="36" height="34" rx="5" fill="none" stroke="#121519" stroke-width="10"/>
+  <rect x="238" y="306" width="36" height="34" rx="5" fill="none" stroke="url(#rac_s_brass)" stroke-width="5"/>
+
+  <!-- Mismatched civilian wooden/brass coat buttons -->
+  <circle cx="222" cy="278" r="6" fill="url(#rac_s_brass)" stroke="#121519" stroke-width="3.5"/>
+  <circle cx="290" cy="278" r="6" fill="#473323" stroke="#121519" stroke-width="3.5"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L144,288 L148,304 L148,320 L148,336 L144,352 L140,368 L136,384 L132,400 L140,416 L176,432 L344,432 L380,416 L384,400 L380,384 L376,368 L372,352 L368,336 L368,320 L368,304 L372,288 L376,272 L412,256 L408,240 L400,224 L388,208 L372,192 L348,176 L312,160 Z"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

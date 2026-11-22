@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
+using HarmonyLib;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -41,6 +43,15 @@ namespace TurboMegaMod
         /// Parameters: (sourceStack, requestedCount, zeroBasedStepIndex) -> split Thing.
         /// </summary>
         public static Func<Thing, int, int, Thing> TestSplitOffOverride;
+
+        /// <summary>
+        /// Test-only hook (ONLY active when TestMode.Enabled) to simulate third-party PostSplitOff callbacks throwing.
+        /// Parameters: (sourceStack, allocatedPiece).
+        /// </summary>
+        public static Action<Thing, Thing> TestSimulatePostSplitOffHandler;
+
+        public static Thing s_lastSplitPiece;
+        public static bool s_trackingSplitPiece;
 
         /// <summary>
         /// Test-only hook (ONLY active when TestMode.Enabled) to simulate a holder refusing TryAdd
@@ -824,23 +835,58 @@ namespace TurboMegaMod
         // INTERNAL JOURNAL, VERIFICATION, ROLLBACK & COMMIT HELPERS
         // =====================================================================
 
-        private static Thing ExecuteSplitOff(Thing src, int count, int stepIndex)
+        public static Thing ExecuteSplitOff(Thing src, int count, int stepIndex)
         {
             if (TestMode.Enabled && TestSplitOffOverride != null)
             {
                 return TestSplitOffOverride(src, count, stepIndex);
             }
-            // Vanilla ThingWithComps.SplitOff lowers the source count before PostSplitOff callbacks run. If a callback
-            // throws, the reference to the split part is lost: restore the source count so nothing silently disappears.
+
             int before = src.stackCount;
+            s_lastSplitPiece = null;
+            s_trackingSplitPiece = true;
+            Thing piece = null;
             try
             {
-                return src.SplitOff(count);
+                piece = src.SplitOff(count);
+                if (TestMode.Enabled && TestSimulatePostSplitOffHandler != null)
+                {
+                    TestSimulatePostSplitOffHandler(src, piece);
+                }
+                return piece;
             }
             catch
             {
-                if (!src.Destroyed && src.stackCount < before) src.stackCount = before;
+                Thing allocated = piece ?? s_lastSplitPiece;
+                int confirmedRefund = 0;
+                if (allocated != null && !allocated.Destroyed)
+                {
+                    // If the allocated piece was already placed into a holder or spawned on a map, the holder owns it.
+                    // Do NOT refund to src to avoid duplicate items!
+                    if (allocated.holdingOwner == null && !allocated.Spawned)
+                    {
+                        confirmedRefund = allocated.stackCount;
+                        allocated.Destroy(DestroyMode.Vanish);
+                    }
+                }
+                else if (allocated == null)
+                {
+                    if (src.stackCount < before)
+                    {
+                        confirmedRefund = before - src.stackCount;
+                    }
+                }
+
+                if (!src.Destroyed && confirmedRefund > 0)
+                {
+                    src.stackCount += confirmedRefund;
+                }
                 throw;
+            }
+            finally
+            {
+                s_trackingSplitPiece = false;
+                s_lastSplitPiece = null;
             }
         }
 
@@ -1030,6 +1076,29 @@ namespace TurboMegaMod
                         staging.innerContainer.Remove(t);
                     }
                 }
+            }
+        }
+    }
+
+    [StaticConstructorOnStartup]
+    public static class StoryPaymentBootstrap
+    {
+        static StoryPaymentBootstrap()
+        {
+            Harmony harmony = new Harmony("colonyproject.integrated.storypayment");
+            MethodInfo splitOffMethod = AccessTools.DeclaredMethod(typeof(Thing), "SplitOff", new Type[] { typeof(int) }); // CHECK API
+            if (splitOffMethod != null)
+            {
+                harmony.Patch(splitOffMethod,
+                    postfix: new HarmonyMethod(typeof(StoryPaymentBootstrap), "Postfix_Thing_SplitOff"));
+            }
+        }
+
+        public static void Postfix_Thing_SplitOff(Thing __result)
+        {
+            if (StoryPayment.s_trackingSplitPiece)
+            {
+                StoryPayment.s_lastSplitPiece = __result;
             }
         }
     }

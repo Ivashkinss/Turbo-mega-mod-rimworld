@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gsh_e_helm" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#849068"/>
+      <stop offset="48%" stop-color="#5a6445"/>
+      <stop offset="100%" stop-color="#353b28"/>
+    </linearGradient>
+    <linearGradient id="gsh_e_band" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#485038"/>
+      <stop offset="100%" stop-color="#282d1f"/>
+    </linearGradient>
+    <linearGradient id="gsh_e_cloth" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#383d44"/>
+      <stop offset="50%" stop-color="#22252a"/>
+      <stop offset="100%" stop-color="#14161a"/>
+    </linearGradient>
+    <linearGradient id="gsh_e_bone" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f5f5f0"/>
+      <stop offset="100%" stop-color="#cfd2c8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Trailing bandana knot tails behind nape (left side) -->
+  <path d="M172,292 L138,314 L148,334 L182,312 Z" fill="url(#gsh_e_cloth)" stroke="#121519" stroke-width="7" stroke-linejoin="round"/>
+  <circle cx="176" cy="304" r="13" fill="#2c3036" stroke="#121519" stroke-width="6"/>
+
+  <!-- Lower-face skull bandana wrapping nose bridge to jaw & tied behind neck (facing right) -->
+  <path d="M176,286
+           L282,276
+           L356,268
+           L354,306 L342,334 L314,352 L256,354 L208,338 L174,316 Z"
+        fill="url(#gsh_e_cloth)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- White printed skeletal side jaw & teeth in profile -->
+  <path d="M276,288 Q314,282 348,292 L344,334 Q310,348 274,338 Z"
+        fill="url(#gsh_e_bone)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Cheekbone & zygomatic arch extending left -->
+  <path d="M226,296 Q256,288 282,298 L276,316 Q250,310 226,312 Z" fill="url(#gsh_e_bone)" stroke="#121519" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Teeth split line & vertical teeth dividers -->
+  <path d="M282,316 Q316,322 346,314" fill="none" stroke="#121519" stroke-width="5" stroke-linecap="round"/>
+  <g stroke="#121519" stroke-width="4.5" stroke-linecap="round">
+    <line x1="294" y1="292" x2="294" y2="338"/>
+    <line x1="310" y1="292" x2="310" y2="340"/>
+    <line x1="326" y1="292" x2="326" y2="338"/>
+    <line x1="340" y1="294" x2="338" y2="334"/>
+  </g>
+
+  <!-- Helmet chin strap descending across cheek -->
+  <path d="M250,250 L262,284" stroke="#121519" stroke-width="12" stroke-linecap="round"/>
+  <path d="M250,250 L262,284" stroke="#4d543c" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Olive-green army combat helmet profile (flared nape guard on left, angled brow visor on right) -->
+  <path d="M144,274
+           C142,204 170,148 226,136
+           C276,126 326,144 348,184
+           L364,218
+           L358,236
+           L286,232
+           L268,266
+           L226,274
+           L152,284 Z"
+        fill="url(#gsh_e_helm)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- Dome specular highlight -->
+  <path d="M188,166 C220,146 278,144 316,166" fill="none" stroke="#a6b386" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Helmet tactical band wrapping from rear nape to front brow -->
+  <path d="M146,244 Q256,230 360,214 L358,232 Q256,248 148,262 Z"
+        fill="url(#gsh_e_band)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Side tactical rail clip & helmet bolt -->
+  <rect x="206" y="232" width="32" height="16" rx="4" fill="#323826" stroke="#121519" stroke-width="4.5"/>
+  <circle cx="256" cy="248" r="6" fill="#2b3021" stroke="#121519" stroke-width="4"/>
+</svg>

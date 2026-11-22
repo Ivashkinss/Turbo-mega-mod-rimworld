@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="kab_s_charcoal" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#3c424d" />
+      <stop offset="48%" stop-color="#242830" />
+      <stop offset="100%" stop-color="#14171c" />
+    </linearGradient>
+    <linearGradient id="kab_s_lapel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4e5663" />
+      <stop offset="55%" stop-color="#2e333d" />
+      <stop offset="100%" stop-color="#191c22" />
+    </linearGradient>
+    <linearGradient id="kab_s_mesh" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4a5769" />
+      <stop offset="55%" stop-color="#2d3642" />
+      <stop offset="100%" stop-color="#181d24" />
+    </linearGradient>
+    <linearGradient id="kab_s_leather" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5c3b28" />
+      <stop offset="100%" stop-color="#2b190f" />
+    </linearGradient>
+    <linearGradient id="kab_s_silver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2f8fc" />
+      <stop offset="50%" stop-color="#a8b6c4" />
+      <stop offset="100%" stop-color="#5c6875" />
+    </linearGradient>
+    <linearGradient id="kab_s_tie" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6b232a" />
+      <stop offset="100%" stop-color="#330e12" />
+    </linearGradient>
+    <linearGradient id="kab_s_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0d0f12" stop-opacity="0.52" />
+      <stop offset="22%" stop-color="#0d0f12" stop-opacity="0" />
+      <stop offset="78%" stop-color="#0d0f12" stop-opacity="0" />
+      <stop offset="100%" stop-color="#0d0f12" stop-opacity="0.52" />
+    </linearGradient>
+  </defs>
+
+  <!-- Razor-tailored charcoal British assassin suit silhouette (ShirtBasic proportions) -->
+  <path d="M204,176 L168,192 L156,208 L156,224 L152,240 L152,256 L152,272 L156,288 L160,304 L164,320 L172,336 L176,352 L176,368 L180,384 L180,400 L192,416 L320,416 L328,400 L332,384 L332,368 L336,352 L340,336 L344,320 L352,304 L356,288 L360,272 L360,256 L360,240 L356,224 L356,208 L344,192 L308,176 Z" fill="url(#kab_s_charcoal)" />
+  <path d="M204,176 L168,192 L156,208 L152,256 L164,320 L176,368 L180,400 L192,416 L320,416 L328,400 L336,352 L344,320 L360,256 L356,208 L344,192 L308,176 Z" fill="url(#kab_s_shade)" />
+
+  <!-- Flexible dark ballistic-mesh inner lining & tactical vest visible through open jacket -->
+  <path d="M206,184 L306,184 L302,414 L210,414 Z" fill="url(#kab_s_mesh)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <g stroke="#64758a" stroke-width="3.5" opacity="0.45" stroke-linecap="round">
+    <line x1="216" y1="264" x2="296" y2="322" />
+    <line x1="296" y1="264" x2="216" y2="322" />
+    <line x1="216" y1="314" x2="296" y2="372" />
+    <line x1="296" y1="314" x2="216" y2="372" />
+  </g>
+
+  <!-- Crisp white British dress shirt & dark crimson-black tie -->
+  <path d="M214,176 L298,176 L284,226 L256,264 L228,226 Z" fill="#f2f5f7" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M218,176 L238,208 L256,194 L274,208 L294,176" fill="none" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+  <polygon points="247,188 265,188 261,206 251,206" fill="url(#kab_s_tie)" stroke="#121519" stroke-width="4" stroke-linejoin="round" />
+  <polygon points="251,206 261,206 266,258 256,272 246,258" fill="url(#kab_s_tie)" stroke="#121519" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Concealed tactical leather shoulder holsters holding an enchanted pistol & twin silver blades -->
+  <!-- Left chest concealed pistol holster & gleaming silver grip -->
+  <path d="M212,248 L244,256 L240,320 L210,312 Z" fill="url(#kab_s_leather)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+  <path d="M222,258 L246,262 L242,286 L220,280 Z" fill="url(#kab_s_silver)" stroke="#121519" stroke-width="4" stroke-linejoin="round" />
+  <!-- Right chest concealed enchanted silver blade sheaths -->
+  <path d="M268,256 L300,248 L302,312 L272,320 Z" fill="url(#kab_s_leather)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+  <rect x="276" y="252" width="8" height="24" rx="2" fill="url(#kab_s_silver)" stroke="#121519" stroke-width="3.5" />
+  <rect x="288" y="254" width="8" height="24" rx="2" fill="url(#kab_s_silver)" stroke="#121519" stroke-width="3.5" />
+
+  <!-- Concealed waist belt & lower ballistic-weave trouser center seam -->
+  <rect x="212" y="330" width="88" height="22" rx="4" fill="#181b21" stroke="#121519" stroke-width="5" />
+  <rect x="242" y="328" width="28" height="26" rx="4" fill="url(#kab_s_silver)" stroke="#121519" stroke-width="4" />
+  <line x1="256" y1="354" x2="256" y2="416" stroke="#121519" stroke-width="5" />
+
+  <!-- Razor-tailored charcoal suit coat front flaps framing the concealed arsenal -->
+  <path d="M168,192 L204,176 L218,236 L224,332 L212,416 L192,416 L180,384 L184,322 Z" fill="url(#kab_s_charcoal)" />
+  <path d="M344,192 L308,176 L294,236 L288,332 L300,416 L320,416 L332,384 L328,322 Z" fill="url(#kab_s_charcoal)" />
+
+  <!-- Sharp peaked British lapels -->
+  <path d="M204,176 L220,234 L224,306 L192,268 L202,246 L186,232 L192,190 Z" fill="url(#kab_s_lapel)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M308,176 L292,234 L288,306 L320,268 L310,246 L326,232 L320,190 Z" fill="url(#kab_s_lapel)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M224,306 L212,414 M288,306 L300,414" fill="none" stroke="#121519" stroke-width="5.5" stroke-linecap="round" />
+
+  <!-- Sleeves, crisp shirt cuffs & silver cufflinks -->
+  <path d="M188,234 L184,322 M324,234 L328,322" stroke="#121519" stroke-width="5.5" stroke-linecap="round" />
+  <path d="M158,304 L184,308 L182,324 L164,320 Z" fill="#f2f5f7" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+  <path d="M354,304 L328,308 L330,324 L348,320 Z" fill="#f2f5f7" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+  <circle cx="171" cy="316" r="5.5" fill="url(#kab_s_silver)" stroke="#121519" stroke-width="3.5" />
+  <circle cx="341" cy="316" r="5.5" fill="url(#kab_s_silver)" stroke="#121519" stroke-width="3.5" />
+
+  <!-- Final crisp outer silhouette -->
+  <path d="M204,176 L168,192 L156,208 L156,224 L152,240 L152,256 L152,272 L156,288 L160,304 L164,320 L172,336 L176,352 L176,368 L180,384 L180,400 L192,416 L320,416 L328,400 L332,384 L332,368 L336,352 L340,336 L344,320 L352,304 L356,288 L360,272 L360,256 L360,240 L356,224 L356,208 L344,192 L308,176 Z" fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="map_n_white" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="48%" stop-color="#e9eff8" />
+      <stop offset="100%" stop-color="#98a7bd" />
+    </linearGradient>
+    <linearGradient id="map_n_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0b3" />
+      <stop offset="45%" stop-color="#e3b642" />
+      <stop offset="100%" stop-color="#8c6314" />
+    </linearGradient>
+    <linearGradient id="map_n_royal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#355280" />
+      <stop offset="100%" stop-color="#111d33" />
+    </linearGradient>
+    <linearGradient id="map_n_rune" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="50%" stop-color="#8ce6ff" />
+      <stop offset="100%" stop-color="#2ea8f5" />
+    </linearGradient>
+  </defs>
+
+  <!-- Main commanding archangel armor back silhouette with OPEN shoulder-blade vents for archangel wings -->
+  <path fill-rule="evenodd" d="M204,156 L160,174 L132,194 L116,218 L104,248 L100,268 L138,282 L146,320 L144,368 L138,404 L168,432 L344,432 L374,404 L368,368 L366,320 L374,282 L412,268 L408,248 L396,218 L380,194 L352,174 L308,156 Z
+           M182,194 L230,192 L234,284 L198,294 L172,262 Z
+           M330,194 L282,192 L278,284 L314,294 L340,262 Z" fill="url(#map_n_white)" />
+
+  <!-- Royal blue lower skirts & back armored tassets -->
+  <path d="M148,332 L364,332 L374,404 L344,430 L168,430 L138,404 Z" fill="url(#map_n_royal)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <path d="M148,332 L252,340 L252,402 L156,396 L142,368 Z" fill="url(#map_n_white)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M364,332 L260,340 L260,402 L356,396 L370,368 Z" fill="url(#map_n_white)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M150,414 L362,414" stroke="url(#map_n_gold)" stroke-width="7" stroke-linecap="round" />
+
+  <!-- Vambraces -->
+  <path d="M114,230 L152,246 L142,280 L102,266 Z" fill="url(#map_n_white)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M398,230 L360,246 L370,280 L410,266 Z" fill="url(#map_n_white)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+
+  <!-- Central armored spine ridge between the open wing vents -->
+  <path d="M232,168 L280,168 L284,322 L228,322 Z" fill="url(#map_n_white)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M256,184 L256,308" stroke="url(#map_n_rune)" stroke-width="5.5" stroke-linecap="round" />
+  <polygon points="256,204 270,224 256,244 242,224" fill="url(#map_n_gold)" stroke="#121519" stroke-width="4" />
+  <polygon points="256,256 270,276 256,296 242,276" fill="url(#map_n_gold)" stroke="#121519" stroke-width="4" />
+
+  <!-- Ornate gold framing around the two OPEN archangel wing vents -->
+  <path d="M182,194 L230,192 L234,284 L198,294 L172,262 Z" fill="none" stroke="url(#map_n_gold)" stroke-width="15" stroke-linejoin="round" />
+  <path d="M182,194 L230,192 L234,284 L198,294 L172,262 Z" fill="none" stroke="#121519" stroke-width="6.5" stroke-linejoin="round" />
+
+  <path d="M330,194 L282,192 L278,284 L314,294 L340,262 Z" fill="none" stroke="url(#map_n_gold)" stroke-width="15" stroke-linejoin="round" />
+  <path d="M330,194 L282,192 L278,284 L314,294 L340,262 Z" fill="none" stroke="#121519" stroke-width="6.5" stroke-linejoin="round" />
+
+  <!-- High gold gorget & winged shoulder pauldrons -->
+  <path d="M204,156 L308,156 L320,186 Q256,200 192,186 Z" fill="url(#map_n_gold)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M202,162 C164,158 130,180 110,226 L158,248 L184,218 L200,188 Z" fill="url(#map_n_white)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round" />
+  <path d="M192,174 C162,174 136,194 122,224" fill="none" stroke="url(#map_n_gold)" stroke-width="6.5" stroke-linecap="round" />
+
+  <path d="M310,162 C348,158 382,180 402,226 L354,248 L328,218 L312,188 Z" fill="url(#map_n_white)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round" />
+  <path d="M320,174 C350,174 376,194 390,224" fill="none" stroke="url(#map_n_gold)" stroke-width="6.5" stroke-linecap="round" />
+
+  <!-- Gold commander waist belt -->
+  <path d="M146,308 Q256,324 366,308 L368,336 Q256,352 144,336 Z" fill="url(#map_n_gold)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <rect x="234" y="308" width="44" height="36" rx="6" fill="url(#map_n_white)" stroke="#121519" stroke-width="5.5" />
+
+  <!-- Crisp outer silhouette -->
+  <path d="M204,156 L160,174 L132,194 L116,218 L104,248 L100,268 L138,282 L146,320 L144,368 L138,404 L168,432 L344,432 L374,404 L368,368 L366,320 L374,282 L412,268 L408,248 L396,218 L380,194 L352,174 L308,156 Z" fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+</svg>

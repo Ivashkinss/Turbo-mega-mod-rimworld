@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="chg_s_cab" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6e4e1c" />
+      <stop offset="22%" stop-color="#b08235" />
+      <stop offset="50%" stop-color="#cc9b43" />
+      <stop offset="78%" stop-color="#996f2a" />
+      <stop offset="100%" stop-color="#593e14" />
+    </linearGradient>
+    <linearGradient id="chg_s_roof" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d4a650" />
+      <stop offset="55%" stop-color="#a1762c" />
+      <stop offset="100%" stop-color="#6b4c1a" />
+    </linearGradient>
+    <linearGradient id="chg_s_steel" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2c3238" />
+      <stop offset="35%" stop-color="#6e7882" />
+      <stop offset="70%" stop-color="#4e565e" />
+      <stop offset="100%" stop-color="#22272c" />
+    </linearGradient>
+    <linearGradient id="chg_s_tarp" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3c4732" />
+      <stop offset="25%" stop-color="#627352" />
+      <stop offset="50%" stop-color="#738760" />
+      <stop offset="75%" stop-color="#556347" />
+      <stop offset="100%" stop-color="#323b29" />
+    </linearGradient>
+    <linearGradient id="chg_s_wood" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5c4228" />
+      <stop offset="50%" stop-color="#87633e" />
+      <stop offset="100%" stop-color="#4a341e" />
+    </linearGradient>
+    <linearGradient id="chg_s_glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8cb3d1" />
+      <stop offset="50%" stop-color="#364e61" />
+      <stop offset="100%" stop-color="#17222b" />
+    </linearGradient>
+    <radialGradient id="chg_s_lamp" cx="45%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="55%" stop-color="#ffefad" />
+      <stop offset="100%" stop-color="#c99632" />
+    </radialGradient>
+  </defs>
+
+  <!-- 6 heavy off-road tires -->
+  <g fill="#1b1f24" stroke="#121519" stroke-width="10" stroke-linejoin="round">
+    <rect x="108" y="76" width="36" height="72" rx="10" />
+    <rect x="368" y="76" width="36" height="72" rx="10" />
+    <rect x="108" y="164" width="36" height="72" rx="10" />
+    <rect x="368" y="164" width="36" height="72" rx="10" />
+    <rect x="108" y="348" width="36" height="76" rx="10" />
+    <rect x="368" y="348" width="36" height="76" rx="10" />
+  </g>
+  <g stroke="#3c434a" stroke-width="5" stroke-linecap="round">
+    <line x1="112" y1="98" x2="130" y2="98" />
+    <line x1="112" y1="124" x2="130" y2="124" />
+    <line x1="382" y1="98" x2="400" y2="98" />
+    <line x1="382" y1="124" x2="400" y2="124" />
+    <line x1="112" y1="186" x2="130" y2="186" />
+    <line x1="112" y1="212" x2="130" y2="212" />
+    <line x1="382" y1="186" x2="400" y2="186" />
+    <line x1="382" y1="212" x2="400" y2="212" />
+    <line x1="112" y1="370" x2="130" y2="370" />
+    <line x1="112" y1="398" x2="130" y2="398" />
+    <line x1="382" y1="370" x2="400" y2="370" />
+    <line x1="382" y1="398" x2="400" y2="398" />
+  </g>
+
+  <!-- Wide side mirrors -->
+  <path d="M138,342 L106,346 L106,364 L138,364 Z" fill="url(#chg_s_steel)" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+  <path d="M374,342 L406,346 L406,364 L374,364 Z" fill="url(#chg_s_steel)" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+
+  <!-- Rear steel bumper at top -->
+  <rect x="136" y="42" width="240" height="22" rx="6" fill="url(#chg_s_steel)" stroke="#121519" stroke-width="9" />
+
+  <!-- Massive cargo bed (top two-thirds) -->
+  <rect x="132" y="54" width="248" height="238" rx="8" fill="url(#chg_s_wood)" stroke="#121519" stroke-width="12" stroke-linejoin="round" />
+  <rect x="132" y="54" width="22" height="238" fill="url(#chg_s_steel)" stroke="#121519" stroke-width="6" />
+  <rect x="358" y="54" width="22" height="238" fill="url(#chg_s_steel)" stroke="#121519" stroke-width="6" />
+
+  <!-- Exposed rear cargo (crate + fuel drums) at top end -->
+  <rect x="254" y="64" width="96" height="62" rx="5" fill="#7a5a38" stroke="#121519" stroke-width="6" />
+  <path d="M260,70 L344,120 M344,70 L260,120" stroke="#47331d" stroke-width="4.5" />
+  <circle cx="222" cy="96" r="24" fill="#9c2c24" stroke="#121519" stroke-width="6" />
+  <circle cx="222" cy="96" r="10" fill="#6e1b16" stroke="#121519" stroke-width="4" />
+  <circle cx="176" cy="96" r="20" fill="#3a6385" stroke="#121519" stroke-width="6" />
+
+  <!-- Olive canvas tarpaulin covering forward 2/3 of bed -->
+  <path d="M148,132 Q256,122 364,132 L364,284 L148,284 Z" fill="url(#chg_s_tarp)" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+  <g stroke="#293022" stroke-width="5.5" stroke-linecap="round">
+    <path d="M154,166 Q256,158 358,166" fill="none" />
+    <path d="M154,210 Q256,202 358,210" fill="none" />
+    <path d="M154,254 Q256,246 358,254" fill="none" />
+  </g>
+  <line x1="256" y1="132" x2="256" y2="282" stroke="#859c70" stroke-width="5" opacity="0.45" />
+
+  <!-- Twin vertical exhaust stacks behind cab -->
+  <circle cx="152" cy="296" r="13" fill="url(#chg_s_steel)" stroke="#121519" stroke-width="6" />
+  <circle cx="152" cy="296" r="6" fill="#14171c" />
+  <circle cx="360" cy="296" r="13" fill="url(#chg_s_steel)" stroke="#121519" stroke-width="6" />
+  <circle cx="360" cy="296" r="6" fill="#14171c" />
+
+  <!-- Heavy ochre truck cab facing South -->
+  <path d="M132,300
+           L380,300
+           L380,444
+           L366,460
+           L146,460
+           L132,444 Z" fill="url(#chg_s_cab)" stroke="#121519" stroke-width="12" stroke-linejoin="round" />
+
+  <!-- Cab roof -->
+  <rect x="158" y="304" width="196" height="60" rx="6" fill="url(#chg_s_roof)" stroke="#121519" stroke-width="7" />
+  <g stroke="#593e14" stroke-width="4.5" stroke-linecap="round">
+    <line x1="194" y1="314" x2="194" y2="352" />
+    <line x1="256" y1="314" x2="256" y2="352" />
+    <line x1="318" y1="314" x2="318" y2="352" />
+  </g>
+  <!-- Roof clearance amber lights -->
+  <g fill="#ffcf54" stroke="#121519" stroke-width="3.5">
+    <circle cx="222" cy="358" r="5" />
+    <circle cx="256" cy="358" r="5" />
+    <circle cx="290" cy="358" r="5" />
+  </g>
+
+  <!-- Split heavy windshield facing South -->
+  <path d="M162,364 L350,364 L364,406 L148,406 Z" fill="url(#chg_s_glass)" stroke="#121519" stroke-width="7" stroke-linejoin="round" />
+  <path d="M168,370 L208,370 L194,400 L160,400 Z" fill="#c7e2fa" opacity="0.4" />
+  <line x1="256" y1="364" x2="256" y2="406" stroke="#121519" stroke-width="8" />
+  <path d="M178,402 L222,388 M288,402 L332,388" stroke="#161a1f" stroke-width="4.5" stroke-linecap="round" />
+
+  <!-- Industrial radiator grille & quad headlights -->
+  <path d="M144,414 L368,414 L366,450 L146,450 Z" fill="#1c2026" stroke="#121519" stroke-width="6.5" stroke-linejoin="round" />
+  <g stroke="#78828c" stroke-width="5" stroke-linecap="round">
+    <line x1="204" y1="426" x2="308" y2="426" />
+    <line x1="204" y1="438" x2="308" y2="438" />
+  </g>
+  <circle cx="168" cy="432" r="12" fill="url(#chg_s_lamp)" stroke="#121519" stroke-width="4.5" />
+  <circle cx="344" cy="432" r="12" fill="url(#chg_s_lamp)" stroke="#121519" stroke-width="4.5" />
+
+  <!-- Heavy steel front bumper facing South -->
+  <rect x="132" y="450" width="248" height="26" rx="8" fill="url(#chg_s_steel)" stroke="#121519" stroke-width="10" />
+  <line x1="184" y1="452" x2="184" y2="474" stroke="#121519" stroke-width="6" />
+  <line x1="328" y1="452" x2="328" y2="474" stroke="#121519" stroke-width="6" />
+</svg>

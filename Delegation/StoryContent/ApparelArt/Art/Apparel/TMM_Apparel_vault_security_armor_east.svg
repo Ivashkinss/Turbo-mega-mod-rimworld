@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="vsa_e_navy" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#354663"/>
+      <stop offset="50%" stop-color="#1f2b40"/>
+      <stop offset="100%" stop-color="#121926"/>
+    </linearGradient>
+    <linearGradient id="vsa_e_pad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#435778"/>
+      <stop offset="52%" stop-color="#27354d"/>
+      <stop offset="100%" stop-color="#161f2e"/>
+    </linearGradient>
+    <linearGradient id="vsa_e_strap" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2d3440"/>
+      <stop offset="100%" stop-color="#151920"/>
+    </linearGradient>
+    <linearGradient id="vsa_e_white" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ced8e3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Dark navy padded ballistic security vest profile (facing right; armhole open for undersuit sleeve) -->
+  <path d="M198,172 L174,188 L164,218 L164,264 L172,308 L174,352 L196,386 L284,394 L306,368 L322,332 L338,298 L348,262 L346,226 L334,198 L296,172 Z"
+        fill="url(#vsa_e_navy)"/>
+
+  <!-- High ballistic gorget collar -->
+  <path d="M198,172 L296,172 L318,188 L286,204 L182,196 Z"
+        fill="url(#vsa_e_pad)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Rear padded ballistic plate -->
+  <path d="M174,188 L216,192 L218,342 L174,348 L164,264 Z"
+        fill="url(#vsa_e_pad)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Hint of white back stencil strip on rear edge -->
+  <rect x="170" y="226" width="16" height="34" rx="3" fill="url(#vsa_e_white)" stroke="#121519" stroke-width="4"/>
+
+  <!-- Front padded ballistic plate -->
+  <path d="M276,192 L334,198 L346,226 L348,262 L338,298 L322,338 L274,342 Z"
+        fill="url(#vsa_e_pad)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Front white stencil strip & baffle ribs -->
+  <rect x="316" y="220" width="24" height="28" rx="3" fill="url(#vsa_e_white)" stroke="#121519" stroke-width="4"/>
+  <line x1="284" y1="264" x2="344" y2="266" stroke="#121519" stroke-width="5"/>
+  <line x1="284" y1="296" x2="334" y2="298" stroke="#121519" stroke-width="5"/>
+
+  <!-- Side tactical webbing adjustment straps linking front & rear carrier plates -->
+  <rect x="210" y="256" width="72" height="22" rx="4" fill="url(#vsa_e_strap)" stroke="#121519" stroke-width="5"/>
+  <rect x="210" y="290" width="72" height="22" rx="4" fill="url(#vsa_e_strap)" stroke="#121519" stroke-width="5"/>
+  <rect x="234" y="254" width="20" height="26" rx="3" fill="#46546b" stroke="#121519" stroke-width="4"/>
+  <rect x="234" y="288" width="20" height="26" rx="3" fill="#46546b" stroke="#121519" stroke-width="4"/>
+
+  <!-- Heavy padded lower waist & pelvic guard -->
+  <path d="M174,334 L322,328 L306,368 L284,394 L196,386 Z"
+        fill="url(#vsa_e_pad)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M174,316 L326,312 L322,338 L174,342 Z"
+        fill="url(#vsa_e_strap)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Padded deltoid shoulder cap in profile -->
+  <path d="M204,198 C222,182 260,182 278,200 L282,242 Q242,254 202,242 Z"
+        fill="url(#vsa_e_pad)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <line x1="210" y1="224" x2="274" y2="224" stroke="#121519" stroke-width="4.5"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M198,172 L174,188 L164,218 L164,264 L172,308 L174,352 L196,386 L284,394 L306,368 L322,332 L338,298 L348,262 L346,226 L334,198 L296,172 Z"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="aeg_s_slate" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#4e5866" />
+      <stop offset="48%" stop-color="#313842" />
+      <stop offset="100%" stop-color="#1b2026" />
+    </linearGradient>
+    <linearGradient id="aeg_s_lapel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5e6a7a" />
+      <stop offset="55%" stop-color="#3b434f" />
+      <stop offset="100%" stop-color="#222730" />
+    </linearGradient>
+    <linearGradient id="aeg_s_mesh" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2d333d" />
+      <stop offset="100%" stop-color="#15181e" />
+    </linearGradient>
+    <linearGradient id="aeg_s_red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#cf2e39" />
+      <stop offset="55%" stop-color="#961a23" />
+      <stop offset="100%" stop-color="#590c12" />
+    </linearGradient>
+    <linearGradient id="aeg_s_brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fae08c" />
+      <stop offset="48%" stop-color="#c49739" />
+      <stop offset="100%" stop-color="#705116" />
+    </linearGradient>
+    <linearGradient id="aeg_s_belt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#292e36" />
+      <stop offset="100%" stop-color="#12151a" />
+    </linearGradient>
+    <linearGradient id="aeg_s_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0d1014" stop-opacity="0.48" />
+      <stop offset="22%" stop-color="#0d1014" stop-opacity="0" />
+      <stop offset="78%" stop-color="#0d1014" stop-opacity="0" />
+      <stop offset="100%" stop-color="#0d1014" stop-opacity="0.48" />
+    </linearGradient>
+  </defs>
+
+  <!-- Main heavy dark-slate leather command greatcoat silhouette -->
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L144,288 L148,304 L148,320 L148,336 L144,352 L140,368 L136,384 L132,400 L140,416 L176,432 L242,432 L256,396 L270,432 L344,432 L380,416 L384,400 L380,384 L376,368 L372,352 L368,336 L368,320 L368,304 L372,288 L376,272 L412,256 L408,240 L400,224 L388,208 L372,192 L348,176 L312,160 Z" fill="url(#aeg_s_slate)" />
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L148,320 L132,400 L140,416 L176,432 L242,432 L256,396 L270,432 L344,432 L380,416 L384,400 L368,320 L376,272 L412,256 L400,224 L372,192 L348,176 L312,160 Z" fill="url(#aeg_s_shade)" />
+
+  <!-- Concealed dark ballistic mesh lining glimpsed at throat and bottom hem split -->
+  <path d="M214,162 L298,162 L280,220 L256,236 L232,220 Z" fill="url(#aeg_s_mesh)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M236,184 L276,204 M276,184 L236,204" stroke="#4f5a69" stroke-width="3.5" opacity="0.65" />
+  <polygon points="242,432 256,396 246,392 228,432" fill="url(#aeg_s_mesh)" stroke="#121519" stroke-width="4" />
+  <polygon points="270,432 256,396 266,392 284,432" fill="url(#aeg_s_mesh)" stroke="#121519" stroke-width="4" />
+
+  <!-- Military greatcoat double-breasted central front plackets & brass buttons -->
+  <line x1="256" y1="234" x2="256" y2="396" stroke="#121519" stroke-width="6" />
+  <path d="M222,252 L222,396 M290,252 L290,396" stroke="#1d2229" stroke-width="4.5" stroke-linecap="round" />
+  <g fill="url(#aeg_s_brass)" stroke="#121519" stroke-width="3.5">
+    <circle cx="228" cy="264" r="6.5" />
+    <circle cx="284" cy="264" r="6.5" />
+    <circle cx="228" cy="296" r="6.5" />
+    <circle cx="284" cy="296" r="6.5" />
+    <circle cx="228" cy="364" r="6.5" />
+    <circle cx="284" cy="364" r="6.5" />
+  </g>
+
+  <!-- Crisp Enclave command lapels with bold red piping -->
+  <path d="M204,160 L222,166 L246,236 L230,276 L178,256 L194,228 L174,216 L190,174 Z" fill="url(#aeg_s_lapel)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M312,160 L290,166 L266,236 L282,276 L334,256 L318,228 L338,216 L322,174 Z" fill="url(#aeg_s_lapel)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <!-- Bright red command piping along lapel edges -->
+  <path d="M196,176 L184,214 L204,226 L190,250 L226,266" fill="none" stroke="url(#aeg_s_red)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M316,176 L328,214 L308,226 L322,250 L286,266" fill="none" stroke="url(#aeg_s_red)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Colonel's red-trimmed shoulder boards with brass stars -->
+  <path d="M196,168 L146,188 L156,208 L206,188 Z" fill="url(#aeg_s_red)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M316,168 L366,188 L356,208 L306,188 Z" fill="url(#aeg_s_red)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <circle cx="176" cy="188" r="5" fill="url(#aeg_s_brass)" stroke="#121519" stroke-width="3" />
+  <circle cx="336" cy="188" r="5" fill="url(#aeg_s_brass)" stroke="#121519" stroke-width="3" />
+
+  <!-- Diagonal leather command cross-belt & heavy waist belt with brass buckle -->
+  <path d="M188,184 L208,184 L328,322 L310,334 Z" fill="url(#aeg_s_belt)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <rect x="148" y="312" width="216" height="28" rx="4" fill="url(#aeg_s_belt)" stroke="#121519" stroke-width="6" />
+  <rect x="234" y="306" width="44" height="40" rx="5" fill="url(#aeg_s_brass)" stroke="#121519" stroke-width="5.5" />
+  <rect x="246" y="316" width="20" height="20" rx="2" fill="#1b2026" stroke="#121519" stroke-width="3.5" />
+
+  <!-- Slant coat pockets with red piping -->
+  <path d="M156,354 L204,370 M356,354 L308,370" stroke="#121519" stroke-width="6" stroke-linecap="round" />
+  <path d="M158,364 L202,378 M354,364 L310,378" stroke="url(#aeg_s_red)" stroke-width="4.5" stroke-linecap="round" />
+
+  <!-- Sleeves & red-piped command cuffs -->
+  <path d="M158,216 L142,272 M354,216 L370,272" stroke="#121519" stroke-width="6" stroke-linecap="round" />
+  <path d="M112,232 L150,248 L140,272 L100,256 Z" fill="url(#aeg_s_lapel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <path d="M400,232 L362,248 L372,272 L412,256 Z" fill="url(#aeg_s_lapel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <line x1="114" y1="240" x2="146" y2="253" stroke="url(#aeg_s_red)" stroke-width="5" stroke-linecap="round" />
+  <line x1="398" y1="240" x2="366" y2="253" stroke="url(#aeg_s_red)" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Final crisp outer silhouette -->
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L144,288 L148,304 L148,320 L148,336 L144,352 L140,368 L136,384 L132,400 L140,416 L176,432 L242,432 L256,396 L270,432 L344,432 L380,416 L384,400 L380,384 L376,368 L372,352 L368,336 L368,320 L368,304 L372,288 L376,272 L412,256 L408,240 L400,224 L388,208 L372,192 L348,176 L312,160 Z" fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+</svg>

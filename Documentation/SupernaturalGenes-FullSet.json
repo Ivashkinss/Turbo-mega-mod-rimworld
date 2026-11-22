@@ -4,8 +4,8 @@
     "fullUserModSet":  true,
     "gameVersion":  "1.7.5000 rev1275",
     "localization":  {
-                         "keyed":  3433,
-                         "scalarFields":  4046,
+                         "keyed":  3456,
+                         "scalarFields":  4224,
                          "grammarLines":  94,
                          "displayPatches":  12,
                          "passed":  true,
@@ -16,7 +16,7 @@
     "mapActivity":  {
                         "mapLoaded":  true,
                         "observedActiveSeconds":  30,
-                        "framesAdvanced":  4202,
+                        "framesAdvanced":  4199,
                         "ticksAdvanced":  1770,
                         "newsWindowsDismissedInTest":  0
                     },
@@ -41,7 +41,7 @@
     "gpuLost":  false,
     "visualUiVerified":  false,
     "stoppedByTest":  true,
-    "productionAssemblySha256":  "c4c8d151020ee59202977a2b9edf4a1a8c7ad938a976dfb194980fa7172afa74",
+    "productionAssemblySha256":  "ba932568d6a69bc191cc7fde117f327f05d544c98c1133ca98a2606f1be24f41",
     "supernaturalGenes":  {
                               "passed":  true,
                               "checksCount":  34,
@@ -170,13 +170,13 @@
                                                  "name":  "Passive_GhoulRadHealing",
                                                  "passed":  true,
                                                  "expected":  "healed \u003e 0",
-                                                 "actual":  "before=12.0, after=0.0, healed=12.0"
+                                                 "actual":  "before=16.9, after=1.9, healed=15.0"
                                              },
                                              {
                                                  "name":  "Ability_HealingTouch",
                                                  "passed":  true,
                                                  "expected":  "wounds healed \u0026 infection halved",
-                                                 "actual":  "act=True, inj=17.8-\u003e8.5, inf=0.30"
+                                                 "actual":  "act=True, inj=16.2-\u003e7.8, inf=0.30"
                                              },
                                              {
                                                  "name":  "Ability_TrueVisage",
@@ -187,8 +187,8 @@
                                              {
                                                  "name":  "Ability_BlackSmokeShift",
                                                  "passed":  true,
-                                                 "expected":  "(119, 0, 120)",
-                                                 "actual":  "(119, 0, 120)"
+                                                 "expected":  "(113, 0, 113)",
+                                                 "actual":  "(113, 0, 113)"
                                              },
                                              {
                                                  "name":  "Ability_InfernalWhisper",
@@ -206,7 +206,7 @@
                                                  "name":  "Ability_GlowingPulse",
                                                  "passed":  true,
                                                  "expected":  "ally healed \u0026 human got ToxicBuildup",
-                                                 "actual":  "act=True, allyInj=16.9-\u003e0.0, tox=0.25"
+                                                 "actual":  "act=True, allyInj=12.0-\u003e0.0, tox=0.25"
                                              },
                                              {
                                                  "name":  "Ability_PredatoryMimicry",
@@ -218,7 +218,7 @@
                                                  "name":  "Ability_DevourMaw",
                                                  "passed":  true,
                                                  "expected":  "prey hurt, food +40%, self healed",
-                                                 "actual":  "act=True, preyHurt=True, food=0.25-\u003e0.65, selfInj=14.7-\u003e0.0"
+                                                 "actual":  "act=True, preyHurt=True, food=0.25-\u003e0.65, selfInj=9.0-\u003e0.0"
                                              },
                                              {
                                                  "name":  "Weakness_AngelEnochian",

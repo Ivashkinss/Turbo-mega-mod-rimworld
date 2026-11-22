@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="lpa_e_black" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#3f454e" />
+      <stop offset="48%" stop-color="#21252b" />
+      <stop offset="100%" stop-color="#101216" />
+    </linearGradient>
+    <linearGradient id="lpa_e_plate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#525a66" />
+      <stop offset="48%" stop-color="#2b3037" />
+      <stop offset="100%" stop-color="#14171c" />
+    </linearGradient>
+    <linearGradient id="lpa_e_crimson" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d42c34" />
+      <stop offset="50%" stop-color="#961820" />
+      <stop offset="100%" stop-color="#520a0f" />
+    </linearGradient>
+    <linearGradient id="lpa_e_steel" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4c545e" />
+      <stop offset="46%" stop-color="#c9d4de" />
+      <stop offset="100%" stop-color="#353b42" />
+    </linearGradient>
+    <linearGradient id="lpa_e_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fae08c" />
+      <stop offset="50%" stop-color="#c49435" />
+      <stop offset="100%" stop-color="#6e4d12" />
+    </linearGradient>
+    <linearGradient id="lpa_e_serum" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d4fff2" />
+      <stop offset="42%" stop-color="#47f5ba" />
+      <stop offset="100%" stop-color="#14966b" />
+    </linearGradient>
+  </defs>
+
+  <!-- Under-frame dark exo-suit -->
+  <path d="M200,160 L184,176 L176,192 L160,208 L152,224 L148,240 L148,256 L144,272 L140,288 L160,304 L164,320 L168,336 L168,352 L164,368 L160,384 L176,400 L200,416 L224,432 L248,448 L300,448 L308,432 L316,416 L320,400 L324,384 L332,368 L336,352 L344,336 L348,320 L356,304 L360,288 L348,272 L348,256 L332,240 L308,224 L292,208 L284,192 L280,176 L252,160 Z" fill="#13161a" />
+
+  <!-- Rear backpack & med-serum canister -->
+  <path d="M184,176 L216,176 L216,316 L164,316 L140,288 L148,240 L160,208 Z" fill="url(#lpa_e_black)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M160,208 L212,208 L212,232 L152,232 Z" fill="url(#lpa_e_crimson)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <rect x="150" y="236" width="32" height="62" rx="8" fill="url(#lpa_e_steel)" stroke="#121519" stroke-width="5" />
+  <rect x="159" y="246" width="14" height="40" rx="5" fill="url(#lpa_e_serum)" stroke="#121519" stroke-width="3.5" />
+
+  <!-- Protruding chestplate & side profile of medical auto-injector -->
+  <path d="M252,160 L280,176 L292,208 L332,240 L348,256 L360,288 L348,320 L276,320 L256,184 Z" fill="url(#lpa_e_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M286,214 L340,246 L350,266 L288,240 Z" fill="url(#lpa_e_crimson)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Glowing front auto-injector module visible in profile -->
+  <path d="M320,248 L350,256 L358,296 L320,298 Z" fill="url(#lpa_e_steel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <rect x="334" y="260" width="16" height="30" rx="5" fill="url(#lpa_e_serum)" stroke="#121519" stroke-width="4" />
+
+  <!-- Waist, armored leg plates & crimson trim -->
+  <path d="M168,318 L344,314 L336,348 L168,350 Z" fill="url(#lpa_e_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M168,350 L336,348 L320,400 L300,446 L248,446 L200,416 L160,384 Z" fill="url(#lpa_e_black)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M188,388 L320,388 L312,414 L214,414 Z" fill="url(#lpa_e_crimson)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Gorget collar -->
+  <path d="M200,160 L252,160 L280,176 L276,196 L194,192 Z" fill="url(#lpa_e_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <line x1="202" y1="176" x2="274" y2="178" stroke="url(#lpa_e_gold)" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Heavy side gauntlet -->
+  <path d="M214,252 L286,252 L294,328 L272,344 L220,340 L210,316 Z" fill="url(#lpa_e_black)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round" />
+  <rect x="214" y="294" width="76" height="22" rx="4" fill="url(#lpa_e_crimson)" stroke="#121519" stroke-width="5" />
+  <line x1="218" y1="294" x2="286" y2="294" stroke="url(#lpa_e_gold)" stroke-width="4.5" stroke-linecap="round" />
+
+  <!-- Massive crimson Outcast masterwork pauldron with medical cross emblem -->
+  <path d="M200,192 C230,178 274,182 296,208 L302,262 L248,274 L194,256 Z" fill="url(#lpa_e_crimson)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round" />
+  <path d="M196,238 L300,242 L302,262 L248,274 L194,256 Z" fill="url(#lpa_e_black)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <line x1="198" y1="238" x2="298" y2="242" stroke="url(#lpa_e_gold)" stroke-width="5" stroke-linecap="round" />
+  <!-- Crisp medical emblem on pauldron -->
+  <circle cx="248" cy="214" r="16" fill="#eef4f8" stroke="#121519" stroke-width="4.5" />
+  <path d="M248,204 L248,224 M238,214 L258,214" stroke="#d4242e" stroke-width="6" stroke-linecap="round" />
+
+  <!-- Final crisp outer silhouette -->
+  <path d="M200,160 L184,176 L176,192 L160,208 L152,224 L148,240 L148,256 L144,272 L140,288 L160,304 L164,320 L168,336 L168,352 L164,368 L160,384 L176,400 L200,416 L224,432 L248,448 L300,448 L308,432 L316,416 L320,400 L324,384 L332,368 L336,352 L344,336 L348,320 L356,304 L360,288 L348,272 L348,256 L332,240 L308,224 L292,208 L284,192 L280,176 L252,160 Z" fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+</svg>

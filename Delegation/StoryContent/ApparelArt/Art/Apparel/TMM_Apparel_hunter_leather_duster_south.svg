@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <!-- Neutral light-grey material palette (base #d0d0d0) for RimWorld stuff tinting -->
+    <linearGradient id="hld_s_coat" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#dedede"/>
+      <stop offset="48%" stop-color="#c8c8c8"/>
+      <stop offset="100%" stop-color="#9e9e9e"/>
+    </linearGradient>
+    <linearGradient id="hld_s_lapel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8e8e8"/>
+      <stop offset="55%" stop-color="#cecece"/>
+      <stop offset="100%" stop-color="#a6a6a6"/>
+    </linearGradient>
+    <linearGradient id="hld_s_flannel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#b8b8b8"/>
+      <stop offset="100%" stop-color="#8c8c8c"/>
+    </linearGradient>
+    <linearGradient id="hld_s_holster" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8a8a8a"/>
+      <stop offset="100%" stop-color="#5e5e5e"/>
+    </linearGradient>
+    <linearGradient id="hld_s_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#404040" stop-opacity="0.38"/>
+      <stop offset="22%" stop-color="#404040" stop-opacity="0"/>
+      <stop offset="78%" stop-color="#404040" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#404040" stop-opacity="0.38"/>
+    </linearGradient>
+    <linearGradient id="hld_s_wear" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#525252" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#525252" stop-opacity="0.36"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Main weathered monster-hunter leather duster silhouette (fits Duster_Male_south) -->
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L144,288 L148,304 L148,320 L148,336 L144,352 L140,368 L136,384 L132,400 L140,416 L176,432 L344,432 L380,416 L384,400 L380,384 L376,368 L372,352 L368,336 L368,320 L368,304 L372,288 L376,272 L412,256 L408,240 L400,224 L388,208 L372,192 L348,176 L312,160 Z"
+        fill="url(#hld_s_coat)"/>
+
+  <!-- Subtle cylindrical & road-worn bottom dust shading -->
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L148,320 L132,400 L140,416 L176,432 L344,432 L380,416 L384,400 L368,320 L376,272 L412,256 L400,224 L372,192 L348,176 L312,160 Z"
+        fill="url(#hld_s_shade)"/>
+  <path d="M134,368 L378,368 L384,400 L380,416 L344,432 L176,432 L140,416 L132,400 Z"
+        fill="url(#hld_s_wear)"/>
+
+  <!-- Layered flannel shirt visible through open front duster -->
+  <path d="M210,164 L302,164 L298,430 L214,430 Z"
+        fill="url(#hld_s_flannel)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Plaid check grid in high-contrast neutral greys -->
+  <g stroke="#525252" stroke-width="6" opacity="0.72">
+    <line x1="234" y1="168" x2="234" y2="338"/>
+    <line x1="278" y1="168" x2="278" y2="338"/>
+    <line x1="214" y1="212" x2="298" y2="212"/>
+    <line x1="214" y1="256" x2="298" y2="256"/>
+    <line x1="214" y1="300" x2="298" y2="300"/>
+  </g>
+  <!-- Flannel collar & central button placket -->
+  <path d="M222,166 L246,196 L256,184 L266,196 L290,166" fill="none" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <line x1="256" y1="186" x2="256" y2="340" stroke="#121519" stroke-width="5"/>
+
+  <!-- Lower trousers & waist belt under open duster -->
+  <path d="M216,342 L296,342 L296,430 L216,430 Z" fill="#707070" stroke="#121519" stroke-width="5"/>
+  <line x1="256" y1="354" x2="256" y2="430" stroke="#121519" stroke-width="5"/>
+  <rect x="214" y="324" width="84" height="22" rx="4" fill="url(#hld_s_holster)" stroke="#121519" stroke-width="5"/>
+  <rect x="242" y="320" width="28" height="30" rx="4" fill="#e6e6e6" stroke="#121519" stroke-width="4.5"/>
+
+  <!-- Hidden inner shoulder holster strap & weapon butt peeking inside open coat -->
+  <path d="M222,194 L240,196 L236,306 L218,302 Z" fill="url(#hld_s_holster)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+  <rect x="218" y="246" width="26" height="44" rx="5" fill="#616161" stroke="#121519" stroke-width="4.5"/>
+
+  <!-- Open heavy duster front coat panels -->
+  <path d="M168,176 L204,160 L216,226 L224,316 L212,430 L176,430 L140,416 L132,400 L148,320 L140,272 Z"
+        fill="url(#hld_s_coat)"/>
+  <path d="M348,176 L312,160 L296,226 L288,316 L300,430 L344,430 L380,416 L384,400 L368,320 L376,272 Z"
+        fill="url(#hld_s_coat)"/>
+  <!-- Crisp open coat vertical hem lines -->
+  <path d="M224,274 L222,334 L212,430" fill="none" stroke="#121519" stroke-width="6" stroke-linecap="round"/>
+  <path d="M288,274 L290,334 L300,430" fill="none" stroke="#121519" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Western-style road-worn leather shoulder cape / mantle -->
+  <path d="M168,176 L204,160 L220,214 L152,232 L124,214 Z"
+        fill="url(#hld_s_lapel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M348,176 L312,160 L292,214 L360,232 L388,214 Z"
+        fill="url(#hld_s_lapel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Wide weathered collar lapels -->
+  <path d="M204,160 L222,166 L228,242 L222,276 L186,252 L198,226 L182,216 L192,174 Z"
+        fill="url(#hld_s_lapel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M312,160 L290,166 L284,242 L290,276 L326,252 L314,226 L330,216 L320,174 Z"
+        fill="url(#hld_s_lapel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Scuff marks & deep road-worn coat folds -->
+  <path d="M174,344 L162,418 M338,344 L350,418" stroke="#787878" stroke-width="5" stroke-linecap="round"/>
+  <path d="M154,352 L196,368 M358,352 L316,368" stroke="#121519" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- Deep monster claw scuff lines across lower right hem -->
+  <path d="M316,386 L346,404 M324,376 L354,394" stroke="#5e5e5e" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Sleeve seams & bright silver-stitched armored cuffs -->
+  <path d="M158,218 L142,272" stroke="#121519" stroke-width="6" stroke-linecap="round"/>
+  <path d="M354,218 L370,272" stroke="#121519" stroke-width="6" stroke-linecap="round"/>
+  <path d="M110,236 L146,252 L140,270 L102,254 Z" fill="url(#hld_s_holster)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M402,236 L366,252 L372,270 L410,254 Z" fill="url(#hld_s_holster)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Bright silver protective cross-stitching on cuffs -->
+  <path d="M110,248 L138,260" stroke="#f5f5f5" stroke-width="4.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+  <path d="M402,248 L374,260" stroke="#f5f5f5" stroke-width="4.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L144,288 L148,304 L148,320 L148,336 L144,352 L140,368 L136,384 L132,400 L140,416 L176,432 L344,432 L380,416 L384,400 L380,384 L376,368 L372,352 L368,336 L368,320 L368,304 L372,288 L376,272 L412,256 L408,240 L400,224 L388,208 L372,192 L348,176 L312,160 Z"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="opa_e_black" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#3c4148"/>
+      <stop offset="48%" stop-color="#23262b"/>
+      <stop offset="100%" stop-color="#14161a"/>
+    </linearGradient>
+    <linearGradient id="opa_e_plate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4b5159"/>
+      <stop offset="50%" stop-color="#2b2f35"/>
+      <stop offset="100%" stop-color="#181b1f"/>
+    </linearGradient>
+    <linearGradient id="opa_e_red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#bd282c"/>
+      <stop offset="52%" stop-color="#8c181c"/>
+      <stop offset="100%" stop-color="#520b0e"/>
+    </linearGradient>
+    <linearGradient id="opa_e_steel" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4d555e"/>
+      <stop offset="48%" stop-color="#aeb8c2"/>
+      <stop offset="100%" stop-color="#3a4047"/>
+    </linearGradient>
+    <linearGradient id="opa_e_dark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#262a2e"/>
+      <stop offset="100%" stop-color="#131518"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outcast T-45d profile silhouette (fits PowerArmor_Male_east, facing right) -->
+  <path d="M200,160 L184,176 L176,192 L160,208 L152,224 L148,240 L148,256 L144,272 L140,288 L160,304 L164,320 L168,336 L168,352 L164,368 L160,384 L176,400 L200,416 L224,432 L248,448 L300,448 L308,432 L316,416 L320,400 L324,384 L332,368 L336,352 L344,336 L348,320 L356,304 L360,288 L348,272 L348,256 L332,240 L308,224 L292,208 L284,192 L280,176 L252,160 Z"
+        fill="url(#opa_e_dark)"/>
+
+  <!-- Protruding T-45d rear power-pack with steel cylinder drum & blood-red cap -->
+  <path d="M184,176 L216,176 L216,316 L164,316 L140,288 L148,240 L160,208 Z"
+        fill="url(#opa_e_black)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M160,208 L212,208 L212,232 L152,232 Z"
+        fill="url(#opa_e_red)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="150" y="236" width="32" height="62" rx="8" fill="url(#opa_e_steel)" stroke="#121519" stroke-width="5"/>
+
+  <!-- Protruding T-45d matte-black chestplate with stark red trim & front vent box -->
+  <path d="M252,160 L280,176 L292,208 L332,240 L348,256 L360,288 L348,320 L276,320 L256,184 Z"
+        fill="url(#opa_e_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M286,216 L340,248 L350,270 L288,244 Z"
+        fill="url(#opa_e_red)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M324,254 L350,266 L356,294 L322,296 Z"
+        fill="url(#opa_e_black)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Armored waist & heavy matte-black leg cuisse with blood-red knee band -->
+  <path d="M168,318 L344,314 L336,348 L168,350 Z"
+        fill="url(#opa_e_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M168,350 L336,348 L320,400 L300,446 L248,446 L200,416 L160,384 Z"
+        fill="url(#opa_e_black)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M188,390 L320,390 L312,414 L214,414 Z"
+        fill="url(#opa_e_red)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- High armored neck collar -->
+  <path d="M200,160 L252,160 L280,176 L276,196 L194,192 Z"
+        fill="url(#opa_e_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Heavy matte-black armored forearm & gauntlet with red cuff band -->
+  <path d="M214,252 L286,252 L294,328 L272,344 L220,340 L210,316 Z"
+        fill="url(#opa_e_black)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+  <rect x="214" y="294" width="76" height="22" rx="4" fill="url(#opa_e_red)" stroke="#121519" stroke-width="5"/>
+
+  <!-- Massive stark BLOOD-RED T-45d shoulder plate in profile -->
+  <path d="M200,192 C230,178 274,182 296,208 L302,262 L248,274 L194,256 Z"
+        fill="url(#opa_e_red)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+  <!-- Matte-black lower pauldron rim & steel rivet bolts -->
+  <path d="M196,238 L300,242 L302,262 L248,274 L194,256 Z"
+        fill="url(#opa_e_black)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <circle cx="222" cy="212" r="5" fill="#aeb8c2" stroke="#121519" stroke-width="3.5"/>
+  <circle cx="272" cy="214" r="5" fill="#aeb8c2" stroke="#121519" stroke-width="3.5"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M200,160 L184,176 L176,192 L160,208 L152,224 L148,240 L148,256 L144,272 L140,288 L160,304 L164,320 L168,336 L168,352 L164,368 L160,384 L176,400 L200,416 L224,432 L248,448 L300,448 L308,432 L316,416 L320,400 L324,384 L332,368 L336,352 L344,336 L348,320 L356,304 L360,288 L348,272 L348,256 L332,240 L308,224 L292,208 L284,192 L280,176 L252,160 Z"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

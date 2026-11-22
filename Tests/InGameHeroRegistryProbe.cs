@@ -235,6 +235,13 @@ public sealed class HeroRegistryProbe : MapComponent
             fifth = reg.GetOrCreate(H("TMMTest_Fifth"));
             sixth = reg.GetOrCreate(H("TMMTest_Sixth"));
             C("AllHeroRecords", reg.Records.Count() == 86, 86, reg.Records.Count());
+            // Synth heroes (Neon 57): Nick Valentine is a Gen 2 synth with his own drawn head and body.
+            Pawn nick = reg.GetOrCreate(H("TMM_Hero_nick_valentine"));
+            string nickXeno = nick == null || nick.genes == null || nick.genes.Xenotype == null ? "none" : nick.genes.Xenotype.defName;
+            string nickHead = nick == null || nick.story == null || nick.story.headType == null ? "none" : nick.story.headType.defName;
+            string nickBody = nick == null || nick.story == null || nick.story.bodyType == null ? "none" : nick.story.bodyType.defName;
+            C("SynthNickValentineModel", nickXeno == "TMM_SynthGen2" && nickHead == "TMM_NickValentineHead" && nickBody == "TMM_NickValentine",
+                "TMM_SynthGen2/TMM_NickValentineHead/TMM_NickValentine", nickXeno + "/" + nickHead + "/" + nickBody);
             int distinct = new[] { leader, second, third, fourth, fifth }.Where(p => p != null).Select(p => p.thingIDNumber).Distinct().Count();
             C("FiveDistinctPawns", distinct == 5, 5, distinct);
             // F3: fourth is a plain world pawn with no vanilla reason to keep it; only the registry postfix protects it.
@@ -378,7 +385,7 @@ public sealed class HeroRegistryProbe : MapComponent
         if (stage == 0)
         {
             Faction f = TestFaction();
-            C("RegistryLoaded", reg != null && reg.Records.Count() == 86, 86, reg == null ? -1 : reg.Records.Count());
+            C("RegistryLoaded", reg != null && reg.Records.Count() == 87, 87, reg == null ? -1 : reg.Records.Count());
             HeroRecord rl = reg.RecordFor(H("TMMTest_Leader"));
             HeroRecord rs = reg.RecordFor(H("TMMTest_Second"));
             HeroRecord rt = reg.RecordFor(H("TMMTest_Third"));

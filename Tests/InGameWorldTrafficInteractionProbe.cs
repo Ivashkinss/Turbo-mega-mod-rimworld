@@ -1,0 +1,1310 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text;
+using HarmonyLib;
+using RimWorld;
+using RimWorld.Planet;
+using UnityEngine;
+using Verse;
+
+namespace TurboMegaMod
+{
+    [StaticConstructorOnStartup]
+    public static class InGameWorldTrafficInteractionProbe
+    {
+        private const string ProbeFlag = "-tmm-traffic-interaction-probe";
+        private const string ReportDirArgPrefix = "-tmm-probe-dir=";
+        private const string MainReportFileName = "WorldTrafficInteractionProbe.json";
+        private const string UiReportFileName = "WorldTrafficInteractionUiProbe.json";
+
+        private static readonly bool Enabled;
+        private static readonly string CustomReportDir;
+        private static readonly object LogLock = new object();
+        private static readonly List<string> CapturedErrors = new List<string>();
+
+        private static bool started;
+        private static bool completed;
+        private static int readyFrames;
+        private static bool capturingLogs;
+
+        static InGameWorldTrafficInteractionProbe()
+        {
+            string[] args = Environment.GetCommandLineArgs();
+            if (args != null)
+            {
+                for (int i = 0; i < args.Length; i++)
+                {
+                    string arg = args[i];
+                    if (string.IsNullOrEmpty(arg)) continue;
+                    if (string.Equals(arg, ProbeFlag, StringComparison.OrdinalIgnoreCase))
+                    {
+                        Enabled = true;
+                    }
+                    else if (arg.StartsWith(ReportDirArgPrefix, StringComparison.OrdinalIgnoreCase))
+                    {
+                        CustomReportDir = arg.Substring(ReportDirArgPrefix.Length).Trim('"');
+                    }
+                }
+            }
+
+            if (!Enabled) return;
+
+            var harmony = new Harmony("colonyproject.integrated.traffic.interaction.probe");
+            var updatePlay = AccessTools.Method(typeof(Game), "UpdatePlay"); // CHECK API
+            if (updatePlay != null)
+            {
+                harmony.Patch(updatePlay, null, new HarmonyMethod(typeof(InGameWorldTrafficInteractionProbe), "Game_UpdatePlay_Postfix"));
+            }
+            else
+            {
+                Log.Warning("[Turbo mega mod] InGameWorldTrafficInteractionProbe could not find Game.UpdatePlay.");
+            }
+        }
+
+        private static void Game_UpdatePlay_Postfix()
+        {
+            if (!Enabled || started || completed) return;
+            if (Current.ProgramState != ProgramState.Playing) return;
+            if (Find.World == null || Find.WorldObjects == null || Find.TickManager == null) return;
+            if (LongEventHandler.AnyEventNowOrWaiting) return;
+
+            readyFrames++;
+            if (readyFrames < 30) return;
+
+            started = true;
+            RunProbe();
+        }
+
+        private static void OnLogMessageReceived(string condition, string stackTrace, LogType type)
+        {
+            if (!capturingLogs) return;
+            if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert)
+            {
+                lock (LogLock)
+                {
+                    CapturedErrors.Add(type.ToString() + ": " + (condition ?? string.Empty));
+                }
+            }
+        }
+
+        private static void RunProbe()
+        {
+            ProbeReport report = new ProbeReport();
+            UiProbeReport uiReport = new UiProbeReport();
+
+            lock (LogLock)
+            {
+                CapturedErrors.Clear();
+            }
+
+            Application.logMessageReceivedThreaded += OnLogMessageReceived;
+            capturingLogs = true;
+
+            try
+            {
+                ExecuteProbeChecks(report, uiReport);
+            }
+            catch (Exception ex)
+            {
+                report.fatalException = ex.ToString();
+                uiReport.fatalException = ex.Message;
+                Log.Error("[Turbo mega mod] WorldTrafficInteractionProbe exception: " + ex);
+            }
+            finally
+            {
+                capturingLogs = false;
+                Application.logMessageReceivedThreaded -= OnLogMessageReceived;
+
+                // Ensure any lingering dialogs or sessions are cleaned up without shutting down the game.
+                try
+                {
+                    if (Find.WindowStack != null)
+                    {
+                        Find.WindowStack.TryRemove(typeof(Dialog_Trade), false);
+                        Find.WindowStack.TryRemove(typeof(Dialog_MessageBox), false);
+                    }
+                    if (TradeSession.Active)
+                    {
+                        TradeSession.Close();
+                    }
+                }
+                catch
+                {
+                    // Cleanup must not mask probe results.
+                }
+
+                lock (LogLock)
+                {
+                    for (int i = 0; i < CapturedErrors.Count; i++)
+                    {
+                        report.errors.Add(CapturedErrors[i]);
+                    }
+                }
+
+                report.errorCount = report.errors.Count;
+                report.passed = EvaluateMainPassed(report);
+                uiReport.errorCount = report.errorCount;
+                uiReport.passed = EvaluateUiPassed(uiReport, report.errorCount);
+
+                WriteReports(report, uiReport);
+                completed = true;
+
+                Log.Message("[Turbo mega mod] WorldTrafficInteractionProbe finished. passed="
+                    + report.passed + ", uiPassed=" + uiReport.passed
+                    + ", errors=" + report.errorCount);
+            }
+        }
+
+        private static void ExecuteProbeChecks(ProbeReport report, UiProbeReport uiReport)
+        {
+            WorldTraffic traffic = Find.World.GetComponent<WorldTraffic>();
+            if (traffic == null)
+            {
+                report.notes.Add("WorldTraffic component not found on Find.World.");
+                return;
+            }
+
+            // 1. Start or create a real traffic caravan and ensure its faction is non-hostile for trade testing.
+            string startMode;
+            WorldTrafficRoute route = AcquireOrCreateTrafficRoute(traffic, out startMode);
+            report.trafficStartMode = startMode;
+            if (route == null || route.caravan == null)
+            {
+                report.notes.Add("Failed to create a WorldTrafficRoute for probing.");
+                return;
+            }
+
+            Caravan trafficCaravan = route.caravan;
+            if (trafficCaravan.pather != null)
+            {
+                trafficCaravan.pather.StopDead();
+            }
+
+            Faction npcFaction = trafficCaravan.Faction;
+            report.factionName = npcFaction != null ? npcFaction.Name : "null";
+            report.trafficCaravanId = trafficCaravan.ID;
+            report.tileId = trafficCaravan.Tile.tileId;
+
+            if (npcFaction != null && npcFaction.HostileTo(Faction.OfPlayer))
+            {
+                int restoreDelta = Math.Max(100, -npcFaction.PlayerGoodwill + 25);
+                npcFaction.TryAffectGoodwillWith(Faction.OfPlayer, restoreDelta, false, false, null, null);
+            }
+
+            Pawn traderLeader = WorldTrafficInteraction.GetOrPrepareTraderLeader(trafficCaravan);
+            if (traderLeader == null || traderLeader.trader == null || traderLeader.trader.traderKind == null)
+            {
+                report.notes.Add("Could not prepare trader leader or TraderKindDef for traffic caravan.");
+                return;
+            }
+
+            TraderKindDef traderKind = traderLeader.trader.traderKind;
+            report.traderKindDefName = traderKind.defName;
+
+            // Choose two distinct tradable ThingDefs accepted by this TraderKindDef.
+            ThingDef buyDef;
+            ThingDef sellDef;
+            PickTradableDefs(traderKind, out buyDef, out sellDef);
+            if (buyDef == null || sellDef == null)
+            {
+                report.notes.Add("Could not find two tradable ThingDefs accepted by " + traderKind.defName);
+                return;
+            }
+
+            report.buyDefName = buyDef.defName;
+            report.sellDefName = sellDef.defName;
+
+            // Ensure traffic caravan has real items in its pawn inventories (both buyDef and silver).
+            int buyTargetCount = 6;
+            int trafficBuyInitial = CountItemInCaravan(trafficCaravan, buyDef);
+            if (trafficBuyInitial < buyTargetCount)
+            {
+                AddRealItemToCaravan(trafficCaravan, buyDef, buyTargetCount - trafficBuyInitial);
+            }
+
+            int trafficSilverInitial = CountItemInCaravan(trafficCaravan, ThingDefOf.Silver);
+            if (trafficSilverInitial < 2500)
+            {
+                AddRealItemToCaravan(trafficCaravan, ThingDefOf.Silver, 2500 - trafficSilverInitial);
+            }
+
+            // 2. Spawn player caravan on the exact same tile.
+            Caravan playerCaravan = CreatePlayerCaravanAt(trafficCaravan.Tile, sellDef, 6, 2500);
+            if (playerCaravan == null || !playerCaravan.Spawned)
+            {
+                report.notes.Add("Failed to create player caravan on traffic tile.");
+                return;
+            }
+
+            report.playerCaravanCreated = true;
+            report.sameTileVerified = playerCaravan.Tile == trafficCaravan.Tile;
+
+            // 3. Verify gizmos and UI localization.
+            List<Gizmo> gizmos = playerCaravan.GetGizmos().ToList();
+            string expectedTradeLabel = "TMM_TrafficTrade".Translate(report.factionName).RawText;
+            string expectedAttackLabel = "TMM_TrafficAttack".Translate(report.factionName).RawText;
+            string legacyTradeLabel = "TMM.WorldTraffic.Trade".Translate().RawText;
+
+            Command_Action tradeGizmo = FindCommandByLabel(gizmos, expectedTradeLabel);
+            Command_Action attackGizmo = FindCommandByLabel(gizmos, expectedAttackLabel);
+            Command_Action legacyGizmo = FindCommandByLabel(gizmos, legacyTradeLabel);
+
+            uiReport.gizmoCount = gizmos.Count;
+            uiReport.tradeGizmoFound = tradeGizmo != null;
+            uiReport.tradeGizmoEnabled = tradeGizmo != null && !tradeGizmo.Disabled;
+            uiReport.tradeGizmoLabel = tradeGizmo != null ? tradeGizmo.defaultLabel : string.Empty;
+            uiReport.tradeGizmoDesc = tradeGizmo != null ? tradeGizmo.defaultDesc : string.Empty;
+
+            uiReport.attackGizmoFound = attackGizmo != null;
+            uiReport.attackGizmoEnabled = attackGizmo != null && !attackGizmo.Disabled;
+            uiReport.attackGizmoLabel = attackGizmo != null ? attackGizmo.defaultLabel : string.Empty;
+            uiReport.attackGizmoDesc = attackGizmo != null ? attackGizmo.defaultDesc : string.Empty;
+            uiReport.legacyDuplicateSuppressed = legacyGizmo == null;
+
+            int expectedCrew = WorldTrafficInteraction.CountLivingHumanlikeMembers(trafficCaravan);
+            if (expectedCrew <= 0) expectedCrew = WorldTrafficInteraction.CountLivingMembers(trafficCaravan);
+            uiReport.tooltipHasFactionAndCrew =
+                !string.IsNullOrEmpty(uiReport.tradeGizmoDesc)
+                && uiReport.tradeGizmoDesc.IndexOf(report.factionName, StringComparison.OrdinalIgnoreCase) >= 0
+                && uiReport.tradeGizmoDesc.IndexOf(expectedCrew.ToString(CultureInfo.InvariantCulture), StringComparison.Ordinal) >= 0;
+
+            uiReport.localizationResolved =
+                !string.Equals(expectedTradeLabel, "TMM_TrafficTrade", StringComparison.Ordinal)
+                && !string.Equals(expectedAttackLabel, "TMM_TrafficAttack", StringComparison.Ordinal)
+                && !string.Equals("TMM_TrafficAttackConfirm".Translate(report.factionName).RawText, "TMM_TrafficAttackConfirm", StringComparison.Ordinal)
+                && !string.Equals("TMM_TrafficTooltip".Translate(report.factionName, expectedCrew, "1").RawText, "TMM_TrafficTooltip", StringComparison.Ordinal);
+
+            report.gizmosAppeared = uiReport.tradeGizmoFound && uiReport.tradeGizmoEnabled
+                && uiReport.attackGizmoFound && uiReport.attackGizmoEnabled;
+
+            if (!report.gizmosAppeared)
+            {
+                report.notes.Add("Expected trade and/or attack gizmos were missing or disabled.");
+                return;
+            }
+
+            // 4. Open trade via the actual gizmo action and verify real cargo binding.
+            int playerBuyBefore = CountItemInCaravan(playerCaravan, buyDef);
+            int trafficBuyBefore = CountItemInCaravan(trafficCaravan, buyDef);
+            int playerSellBefore = CountItemInCaravan(playerCaravan, sellDef);
+            int trafficSellBefore = CountItemInCaravan(trafficCaravan, sellDef);
+            int playerSilverBefore = CountItemInCaravan(playerCaravan, ThingDefOf.Silver);
+            int trafficSilverBefore = CountItemInCaravan(trafficCaravan, ThingDefOf.Silver);
+
+            HashSet<int> realTrafficThingIdsBefore = CollectCaravanInventoryThingIds(trafficCaravan);
+
+            tradeGizmo.action();
+
+            uiReport.tradeDialogOpened = FindOpenTradeDialog() != null;
+            report.tradeSessionActive = TradeSession.Active;
+            report.tradeLeaderMatches = TradeSession.trader == traderLeader;
+            report.negotiatorMatches = TradeSession.playerNegotiator == WorldTrafficInteraction.FindBestNegotiator(playerCaravan);
+
+            if (!TradeSession.Active || TradeSession.deal == null)
+            {
+                report.notes.Add("TradeSession or TradeSession.deal was not active after clicking trade gizmo.");
+                return;
+            }
+
+            // Verify every non-empty item offered by the trader actually lives inside trafficCaravan's real inventories.
+            bool allTraderThingsAreReal = true;
+            int traderOfferedStacks = 0;
+            List<Tradeable> allTradeables = TradeSession.deal.AllTradeables;
+            for (int i = 0; i < allTradeables.Count; i++)
+            {
+                Tradeable tr = allTradeables[i];
+                if (tr == null || tr.thingsTrader == null) continue;
+                for (int j = 0; j < tr.thingsTrader.Count; j++)
+                {
+                    Thing t = tr.thingsTrader[j];
+                    if (t == null || t.Destroyed) continue;
+                    traderOfferedStacks++;
+                    if (!realTrafficThingIdsBefore.Contains(t.thingIDNumber))
+                    {
+                        allTraderThingsAreReal = false;
+                        report.notes.Add("Phantom trader item detected (not in real traffic inventory): " + t.LabelCap);
+                    }
+                }
+            }
+
+            report.traderOfferedStacks = traderOfferedStacks;
+            report.realCargoVerified = allTraderThingsAreReal && traderOfferedStacks > 0;
+
+            // 5. Perform real buy & sell via Tradeable API and verify conservation (no duplication).
+            int buyAmount = 2;
+            int sellAmount = 2;
+
+            Tradeable buyTradeable = FindTradeable(allTradeables, buyDef, Transactor.Trader, buyAmount);
+            Tradeable sellTradeable = FindTradeable(allTradeables, sellDef, Transactor.Colony, sellAmount);
+
+            if (buyTradeable == null || sellTradeable == null)
+            {
+                report.notes.Add("Could not locate buyTradeable or sellTradeable in TradeSession.deal.AllTradeables.");
+                return;
+            }
+
+            bool buyAdjusted = TryAdjustTradeable(buyTradeable, buyAmount, TradeAction.PlayerBuys);
+            bool sellAdjusted = TryAdjustTradeable(sellTradeable, sellAmount, TradeAction.PlayerSells);
+
+            TradeSession.deal.UpdateCurrencyCount(); // CHECK API
+
+            bool actuallyTraded = false;
+            bool tradeExecuted = false;
+            if (buyAdjusted && sellAdjusted)
+            {
+                tradeExecuted = TradeSession.deal.TryExecute(out actuallyTraded); // CHECK API
+            }
+
+            CloseOpenTradeDialogs();
+            if (TradeSession.Active)
+            {
+                TradeSession.Close();
+            }
+
+            int playerBuyAfter = CountItemInCaravan(playerCaravan, buyDef);
+            int trafficBuyAfter = CountItemInCaravan(trafficCaravan, buyDef);
+            int playerSellAfter = CountItemInCaravan(playerCaravan, sellDef);
+            int trafficSellAfter = CountItemInCaravan(trafficCaravan, sellDef);
+            int playerSilverAfter = CountItemInCaravan(playerCaravan, ThingDefOf.Silver);
+            int trafficSilverAfter = CountItemInCaravan(trafficCaravan, ThingDefOf.Silver);
+
+            bool buyMovedCorrectly = (playerBuyAfter == playerBuyBefore + buyAmount)
+                && (trafficBuyAfter == trafficBuyBefore - buyAmount);
+            bool sellMovedCorrectly = (playerSellAfter == playerSellBefore - sellAmount)
+                && (trafficSellAfter == trafficSellBefore + sellAmount);
+            bool silverConserved = (playerSilverAfter + trafficSilverAfter) == (playerSilverBefore + trafficSilverBefore);
+            bool noSharedThingIds = !HasSharedThingIds(playerCaravan, trafficCaravan);
+
+            report.buyAdjusted = buyAdjusted;
+            report.sellAdjusted = sellAdjusted;
+            report.tradeExecuted = tradeExecuted && actuallyTraded;
+            report.buyTransferredWithoutDuplication = buyMovedCorrectly;
+            report.sellTransferredWithoutDuplication = sellMovedCorrectly;
+            report.silverConserved = silverConserved;
+            report.noDuplicateThingIdsAfterTrade = noSharedThingIds;
+
+            if (!report.tradeExecuted || !buyMovedCorrectly || !sellMovedCorrectly || !silverConserved || !noSharedThingIds)
+            {
+                report.notes.Add("Trade transfer check mismatch: executed=" + report.tradeExecuted
+                    + " buy(" + playerBuyBefore + "/" + trafficBuyBefore + " -> " + playerBuyAfter + "/" + trafficBuyAfter + ")"
+                    + " sell(" + playerSellBefore + "/" + trafficSellBefore + " -> " + playerSellAfter + "/" + trafficSellAfter + ")"
+                    + " silver(" + playerSilverBefore + "+" + trafficSilverBefore + " -> " + playerSilverAfter + "+" + trafficSilverAfter + ")");
+            }
+
+            // 6. Test Attack confirmation dialog and battle map execution.
+            List<Pawn> expectedEnemyPawns = new List<Pawn>();
+            HashSet<int> expectedEnemyIds = new HashSet<int>();
+            int preAttackEnemyCargoStacks = 0;
+            Dictionary<string, int> preItems = new Dictionary<string, int>();
+
+            List<Pawn> trafficMembers = trafficCaravan.PawnsListForReading;
+            for (int i = 0; i < trafficMembers.Count; i++)
+            {
+                Pawn p = trafficMembers[i];
+                if (p == null || p.Destroyed || p.Dead) continue;
+                expectedEnemyPawns.Add(p);
+                expectedEnemyIds.Add(p.thingIDNumber);
+                if (p.inventory != null && p.inventory.innerContainer != null)
+                {
+                    IList<Thing> inv = p.inventory.innerContainer.InnerListForReading;
+                    for (int j = 0; j < inv.Count; j++)
+                    {
+                        Thing item = inv[j];
+                        if (item != null && !item.Destroyed)
+                        {
+                            preAttackEnemyCargoStacks += item.stackCount;
+                            string dName = item.def != null ? item.def.defName : "unknown";
+                            int cur;
+                            preItems.TryGetValue(dName, out cur);
+                            preItems[dName] = cur + item.stackCount;
+                        }
+                    }
+                }
+            }
+
+            int preAttackGoodwill = npcFaction != null ? npcFaction.PlayerGoodwill : 0;
+            int mapsBeforeAttack = Find.Maps != null ? Find.Maps.Count : 0;
+
+            // Refresh gizmos before clicking Attack.
+            List<Gizmo> preAttackGizmos = playerCaravan.GetGizmos().ToList();
+            Command_Action freshAttackGizmo = FindCommandByLabel(preAttackGizmos, expectedAttackLabel);
+            if (freshAttackGizmo == null)
+            {
+                report.notes.Add("Attack gizmo disappeared unexpectedly after trade.");
+                return;
+            }
+
+            freshAttackGizmo.action();
+
+            Dialog_MessageBox confirmBox = FindOpenConfirmDialog();
+            uiReport.attackConfirmDialogOpened = confirmBox != null;
+            if (confirmBox != null)
+            {
+                string boxText = confirmBox.text != null ? confirmBox.text.RawText : string.Empty;
+                uiReport.attackConfirmHasFactionName = boxText.IndexOf(report.factionName, StringComparison.OrdinalIgnoreCase) >= 0;
+
+                Action confirmAction = confirmBox.buttonAAction; // CHECK API
+                if (Find.WindowStack != null)
+                {
+                    Find.WindowStack.TryRemove(confirmBox, false);
+                }
+                if (confirmAction != null)
+                {
+                    confirmAction();
+                }
+                else
+                {
+                    WorldTrafficInteraction.ExecuteAttack(playerCaravan, trafficCaravan, false);
+                }
+            }
+            else
+            {
+                WorldTrafficInteraction.ExecuteAttack(playerCaravan, trafficCaravan, false);
+            }
+
+            // Locate the newly generated caravan attack map.
+            Map battleMap = FindBattleMapForTile(trafficCaravan.Tile, expectedEnemyIds);
+            int mapsAfterAttack = Find.Maps != null ? Find.Maps.Count : 0;
+
+            report.battleMapCreated = battleMap != null && mapsAfterAttack >= mapsBeforeAttack;
+            report.routeRemovedAfterAttack = traffic.Route(trafficCaravan) == null && !traffic.routes.Contains(route);
+            report.trafficCaravanRemovedAfterAttack = !trafficCaravan.Spawned || trafficCaravan.Destroyed;
+            report.markedEngagedAfterAttack = WorldTrafficInteraction.IsEngaged(trafficCaravan)
+                && !WorldTrafficInteraction.IsValidTrafficCaravan(trafficCaravan);
+
+            if (npcFaction != null)
+            {
+                report.goodwillDroppedOrHostile = npcFaction.HostileTo(Faction.OfPlayer)
+                    || npcFaction.PlayerGoodwill < preAttackGoodwill;
+            }
+
+            // Verify exact same enemy pawns are spawned on battleMap with cargo retained.
+            int matchedEnemies = 0;
+            int postAttackEnemyCargoStacks = 0;
+            Dictionary<string, int> postItems = new Dictionary<string, int>();
+            if (battleMap != null)
+            {
+                IReadOnlyList<Pawn> mapPawns = battleMap.mapPawns.AllPawnsSpawned;
+                HashSet<int> seenEnemyIds = new HashSet<int>();
+                for (int i = 0; i < mapPawns.Count; i++)
+                {
+                    Pawn mp = mapPawns[i];
+                    if (mp == null || mp.Destroyed) continue;
+                    if (expectedEnemyIds.Contains(mp.thingIDNumber) && seenEnemyIds.Add(mp.thingIDNumber))
+                    {
+                        matchedEnemies++;
+                        if (mp.inventory != null && mp.inventory.innerContainer != null)
+                        {
+                            IList<Thing> inv = mp.inventory.innerContainer.InnerListForReading;
+                            for (int j = 0; j < inv.Count; j++)
+                            {
+                                Thing item = inv[j];
+                                if (item != null && !item.Destroyed)
+                                {
+                                    postAttackEnemyCargoStacks += item.stackCount;
+                                    string dName = item.def != null ? item.def.defName : "unknown";
+                                    int cur;
+                                    postItems.TryGetValue(dName, out cur);
+                                    postItems[dName] = cur + item.stackCount;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            report.expectedEnemyCount = expectedEnemyIds.Count;
+            report.matchedEnemyCount = matchedEnemies;
+            report.sameEnemiesOnBattleMap = expectedEnemyIds.Count > 0 && matchedEnemies == expectedEnemyIds.Count;
+            report.enemyCargoRetained = preAttackEnemyCargoStacks > 0 && postAttackEnemyCargoStacks >= preAttackEnemyCargoStacks;
+            if (!report.enemyCargoRetained)
+            {
+                report.notes.Add("Cargo retention mismatch: pre=" + preAttackEnemyCargoStacks + ", post=" + postAttackEnemyCargoStacks);
+                foreach (KeyValuePair<string, int> kvp in preItems)
+                {
+                    int postCount;
+                    postItems.TryGetValue(kvp.Key, out postCount);
+                    if (postCount != kvp.Value)
+                    {
+                        report.notes.Add("Diff item " + kvp.Key + ": pre=" + kvp.Value + ", post=" + postCount);
+                    }
+                }
+            }
+
+            // Verify duplicate click / re-attack cannot duplicate pawns and gizmos no longer include this caravan.
+            int spawnedCountBeforeRetry = battleMap != null ? battleMap.mapPawns.AllPawnsSpawnedCount : 0;
+            Map retryMap = WorldTrafficInteraction.ExecuteAttack(playerCaravan, trafficCaravan, false);
+            int spawnedCountAfterRetry = battleMap != null ? battleMap.mapPawns.AllPawnsSpawnedCount : 0;
+
+            report.reattackBlockedNoDuplicates = (retryMap == null) && (spawnedCountAfterRetry == spawnedCountBeforeRetry);
+            uiReport.gizmosClearedAfterAttack = !WorldTrafficInteraction.GetInteractableTrafficCaravans(playerCaravan).Contains(trafficCaravan);
+        }
+
+        private static WorldTrafficRoute AcquireOrCreateTrafficRoute(WorldTraffic traffic, out string mode)
+        {
+            mode = "none";
+
+            // Prefer an existing active non-hostile route if one is already present on surface.
+            if (traffic.routes != null)
+            {
+                for (int i = 0; i < traffic.routes.Count; i++)
+                {
+                    WorldTrafficRoute existing = traffic.routes[i];
+                    if (existing != null && existing.caravan != null && existing.caravan.Spawned && !existing.caravan.Destroyed
+                        && existing.caravan.Faction != null && !existing.caravan.Faction.IsPlayer
+                        && !existing.caravan.Faction.HostileTo(Faction.OfPlayer)
+                        && WorldTrafficInteraction.CountLivingMembers(existing.caravan) > 0)
+                    {
+                        mode = "existing_route";
+                        return existing;
+                    }
+                }
+            }
+
+            // Try starting a real traffic route via WorldTraffic.TryStart.
+            List<Settlement> settlements = Find.WorldObjects.Settlements
+                .Where(s => s != null && s.Spawned && WorldTraffic.Eligible(s.Faction)
+                    && s.Tile.Layer == Find.WorldGrid.Surface && !s.HasMap)
+                .ToList();
+
+            // Prefer non-hostile settlements first.
+            List<Settlement> orderedSources = settlements
+                .OrderBy(s => s.Faction.HostileTo(Faction.OfPlayer) ? 1 : 0)
+                .ToList();
+
+            for (int i = 0; i < orderedSources.Count; i++)
+            {
+                Settlement origin = orderedSources[i];
+                for (int j = 0; j < settlements.Count; j++)
+                {
+                    Settlement dest = settlements[j];
+                    if (dest == origin || origin.Faction.HostileTo(dest.Faction)) continue;
+                    if (!Find.World.reachability.CanReach(origin.Tile, dest.Tile)) continue;
+
+                    WorldTrafficRoute startedRoute = traffic.TryStart(origin, dest, false);
+                    if (startedRoute != null && startedRoute.caravan != null)
+                    {
+                        PlanetTile wilderness = FindWildernessEncounterTile(startedRoute, origin.Tile, dest.Tile);
+                        if (wilderness.Valid)
+                        {
+                            startedRoute.caravan.Tile = wilderness;
+                        }
+                        mode = "WorldTraffic.TryStart";
+                        return startedRoute;
+                    }
+                }
+            }
+
+            // Fallback: construct a valid traffic caravan and register its WorldTrafficRoute manually.
+            Faction fallbackFaction = Find.FactionManager.AllFactionsListForReading.FirstOrDefault(
+                f => f != null && !f.IsPlayer && !f.defeated && f.def.humanlikeFaction && !f.def.hidden && !f.HostileTo(Faction.OfPlayer));
+            if (fallbackFaction == null)
+            {
+                fallbackFaction = Find.FactionManager.AllFactionsListForReading.FirstOrDefault(
+                    f => f != null && !f.IsPlayer && !f.defeated && f.def.humanlikeFaction && !f.def.hidden);
+            }
+            if (fallbackFaction == null) return null;
+
+            Settlement originSettlement = Find.WorldObjects.Settlements.FirstOrDefault(
+                s => s != null && s.Spawned && s.Faction == fallbackFaction && s.Tile.Layer == Find.WorldGrid.Surface);
+            PlanetTile spawnTile = originSettlement != null
+                ? FindWildernessEncounterTile(null, originSettlement.Tile, PlanetTile.Invalid)
+                : FindSafeSurfaceTile();
+            if (!spawnTile.Valid && originSettlement != null) spawnTile = originSettlement.Tile;
+            if (!spawnTile.Valid) return null;
+
+            List<Pawn> npcPawns = new List<Pawn>();
+            PawnKindDef pawnKind = fallbackFaction.RandomPawnKind();
+            if (pawnKind == null) pawnKind = PawnKindDefOf.Colonist;
+
+            for (int k = 0; k < 3; k++)
+            {
+                Pawn npc = PawnGenerator.GeneratePawn(new PawnGenerationRequest(
+                    pawnKind, fallbackFaction, PawnGenerationContext.NonPlayer, -1, true, false, false, false, true, 1f, false, true, false, false, false, false, false, false, false, 0f, 0f, null, 1f, null, null, null, null, null, null, null, null, null, null, null, null, false, false, false, false, null, null, null, null, null, 0f, DevelopmentalStage.Adult)); // CHECK API
+                if (npc != null && !npc.Dead && !npc.Downed)
+                {
+                    npcPawns.Add(npc);
+                }
+            }
+
+            if (npcPawns.Count == 0) return null;
+
+            Caravan manualCaravan = CaravanMaker.MakeCaravan(npcPawns, fallbackFaction, spawnTile, true);
+            if (manualCaravan == null || !manualCaravan.Spawned) return null;
+
+            int now = Find.TickManager.TicksGame;
+            WorldTrafficRoute manualRoute = new WorldTrafficRoute
+            {
+                caravan = manualCaravan,
+                origin = originSettlement,
+                destination = originSettlement,
+                patrol = false,
+                created = now,
+                deadline = now + 60000 * 6,
+                retryAt = now + 60000
+            };
+            traffic.routes.Add(manualRoute);
+            mode = "manual_fallback";
+            return manualRoute;
+        }
+
+        private static PlanetTile FindWildernessEncounterTile(WorldTrafficRoute route, PlanetTile originTile, PlanetTile destTile)
+        {
+            if (route != null && route.caravan != null && route.caravan.pather != null && route.caravan.pather.curPath != null)
+            {
+                List<PlanetTile> nodes = route.caravan.pather.curPath.NodesReversed;
+                for (int i = nodes.Count - 1; i >= 0; i--)
+                {
+                    PlanetTile t = nodes[i];
+                    if (t != originTile && t != destTile && Find.WorldObjects.MapParentAt(t) == null && !Find.World.Impassable(t))
+                    {
+                        return t;
+                    }
+                }
+            }
+
+            if (originTile.Valid && Find.WorldGrid != null)
+            {
+                List<PlanetTile> neighbors = new List<PlanetTile>();
+                Find.WorldGrid.GetTileNeighbors(originTile, neighbors);
+                for (int i = 0; i < neighbors.Count; i++)
+                {
+                    PlanetTile nt = neighbors[i];
+                    if (nt != originTile && nt != destTile && Find.WorldObjects.MapParentAt(nt) == null && !Find.World.Impassable(nt))
+                    {
+                        return nt;
+                    }
+                }
+            }
+
+            return PlanetTile.Invalid;
+        }
+
+        private static PlanetTile FindSafeSurfaceTile()
+        {
+            if (Find.CurrentMap != null && Find.CurrentMap.Tile.Valid)
+                return Find.CurrentMap.Tile;
+
+            List<Settlement> settlements = Find.WorldObjects.Settlements;
+            for (int i = 0; i < settlements.Count; i++)
+            {
+                Settlement s = settlements[i];
+                if (s != null && s.Spawned && s.Tile.Valid && s.Tile.Layer == Find.WorldGrid.Surface)
+                    return s.Tile;
+            }
+            return PlanetTile.Invalid;
+        }
+
+        private static Caravan CreatePlayerCaravanAt(PlanetTile tile, ThingDef sellDef, int sellCount, int silverCount)
+        {
+            List<Pawn> colonists = new List<Pawn>();
+            for (int i = 0; i < 2; i++)
+            {
+                Pawn colonist = PawnGenerator.GeneratePawn(new PawnGenerationRequest(
+                    PawnKindDefOf.Colonist,
+                    Faction.OfPlayer,
+                    PawnGenerationContext.NonPlayer,
+                    -1,
+                    true,
+                    false,
+                    false,
+                    false,
+                    true,
+                    1f,
+                    false,
+                    true,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    0f,
+                    0f,
+                    null,
+                    1f,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    false,
+                    false,
+                    false,
+                    false,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    0f,
+                    DevelopmentalStage.Adult)); // CHECK API
+
+                if (colonist != null && !colonist.Dead && !colonist.Downed)
+                {
+                    if (colonist.skills != null)
+                    {
+                        SkillRecord social = colonist.skills.GetSkill(SkillDefOf.Social);
+                        if (social != null)
+                        {
+                            social.Level = i == 0 ? 12 : 4;
+                        }
+                    }
+                    colonists.Add(colonist);
+                }
+            }
+
+            if (colonists.Count == 0) return null;
+
+            Caravan caravan = CaravanMaker.MakeCaravan(colonists, Faction.OfPlayer, tile, true);
+            if (caravan == null) return null;
+
+            AddRealItemToCaravan(caravan, ThingDefOf.Silver, silverCount);
+            AddRealItemToCaravan(caravan, sellDef, sellCount);
+            return caravan;
+        }
+
+        private static void PickTradableDefs(TraderKindDef traderKind, out ThingDef buyDef, out ThingDef sellDef)
+        {
+            buyDef = null;
+            sellDef = null;
+
+            string[] preferredDefNames = new string[]
+            {
+                "MedicineIndustrial",
+                "Pemmican",
+                "Cloth",
+                "Steel",
+                "ComponentIndustrial",
+                "MealSurvivalPack",
+                "MedicineHerbal",
+                "WoodLog"
+            };
+
+            List<ThingDef> accepted = new List<ThingDef>();
+            for (int i = 0; i < preferredDefNames.Length; i++)
+            {
+                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(preferredDefNames[i]);
+                if (IsGoodProbeTradeDef(traderKind, def) && !accepted.Contains(def))
+                {
+                    accepted.Add(def);
+                }
+            }
+
+            if (accepted.Count < 2)
+            {
+                List<ThingDef> allDefs = DefDatabase<ThingDef>.AllDefsListForReading;
+                for (int i = 0; i < allDefs.Count && accepted.Count < 2; i++)
+                {
+                    ThingDef def = allDefs[i];
+                    if (IsGoodProbeTradeDef(traderKind, def) && !accepted.Contains(def))
+                    {
+                        accepted.Add(def);
+                    }
+                }
+            }
+
+            if (accepted.Count >= 1) buyDef = accepted[0];
+            if (accepted.Count >= 2) sellDef = accepted[1];
+        }
+
+        private static bool IsGoodProbeTradeDef(TraderKindDef traderKind, ThingDef def)
+        {
+            if (traderKind == null || def == null) return false;
+            if (def == ThingDefOf.Silver) return false;
+            if (def.category != ThingCategory.Item) return false;
+            if (def.tradeability != Tradeability.All) return false;
+            if (def.MadeFromStuff) return false;
+            if (def.stackLimit < 5) return false;
+            if (def.BaseMarketValue <= 0.5f || def.BaseMarketValue > 150f) return false;
+            return traderKind.WillTrade(def);
+        }
+
+        private static void AddRealItemToCaravan(Caravan caravan, ThingDef def, int count)
+        {
+            if (caravan == null || def == null || count <= 0) return;
+            Pawn carrier = caravan.PawnsListForReading.FirstOrDefault(
+                p => p != null && !p.Dead && !p.Destroyed && p.inventory != null && p.inventory.innerContainer != null);
+            if (carrier == null) return;
+
+            int remaining = count;
+            while (remaining > 0)
+            {
+                Thing thing = ThingMaker.MakeThing(def);
+                thing.stackCount = Math.Min(remaining, def.stackLimit);
+                int added = thing.stackCount;
+                if (!carrier.inventory.innerContainer.TryAdd(thing, true))
+                {
+                    thing.Destroy();
+                    break;
+                }
+                remaining -= added;
+            }
+        }
+
+        private static int CountItemInCaravan(Caravan caravan, ThingDef def)
+        {
+            if (caravan == null || caravan.Destroyed || def == null) return 0;
+            int total = 0;
+            List<Pawn> pawns = caravan.PawnsListForReading;
+            for (int i = 0; i < pawns.Count; i++)
+            {
+                Pawn p = pawns[i];
+                if (p == null || p.Dead || p.Destroyed || p.inventory == null || p.inventory.innerContainer == null) continue;
+                IList<Thing> inv = p.inventory.innerContainer.InnerListForReading;
+                for (int j = 0; j < inv.Count; j++)
+                {
+                    Thing t = inv[j];
+                    if (t != null && !t.Destroyed && t.def == def)
+                        total += t.stackCount;
+                }
+            }
+            return total;
+        }
+
+        private static HashSet<int> CollectCaravanInventoryThingIds(Caravan caravan)
+        {
+            HashSet<int> ids = new HashSet<int>();
+            if (caravan == null || caravan.Destroyed) return ids;
+            List<Pawn> pawns = caravan.PawnsListForReading;
+            for (int i = 0; i < pawns.Count; i++)
+            {
+                Pawn p = pawns[i];
+                if (p == null || p.Destroyed || p.inventory == null || p.inventory.innerContainer == null) continue;
+                IList<Thing> inv = p.inventory.innerContainer.InnerListForReading;
+                for (int j = 0; j < inv.Count; j++)
+                {
+                    Thing t = inv[j];
+                    if (t != null && !t.Destroyed)
+                        ids.Add(t.thingIDNumber);
+                }
+            }
+            return ids;
+        }
+
+        private static bool HasSharedThingIds(Caravan a, Caravan b)
+        {
+            HashSet<int> aIds = CollectCaravanInventoryThingIds(a);
+            HashSet<int> bIds = CollectCaravanInventoryThingIds(b);
+            foreach (int id in aIds)
+            {
+                if (bIds.Contains(id)) return true;
+            }
+            return false;
+        }
+
+        private static Command_Action FindCommandByLabel(List<Gizmo> gizmos, string label)
+        {
+            if (gizmos == null || string.IsNullOrEmpty(label)) return null;
+            for (int i = 0; i < gizmos.Count; i++)
+            {
+                Command_Action cmd = gizmos[i] as Command_Action;
+                if (cmd != null && string.Equals(cmd.defaultLabel, label, StringComparison.Ordinal))
+                    return cmd;
+            }
+            return null;
+        }
+
+        private static Tradeable FindTradeable(List<Tradeable> list, ThingDef def, Transactor holder, int minCount)
+        {
+            if (list == null || def == null) return null;
+            for (int i = 0; i < list.Count; i++)
+            {
+                Tradeable tr = list[i];
+                if (tr == null || tr.IsCurrency || tr.ThingDef != def) continue;
+                if (tr.CountHeldBy(holder) >= minCount)
+                    return tr;
+            }
+            return null;
+        }
+
+        private static bool TryAdjustTradeable(Tradeable tradeable, int quantity, TradeAction desiredAction)
+        {
+            if (tradeable == null || quantity <= 0) return false;
+
+            int target = desiredAction == TradeAction.PlayerBuys ? -quantity : quantity;
+            if (tradeable.CanAdjustBy(target - tradeable.CountToTransfer).Accepted)
+            {
+                tradeable.AdjustTo(target);
+                if (tradeable.ActionToDo == desiredAction && Math.Abs(tradeable.CountToTransfer) == quantity)
+                    return true;
+            }
+
+            int alt = -target;
+            if (tradeable.CanAdjustBy(alt - tradeable.CountToTransfer).Accepted)
+            {
+                tradeable.AdjustTo(alt);
+                if (tradeable.ActionToDo == desiredAction && Math.Abs(tradeable.CountToTransfer) == quantity)
+                    return true;
+            }
+
+            tradeable.AdjustTo(0);
+            return false;
+        }
+
+        private static Window FindOpenTradeDialog()
+        {
+            if (Find.WindowStack == null) return null;
+            if (Find.WindowStack.IsOpen<Dialog_Trade>())
+            {
+                return Find.WindowStack.WindowOfType<Dialog_Trade>();
+            }
+            IList<Window> windows = Find.WindowStack.Windows;
+            for (int i = windows.Count - 1; i >= 0; i--)
+            {
+                Window w = windows[i];
+                if (w == null) continue;
+                if (w is Dialog_Trade) return w;
+                if (w.GetType().Name.IndexOf("Trade", StringComparison.OrdinalIgnoreCase) >= 0)
+                    return w;
+            }
+            return null;
+        }
+
+        private static void CloseOpenTradeDialogs()
+        {
+            if (Find.WindowStack == null) return;
+            Find.WindowStack.TryRemove(typeof(Dialog_Trade), false);
+            IList<Window> windows = Find.WindowStack.Windows;
+            for (int i = windows.Count - 1; i >= 0; i--)
+            {
+                Window w = windows[i];
+                if (w != null && (w is Dialog_Trade || w.GetType().Name.IndexOf("Trade", StringComparison.OrdinalIgnoreCase) >= 0))
+                {
+                    Find.WindowStack.TryRemove(w, false);
+                }
+            }
+        }
+
+        private static Dialog_MessageBox FindOpenConfirmDialog()
+        {
+            if (Find.WindowStack == null) return null;
+            IList<Window> windows = Find.WindowStack.Windows;
+            for (int i = windows.Count - 1; i >= 0; i--)
+            {
+                Dialog_MessageBox box = windows[i] as Dialog_MessageBox;
+                if (box != null) return box;
+            }
+            return null;
+        }
+
+        private static Map FindBattleMapForTile(PlanetTile tile, HashSet<int> expectedEnemyIds)
+        {
+            if (Find.Maps == null) return null;
+            for (int i = Find.Maps.Count - 1; i >= 0; i--)
+            {
+                Map m = Find.Maps[i];
+                if (m == null) continue;
+                if (tile.Valid && m.Tile == tile) return m;
+            }
+            for (int i = Find.Maps.Count - 1; i >= 0; i--)
+            {
+                Map m = Find.Maps[i];
+                if (m == null || m.mapPawns == null) continue;
+                IReadOnlyList<Pawn> pawns = m.mapPawns.AllPawnsSpawned;
+                for (int j = 0; j < pawns.Count; j++)
+                {
+                    Pawn p = pawns[j];
+                    if (p != null && expectedEnemyIds.Contains(p.thingIDNumber))
+                        return m;
+                }
+            }
+            return null;
+        }
+
+        private static bool EvaluateMainPassed(ProbeReport r)
+        {
+            return string.IsNullOrEmpty(r.fatalException)
+                && r.errorCount == 0
+                && r.playerCaravanCreated
+                && r.sameTileVerified
+                && r.gizmosAppeared
+                && r.tradeSessionActive
+                && r.tradeLeaderMatches
+                && r.negotiatorMatches
+                && r.realCargoVerified
+                && r.buyAdjusted
+                && r.sellAdjusted
+                && r.tradeExecuted
+                && r.buyTransferredWithoutDuplication
+                && r.sellTransferredWithoutDuplication
+                && r.silverConserved
+                && r.noDuplicateThingIdsAfterTrade
+                && r.battleMapCreated
+                && r.routeRemovedAfterAttack
+                && r.trafficCaravanRemovedAfterAttack
+                && r.markedEngagedAfterAttack
+                && r.goodwillDroppedOrHostile
+                && r.sameEnemiesOnBattleMap
+                && r.enemyCargoRetained
+                && r.reattackBlockedNoDuplicates;
+        }
+
+        private static bool EvaluateUiPassed(UiProbeReport ui, int errorCount)
+        {
+            return string.IsNullOrEmpty(ui.fatalException)
+                && errorCount == 0
+                && ui.tradeGizmoFound
+                && ui.tradeGizmoEnabled
+                && ui.attackGizmoFound
+                && ui.attackGizmoEnabled
+                && ui.legacyDuplicateSuppressed
+                && ui.tooltipHasFactionAndCrew
+                && ui.localizationResolved
+                && ui.tradeDialogOpened
+                && ui.attackConfirmDialogOpened
+                && ui.attackConfirmHasFactionName
+                && ui.gizmosClearedAfterAttack;
+        }
+
+        private static string ResolveReportDirectory()
+        {
+            if (!string.IsNullOrEmpty(CustomReportDir))
+                return CustomReportDir;
+
+            string envDir = Environment.GetEnvironmentVariable("TMM_PROBE_DIR");
+            if (!string.IsNullOrEmpty(envDir))
+                return envDir;
+
+            return GenFilePaths.SaveDataFolderPath;
+        }
+
+        private static void WriteReports(ProbeReport report, UiProbeReport uiReport)
+        {
+            try
+            {
+                string dir = ResolveReportDirectory();
+                if (!Directory.Exists(dir))
+                {
+                    Directory.CreateDirectory(dir);
+                }
+
+                string mainPath = Path.Combine(dir, MainReportFileName);
+                string uiPath = Path.Combine(dir, UiReportFileName);
+
+                File.WriteAllText(mainPath, SerializeMainReport(report), Encoding.UTF8);
+                File.WriteAllText(uiPath, SerializeUiReport(uiReport), Encoding.UTF8);
+
+                Log.Message("[Turbo mega mod] Wrote probe reports: " + mainPath + " | " + uiPath);
+            }
+            catch (Exception ex)
+            {
+                Log.Error("[Turbo mega mod] Failed to write WorldTrafficInteraction probe reports: " + ex);
+            }
+        }
+
+        private static string SerializeMainReport(ProbeReport r)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("{");
+            AppendJsonBool(sb, "passed", r.passed, true);
+            AppendJsonString(sb, "trafficStartMode", r.trafficStartMode, true);
+            AppendJsonString(sb, "factionName", r.factionName, true);
+            AppendJsonInt(sb, "trafficCaravanId", r.trafficCaravanId, true);
+            AppendJsonInt(sb, "tileId", r.tileId, true);
+            AppendJsonString(sb, "traderKindDefName", r.traderKindDefName, true);
+            AppendJsonString(sb, "buyDefName", r.buyDefName, true);
+            AppendJsonString(sb, "sellDefName", r.sellDefName, true);
+            AppendJsonBool(sb, "playerCaravanCreated", r.playerCaravanCreated, true);
+            AppendJsonBool(sb, "sameTileVerified", r.sameTileVerified, true);
+            AppendJsonBool(sb, "gizmosAppeared", r.gizmosAppeared, true);
+            AppendJsonBool(sb, "tradeSessionActive", r.tradeSessionActive, true);
+            AppendJsonBool(sb, "tradeLeaderMatches", r.tradeLeaderMatches, true);
+            AppendJsonBool(sb, "negotiatorMatches", r.negotiatorMatches, true);
+            AppendJsonInt(sb, "traderOfferedStacks", r.traderOfferedStacks, true);
+            AppendJsonBool(sb, "realCargoVerified", r.realCargoVerified, true);
+            AppendJsonBool(sb, "buyAdjusted", r.buyAdjusted, true);
+            AppendJsonBool(sb, "sellAdjusted", r.sellAdjusted, true);
+            AppendJsonBool(sb, "tradeExecuted", r.tradeExecuted, true);
+            AppendJsonBool(sb, "buyTransferredWithoutDuplication", r.buyTransferredWithoutDuplication, true);
+            AppendJsonBool(sb, "sellTransferredWithoutDuplication", r.sellTransferredWithoutDuplication, true);
+            AppendJsonBool(sb, "silverConserved", r.silverConserved, true);
+            AppendJsonBool(sb, "noDuplicateThingIdsAfterTrade", r.noDuplicateThingIdsAfterTrade, true);
+            AppendJsonBool(sb, "battleMapCreated", r.battleMapCreated, true);
+            AppendJsonBool(sb, "routeRemovedAfterAttack", r.routeRemovedAfterAttack, true);
+            AppendJsonBool(sb, "trafficCaravanRemovedAfterAttack", r.trafficCaravanRemovedAfterAttack, true);
+            AppendJsonBool(sb, "markedEngagedAfterAttack", r.markedEngagedAfterAttack, true);
+            AppendJsonBool(sb, "goodwillDroppedOrHostile", r.goodwillDroppedOrHostile, true);
+            AppendJsonInt(sb, "expectedEnemyCount", r.expectedEnemyCount, true);
+            AppendJsonInt(sb, "matchedEnemyCount", r.matchedEnemyCount, true);
+            AppendJsonBool(sb, "sameEnemiesOnBattleMap", r.sameEnemiesOnBattleMap, true);
+            AppendJsonBool(sb, "enemyCargoRetained", r.enemyCargoRetained, true);
+            AppendJsonBool(sb, "reattackBlockedNoDuplicates", r.reattackBlockedNoDuplicates, true);
+            AppendJsonInt(sb, "errorCount", r.errorCount, true);
+            AppendJsonString(sb, "fatalException", r.fatalException, true);
+            AppendJsonStringList(sb, "notes", r.notes, true);
+            AppendJsonStringList(sb, "errors", r.errors, false);
+            sb.AppendLine("}");
+            return sb.ToString();
+        }
+
+        private static string SerializeUiReport(UiProbeReport ui)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("{");
+            AppendJsonBool(sb, "passed", ui.passed, true);
+            AppendJsonInt(sb, "gizmoCount", ui.gizmoCount, true);
+            AppendJsonBool(sb, "tradeGizmoFound", ui.tradeGizmoFound, true);
+            AppendJsonBool(sb, "tradeGizmoEnabled", ui.tradeGizmoEnabled, true);
+            AppendJsonString(sb, "tradeGizmoLabel", ui.tradeGizmoLabel, true);
+            AppendJsonString(sb, "tradeGizmoDesc", ui.tradeGizmoDesc, true);
+            AppendJsonBool(sb, "attackGizmoFound", ui.attackGizmoFound, true);
+            AppendJsonBool(sb, "attackGizmoEnabled", ui.attackGizmoEnabled, true);
+            AppendJsonString(sb, "attackGizmoLabel", ui.attackGizmoLabel, true);
+            AppendJsonString(sb, "attackGizmoDesc", ui.attackGizmoDesc, true);
+            AppendJsonBool(sb, "legacyDuplicateSuppressed", ui.legacyDuplicateSuppressed, true);
+            AppendJsonBool(sb, "tooltipHasFactionAndCrew", ui.tooltipHasFactionAndCrew, true);
+            AppendJsonBool(sb, "localizationResolved", ui.localizationResolved, true);
+            AppendJsonBool(sb, "tradeDialogOpened", ui.tradeDialogOpened, true);
+            AppendJsonBool(sb, "attackConfirmDialogOpened", ui.attackConfirmDialogOpened, true);
+            AppendJsonBool(sb, "attackConfirmHasFactionName", ui.attackConfirmHasFactionName, true);
+            AppendJsonBool(sb, "gizmosClearedAfterAttack", ui.gizmosClearedAfterAttack, true);
+            AppendJsonInt(sb, "errorCount", ui.errorCount, true);
+            AppendJsonString(sb, "fatalException", ui.fatalException, false);
+            sb.AppendLine("}");
+            return sb.ToString();
+        }
+
+        private static void AppendJsonBool(StringBuilder sb, string key, bool value, bool comma)
+        {
+            sb.Append("  \"").Append(EscapeJson(key)).Append("\": ").Append(value ? "true" : "false");
+            sb.AppendLine(comma ? "," : string.Empty);
+        }
+
+        private static void AppendJsonInt(StringBuilder sb, string key, int value, bool comma)
+        {
+            sb.Append("  \"").Append(EscapeJson(key)).Append("\": ").Append(value.ToString(CultureInfo.InvariantCulture));
+            sb.AppendLine(comma ? "," : string.Empty);
+        }
+
+        private static void AppendJsonString(StringBuilder sb, string key, string value, bool comma)
+        {
+            sb.Append("  \"").Append(EscapeJson(key)).Append("\": \"").Append(EscapeJson(value ?? string.Empty)).Append("\"");
+            sb.AppendLine(comma ? "," : string.Empty);
+        }
+
+        private static void AppendJsonStringList(StringBuilder sb, string key, List<string> values, bool comma)
+        {
+            sb.Append("  \"").Append(EscapeJson(key)).Append("\": [");
+            if (values != null && values.Count > 0)
+            {
+                sb.AppendLine();
+                for (int i = 0; i < values.Count; i++)
+                {
+                    sb.Append("    \"").Append(EscapeJson(values[i] ?? string.Empty)).Append("\"");
+                    sb.AppendLine(i + 1 < values.Count ? "," : string.Empty);
+                }
+                sb.Append("  ]");
+            }
+            else
+            {
+                sb.Append("]");
+            }
+            sb.AppendLine(comma ? "," : string.Empty);
+        }
+
+        private static string EscapeJson(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return string.Empty;
+            StringBuilder sb = new StringBuilder(s.Length + 8);
+            for (int i = 0; i < s.Length; i++)
+            {
+                char c = s[i];
+                switch (c)
+                {
+                    case '\\': sb.Append("\\\\"); break;
+                    case '"': sb.Append("\\\""); break;
+                    case '\r': sb.Append("\\r"); break;
+                    case '\n': sb.Append("\\n"); break;
+                    case '\t': sb.Append("\\t"); break;
+                    default:
+                        if (c < 32)
+                        {
+                            sb.Append("\\u").Append(((int)c).ToString("x4", CultureInfo.InvariantCulture));
+                        }
+                        else
+                        {
+                            sb.Append(c);
+                        }
+                        break;
+                }
+            }
+            return sb.ToString();
+        }
+
+        private sealed class ProbeReport
+        {
+            public bool passed;
+            public string trafficStartMode = string.Empty;
+            public string factionName = string.Empty;
+            public int trafficCaravanId;
+            public int tileId;
+            public string traderKindDefName = string.Empty;
+            public string buyDefName = string.Empty;
+            public string sellDefName = string.Empty;
+            public bool playerCaravanCreated;
+            public bool sameTileVerified;
+            public bool gizmosAppeared;
+            public bool tradeSessionActive;
+            public bool tradeLeaderMatches;
+            public bool negotiatorMatches;
+            public int traderOfferedStacks;
+            public bool realCargoVerified;
+            public bool buyAdjusted;
+            public bool sellAdjusted;
+            public bool tradeExecuted;
+            public bool buyTransferredWithoutDuplication;
+            public bool sellTransferredWithoutDuplication;
+            public bool silverConserved;
+            public bool noDuplicateThingIdsAfterTrade;
+            public bool battleMapCreated;
+            public bool routeRemovedAfterAttack;
+            public bool trafficCaravanRemovedAfterAttack;
+            public bool markedEngagedAfterAttack;
+            public bool goodwillDroppedOrHostile;
+            public int expectedEnemyCount;
+            public int matchedEnemyCount;
+            public bool sameEnemiesOnBattleMap;
+            public bool enemyCargoRetained;
+            public bool reattackBlockedNoDuplicates;
+            public int errorCount;
+            public string fatalException = string.Empty;
+            public List<string> notes = new List<string>();
+            public List<string> errors = new List<string>();
+        }
+
+        private sealed class UiProbeReport
+        {
+            public bool passed;
+            public int gizmoCount;
+            public bool tradeGizmoFound;
+            public bool tradeGizmoEnabled;
+            public string tradeGizmoLabel = string.Empty;
+            public string tradeGizmoDesc = string.Empty;
+            public bool attackGizmoFound;
+            public bool attackGizmoEnabled;
+            public string attackGizmoLabel = string.Empty;
+            public string attackGizmoDesc = string.Empty;
+            public bool legacyDuplicateSuppressed;
+            public bool tooltipHasFactionAndCrew;
+            public bool localizationResolved;
+            public bool tradeDialogOpened;
+            public bool attackConfirmDialogOpened;
+            public bool attackConfirmHasFactionName;
+            public bool gizmosClearedAfterAttack;
+            public int errorCount;
+            public string fatalException = string.Empty;
+        }
+    }
+}

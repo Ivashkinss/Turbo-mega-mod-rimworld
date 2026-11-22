@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="vtb_e_hull" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8795a1" />
+      <stop offset="48%" stop-color="#5d6a75" />
+      <stop offset="100%" stop-color="#303840" />
+    </linearGradient>
+    <linearGradient id="vtb_e_plate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b0" />
+      <stop offset="55%" stop-color="#5a6773" />
+      <stop offset="100%" stop-color="#2c343b" />
+    </linearGradient>
+    <linearGradient id="vtb_e_red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#bd3434" />
+      <stop offset="55%" stop-color="#871f20" />
+      <stop offset="100%" stop-color="#4f1012" />
+    </linearGradient>
+    <linearGradient id="vtb_e_glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8ac4cf" />
+      <stop offset="48%" stop-color="#2c525c" />
+      <stop offset="100%" stop-color="#112229" />
+    </linearGradient>
+    <linearGradient id="vtb_e_blade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1f2328" />
+      <stop offset="50%" stop-color="#4a535c" />
+      <stop offset="100%" stop-color="#181c20" />
+    </linearGradient>
+  </defs>
+
+  <!-- Far background rotor disc peeking behind fuselage -->
+  <ellipse cx="326" cy="136" rx="74" ry="22" fill="#2c333b" fill-opacity="0.35" stroke="#121519" stroke-width="6" />
+  <line x1="258" y1="136" x2="394" y2="136" stroke="#121519" stroke-width="11" stroke-linecap="round" />
+
+  <!-- Far tail stabilizer fin -->
+  <polygon points="74,234 46,162 84,158 122,226" fill="#46515c" stroke="#121519" stroke-width="10" stroke-linejoin="round" />
+
+  <!-- Landing gear skids & struts -->
+  <g stroke="#121519" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="226" y1="322" x2="210" y2="366" stroke-width="12" />
+    <line x1="352" y1="322" x2="366" y2="366" stroke-width="12" />
+    <path d="M180,368 L398,368 Q414,368 422,354" fill="none" stroke-width="14" />
+    <path d="M180,368 L398,368 Q414,368 422,354" fill="none" stroke="#6f7c87" stroke-width="5" />
+  </g>
+
+  <!-- Main armored Vertibird fuselage (3/4 side profile facing East) -->
+  <path d="M56,246
+           L192,218
+           L234,174
+           L348,176
+           C406,184 448,216 462,258
+           C466,288 446,320 402,330
+           L212,330
+           L148,292
+           L56,274 Z" fill="url(#vtb_e_hull)" stroke="#121519" stroke-width="12" stroke-linejoin="round" />
+
+  <!-- Near angled tail stabilizer fin on left -->
+  <polygon points="62,248 34,172 78,166 116,244" fill="url(#vtb_e_plate)" stroke="#121519" stroke-width="10" stroke-linejoin="round" />
+  <polygon points="50,196 86,192 94,214 58,218" fill="url(#vtb_e_red)" stroke="#121519" stroke-width="4.5" />
+
+  <!-- Iconic insectoid multi-pane cockpit glass at East nose -->
+  <path d="M352,184
+           C404,192 442,220 456,258
+           L442,286
+           L364,284
+           L346,232 Z" fill="url(#vtb_e_glass)" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+  <!-- Armored cockpit frame mullions & reflection -->
+  <line x1="398" y1="194" x2="412" y2="284" stroke="#121519" stroke-width="6.5" />
+  <path d="M356,242 L448,248" stroke="#121519" stroke-width="6" />
+  <polygon points="366,198 394,202 384,234 360,234" fill="#d4f7ff" opacity="0.4" />
+  <!-- Chin sensor & searchlight -->
+  <ellipse cx="446" cy="306" rx="14" ry="9" fill="#232930" stroke="#121519" stroke-width="5.5" />
+  <circle cx="454" cy="306" r="5" fill="#ffefad" />
+
+  <!-- Red Brotherhood fuselage cheatline & winged-gear emblem -->
+  <path d="M124,254 L344,254 L344,274 L138,274 Z" fill="url(#vtb_e_red)" stroke="#121519" stroke-width="5" />
+
+  <!-- Sliding side troop bay door & open gunner doorway frame -->
+  <rect x="218" y="226" width="114" height="90" rx="10" fill="#222830" stroke="#121519" stroke-width="7" />
+  <!-- Interior structural ribs inside troop bay -->
+  <rect x="228" y="236" width="54" height="72" rx="5" fill="#3a434d" stroke="#121519" stroke-width="5" />
+  <rect x="238" y="246" width="34" height="26" rx="4" fill="url(#vtb_e_glass)" stroke="#121519" stroke-width="4.5" />
+  <!-- Door gunner pintle mount bar -->
+  <rect x="292" y="264" width="32" height="44" rx="4" fill="#181c22" stroke="#121519" stroke-width="4.5" />
+
+  <!-- Brotherhood emblem on rear fuselage flank -->
+  <g transform="translate(174 264)">
+    <circle cx="0" cy="0" r="14" fill="#303840" stroke="#eef4fa" stroke-width="4" stroke-dasharray="5 3" />
+    <line x1="0" y1="-12" x2="0" y2="12" stroke="#eef4fa" stroke-width="4" stroke-linecap="round" />
+    <line x1="-8" y1="-3" x2="8" y2="-3" stroke="#eef4fa" stroke-width="3.5" stroke-linecap="round" />
+  </g>
+
+  <!-- Near stub wing & massive armored tilt-rotor engine pod -->
+  <path d="M244,182 L318,182 L302,226 L234,226 Z" fill="url(#vtb_e_plate)" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+  <rect x="224" y="156" width="106" height="58" rx="22" fill="url(#vtb_e_plate)" stroke="#121519" stroke-width="10" />
+  <rect x="234" y="170" width="26" height="30" rx="6" fill="#1b2026" stroke="#121519" stroke-width="5" />
+  <rect x="274" y="162" width="22" height="46" fill="url(#vtb_e_red)" stroke="#121519" stroke-width="4.5" />
+
+  <!-- Near spinning 3-blade rotor disc mounted atop engine nacelle -->
+  <ellipse cx="276" cy="140" rx="108" ry="26" fill="none" stroke="#dbe5ed" stroke-width="4.5" stroke-dasharray="18 14" opacity="0.52" />
+  <path d="M168,140 L276,130 L384,140 L276,150 Z" fill="url(#vtb_e_blade)" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+  <path d="M262,116 L290,116 L284,164 L268,164 Z" fill="url(#vtb_e_blade)" stroke="#121519" stroke-width="7" stroke-linejoin="round" />
+  <ellipse cx="276" cy="140" rx="18" ry="12" fill="url(#vtb_e_red)" stroke="#121519" stroke-width="6.5" />
+  <ellipse cx="276" cy="140" rx="7" ry="4.5" fill="#c7d3de" />
+</svg>

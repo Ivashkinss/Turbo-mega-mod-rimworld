@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="imp_s_body" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#171a21" />
+      <stop offset="22%" stop-color="#2e3440" />
+      <stop offset="50%" stop-color="#3c4454" />
+      <stop offset="78%" stop-color="#272d38" />
+      <stop offset="100%" stop-color="#14171d" />
+    </linearGradient>
+    <linearGradient id="imp_s_roof" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#485163" />
+      <stop offset="48%" stop-color="#2d3340" />
+      <stop offset="100%" stop-color="#181c24" />
+    </linearGradient>
+    <linearGradient id="imp_s_hood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#384050" />
+      <stop offset="60%" stop-color="#272d38" />
+      <stop offset="100%" stop-color="#1a1e26" />
+    </linearGradient>
+    <linearGradient id="imp_s_glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7692ad" />
+      <stop offset="45%" stop-color="#35485c" />
+      <stop offset="100%" stop-color="#192330" />
+    </linearGradient>
+    <linearGradient id="imp_s_chrome" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c8794" />
+      <stop offset="25%" stop-color="#e8eff5" />
+      <stop offset="50%" stop-color="#ffffff" />
+      <stop offset="75%" stop-color="#c3ced9" />
+      <stop offset="100%" stop-color="#697482" />
+    </linearGradient>
+    <radialGradient id="imp_s_headlight" cx="45%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="55%" stop-color="#fff0b8" />
+      <stop offset="100%" stop-color="#cfa84e" />
+    </radialGradient>
+  </defs>
+
+  <!-- Subtle wheels peeking beneath wheel arches -->
+  <g fill="#1c2026" stroke="#121519" stroke-width="10" stroke-linejoin="round">
+    <rect x="144" y="108" width="22" height="72" rx="8" />
+    <rect x="346" y="108" width="22" height="72" rx="8" />
+    <rect x="144" y="330" width="22" height="72" rx="8" />
+    <rect x="346" y="330" width="22" height="72" rx="8" />
+  </g>
+
+  <!-- Side chrome mirrors -->
+  <path d="M156,304 L130,308 L130,322 L156,320 Z" fill="url(#imp_s_chrome)" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+  <path d="M356,304 L382,308 L382,322 L356,320 Z" fill="url(#imp_s_chrome)" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+
+  <!-- Main 1967 Impala body silhouette (facing South / Down) -->
+  <path d="M174,54
+           Q256,44 338,54
+           L352,70
+           C360,130 358,196 356,264
+           C358,332 358,390 352,438
+           L338,454
+           Q256,466 174,454
+           L160,438
+           C154,390 154,332 156,264
+           C154,196 152,130 160,70 Z" fill="url(#imp_s_body)" stroke="#121519" stroke-width="12" stroke-linejoin="round" />
+
+  <!-- Rear chrome bumper edge at top -->
+  <path d="M172,54 Q256,44 340,54 L346,68 Q256,58 166,68 Z" fill="url(#imp_s_chrome)" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+
+  <!-- Rear trunk deck (at top) -->
+  <path d="M174,70 Q256,62 338,70 L334,142 Q256,134 178,142 Z" fill="url(#imp_s_hood)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <line x1="256" y1="70" x2="256" y2="136" stroke="#596478" stroke-width="4" stroke-linecap="round" opacity="0.55" />
+
+  <!-- Rear window -->
+  <path d="M176,142 Q256,134 336,142 L324,186 Q256,178 188,186 Z" fill="url(#imp_s_glass)" stroke="#121519" stroke-width="7" stroke-linejoin="round" />
+  <path d="M196,148 L234,146 L224,178 L192,178 Z" fill="#9fc2e3" opacity="0.3" />
+
+  <!-- Cabin roof -->
+  <path d="M188,186 Q256,178 324,186 L320,276 Q256,284 192,276 Z" fill="url(#imp_s_roof)" stroke="#121519" stroke-width="7" stroke-linejoin="round" />
+  <path d="M204,200 Q256,192 308,200 L306,224 Q256,216 206,224 Z" fill="#6d7991" opacity="0.35" />
+
+  <!-- Side window strips & chrome moldings -->
+  <path d="M168,180 L186,190 L188,274 L168,288 Z" fill="url(#imp_s_glass)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <path d="M344,180 L326,190 L324,274 L344,288 Z" fill="url(#imp_s_glass)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <line x1="162" y1="84" x2="164" y2="418" stroke="url(#imp_s_chrome)" stroke-width="4" stroke-linecap="round" opacity="0.72" />
+  <line x1="350" y1="84" x2="348" y2="418" stroke="url(#imp_s_chrome)" stroke-width="4" stroke-linecap="round" opacity="0.72" />
+
+  <!-- Wide front windshield (facing South) -->
+  <path d="M192,276 Q256,284 320,276 L336,326 Q256,338 176,326 Z" fill="url(#imp_s_glass)" stroke="#121519" stroke-width="7" stroke-linejoin="round" />
+  <path d="M194,286 L234,288 L220,324 L188,320 Z" fill="#c7e2fa" opacity="0.38" />
+  <path d="M248,288 L266,288 L254,326 L238,325 Z" fill="#ffffff" opacity="0.28" />
+  <!-- Chrome wipers & windshield trim -->
+  <path d="M196,324 L236,314 M262,326 L306,314" stroke="#181c24" stroke-width="4" stroke-linecap="round" />
+  <path d="M176,326 Q256,338 336,326" fill="none" stroke="url(#imp_s_chrome)" stroke-width="4.5" stroke-linecap="round" />
+
+  <!-- Long sculpted front hood (facing South) -->
+  <path d="M176,328 Q256,340 336,328 L342,418 Q256,428 170,418 Z" fill="url(#imp_s_hood)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <!-- Characteristic 1967 hood center crease & side fender lines -->
+  <line x1="256" y1="336" x2="256" y2="418" stroke="#68748a" stroke-width="5" stroke-linecap="round" opacity="0.72" />
+  <path d="M198,338 L194,414 M314,338 L318,414" stroke="#14171d" stroke-width="4.5" stroke-linecap="round" />
+
+  <!-- Front grille & iconic quad round headlights -->
+  <path d="M164,416 Q256,428 348,416 L346,444 Q256,456 166,444 Z" fill="#171b22" stroke="#121519" stroke-width="6.5" stroke-linejoin="round" />
+  <!-- Horizontal chrome grille bars -->
+  <path d="M214,428 L298,428 M214,436 L298,436" stroke="url(#imp_s_chrome)" stroke-width="4" stroke-linecap="round" />
+  <polygon points="256,424 265,432 256,440 247,432" fill="url(#imp_s_chrome)" stroke="#121519" stroke-width="3" />
+
+  <!-- Left quad headlights -->
+  <circle cx="182" cy="432" r="10.5" fill="url(#imp_s_headlight)" stroke="#121519" stroke-width="4" />
+  <circle cx="204" cy="434" r="9.5" fill="url(#imp_s_headlight)" stroke="#121519" stroke-width="4" />
+  <!-- Right quad headlights -->
+  <circle cx="308" cy="434" r="9.5" fill="url(#imp_s_headlight)" stroke="#121519" stroke-width="4" />
+  <circle cx="330" cy="432" r="10.5" fill="url(#imp_s_headlight)" stroke="#121519" stroke-width="4" />
+
+  <!-- Heavy front chrome bumper -->
+  <path d="M162,442 Q256,456 350,442 L344,458 Q256,472 168,458 Z" fill="url(#imp_s_chrome)" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+
+  <!-- Outer bold contour reinforcement -->
+  <path d="M174,54
+           Q256,44 338,54
+           L352,70
+           C360,130 358,196 356,264
+           C358,332 358,390 352,438
+           L338,454
+           Q256,466 174,454
+           L160,438
+           C154,390 154,332 156,264
+           C154,196 152,130 160,70 Z" fill="none" stroke="#121519" stroke-width="11" stroke-linejoin="round" />
+</svg>

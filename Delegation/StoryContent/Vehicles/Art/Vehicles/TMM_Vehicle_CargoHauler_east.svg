@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="chg_e_cab" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#cc9b43" />
+      <stop offset="50%" stop-color="#9e7229" />
+      <stop offset="100%" stop-color="#5e4214" />
+    </linearGradient>
+    <linearGradient id="chg_e_top" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#dbb05a" />
+      <stop offset="100%" stop-color="#966c26" />
+    </linearGradient>
+    <linearGradient id="chg_e_tarp" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#758a62" />
+      <stop offset="55%" stop-color="#4e5c41" />
+      <stop offset="100%" stop-color="#2e3826" />
+    </linearGradient>
+    <linearGradient id="chg_e_wood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8c6840" />
+      <stop offset="100%" stop-color="#4d371f" />
+    </linearGradient>
+    <linearGradient id="chg_e_steel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7c8794" />
+      <stop offset="50%" stop-color="#49525c" />
+      <stop offset="100%" stop-color="#23282e" />
+    </linearGradient>
+    <linearGradient id="chg_e_glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8cb3d1" />
+      <stop offset="52%" stop-color="#364e61" />
+      <stop offset="100%" stop-color="#17222b" />
+    </linearGradient>
+    <linearGradient id="chg_e_wheel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3c434d" />
+      <stop offset="100%" stop-color="#15181c" />
+    </linearGradient>
+    <radialGradient id="chg_e_lamp" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="60%" stop-color="#ffefad" />
+      <stop offset="100%" stop-color="#c99632" />
+    </radialGradient>
+  </defs>
+
+  <!-- Steel chassis undercarriage beam -->
+  <rect x="44" y="290" width="420" height="44" rx="8" fill="url(#chg_e_steel)" stroke="#121519" stroke-width="11" />
+  <!-- Cylindrical chemfuel saddle tank under cargo bed -->
+  <rect x="234" y="294" width="84" height="36" rx="14" fill="#7d2c26" stroke="#121519" stroke-width="7" />
+  <line x1="258" y1="296" x2="258" y2="328" stroke="#121519" stroke-width="5" />
+  <line x1="294" y1="296" x2="294" y2="328" stroke="#121519" stroke-width="5" />
+
+  <!-- Long heavy 6x6 cargo bed (left two-thirds) -->
+  <rect x="42" y="226" width="278" height="72" rx="6" fill="url(#chg_e_wood)" stroke="#121519" stroke-width="11" />
+  <g stroke="#3b2815" stroke-width="4.5">
+    <line x1="48" y1="250" x2="314" y2="250" />
+    <line x1="48" y1="274" x2="314" y2="274" />
+  </g>
+  <!-- Steel vertical stake posts -->
+  <g fill="url(#chg_e_steel)" stroke="#121519" stroke-width="5">
+    <rect x="50" y="226" width="14" height="72" />
+    <rect x="132" y="226" width="14" height="72" />
+    <rect x="218" y="226" width="14" height="72" />
+    <rect x="302" y="226" width="14" height="72" />
+  </g>
+
+  <!-- Cargo drums peeking at rear open section -->
+  <rect x="52" y="182" width="42" height="48" rx="6" fill="#9c2c24" stroke="#121519" stroke-width="7" />
+  <rect x="92" y="188" width="38" height="42" rx="6" fill="#3a6385" stroke="#121519" stroke-width="7" />
+
+  <!-- Draped olive canvas tarpaulin canopy over forward cargo bed -->
+  <path d="M116,138
+           Q216,126 318,138
+           L318,236
+           L116,236 Z" fill="url(#chg_e_tarp)" stroke="#121519" stroke-width="11" stroke-linejoin="round" />
+  <g stroke="#293022" stroke-width="5.5" stroke-linecap="round">
+    <line x1="166" y1="138" x2="166" y2="232" />
+    <line x1="218" y1="136" x2="218" y2="232" />
+    <line x1="270" y1="138" x2="270" y2="232" />
+  </g>
+
+  <!-- Vertical steel exhaust stack rising between bed and cab -->
+  <path d="M318,292 L318,120 L334,114 L334,292 Z" fill="url(#chg_e_steel)" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+
+  <!-- Heavy armored forward-control truck cab (facing East) -->
+  <path d="M332,146
+           L424,146
+           L452,202
+           L464,226
+           L464,316
+           L448,328
+           L332,328 Z" fill="url(#chg_e_cab)" stroke="#121519" stroke-width="12" stroke-linejoin="round" />
+
+  <!-- Cab roof plane & amber clearance lamp -->
+  <path d="M332,146 L424,146 L432,174 L332,174 Z" fill="url(#chg_e_top)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round" />
+  <rect x="414" y="138" width="16" height="14" rx="4" fill="#ffcf54" stroke="#121519" stroke-width="5" />
+
+  <!-- Front windshield & side cab window -->
+  <path d="M424,146 L452,202 L438,234 L424,174 Z" fill="url(#chg_e_glass)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M342,174 L424,174 L434,234 L342,234 Z" fill="url(#chg_e_glass)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round" />
+  <polygon points="354,178 380,178 366,230 346,230" fill="#c7e2fa" opacity="0.35" />
+
+  <!-- Cab door panel, steel step & handle -->
+  <rect x="342" y="242" width="84" height="74" rx="4" fill="none" stroke="#121519" stroke-width="5.5" />
+  <rect x="352" y="252" width="22" height="9" rx="3" fill="url(#chg_e_steel)" stroke="#121519" stroke-width="4" />
+  <rect x="336" y="316" width="52" height="14" rx="3" fill="url(#chg_e_steel)" stroke="#121519" stroke-width="5" />
+
+  <!-- Headlight, taillight & heavy front steel bumper -->
+  <rect x="452" y="250" width="16" height="26" rx="4" fill="url(#chg_e_lamp)" stroke="#121519" stroke-width="5" />
+  <rect x="38" y="258" width="14" height="24" rx="4" fill="#d9292e" stroke="#121519" stroke-width="5" />
+  <path d="M446,292 L478,292 L478,326 L444,330 Z" fill="url(#chg_e_steel)" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+
+  <!-- Three heavy off-road wheels (tandem rear pair + front wheel) -->
+  <!-- Rearmost wheel -->
+  <circle cx="102" cy="336" r="40" fill="url(#chg_e_wheel)" stroke="#121519" stroke-width="11" />
+  <circle cx="102" cy="336" r="21" fill="url(#chg_e_steel)" stroke="#121519" stroke-width="5" />
+  <circle cx="102" cy="336" r="8" fill="#23282e" stroke="#121519" stroke-width="3.5" />
+
+  <!-- Middle tandem wheel -->
+  <circle cx="192" cy="336" r="40" fill="url(#chg_e_wheel)" stroke="#121519" stroke-width="11" />
+  <circle cx="192" cy="336" r="21" fill="url(#chg_e_steel)" stroke="#121519" stroke-width="5" />
+  <circle cx="192" cy="336" r="8" fill="#23282e" stroke="#121519" stroke-width="3.5" />
+
+  <!-- Front cab wheel -->
+  <circle cx="404" cy="336" r="40" fill="url(#chg_e_wheel)" stroke="#121519" stroke-width="11" />
+  <circle cx="404" cy="336" r="21" fill="url(#chg_e_steel)" stroke="#121519" stroke-width="5" />
+  <circle cx="404" cy="336" r="8" fill="#23282e" stroke="#121519" stroke-width="3.5" />
+</svg>

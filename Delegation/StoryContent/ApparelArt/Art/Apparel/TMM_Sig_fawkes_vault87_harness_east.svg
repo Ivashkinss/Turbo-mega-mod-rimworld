@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="fv87_e_blue" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#3c6eb8" />
+      <stop offset="50%" stop-color="#244782" />
+      <stop offset="100%" stop-color="#142952" />
+    </linearGradient>
+    <linearGradient id="fv87_e_yellow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fae06b" />
+      <stop offset="55%" stop-color="#cca027" />
+      <stop offset="100%" stop-color="#7d5c0d" />
+    </linearGradient>
+    <linearGradient id="fv87_e_leather" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#704a32" />
+      <stop offset="100%" stop-color="#29170d" />
+    </linearGradient>
+    <linearGradient id="fv87_e_steel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9aa4ad" />
+      <stop offset="48%" stop-color="#5d6670" />
+      <stop offset="100%" stop-color="#2c3138" />
+    </linearGradient>
+    <linearGradient id="fv87_e_patch" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8c7a5c" />
+      <stop offset="100%" stop-color="#574a35" />
+    </linearGradient>
+  </defs>
+
+  <!-- Oversized ragged Vault 87 jumpsuit side silhouette -->
+  <path d="M200,164 L174,182 L158,208 L154,242 L158,284 L166,326 L162,374 L172,414 L208,426 L236,416 L262,428 L296,422 L314,394 L324,352 L340,316 L354,280 L352,242 L338,206 L318,184 L288,164 Z" fill="url(#fv87_e_blue)" />
+
+  <!-- Yellow Vault collar & front zipper trim -->
+  <path d="M200,164 L288,164 L314,184 L286,202 L180,196 Z" fill="url(#fv87_e_yellow)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <path d="M318,184 L338,206 L352,242 L352,282 L334,316 L318,314 L336,248 L308,194 Z" fill="url(#fv87_e_yellow)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Patch & steel chest plate on front -->
+  <polygon points="274,230 332,236 326,294 270,290" fill="url(#fv87_e_steel)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <circle cx="290" cy="246" r="4.5" fill="#cfd8e0" stroke="#121519" stroke-width="3" />
+  <circle cx="316" cy="248" r="4.5" fill="#cfd8e0" stroke="#121519" stroke-width="3" />
+
+  <!-- Crossed harness strap & heavy waist belt -->
+  <path d="M180,226 L342,274 L332,304 L172,256 Z" fill="url(#fv87_e_leather)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M164,316 L340,312 L330,344 L164,348 Z" fill="url(#fv87_e_leather)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round" />
+  <rect x="290" y="310" width="28" height="36" rx="5" fill="url(#fv87_e_steel)" stroke="#121519" stroke-width="5" />
+
+  <!-- Lower patched thigh & steel scrap guard -->
+  <polygon points="178,354 244,352 240,414 176,408" fill="url(#fv87_e_patch)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <polygon points="256,352 320,348 308,412 252,418" fill="url(#fv87_e_steel)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+
+  <!-- Torn short Vault sleeve & heavy bolted steel pauldron -->
+  <path d="M210,208 L268,208 L278,274 L260,264 L244,280 L226,264 L206,274 Z" fill="url(#fv87_e_blue)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M196,196 C220,172 272,174 294,204 L298,258 L244,270 L190,254 Z" fill="url(#fv87_e_steel)" stroke="#121519" stroke-width="7" stroke-linejoin="round" />
+  <line x1="196" y1="226" x2="292" y2="230" stroke="#121519" stroke-width="5.5" />
+  <circle cx="222" cy="208" r="5.5" fill="#cfd8e0" stroke="#121519" stroke-width="3.5" />
+  <circle cx="268" cy="210" r="5.5" fill="#cfd8e0" stroke="#121519" stroke-width="3.5" />
+
+  <!-- Final crisp outer silhouette -->
+  <path d="M200,164 L174,182 L158,208 L154,242 L158,284 L166,326 L162,374 L172,414 L208,426 L236,416 L262,428 L296,422 L314,394 L324,352 L340,316 L354,280 L352,242 L338,206 L318,184 L288,164 Z" fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+</svg>

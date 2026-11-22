@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="x01_s_jet" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#404854"/>
+      <stop offset="38%" stop-color="#22262e"/>
+      <stop offset="82%" stop-color="#14171c"/>
+      <stop offset="100%" stop-color="#0d0f13"/>
+    </linearGradient>
+    <linearGradient id="x01_s_plate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#515b69"/>
+      <stop offset="45%" stop-color="#2a3038"/>
+      <stop offset="100%" stop-color="#14171d"/>
+    </linearGradient>
+    <linearGradient id="x01_s_hood" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#586373"/>
+      <stop offset="50%" stop-color="#2a303a"/>
+      <stop offset="100%" stop-color="#14171c"/>
+    </linearGradient>
+    <linearGradient id="x01_s_steel" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3c434d"/>
+      <stop offset="50%" stop-color="#8b97a6"/>
+      <stop offset="100%" stop-color="#2c323b"/>
+    </linearGradient>
+    <linearGradient id="x01_s_amber" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffe58a"/>
+      <stop offset="60%" stop-color="#e39c2b"/>
+      <stop offset="100%" stop-color="#8a4e0c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Towering sloped X-01 Enclave neck-guard cowl rising behind shoulders -->
+  <path d="M188,180 C196,136 226,126 256,126 C286,126 316,136 324,180 Z"
+        fill="url(#x01_s_hood)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+  <!-- Inner dark armored cowl recess behind head/neck -->
+  <path d="M206,174 C214,146 234,140 256,140 C278,140 298,146 306,174 Z"
+        fill="#12151a" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Main X-01 composite power armor silhouette (fits PowerArmor_Male_south) -->
+  <path d="M216,160 L176,176 L160,192 L148,208 L132,224 L132,240 L128,256 L124,272 L120,288 L132,304 L152,320 L168,336 L152,352 L152,368 L156,384 L160,400 L172,416 L188,432 L324,432 L340,416 L352,400 L356,384 L356,368 L360,352 L344,336 L360,320 L380,304 L392,288 L388,272 L384,256 L380,240 L376,224 L364,208 L352,192 L332,176 L296,160 Z"
+        fill="#14171c"/>
+
+  <!-- Sleek sloped composite gauntlets -->
+  <path d="M132,246 L178,254 L182,322 L152,320 L132,304 L120,288 Z"
+        fill="url(#x01_s_jet)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M380,246 L334,254 L330,322 L360,320 L380,304 L392,288 Z"
+        fill="url(#x01_s_jet)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M136,274 L176,282 M376,274 L336,282" stroke="#535d6b" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Curved sloped composite thigh armor -->
+  <path d="M156,348 L244,352 L248,430 L188,430 L160,400 L152,368 Z"
+        fill="url(#x01_s_jet)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M356,348 L268,352 L264,430 L324,430 L352,400 L360,368 Z"
+        fill="url(#x01_s_jet)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M170,382 Q204,400 240,394" fill="none" stroke="#535d6b" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M342,382 Q308,400 272,394" fill="none" stroke="#535d6b" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Articulated armored abdomen & sloped pelvic carapace -->
+  <path d="M176,304 L336,304 L344,344 L168,344 Z"
+        fill="url(#x01_s_jet)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M222,318 L290,318 L280,390 L256,404 L232,390 Z"
+        fill="url(#x01_s_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M238,346 L274,346" stroke="#626e7d" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Sleek sweeping X-01 sloped composite chest carapace -->
+  <path d="M178,186 C214,174 298,174 334,186 L346,238 C340,282 312,312 256,320 C200,312 172,282 166,238 Z"
+        fill="url(#x01_s_plate)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+
+  <!-- Sweeping sculpted pectoral deflection ridges & central cooling sternum vent -->
+  <path d="M180,224 Q256,256 332,224" fill="none" stroke="#121519" stroke-width="6" stroke-linecap="round"/>
+  <path d="M186,216 Q256,246 326,216" fill="none" stroke="#647080" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <!-- Sloped central sternum intake grill -->
+  <path d="M228,244 L284,244 L276,298 L256,308 L236,298 Z"
+        fill="#14171c" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Subtle glowing amber status/coolant core slit inside chest grill -->
+  <rect x="242" y="260" width="28" height="10" rx="4" fill="url(#x01_s_amber)" stroke="#121519" stroke-width="3.5"/>
+  <line x1="242" y1="284" x2="270" y2="284" stroke="#6c7887" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Curved lower-chest collar armor flange -->
+  <path d="M204,170 Q256,198 308,170 L320,194 Q256,218 192,194 Z"
+        fill="url(#x01_s_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Massive sleek domed X-01 sloped composite pauldrons (curved organic shells) -->
+  <path d="M206,166 C166,174 134,204 128,256 C152,268 178,266 190,248 C196,220 202,190 206,166 Z"
+        fill="url(#x01_s_plate)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+  <path d="M144,218 C154,196 172,184 192,180" fill="none" stroke="#707e8f" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+  <path d="M138,242 Q164,254 186,242" fill="none" stroke="#121519" stroke-width="5" stroke-linecap="round"/>
+
+  <path d="M306,166 C346,174 378,204 384,256 C360,268 334,266 322,248 C316,220 310,190 306,166 Z"
+        fill="url(#x01_s_plate)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+  <path d="M368,218 C358,196 340,184 320,180" fill="none" stroke="#707e8f" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+  <path d="M374,242 Q348,254 326,242" fill="none" stroke="#121519" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Subtle steel hydraulic ribs flanking waist -->
+  <rect x="192" y="294" width="14" height="32" rx="4" fill="url(#x01_s_steel)" stroke="#121519" stroke-width="4.5"/>
+  <rect x="306" y="294" width="14" height="32" rx="4" fill="url(#x01_s_steel)" stroke="#121519" stroke-width="4.5"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M216,160 L176,176 L160,192 L148,208 L132,224 L132,240 L128,256 L124,272 L120,288 L132,304 L152,320 L168,336 L152,352 L152,368 L156,384 L160,400 L172,416 L188,432 L324,432 L340,416 L352,400 L356,384 L356,368 L360,352 L344,336 L360,320 L380,304 L392,288 L388,272 L384,256 L380,240 L376,224 L364,208 L352,192 L332,176 L296,160"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

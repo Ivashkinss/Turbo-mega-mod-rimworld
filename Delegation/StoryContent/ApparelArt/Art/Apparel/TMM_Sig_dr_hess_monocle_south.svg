@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="dhm_s_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff2b0" />
+      <stop offset="45%" stop-color="#d6a636" />
+      <stop offset="100%" stop-color="#7a5610" />
+    </linearGradient>
+    <radialGradient id="dhm_s_crystal" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#e3fbff" stop-opacity="0.88" />
+      <stop offset="45%" stop-color="#7cd6f5" stop-opacity="0.62" />
+      <stop offset="82%" stop-color="#2c7fa8" stop-opacity="0.52" />
+      <stop offset="100%" stop-color="#174463" stop-opacity="0.72" />
+    </radialGradient>
+  </defs>
+
+  <!-- Fine ornate gold monocle chain sweeping down from pawn's right eye (viewer's left) toward ear/collar -->
+  <path d="M180,266 C166,282 162,312 174,344" fill="none" stroke="#121519" stroke-width="11" stroke-linecap="round" />
+  <path d="M180,266 C166,282 162,312 174,344" fill="none" stroke="url(#dhm_s_gold)" stroke-width="5" stroke-linecap="round" />
+  <!-- Small gold chain fob / clasp at lower end -->
+  <circle cx="174" cy="344" r="7" fill="url(#dhm_s_gold)" stroke="#121519" stroke-width="4.5" />
+
+  <!-- Subtle gold upper brow gallery clip -->
+  <path d="M186,238 Q214,224 242,238" fill="none" stroke="#121519" stroke-width="11" stroke-linecap="round" />
+  <path d="M186,238 Q214,224 242,238" fill="none" stroke="url(#dhm_s_gold)" stroke-width="4.5" stroke-linecap="round" />
+
+  <!-- Crystal arcane monocle lens on pawn's right eye (viewer's left: cx=214, cy=264) -->
+  <circle cx="214" cy="264" r="32" fill="url(#dhm_s_crystal)" stroke="#121519" stroke-width="8" />
+
+  <!-- Glowing geometric Enochian sigils etched inside the crystal lens -->
+  <g fill="none" stroke="#e6fcff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.92">
+    <circle cx="214" cy="264" r="18" stroke-dasharray="9 6" />
+    <polygon points="214,248 227,264 214,280 201,264" />
+    <line x1="214" y1="242" x2="214" y2="286" stroke-width="3" />
+    <circle cx="214" cy="264" r="4" fill="#ffffff" stroke="none" />
+  </g>
+  <!-- Crisp crystal specular glint -->
+  <path d="M196,252 A 22,22 0 0 1 218,242" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.88" />
+
+  <!-- Heavy engraved gold monocle rim & side chain-loop lug -->
+  <circle cx="214" cy="264" r="32" fill="none" stroke="#121519" stroke-width="14" />
+  <circle cx="214" cy="264" r="32" fill="none" stroke="url(#dhm_s_gold)" stroke-width="7" />
+  <circle cx="179" cy="264" r="8" fill="url(#dhm_s_gold)" stroke="#121519" stroke-width="4.5" />
+</svg>

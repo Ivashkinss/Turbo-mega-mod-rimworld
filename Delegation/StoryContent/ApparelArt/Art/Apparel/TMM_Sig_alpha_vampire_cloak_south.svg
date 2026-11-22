@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="avc_s_obsidian" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#2c2d3d" />
+      <stop offset="44%" stop-color="#151621" />
+      <stop offset="100%" stop-color="#090a10" />
+    </linearGradient>
+    <linearGradient id="avc_s_silk" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#444761" />
+      <stop offset="50%" stop-color="#1e2030" />
+      <stop offset="100%" stop-color="#0c0d14" />
+    </linearGradient>
+    <linearGradient id="avc_s_crimson" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ab1b2c" />
+      <stop offset="52%" stop-color="#6e0c18" />
+      <stop offset="100%" stop-color="#36050b" />
+    </linearGradient>
+    <linearGradient id="avc_s_leather" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#383640" />
+      <stop offset="55%" stop-color="#1d1c24" />
+      <stop offset="100%" stop-color="#0e0d12" />
+    </linearGradient>
+    <linearGradient id="avc_s_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7de94" />
+      <stop offset="48%" stop-color="#bd8f35" />
+      <stop offset="100%" stop-color="#664711" />
+    </linearGradient>
+    <linearGradient id="avc_s_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06070c" stop-opacity="0.58" />
+      <stop offset="22%" stop-color="#06070c" stop-opacity="0" />
+      <stop offset="78%" stop-color="#06070c" stop-opacity="0" />
+      <stop offset="100%" stop-color="#06070c" stop-opacity="0.58" />
+    </linearGradient>
+  </defs>
+
+  <!-- Regal towering vampiric standing collar lined in rich dark crimson velvet -->
+  <path d="M174,178 L160,124 L212,144 L256,154 L300,144 L352,124 L338,178 Z" fill="url(#avc_s_crimson)" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+  <path d="M164,130 L212,148 L256,158 L300,148 L348,130" fill="none" stroke="url(#avc_s_gold)" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Floor-length regal obsidian silk & leather cloak silhouette (sweeping Duster proportions) -->
+  <path d="M204,160 L164,176 L136,196 L118,220 L106,248 L100,276 L128,288 L138,324 L132,374 L124,424 L164,440 L348,440 L388,424 L380,374 L374,324 L384,288 L412,276 L406,248 L394,220 L376,196 L348,176 L308,160 Z" fill="url(#avc_s_obsidian)" />
+  <path d="M204,160 L164,176 L136,196 L118,220 L106,248 L100,276 L128,288 L138,324 L124,424 L164,440 L348,440 L388,424 L374,324 L384,288 L412,276 L394,220 L348,176 L308,160 Z" fill="url(#avc_s_shade)" />
+
+  <!-- Inner dark crimson velvet lining revealed down central parting -->
+  <path d="M220,174 L292,174 L304,352 L318,438 L194,438 L208,352 Z" fill="url(#avc_s_crimson)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <!-- Obsidian aristocratic undertunic visible within velvet lining -->
+  <path d="M234,196 L278,196 L284,344 L256,374 L228,344 Z" fill="url(#avc_s_leather)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <line x1="256" y1="204" x2="256" y2="370" stroke="url(#avc_s_gold)" stroke-width="4.5" stroke-linecap="round" />
+
+  <!-- Sweeping obsidian silk front cloak folds framing the crimson velvet lining -->
+  <path d="M164,176 L204,160 L226,184 L218,324 L194,438 L164,438 L124,424 L138,324 L128,288 L100,276 L118,220 Z" fill="url(#avc_s_obsidian)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <path d="M348,176 L308,160 L286,184 L294,324 L318,438 L348,438 L388,424 L374,324 L384,288 L412,276 L394,220 Z" fill="url(#avc_s_obsidian)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+
+  <!-- Crimson velvet inner hem glimpse & vertical silk sheen highlights -->
+  <path d="M214,324 L190,436 M298,324 L322,436" stroke="url(#avc_s_gold)" stroke-width="5" stroke-linecap="round" />
+  <path d="M168,266 L154,424 M344,266 L358,424" stroke="#3c405c" stroke-width="5.5" stroke-linecap="round" opacity="0.72" />
+
+  <!-- Structured sculpted leather mantle / shoulder capelet -->
+  <path d="M198,162 L152,180 L120,214 L144,244 L214,222 L222,184 Z" fill="url(#avc_s_leather)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M314,162 L360,180 L392,214 L368,244 L298,222 L290,184 Z" fill="url(#avc_s_leather)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M142,232 L208,214 M370,232 L304,214" stroke="url(#avc_s_gold)" stroke-width="4.5" stroke-linecap="round" />
+
+  <!-- Ancient ornate antique-gold cloak clasps & draped chest chain -->
+  <path d="M216,194 Q256,226 296,194" fill="none" stroke="#121519" stroke-width="12" stroke-linecap="round" />
+  <path d="M216,194 Q256,226 296,194" fill="none" stroke="url(#avc_s_gold)" stroke-width="5.5" stroke-linecap="round" />
+  <polygon points="214,180 230,196 214,212 198,196" fill="url(#avc_s_gold)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <circle cx="214" cy="196" r="5" fill="#9e1526" />
+  <polygon points="298,180 314,196 298,212 282,196" fill="url(#avc_s_gold)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <circle cx="298" cy="196" r="5" fill="#9e1526" />
+
+  <!-- Final crisp outer silhouette -->
+  <path d="M174,178 L164,176 L136,196 L118,220 L106,248 L100,276 L128,288 L138,324 L132,374 L124,424 L164,440 L348,440 L388,424 L380,374 L374,324 L384,288 L412,276 L406,248 L394,220 L376,196 L348,176 L338,178" fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+</svg>

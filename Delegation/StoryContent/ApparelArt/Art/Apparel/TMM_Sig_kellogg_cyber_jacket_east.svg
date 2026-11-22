@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="kcj_e_leather" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#6e4b34" />
+      <stop offset="50%" stop-color="#4c3121" />
+      <stop offset="100%" stop-color="#291910" />
+    </linearGradient>
+    <linearGradient id="kcj_e_sleeve" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#301e13" />
+      <stop offset="45%" stop-color="#6e4b34" />
+      <stop offset="100%" stop-color="#291910" />
+    </linearGradient>
+    <linearGradient id="kcj_e_steel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c6d0da" />
+      <stop offset="48%" stop-color="#76818c" />
+      <stop offset="100%" stop-color="#383f47" />
+    </linearGradient>
+    <linearGradient id="kcj_e_strap" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#333840" />
+      <stop offset="100%" stop-color="#171a1f" />
+    </linearGradient>
+  </defs>
+
+  <!-- Main side mercenary leather jacket silhouette -->
+  <path d="M220,162 L190,178 L168,196 L154,222 L144,256 L158,284 L166,328 L160,384 L154,424 L208,434 L310,424 L322,380 L338,334 L356,282 L334,248 L298,214 L276,178 L288,162 Z" fill="url(#kcj_e_leather)" />
+
+  <!-- Dark undershirt & cybernetic chest interface peeking at front -->
+  <path d="M276,164 L288,162 L276,178 L298,214 L334,248 L356,282 L344,316 L306,316 L274,234 L264,192 Z" fill="#292e36" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <circle cx="328" cy="256" r="8" fill="#5cd6ff" stroke="#121519" stroke-width="4" />
+
+  <!-- Collar & rear dorsal cybernetic pack edge -->
+  <path d="M220,162 L282,162 L268,190 L210,188 Z" fill="#5c3d28" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <rect x="150" y="218" width="24" height="66" rx="6" fill="url(#kcj_e_steel)" stroke="#121519" stroke-width="5" />
+
+  <!-- Heavy leather waist belt & side hip pocket -->
+  <path d="M164,314 L344,310 L336,338 L166,342 Z" fill="url(#kcj_e_strap)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <rect x="296" y="308" width="28" height="34" rx="4" fill="url(#kcj_e_steel)" stroke="#121519" stroke-width="5" />
+  <path d="M236,346 L306,342 L300,404 L232,408 Z" fill="#5e3d28" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <line x1="238" y1="364" x2="304" y2="360" stroke="#121519" stroke-width="4.5" />
+
+  <!-- Heavy leather sleeve with cybernetic interface bracer & bolted steel shoulder pauldron -->
+  <path d="M214,212 C202,246 204,288 214,324 L272,324 C278,286 278,246 264,212 Z" fill="url(#kcj_e_sleeve)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <!-- Cybernetic forearm interface bracer & strap -->
+  <rect x="210" y="274" width="64" height="46" rx="6" fill="url(#kcj_e_steel)" stroke="#121519" stroke-width="5.5" />
+  <line x1="212" y1="296" x2="272" y2="296" stroke="#121519" stroke-width="5" />
+  <circle cx="252" cy="286" r="5" fill="#5cd6ff" stroke="#121519" stroke-width="3" />
+
+  <!-- Prominent single bolted metal shoulder pauldron (signature Kellogg feature) -->
+  <path d="M196,196 C220,172 272,174 294,204 L298,258 L244,270 L190,254 Z" fill="url(#kcj_e_steel)" stroke="#121519" stroke-width="7" stroke-linejoin="round" />
+  <path d="M196,226 L292,230" stroke="#121519" stroke-width="5.5" stroke-linecap="round" />
+  <g fill="#dbe3eb" stroke="#121519" stroke-width="3.5">
+    <circle cx="220" cy="206" r="5.5" />
+    <circle cx="268" cy="208" r="5.5" />
+    <circle cx="216" cy="246" r="5.5" />
+    <circle cx="272" cy="248" r="5.5" />
+  </g>
+  <!-- Cybernetic strap locking pauldron to chest -->
+  <path d="M276,220 L346,258 L338,274 L268,236 Z" fill="url(#kcj_e_strap)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Final crisp outer silhouette -->
+  <path d="M220,162 L190,178 L168,196 L154,222 L144,256 L158,284 L166,328 L160,384 L154,424 L208,434 L310,424 L322,380 L338,334 L356,282 L334,248 L298,214 L276,178 L288,162 Z" fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+</svg>

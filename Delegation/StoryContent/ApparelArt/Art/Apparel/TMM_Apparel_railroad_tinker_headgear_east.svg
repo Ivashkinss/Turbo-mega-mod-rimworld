@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="rth_e_wool" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#6b7365"/>
+      <stop offset="50%" stop-color="#4c5448"/>
+      <stop offset="100%" stop-color="#2e342b"/>
+    </linearGradient>
+    <linearGradient id="rth_e_cuff" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5c6457"/>
+      <stop offset="55%" stop-color="#3f463c"/>
+      <stop offset="100%" stop-color="#262b24"/>
+    </linearGradient>
+    <linearGradient id="rth_e_brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#edd082"/>
+      <stop offset="48%" stop-color="#b58d3a"/>
+      <stop offset="100%" stop-color="#634818"/>
+    </linearGradient>
+    <linearGradient id="rth_e_copper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eb9f73"/>
+      <stop offset="50%" stop-color="#b8663d"/>
+      <stop offset="100%" stop-color="#6b341b"/>
+    </linearGradient>
+    <radialGradient id="rth_e_lens" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#9cf2a7"/>
+      <stop offset="40%" stop-color="#33824c"/>
+      <stop offset="85%" stop-color="#174026"/>
+      <stop offset="100%" stop-color="#0c2114"/>
+    </radialGradient>
+    <linearGradient id="rth_e_strap" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5e3e29"/>
+      <stop offset="100%" stop-color="#332014"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Copper signal-tracker antenna rising cleanly from side receiver box (profile facing right) -->
+  <path d="M244,174 L218,86" fill="none" stroke="#121519" stroke-width="15" stroke-linecap="round"/>
+  <path d="M244,174 L218,86" fill="none" stroke="url(#rth_e_copper)" stroke-width="6.5" stroke-linecap="round"/>
+  <circle cx="218" cy="86" r="10" fill="url(#rth_e_brass)" stroke="#121519" stroke-width="6"/>
+  <rect x="220" y="128" width="22" height="30" rx="6" transform="rotate(-16 231 143)" fill="url(#rth_e_copper)" stroke="#121519" stroke-width="5.5"/>
+
+  <!-- Secondary front-angled copper tracker prong -->
+  <path d="M276,162 L292,110 L314,104" fill="none" stroke="#121519" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M276,162 L292,110 L314,104" fill="none" stroke="url(#rth_e_copper)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Knitted wool beanie dome (fits Male_Average_Normal_east head profile, facing right) -->
+  <path d="M150,248
+           C146,192 168,148 206,134
+           C244,120 296,126 326,154
+           C346,174 356,204 356,236
+           Q252,258 150,248 Z"
+        fill="url(#rth_e_wool)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- Knitted wool rib contours following skull profile -->
+  <g fill="none" stroke="#2c3329" stroke-width="4.5" stroke-linecap="round" opacity="0.72">
+    <path d="M206,136 C188,166 178,196 178,224"/>
+    <path d="M246,128 C236,158 232,190 232,222"/>
+    <path d="M286,134 C290,162 292,192 292,220"/>
+  </g>
+
+  <!-- Folded ribbed wool beanie cuff wrapping from nape to brow -->
+  <path d="M148,218 Q254,218 358,200 L358,240 Q254,262 148,256 Z"
+        fill="url(#rth_e_cuff)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+  <g stroke="#20241e" stroke-width="4.5" stroke-linecap="round">
+    <line x1="176" y1="222" x2="176" y2="254"/>
+    <line x1="208" y1="222" x2="208" y2="254"/>
+    <line x1="242" y1="220" x2="242" y2="252"/>
+    <line x1="276" y1="216" x2="276" y2="248"/>
+  </g>
+
+  <!-- Leather welding-goggles strap wrapping back from goggles across beanie cuff -->
+  <path d="M148,228 L334,214 L334,238 L148,250 Z"
+        fill="url(#rth_e_strap)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Copper wire running from side brass receiver box to front goggles -->
+  <path d="M254,192 Q294,186 324,206" fill="none" stroke="#121519" stroke-width="10" stroke-linecap="round"/>
+  <path d="M254,192 Q294,186 324,206" fill="none" stroke="url(#rth_e_copper)" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Side brass transceiver / psychic-filter unit mounted on temple -->
+  <rect x="224" y="168" width="44" height="48" rx="8" fill="url(#rth_e_brass)" stroke="#121519" stroke-width="6"/>
+  <circle cx="246" cy="186" r="7" fill="#5eff87" stroke="#121519" stroke-width="4"/>
+  <line x1="234" y1="204" x2="258" y2="204" stroke="#121519" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Protruding brass welding goggles resting on front brow in profile (facing right) -->
+  <path d="M312,196 L354,194 C368,196 374,212 374,228 C374,244 366,258 352,260 L310,256 C300,244 300,210 312,196 Z"
+        fill="url(#rth_e_brass)" stroke="#121519" stroke-width="7.5" stroke-linejoin="round"/>
+  <!-- Goggle cylindrical brass rim ridge -->
+  <path d="M336,196 C344,214 344,242 336,258" fill="none" stroke="#121519" stroke-width="5.5"/>
+  <!-- Tinted green-glass welding lens facing right -->
+  <ellipse cx="358" cy="227" rx="14" ry="26" fill="url(#rth_e_lens)" stroke="#121519" stroke-width="6"/>
+  <path d="M354,210 C360,216 360,226 356,234" fill="none" stroke="#d9ffe0" stroke-width="4.5" stroke-linecap="round" opacity="0.82"/>
+</svg>

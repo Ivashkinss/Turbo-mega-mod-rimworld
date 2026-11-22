@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="isa_n_suit" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#454d59"/>
+      <stop offset="50%" stop-color="#2a3038"/>
+      <stop offset="100%" stop-color="#181c21"/>
+    </linearGradient>
+    <linearGradient id="isa_n_ceramic" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="48%" stop-color="#e3eaf2"/>
+      <stop offset="85%" stop-color="#bcc7d4"/>
+      <stop offset="100%" stop-color="#96a4b5"/>
+    </linearGradient>
+    <linearGradient id="isa_n_cer_shade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8eef5"/>
+      <stop offset="60%" stop-color="#c2cddb"/>
+      <stop offset="100%" stop-color="#8a97a8"/>
+    </linearGradient>
+    <linearGradient id="isa_n_strap" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#363d47"/>
+      <stop offset="100%" stop-color="#1a1e24"/>
+    </linearGradient>
+    <linearGradient id="isa_n_cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#80e1ff"/>
+      <stop offset="100%" stop-color="#1f85b8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Dark grey synth bodysuit back silhouette -->
+  <path d="M204,172 L162,188 L144,206 L136,228 L136,256 L142,288 L154,322 L166,348 L170,384 L176,412 L192,424 L320,424 L336,412 L342,384 L346,348 L358,322 L370,288 L376,256 L376,228 L368,206 L350,188 L308,172 Z"
+        fill="url(#isa_n_suit)"/>
+
+  <!-- Forearm ceramic guards -->
+  <path d="M138,256 L180,264 L182,324 L154,322 L142,288 Z"
+        fill="url(#isa_n_ceramic)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M374,256 L332,264 L330,324 L358,322 L370,288 Z"
+        fill="url(#isa_n_ceramic)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Rear ceramic leg plates -->
+  <path d="M168,352 L252,352 L252,422 L192,422 L176,412 L170,384 Z"
+        fill="url(#isa_n_ceramic)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M344,352 L260,352 L260,422 L320,422 L336,412 L342,384 Z"
+        fill="url(#isa_n_ceramic)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Waist strap harness -->
+  <rect x="166" y="324" width="180" height="24" rx="5" fill="url(#isa_n_strap)" stroke="#121519" stroke-width="5.5"/>
+  <rect x="228" y="320" width="56" height="32" rx="6" fill="url(#isa_n_ceramic)" stroke="#121519" stroke-width="5.5"/>
+
+  <!-- White ceramic-polymer dorsal backplate & spine stabilizer module -->
+  <path d="M188,184 L324,184 L334,244 L318,318 L194,318 L178,244 Z"
+        fill="url(#isa_n_ceramic)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+
+  <!-- Segmented geometric spine housing & cyan power node -->
+  <path d="M234,184 L278,184 L284,312 L228,312 Z"
+        fill="url(#isa_n_cer_shade)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <g stroke="#121519" stroke-width="4.5" stroke-linecap="round">
+    <line x1="238" y1="214" x2="274" y2="214"/>
+    <line x1="238" y1="242" x2="274" y2="242"/>
+    <line x1="238" y1="270" x2="274" y2="270"/>
+  </g>
+  <circle cx="256" cy="292" r="10" fill="url(#isa_n_cyan)" stroke="#121519" stroke-width="4"/>
+
+  <!-- Shoulder retaining harness straps crossing upper back -->
+  <path d="M196,184 L234,218 L234,240 L186,210 Z" fill="url(#isa_n_strap)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M316,184 L278,218 L278,240 L326,210 Z" fill="url(#isa_n_strap)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Rear ceramic collar -->
+  <path d="M204,172 L308,172 L304,196 Q256,206 208,196 Z"
+        fill="url(#isa_n_ceramic)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Sleek white ceramic shoulder pauldrons -->
+  <path d="M198,176 C164,184 140,206 136,248 C156,258 178,254 188,238 C192,216 196,196 198,176 Z"
+        fill="url(#isa_n_ceramic)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+  <path d="M314,176 C348,184 372,206 376,248 C356,258 334,254 324,238 C320,216 316,196 314,176 Z"
+        fill="url(#isa_n_ceramic)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M204,172 L162,188 L144,206 L136,228 L136,256 L142,288 L154,322 L166,348 L170,384 L176,412 L192,424 L320,424 L336,412 L342,384 L346,348 L358,322 L370,288 L376,256 L376,228 L368,206 L350,188 L308,172 Z"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

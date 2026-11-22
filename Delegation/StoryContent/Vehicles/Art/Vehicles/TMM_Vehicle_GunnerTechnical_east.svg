@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gnt_e_olive" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#586644" />
+      <stop offset="50%" stop-color="#3e4730" />
+      <stop offset="100%" stop-color="#22291b" />
+    </linearGradient>
+    <linearGradient id="gnt_e_top" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#697852" />
+      <stop offset="100%" stop-color="#3f4a31" />
+    </linearGradient>
+    <linearGradient id="gnt_e_rust" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a3582e" />
+      <stop offset="52%" stop-color="#753a1b" />
+      <stop offset="100%" stop-color="#451f0c" />
+    </linearGradient>
+    <linearGradient id="gnt_e_scrap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c838a" />
+      <stop offset="52%" stop-color="#4e555c" />
+      <stop offset="100%" stop-color="#292e33" />
+    </linearGradient>
+    <linearGradient id="gnt_e_steel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7e868f" />
+      <stop offset="50%" stop-color="#4b5259" />
+      <stop offset="100%" stop-color="#25292e" />
+    </linearGradient>
+    <linearGradient id="gnt_e_glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#627871" />
+      <stop offset="55%" stop-color="#283633" />
+      <stop offset="100%" stop-color="#131c1a" />
+    </linearGradient>
+    <linearGradient id="gnt_e_wheel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3c424a" />
+      <stop offset="100%" stop-color="#15181c" />
+    </linearGradient>
+    <radialGradient id="gnt_e_lamp" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="60%" stop-color="#ffe599" />
+      <stop offset="100%" stop-color="#b88428" />
+    </radialGradient>
+  </defs>
+
+  <!-- Main rusted technical silhouette (3/4 top-down profile facing East / Right) -->
+  <path d="M56,222
+           L214,218
+           L230,162
+           L318,162
+           L348,214
+           L436,222
+           L446,246
+           L446,326
+           L428,338
+           L74,338
+           L56,320 Z" fill="url(#gnt_e_olive)" stroke="#121519" stroke-width="12" stroke-linejoin="round" />
+
+  <!-- Open steel cargo bed depth interior -->
+  <path d="M64,222 L214,218 L214,256 L60,256 Z" fill="#3a2f26" stroke="#121519" stroke-width="6.5" stroke-linejoin="round" />
+
+  <!-- Heavy HMG pintle pedestal rising inside bed -->
+  <path d="M114,256 L122,214 L168,214 L176,256 Z" fill="url(#gnt_e_steel)" stroke="#121519" stroke-width="7" stroke-linejoin="round" />
+  <ellipse cx="145" cy="214" rx="25" ry="9" fill="url(#gnt_e_rust)" stroke="#121519" stroke-width="6" />
+
+  <!-- Vertical rusted exhaust stack & rollbar rising behind cab -->
+  <path d="M210,254 L210,140 L226,144 L226,254 Z" fill="url(#gnt_e_rust)" stroke="#121519" stroke-width="7" stroke-linejoin="round" />
+  <path d="M180,254 L210,192 L210,214 L194,254 Z" fill="url(#gnt_e_steel)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+
+  <!-- Welded scrap armor bedside plates (rusted & riveted) -->
+  <polygon points="58,244 214,242 214,292 58,290" fill="url(#gnt_e_rust)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <line x1="132" y1="244" x2="132" y2="290" stroke="#121519" stroke-width="5" />
+  <g fill="#aeb6bd" stroke="#121519" stroke-width="2.5">
+    <circle cx="72" cy="256" r="3.5" />
+    <circle cx="122" cy="256" r="3.5" />
+    <circle cx="144" cy="256" r="3.5" />
+    <circle cx="202" cy="256" r="3.5" />
+  </g>
+
+  <!-- Cab roof plane -->
+  <path d="M230,162 L318,162 L328,194 L222,194 Z" fill="url(#gnt_e_top)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round" />
+
+  <!-- Armored front windshield with welded shutter & rebar -->
+  <path d="M318,162 L348,214 L334,250 L318,194 Z" fill="url(#gnt_e_glass)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M318,162 L338,194 L326,216 L318,194 Z" fill="url(#gnt_e_scrap)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Cab side window with armored slat bars -->
+  <path d="M230,194 L318,194 L328,248 L230,248 Z" fill="url(#gnt_e_glass)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round" />
+  <g stroke="#121519" stroke-width="6" stroke-linecap="round">
+    <line x1="256" y1="194" x2="256" y2="248" />
+    <line x1="288" y1="194" x2="288" y2="248" />
+    <line x1="230" y1="218" x2="322" y2="218" />
+  </g>
+
+  <!-- Hood deck with raised supercharger intake scoop -->
+  <path d="M348,214 L436,222 L444,254 L334,250 Z" fill="url(#gnt_e_top)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M358,200 L414,204 L420,236 L354,234 Z" fill="url(#gnt_e_steel)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+
+  <!-- Welded scrap steel door armor with stenciled Gunner white skull -->
+  <rect x="230" y="254" width="96" height="68" rx="4" fill="url(#gnt_e_scrap)" stroke="#121519" stroke-width="6.5" />
+  <!-- Stenciled white skull on door -->
+  <g transform="translate(278 288)">
+    <path d="M-16,-7 C-16,-20 16,-20 16,-7 C16,3 11,8 10,16 L-10,16 C-11,8 -16,3 -16,-7 Z" fill="#e8ece6" stroke="#121519" stroke-width="4" stroke-linejoin="round" />
+    <circle cx="-6" cy="-4" r="4" fill="#121519" />
+    <circle cx="6" cy="-4" r="4" fill="#121519" />
+    <line x1="-4" y1="10" x2="-4" y2="15" stroke="#121519" stroke-width="3.5" />
+    <line x1="4" y1="10" x2="4" y2="15" stroke="#121519" stroke-width="3.5" />
+  </g>
+  <!-- Rust blotch on front fender -->
+  <polygon points="348,256 428,260 426,294 342,292" fill="url(#gnt_e_rust)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Caged headlight & taillight -->
+  <rect x="434" y="256" width="14" height="24" rx="4" fill="url(#gnt_e_lamp)" stroke="#121519" stroke-width="5" />
+  <rect x="52" y="262" width="14" height="24" rx="4" fill="#c92924" stroke="#121519" stroke-width="5" />
+
+  <!-- Heavy spiked wedge ram cowcatcher bumper at East front -->
+  <path d="M438,244 L460,256 L474,316 L432,334 L432,296 L444,296 L444,256 Z" fill="url(#gnt_e_steel)" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+  <polygon points="462,272 484,268 468,290" fill="url(#gnt_e_rust)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <polygon points="468,296 490,298 472,314" fill="url(#gnt_e_rust)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+
+  <!-- Rear bumper -->
+  <path d="M48,298 L78,298 L78,328 L50,324 Z" fill="url(#gnt_e_steel)" stroke="#121519" stroke-width="7.5" stroke-linejoin="round" />
+
+  <!-- Heavy armored off-road tires -->
+  <!-- Rear wheel -->
+  <path d="M96,334 A 46,44 0 0 1 188,334 Z" fill="#101317" stroke="#121519" stroke-width="6" />
+  <circle cx="142" cy="330" r="39" fill="url(#gnt_e_wheel)" stroke="#121519" stroke-width="11" />
+  <circle cx="142" cy="330" r="20" fill="url(#gnt_e_rust)" stroke="#121519" stroke-width="5" />
+  <circle cx="142" cy="330" r="7" fill="#232830" stroke="#121519" stroke-width="3.5" />
+
+  <!-- Front wheel -->
+  <path d="M320,334 A 46,44 0 0 1 412,334 Z" fill="#101317" stroke="#121519" stroke-width="6" />
+  <circle cx="366" cy="330" r="39" fill="url(#gnt_e_wheel)" stroke="#121519" stroke-width="11" />
+  <circle cx="366" cy="330" r="20" fill="url(#gnt_e_scrap)" stroke="#121519" stroke-width="5" />
+  <circle cx="366" cy="330" r="7" fill="#232830" stroke="#121519" stroke-width="3.5" />
+
+  <!-- Crisp outer silhouette reinforcement -->
+  <path d="M56,222
+           L214,218
+           L230,162
+           L318,162
+           L348,214
+           L436,222
+           L446,246
+           L446,326" fill="none" stroke="#121519" stroke-width="11" stroke-linejoin="round" stroke-linecap="round" />
+</svg>

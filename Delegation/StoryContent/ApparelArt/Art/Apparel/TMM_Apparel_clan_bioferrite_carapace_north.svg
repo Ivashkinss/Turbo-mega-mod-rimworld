@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="cbc_n_chitin" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#4a2630"/>
+      <stop offset="44%" stop-color="#241117"/>
+      <stop offset="85%" stop-color="#13080c"/>
+      <stop offset="100%" stop-color="#0a0406"/>
+    </linearGradient>
+    <linearGradient id="cbc_n_plate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#66323f"/>
+      <stop offset="48%" stop-color="#30151e"/>
+      <stop offset="100%" stop-color="#15090e"/>
+    </linearGradient>
+    <linearGradient id="cbc_n_sinew" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9e1e2e"/>
+      <stop offset="55%" stop-color="#5e0d18"/>
+      <stop offset="100%" stop-color="#2b060b"/>
+    </linearGradient>
+    <radialGradient id="cbc_n_core" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#ff8a96"/>
+      <stop offset="45%" stop-color="#d92136"/>
+      <stop offset="100%" stop-color="#610914"/>
+    </radialGradient>
+    <linearGradient id="cbc_n_crest" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#874857"/>
+      <stop offset="55%" stop-color="#451f29"/>
+      <stop offset="100%" stop-color="#1f0d12"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Living monster-blood sinew underlayer (fits PowerArmor_Male_north envelope) -->
+  <path d="M216,160 L176,176 L160,192 L148,208 L136,224 L132,240 L128,256 L124,272 L120,288 L136,304 L168,320 L168,336 L156,352 L152,368 L156,384 L160,400 L164,416 L168,432 L348,432 L352,416 L356,400 L360,384 L364,368 L360,352 L344,336 L348,320 L372,304 L392,288 L388,272 L384,256 L380,240 L376,224 L360,208 L348,192 L332,176 L300,160 Z"
+        fill="url(#cbc_n_sinew)"/>
+
+  <!-- Forearm chitin gauntlets -->
+  <path d="M132,248 L176,256 L178,320 L136,304 L120,288 Z"
+        fill="url(#cbc_n_chitin)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M380,248 L336,256 L334,320 L372,304 L392,288 Z"
+        fill="url(#cbc_n_chitin)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Lower hip & thigh layered chitin plates -->
+  <path d="M156,348 L252,348 L252,430 L168,430 L156,384 Z"
+        fill="url(#cbc_n_chitin)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M356,348 L260,348 L260,430 L348,430 L360,384 Z"
+        fill="url(#cbc_n_chitin)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M166,388 L244,388 M268,388 L346,388" stroke="#c9283c" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Segmented lower back carapace -->
+  <path d="M170,316 Q256,334 342,316 L346,346 Q256,364 166,346 Z"
+        fill="url(#cbc_n_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Broad dorsal chitin carapace shell with twin pulsing bio-ferrite blood-nodes -->
+  <path d="M182,180 Q256,162 330,180 L346,238 L328,318 L184,318 L166,238 Z"
+        fill="url(#cbc_n_plate)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+
+  <!-- Twin pulsing crimson bio-sac vents flanking the spine -->
+  <path d="M186,204 L228,214 L224,294 L188,284 Z" fill="url(#cbc_n_chitin)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M326,204 L284,214 L288,294 L324,284 Z" fill="url(#cbc_n_chitin)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <ellipse cx="207" cy="248" rx="11" ry="26" fill="url(#cbc_n_core)" stroke="#121519" stroke-width="4.5"/>
+  <ellipse cx="305" cy="248" rx="11" ry="26" fill="url(#cbc_n_core)" stroke="#121519" stroke-width="4.5"/>
+
+  <!-- Segmented jagged bioferrite dorsal spine column running down center back -->
+  <g fill="url(#cbc_n_crest)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round">
+    <polygon points="256,158 282,184 274,210 256,218 238,210 230,184"/>
+    <polygon points="256,204 282,226 274,254 256,262 238,254 230,226"/>
+    <polygon points="256,248 280,270 272,298 256,306 240,298 232,270"/>
+    <polygon points="256,294 276,316 268,342 256,352 244,342 236,316"/>
+  </g>
+  <line x1="256" y1="176" x2="256" y2="334" stroke="#ff5c6e" stroke-width="4" stroke-dasharray="14 14" stroke-linecap="round"/>
+
+  <!-- Curved organic chitin shoulder pauldrons -->
+  <path d="M206,166 C166,168 134,196 124,250 C148,266 176,262 188,240 C194,214 200,188 206,166 Z"
+        fill="url(#cbc_n_crest)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+  <path d="M136,232 Q164,224 186,220" fill="none" stroke="#db273c" stroke-width="4.5" stroke-linecap="round"/>
+
+  <path d="M306,166 C346,168 378,196 388,250 C364,266 336,262 324,240 C318,214 312,188 306,166 Z"
+        fill="url(#cbc_n_crest)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+  <path d="M376,232 Q348,224 326,220" fill="none" stroke="#db273c" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M216,160 L176,176 L160,192 L148,208 L136,224 L132,240 L128,256 L124,272 L120,288 L136,304 L168,320 L168,336 L156,352 L152,368 L156,384 L160,400 L164,416 L168,432 L348,432 L352,416 L356,400 L360,384 L364,368 L360,352 L344,336 L348,320 L372,304 L392,288 L388,272 L384,256 L380,240 L376,224 L360,208 L348,192 L332,176 L300,160 Z"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

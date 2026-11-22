@@ -366,6 +366,45 @@ namespace TurboMegaMod
                 {
                     AddCheck("R2_HeroTransferException_FullRollbackToWorldPawns", false, "hero exists", "hero null");
                 }
+
+                // 3b. StoryPawnTransfer: PassToWorld exception during transfer rollback
+                Pawn testPawn = PawnGenerator.GeneratePawn(PawnKindDefOf.Colonist, Faction.OfPlayer);
+                Find.WorldPawns.PassToWorld(testPawn, PawnDiscardDecideMode.KeepForever);
+                bool inWorldInitially = Find.WorldPawns.Contains(testPawn);
+
+                PawnTransferHandle pendingHandle = null;
+                string failReason;
+                bool passToWorldThrew = false;
+
+                StoryPawnTransfer.TestSpawnOverride = delegate(Pawn p, Map m, IntVec3 c)
+                {
+                    return null;
+                };
+                StoryPawnTransfer.TestPassToWorldOverride = delegate(Pawn p)
+                {
+                    passToWorldThrew = true;
+                    throw new InvalidOperationException("Simulated PassToWorld failure during rollback");
+                };
+
+                bool transferred = StoryPawnTransfer.TrySpawnFreeWorldPawn(
+                    testPawn, map, map.Center, null, false, null, null, null, false,
+                    out pendingHandle, out failReason);
+
+                StoryPawnTransfer.TestSpawnOverride = null;
+                StoryPawnTransfer.TestPassToWorldOverride = null;
+
+                bool recordedInPending = pendingHandle != null && StoryPawnTransfer.PendingRollbacks.Contains(pendingHandle);
+
+                // Retry when PassToWorld works: verify idempotent execution
+                bool retryOk = pendingHandle != null && pendingHandle.Rollback();
+                bool clearedFromPending = !StoryPawnTransfer.PendingRollbacks.Contains(pendingHandle);
+                bool finallyInWorld = Find.WorldPawns.Contains(testPawn);
+
+                AddCheck("StoryPawnTransfer_PassToWorldException_PendingStoredAndIdempotentRetrySucceeds",
+                    !transferred && passToWorldThrew && recordedInPending && retryOk && clearedFromPending && finallyInWorld,
+                    "transferred=false, pendingStored=true, retry=true, inWorld=true",
+                    string.Format("transferred={0}, pending={1}, retry={2}, inWorld={3}",
+                        transferred, recordedInPending, retryOk, finallyInWorld));
             }
 
             // ---------------- 4. RETRIEVE: DESTROYED ITEM -> FAILED (NO SUBSTITUTION) ----------------

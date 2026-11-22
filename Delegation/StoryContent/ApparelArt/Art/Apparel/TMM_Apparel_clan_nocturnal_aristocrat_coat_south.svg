@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="nac_s_velvet" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#2f3245"/>
+      <stop offset="44%" stop-color="#191a26"/>
+      <stop offset="100%" stop-color="#0c0d14"/>
+    </linearGradient>
+    <linearGradient id="nac_s_sheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#484d69"/>
+      <stop offset="48%" stop-color="#222436"/>
+      <stop offset="100%" stop-color="#10111a"/>
+    </linearGradient>
+    <linearGradient id="nac_s_leather" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#353742"/>
+      <stop offset="55%" stop-color="#1c1d24"/>
+      <stop offset="100%" stop-color="#0e0f14"/>
+    </linearGradient>
+    <linearGradient id="nac_s_crimson" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9e1e2c"/>
+      <stop offset="55%" stop-color="#69101b"/>
+      <stop offset="100%" stop-color="#38060c"/>
+    </linearGradient>
+    <linearGradient id="nac_s_silver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ebf0f7"/>
+      <stop offset="50%" stop-color="#9aa4b5"/>
+      <stop offset="100%" stop-color="#535a69"/>
+    </linearGradient>
+    <linearGradient id="nac_s_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#08090f" stop-opacity="0.55"/>
+      <stop offset="22%" stop-color="#08090f" stop-opacity="0"/>
+      <stop offset="78%" stop-color="#08090f" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#08090f" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Towering high aristocratic flared collar rising behind the neck with deep crimson silk lining -->
+  <path d="M180,174 L172,130 L216,144 L256,154 L296,144 L340,130 L332,174 Z"
+        fill="url(#nac_s_crimson)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M176,136 L216,148 L256,158 L296,148 L336,136" fill="none" stroke="url(#nac_s_silver)" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Long midnight-black velvet & leather vampire elder coat silhouette (fits Duster_Male_south) -->
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L144,288 L148,304 L148,320 L148,336 L144,352 L140,368 L136,384 L132,400 L140,416 L176,432 L240,432 L256,374 L272,432 L344,432 L380,416 L384,400 L380,384 L376,368 L372,352 L368,336 L368,320 L368,304 L372,288 L376,272 L412,256 L408,240 L400,224 L388,208 L372,192 L348,176 L312,160 Z"
+        fill="url(#nac_s_velvet)"/>
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L148,320 L132,400 L140,416 L176,432 L240,432 L256,374 L272,432 L344,432 L380,416 L384,400 L368,320 L376,272 L412,256 L400,224 L372,192 L348,176 L312,160 Z"
+        fill="url(#nac_s_shade)"/>
+
+  <!-- Subtle deep crimson silk lining flashing inside lower split coattails -->
+  <polygon points="240,432 256,374 242,374 224,432" fill="url(#nac_s_crimson)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+  <polygon points="272,432 256,374 270,374 288,432" fill="url(#nac_s_crimson)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Sculpted midnight-black leather shoulder mantle & upper chest yoke -->
+  <path d="M204,160 L168,176 L144,192 L126,214 L156,232 L198,214 L216,184 Z"
+        fill="url(#nac_s_leather)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M312,160 L348,176 L372,192 L390,214 L360,232 L318,214 L300,184 Z"
+        fill="url(#nac_s_leather)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Soft indigo velvet highlights along shoulders & skirts -->
+  <path d="M168,344 L154,418 M344,344 L358,418" stroke="#3f435e" stroke-width="5" stroke-linecap="round" opacity="0.72"/>
+
+  <!-- High standing velvet collar lapels sweeping into sharp V-plastron -->
+  <path d="M180,174 L208,162 L242,226 L216,262 L182,226 Z"
+        fill="url(#nac_s_sheen)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M332,174 L304,162 L270,226 L296,262 L330,226 Z"
+        fill="url(#nac_s_sheen)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Crimson cravat / inner velvet doublet & silver elder brooch -->
+  <path d="M222,164 L290,164 L274,218 L256,236 L238,218 Z"
+        fill="url(#nac_s_crimson)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="256,178 270,196 256,216 242,196" fill="url(#nac_s_silver)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+  <circle cx="256" cy="196" r="5" fill="#9e1e2c"/>
+
+  <!-- Tailored leather corset bodice panel & ornate silver aristocratic frog clasps -->
+  <path d="M214,234 L298,234 L306,318 L206,318 Z"
+        fill="url(#nac_s_leather)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <line x1="256" y1="234" x2="256" y2="374" stroke="#121519" stroke-width="6"/>
+  <!-- Aristocratic horizontal silver-braid clasps -->
+  <g stroke="url(#nac_s_silver)" stroke-width="5" stroke-linecap="round">
+    <line x1="224" y1="256" x2="288" y2="256"/>
+    <line x1="222" y1="280" x2="290" y2="280"/>
+    <line x1="226" y1="304" x2="286" y2="304"/>
+  </g>
+  <g fill="url(#nac_s_silver)" stroke="#121519" stroke-width="3.5">
+    <circle cx="224" cy="256" r="5"/>
+    <circle cx="288" cy="256" r="5"/>
+    <circle cx="222" cy="280" r="5"/>
+    <circle cx="290" cy="280" r="5"/>
+    <circle cx="226" cy="304" r="5"/>
+    <circle cx="286" cy="304" r="5"/>
+  </g>
+
+  <!-- Sculpted leather waist sash & elder silver crest buckle -->
+  <path d="M148,312 Q256,328 364,312 L366,338 Q256,354 146,338 Z"
+        fill="url(#nac_s_leather)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <polygon points="256,308 278,330 256,352 234,330" fill="url(#nac_s_silver)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="256,318 266,330 256,342 246,330" fill="url(#nac_s_crimson)" stroke="#121519" stroke-width="3.5"/>
+
+  <!-- Sleek leather cuffs with silver filigree buttons -->
+  <path d="M158,216 L142,272 M354,216 L370,272" stroke="#121519" stroke-width="6" stroke-linecap="round"/>
+  <path d="M114,228 L152,244 L140,272 L100,256 Z" fill="url(#nac_s_leather)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M398,228 L360,244 L372,272 L412,256 Z" fill="url(#nac_s_leather)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <line x1="116" y1="238" x2="146" y2="250" stroke="url(#nac_s_silver)" stroke-width="4" stroke-linecap="round"/>
+  <line x1="396" y1="238" x2="366" y2="250" stroke="url(#nac_s_silver)" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L144,288 L148,304 L148,320 L148,336 L144,352 L140,368 L136,384 L132,400 L140,416 L176,432 L240,432 L256,374 L272,432 L344,432 L380,416 L384,400 L380,384 L376,368 L372,352 L368,336 L368,320 L368,304 L372,288 L376,272 L412,256 L408,240 L400,224 L388,208 L372,192 L348,176 L312,160"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

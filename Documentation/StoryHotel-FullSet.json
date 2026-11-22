@@ -4,7 +4,7 @@
     "fullUserModSet":  true,
     "gameVersion":  "1.7.5000 rev1275",
     "localization":  {
-                         "keyed":  3433,
+                         "keyed":  3435,
                          "scalarFields":  4046,
                          "grammarLines":  94,
                          "displayPatches":  12,
@@ -16,13 +16,13 @@
     "mapActivity":  {
                         "mapLoaded":  true,
                         "observedActiveSeconds":  30,
-                        "framesAdvanced":  4099,
+                        "framesAdvanced":  1596,
                         "ticksAdvanced":  362149,
                         "newsWindowsDismissedInTest":  0
                     },
     "settingsUi":  {
                        "passed":  true,
-                       "checksCount":  24,
+                       "checksCount":  26,
                        "errorsCount":  0,
                        "visualLayoutInspected":  false
                    },
@@ -43,11 +43,11 @@
     "gpuLost":  false,
     "visualUiVerified":  false,
     "stoppedByTest":  true,
-    "productionAssemblySha256":  "f57fb508ad426d010c98462143097d669ae75fe9bd9d0149f825fd25147c9f71",
+    "productionAssemblySha256":  "405bb7cbb05158d17637a8f3183277700760aa153202b00cb97cfd733a6d4548",
     "storyHotel":  {
                        "passed":  true,
                        "testModeEnabled":  true,
-                       "checksCount":  24,
+                       "checksCount":  26,
                        "checks":  [
                                       {
                                           "name":  "SparkStory_Exists",
@@ -71,7 +71,7 @@
                                           "name":  "Setup_StockpileReady",
                                           "passed":  true,
                                           "expected":  "\u003e=9 cells",
-                                          "actual":  "14"
+                                          "actual":  "16"
                                       },
                                       {
                                           "name":  "P1_HeroColonistNotMoved",
@@ -89,7 +89,7 @@
                                           "name":  "P1_PermanentEnemyFailsWithoutSpawn",
                                           "passed":  true,
                                           "expected":  "outcome=failed, arrived=false, 0 spawned",
-                                          "actual":  "hist=0:failed, arrived=false, pawns=71-\u003e71"
+                                          "actual":  "hist=0:failed, arrived=false, pawns=8-\u003e8"
                                       },
                                       {
                                           "name":  "R2_OverlappingTruceVisits_StaysNeutralUntilLastEnds",
@@ -174,6 +174,18 @@
                                           "passed":  true,
                                           "expected":  "outcome=success, remaining steel=20",
                                           "actual":  "clicked=True, steel=20, hist=0:success"
+                                      },
+                                      {
+                                          "name":  "StoryPayment_SplitOffException_RefundsOnlyUnheldPiece",
+                                          "passed":  true,
+                                          "expected":  "caseA=50-\u003e50 (refunded), caseB=50-\u003e30 (held on map, not refunded)",
+                                          "actual":  "caseA=True(stack=50), caseB=True(stack=30)"
+                                      },
+                                      {
+                                          "name":  "StoryPaymentLimbo_FailedDropPreservesItemInHolder",
+                                          "passed":  true,
+                                          "expected":  "heldInit=true, stillHeldAfterFail=true, spawnedAfterSuccess=true",
+                                          "actual":  "heldInit=True, stillHeld=True, spawned=True"
                                       },
                                       {
                                           "name":  "P2_CaravanDeliver_PassingIgnoredArrivedDeducted",

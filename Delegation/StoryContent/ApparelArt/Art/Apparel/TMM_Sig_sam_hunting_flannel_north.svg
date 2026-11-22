@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="shf_n_olive" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#727c58" />
+      <stop offset="48%" stop-color="#525a3e" />
+      <stop offset="100%" stop-color="#323825" />
+    </linearGradient>
+    <linearGradient id="shf_n_yoke" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#808b63" />
+      <stop offset="100%" stop-color="#485036" />
+    </linearGradient>
+    <linearGradient id="shf_n_hoodie" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#48515c" />
+      <stop offset="55%" stop-color="#2b313a" />
+      <stop offset="100%" stop-color="#191d22" />
+    </linearGradient>
+    <linearGradient id="shf_n_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#191c12" stop-opacity="0.45" />
+      <stop offset="22%" stop-color="#191c12" stop-opacity="0" />
+      <stop offset="78%" stop-color="#191c12" stop-opacity="0" />
+      <stop offset="100%" stop-color="#191c12" stop-opacity="0.45" />
+    </linearGradient>
+  </defs>
+
+  <!-- Main olive canvas field jacket silhouette -->
+  <path d="M204,160 L166,176 L142,194 L126,214 L114,240 L104,262 L142,276 L148,308 L148,348 L142,392 L152,418 L184,428 L328,428 L360,418 L370,392 L364,348 L364,308 L370,276 L408,262 L398,240 L386,214 L370,194 L346,176 L308,160 Z" fill="url(#shf_n_olive)" />
+  <path d="M204,160 L166,176 L142,194 L126,214 L114,240 L104,262 L142,276 L148,308 L142,392 L152,418 L184,428 L328,428 L360,418 L370,392 L364,308 L370,276 L408,262 L398,240 L386,214 L370,194 L346,176 L308,160 Z" fill="url(#shf_n_shade)" />
+
+  <!-- Field jacket back seam & drawstring casing -->
+  <line x1="256" y1="244" x2="256" y2="426" stroke="#121519" stroke-width="5" />
+  <path d="M148,308 Q256,320 364,308 L364,328 Q256,340 148,328 Z" fill="url(#shf_n_yoke)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Shoulder epaulets -->
+  <path d="M196,168 L154,186 L160,202 L202,184 Z" fill="url(#shf_n_yoke)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M316,168 L358,186 L352,202 L310,184 Z" fill="url(#shf_n_yoke)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Draped dark hoodie hood resting across the upper back -->
+  <path d="M196,160 L316,160 L338,196 C340,236 306,258 256,262 C206,258 172,236 174,196 Z" fill="url(#shf_n_hoodie)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round" />
+  <path d="M204,192 Q256,222 308,192" fill="none" stroke="#15181d" stroke-width="5.5" stroke-linecap="round" />
+  <path d="M214,218 Q256,242 298,218" fill="none" stroke="#535d6b" stroke-width="4" stroke-linecap="round" opacity="0.65" />
+
+  <!-- Sleeves & hoodie cuffs -->
+  <path d="M158,218 L142,276 M354,218 L370,276" stroke="#121519" stroke-width="6" stroke-linecap="round" />
+  <path d="M110,244 L146,258 L140,276 L104,262 Z" fill="url(#shf_n_hoodie)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M402,244 L366,258 L372,276 L408,262 Z" fill="url(#shf_n_hoodie)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Final crisp outer silhouette -->
+  <path d="M204,160 L166,176 L142,194 L126,214 L114,240 L104,262 L142,276 L148,308 L148,348 L142,392 L152,418 L184,428 L328,428 L360,418 L370,392 L364,348 L364,308 L370,276 L408,262 L398,240 L386,214 L370,194 L346,176 L308,160 Z" fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+</svg>

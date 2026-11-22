@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="dlj_s_leather" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#61422f" />
+      <stop offset="48%" stop-color="#452d1f" />
+      <stop offset="100%" stop-color="#291a11" />
+    </linearGradient>
+    <linearGradient id="dlj_s_panel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#73503a" />
+      <stop offset="55%" stop-color="#4f3424" />
+      <stop offset="100%" stop-color="#2e1d13" />
+    </linearGradient>
+    <linearGradient id="dlj_s_shirt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4a5744" />
+      <stop offset="100%" stop-color="#272e24" />
+    </linearGradient>
+    <linearGradient id="dlj_s_brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2d680" />
+      <stop offset="52%" stop-color="#bd943c" />
+      <stop offset="100%" stop-color="#6e5018" />
+    </linearGradient>
+    <linearGradient id="dlj_s_pouch" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ebe5d5" />
+      <stop offset="100%" stop-color="#bdb39b" />
+    </linearGradient>
+    <linearGradient id="dlj_s_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#170e09" stop-opacity="0.48" />
+      <stop offset="22%" stop-color="#170e09" stop-opacity="0" />
+      <stop offset="78%" stop-color="#170e09" stop-opacity="0" />
+      <stop offset="100%" stop-color="#170e09" stop-opacity="0.48" />
+    </linearGradient>
+  </defs>
+
+  <!-- Main worn cowhide car-coat silhouette -->
+  <path d="M204,164 L164,180 L142,196 L126,216 L114,242 L106,264 L142,276 L148,308 L148,344 L142,388 L152,416 L184,426 L246,426 L256,406 L266,426 L328,426 L360,416 L370,388 L364,344 L364,308 L370,276 L406,264 L398,242 L386,216 L370,196 L348,180 L308,164 Z" fill="url(#dlj_s_leather)" />
+  <path d="M204,164 L164,180 L142,196 L126,216 L114,242 L106,264 L142,276 L148,308 L142,388 L152,416 L184,426 L246,426 L256,406 L266,426 L328,426 L360,416 L370,388 L364,308 L370,276 L406,264 L398,242 L386,216 L370,196 L348,180 L308,164 Z" fill="url(#dlj_s_shade)" />
+
+  <!-- Undershirt glimpsed at open collar -->
+  <path d="M214,166 L298,166 L282,226 L256,244 L230,226 Z" fill="url(#dlj_s_shirt)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M236,184 Q256,198 276,184" fill="none" stroke="#1c211a" stroke-width="5" stroke-linecap="round" />
+  <!-- Subtle brass amulet / demon-trap charm hanging at neck -->
+  <path d="M240,174 L256,214 L272,174" fill="none" stroke="#1a1612" stroke-width="4" stroke-linecap="round" />
+  <polygon points="256,204 265,218 256,232 247,218" fill="url(#dlj_s_brass)" stroke="#121519" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Faded car-coat vertical princess seams & worn leather scuff highlights -->
+  <path d="M196,212 L192,416 M316,212 L320,416" fill="none" stroke="#1e120c" stroke-width="5" stroke-linecap="round" />
+  <path d="M202,216 L198,412 M310,216 L314,412" fill="none" stroke="#8c674c" stroke-width="4" stroke-linecap="round" opacity="0.62" />
+  <path d="M156,192 C142,208 130,228 122,250" fill="none" stroke="#8c674c" stroke-width="4.5" stroke-linecap="round" opacity="0.55" />
+  <path d="M356,192 C370,208 382,228 390,250" fill="none" stroke="#8c674c" stroke-width="4.5" stroke-linecap="round" opacity="0.55" />
+
+  <!-- Center storm placket with brass snap buttons -->
+  <path d="M242,240 L270,240 L270,418 L242,418 Z" fill="url(#dlj_s_panel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <g fill="url(#dlj_s_brass)" stroke="#121519" stroke-width="3.5">
+    <circle cx="256" cy="264" r="6" />
+    <circle cx="256" cy="304" r="6" />
+    <circle cx="256" cy="344" r="6" />
+    <circle cx="256" cy="384" r="6" />
+  </g>
+
+  <!-- Folded worn cowhide collar lapels -->
+  <path d="M204,164 L224,168 L244,238 L226,258 L184,226 L194,182 Z" fill="url(#dlj_s_panel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <path d="M308,164 L288,168 L268,238 L286,258 L328,226 L318,182 Z" fill="url(#dlj_s_panel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <path d="M192,222 L224,248 M320,222 L288,248" stroke="#946f53" stroke-width="4" stroke-linecap="round" opacity="0.65" />
+
+  <!-- Upper chest welt pockets -->
+  <line x1="194" y1="274" x2="230" y2="282" stroke="#121519" stroke-width="5.5" stroke-linecap="round" />
+  <line x1="318" y1="274" x2="282" y2="282" stroke="#121519" stroke-width="5.5" stroke-linecap="round" />
+
+  <!-- Deep lower hip pockets with rock-salt pouch peeking out of left & demon-trap charm on right -->
+  <!-- Left hip pocket with rock-salt pouch -->
+  <path d="M168,324 L208,322 L212,350 L166,348 Z" fill="url(#dlj_s_pouch)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+  <path d="M156,338 L228,342 L224,406 L156,400 Z" fill="url(#dlj_s_panel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <path d="M156,338 L228,342 L224,362 L156,358 Z" fill="url(#dlj_s_leather)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <circle cx="192" cy="350" r="5" fill="url(#dlj_s_brass)" stroke="#121519" stroke-width="3.5" />
+
+  <!-- Right hip pocket with brass demon-trap charm tag -->
+  <path d="M356,338 L284,342 L288,406 L356,400 Z" fill="url(#dlj_s_panel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <path d="M356,338 L284,342 L288,362 L356,358 Z" fill="url(#dlj_s_leather)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <circle cx="320" cy="350" r="5" fill="url(#dlj_s_brass)" stroke="#121519" stroke-width="3.5" />
+  <circle cx="300" cy="378" r="11" fill="url(#dlj_s_brass)" stroke="#121519" stroke-width="4" />
+  <polygon points="300,370 306,382 294,382" fill="none" stroke="#291a11" stroke-width="3" stroke-linejoin="round" />
+
+  <!-- Sleeve inner creases & worn leather cuffs with brass snaps -->
+  <path d="M160,218 L144,276 M352,218 L368,276" stroke="#121519" stroke-width="6" stroke-linecap="round" />
+  <path d="M112,246 L148,258 L142,276 L106,264 Z" fill="url(#dlj_s_panel)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M400,246 L364,258 L370,276 L406,264 Z" fill="url(#dlj_s_panel)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <circle cx="128" cy="262" r="4.5" fill="url(#dlj_s_brass)" stroke="#121519" stroke-width="3" />
+  <circle cx="384" cy="262" r="4.5" fill="url(#dlj_s_brass)" stroke="#121519" stroke-width="3" />
+
+  <!-- Final crisp outer silhouette -->
+  <path d="M204,164 L164,180 L142,196 L126,216 L114,242 L106,264 L142,276 L148,308 L148,344 L142,388 L152,416 L184,426 L246,426 L256,406 L266,426 L328,426 L360,416 L370,388 L364,344 L364,308 L370,276 L406,264 L398,242 L386,216 L370,196 L348,180 L308,164 Z" fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+</svg>

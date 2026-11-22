@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="mws_s_tweed" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#786a58"/>
+      <stop offset="48%" stop-color="#594e40"/>
+      <stop offset="100%" stop-color="#383027"/>
+    </linearGradient>
+    <linearGradient id="mws_s_lapel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8a7a66"/>
+      <stop offset="55%" stop-color="#665949"/>
+      <stop offset="100%" stop-color="#42392e"/>
+    </linearGradient>
+    <linearGradient id="mws_s_vest" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4d443b"/>
+      <stop offset="100%" stop-color="#2b2520"/>
+    </linearGradient>
+    <linearGradient id="mws_s_shirt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f7f4eb"/>
+      <stop offset="100%" stop-color="#d6cfc0"/>
+    </linearGradient>
+    <linearGradient id="mws_s_tie" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3a6b5c"/>
+      <stop offset="55%" stop-color="#23473c"/>
+      <stop offset="100%" stop-color="#132922"/>
+    </linearGradient>
+    <linearGradient id="mws_s_silver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2f8fc"/>
+      <stop offset="50%" stop-color="#b8c8d6"/>
+      <stop offset="100%" stop-color="#738494"/>
+    </linearGradient>
+    <linearGradient id="mws_s_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1c1712" stop-opacity="0.46"/>
+      <stop offset="22%" stop-color="#1c1712" stop-opacity="0"/>
+      <stop offset="78%" stop-color="#1c1712" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#1c1712" stop-opacity="0.46"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Bespoke British tweed three-piece suit silhouette (fits ShirtBasic_Male_south) -->
+  <path d="M204,176 L168,192 L156,208 L156,224 L152,240 L152,256 L152,272 L156,288 L160,304 L164,320 L172,336 L176,352 L176,368 L180,384 L180,400 L192,416 L320,416 L328,400 L332,384 L332,368 L336,352 L340,336 L344,320 L352,304 L356,288 L360,272 L360,256 L360,240 L356,224 L356,208 L344,192 L308,176 Z"
+        fill="url(#mws_s_tweed)"/>
+  <path d="M204,176 L168,192 L156,208 L152,256 L164,320 L176,368 L180,400 L192,416 L320,416 L328,400 L336,352 L344,320 L360,256 L356,208 L344,192 L308,176 Z"
+        fill="url(#mws_s_shade)"/>
+
+  <!-- Fine interwoven silver-alloy filament stripes across tweed jacket -->
+  <g stroke="#c6d4e0" stroke-width="3" opacity="0.38" stroke-dasharray="10 8" stroke-linecap="round">
+    <line x1="196" y1="216" x2="196" y2="404"/>
+    <line x1="212" y1="274" x2="212" y2="408"/>
+    <line x1="300" y1="274" x2="300" y2="408"/>
+    <line x1="316" y1="216" x2="316" y2="404"/>
+  </g>
+
+  <!-- Tailored tweed trousers visible at bottom split -->
+  <path d="M214,358 L298,358 L298,416 L214,416 Z" fill="#3a332b"/>
+  <line x1="256" y1="364" x2="256" y2="416" stroke="#121519" stroke-width="5"/>
+
+  <!-- Warded British waistcoat (vest) -->
+  <path d="M212,190 L300,190 L292,356 L256,370 L220,356 Z"
+        fill="url(#mws_s_vest)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <line x1="256" y1="246" x2="256" y2="368" stroke="#121519" stroke-width="4.5"/>
+
+  <!-- Subtle silver-thread Enochian ward runes embroidered into waistcoat panels -->
+  <g fill="none" stroke="url(#mws_s_silver)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.88">
+    <!-- Left waistcoat ward sigil -->
+    <path d="M226,278 L242,278 L234,296 L244,306"/>
+    <circle cx="234" cy="278" r="3" fill="#e6f2fa" stroke="none"/>
+    <!-- Right waistcoat ward sigil -->
+    <path d="M286,278 L270,278 L278,296 L268,306"/>
+    <circle cx="278" cy="278" r="3" fill="#e6f2fa" stroke="none"/>
+    <!-- Silver pocket watch chain draping across waistcoat -->
+    <path d="M256,320 Q274,336 290,322" stroke-width="4"/>
+  </g>
+
+  <!-- Crisp ivory shirt collar & British forest-green tie -->
+  <path d="M212,176 L300,176 L288,220 L256,254 L224,220 Z"
+        fill="url(#mws_s_shirt)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M218,176 L238,206 L256,192 L274,206 L294,176" fill="none" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+  <polygon points="247,188 265,188 261,206 251,206" fill="url(#mws_s_tie)" stroke="#121519" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="251,206 261,206 266,244 256,254 246,244" fill="url(#mws_s_tie)" stroke="#121519" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Silver waistcoat buttons -->
+  <g fill="url(#mws_s_silver)" stroke="#121519" stroke-width="2.8">
+    <circle cx="256" cy="274" r="4.5"/>
+    <circle cx="256" cy="298" r="4.5"/>
+    <circle cx="256" cy="322" r="4.5"/>
+    <circle cx="256" cy="346" r="4.5"/>
+  </g>
+
+  <!-- Open tweed jacket front hems & notched British lapels -->
+  <path d="M206,176 L220,232 L242,294 L208,274 L214,252 L194,242 L196,192 Z"
+        fill="url(#mws_s_lapel)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M306,176 L292,232 L270,294 L304,274 L298,252 L318,242 L316,192 Z"
+        fill="url(#mws_s_lapel)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M242,294 L246,356 L224,414" fill="none" stroke="#121519" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M270,294 L266,356 L288,414" fill="none" stroke="#121519" stroke-width="5.5" stroke-linecap="round"/>
+
+  <!-- Men of Letters silver lapel pin (subtle geometric star/seal) & pocket square -->
+  <circle cx="294" cy="222" r="6" fill="url(#mws_s_silver)" stroke="#121519" stroke-width="3.5"/>
+  <polygon points="292,256 306,244 320,256" fill="url(#mws_s_tie)" stroke="#121519" stroke-width="4" stroke-linejoin="round"/>
+  <line x1="288" y1="258" x2="324" y2="258" stroke="#121519" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Jacket pocket flaps & sleeve seams with suede/leather elbow hints & cuffs -->
+  <line x1="186" y1="336" x2="224" y2="340" stroke="#121519" stroke-width="5" stroke-linecap="round"/>
+  <line x1="326" y1="336" x2="288" y2="340" stroke="#121519" stroke-width="5" stroke-linecap="round"/>
+  <path d="M188,234 L184,322 M324,234 L328,322" stroke="#121519" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M160,304 L184,308 L182,324 L164,320 Z" fill="url(#mws_s_shirt)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M352,304 L328,308 L330,324 L348,320 Z" fill="url(#mws_s_shirt)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M204,176 L168,192 L156,208 L156,224 L152,240 L152,256 L152,272 L156,288 L160,304 L164,320 L172,336 L176,352 L176,368 L180,384 L180,400 L192,416 L320,416 L328,400 L332,384 L332,368 L336,352 L340,336 L344,320 L352,304 L356,288 L360,272 L360,256 L360,240 L356,224 L356,208 L344,192 L308,176 Z"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

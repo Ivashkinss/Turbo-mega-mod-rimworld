@@ -1,7 +1,7 @@
 ﻿{
     "vehicleFrameworkReload":  {
                                    "passed":  true,
-                                   "checksCount":  6,
+                                   "checksCount":  11,
                                    "checks":  [
                                                   {
                                                       "name":  "VehiclesAssemblyLoaded",
@@ -16,7 +16,7 @@
                                                   {
                                                       "name":  "VehicleFrameworkDefsLoaded",
                                                       "passed":  true,
-                                                      "actual":  "95"
+                                                      "actual":  "108"
                                                   },
                                                   {
                                                       "name":  "VehicleFrameworkPatchesApplied",
@@ -29,17 +29,42 @@
                                                       "actual":  "РџРёРєР°Рї РѕС…РѕС‚РЅРёРєРѕРІ"
                                                   },
                                                   {
+                                                      "name":  "VehicleCaravanRestored",
+                                                      "passed":  true,
+                                                      "actual":  "tile=57621,0 spawned=True"
+                                                  },
+                                                  {
                                                       "name":  "HunterTruckRestored",
                                                       "passed":  true,
-                                                      "actual":  "(154, 0, 140)"
+                                                      "actual":  "truck=TMM_Vehicle_HunterTruck faction=PlayerColony"
+                                                  },
+                                                  {
+                                                      "name":  "ColonyRelativePresentAfterReload",
+                                                      "passed":  true,
+                                                      "actual":  "Relative"
+                                                  },
+                                                  {
+                                                      "name":  "PassengerInVehicleAfterReload",
+                                                      "passed":  true,
+                                                      "actual":  "Passenger"
+                                                  },
+                                                  {
+                                                      "name":  "VehiclePassengerRelationPreservedAfterReload",
+                                                      "passed":  true,
+                                                      "actual":  "relHasPass=True passHasRel=True"
+                                                  },
+                                                  {
+                                                      "name":  "HunterTruckFuelPreservedAfterReload",
+                                                      "passed":  true,
+                                                      "actual":  "fuel=79.93947"
                                                   }
                                               ]
                                },
     "mapActivity":  {
                         "mapLoaded":  true,
                         "observedActiveSeconds":  30,
-                        "framesAdvanced":  4214,
-                        "ticksAdvanced":  1774,
+                        "framesAdvanced":  1635,
+                        "ticksAdvanced":  1712,
                         "newsWindowsDismissedInTest":  0
                     },
     "runtimeErrors":  0,
@@ -48,7 +73,7 @@
     "isolatedFixtureSave":  true,
     "userSaveTested":  false,
     "compatibilityReload":  false,
-    "freshAssemblySha256":  "f57fb508ad426d010c98462143097d669ae75fe9bd9d0149f825fd25147c9f71",
-    "productionAssemblySha256":  "f57fb508ad426d010c98462143097d669ae75fe9bd9d0149f825fd25147c9f71",
+    "freshAssemblySha256":  "a606f7301ae0ddbf5eaa1a0221b6a52d2e6e49f6b8d7370fa9e166a29184694a",
+    "productionAssemblySha256":  "a606f7301ae0ddbf5eaa1a0221b6a52d2e6e49f6b8d7370fa9e166a29184694a",
     "passed":  true
 }

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bws_s_cream" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#fcf8ee" />
+      <stop offset="52%" stop-color="#ece4d1" />
+      <stop offset="100%" stop-color="#c9bea3" />
+    </linearGradient>
+    <linearGradient id="bws_s_lapel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffdf7" />
+      <stop offset="58%" stop-color="#e3dac5" />
+      <stop offset="100%" stop-color="#bdb195" />
+    </linearGradient>
+    <linearGradient id="bws_s_shirt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#dde3eb" />
+    </linearGradient>
+    <linearGradient id="bws_s_tie" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4e799e" />
+      <stop offset="55%" stop-color="#2c4e6e" />
+      <stop offset="100%" stop-color="#193047" />
+    </linearGradient>
+    <linearGradient id="bws_s_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0a6" />
+      <stop offset="48%" stop-color="#d6a838" />
+      <stop offset="100%" stop-color="#805b12" />
+    </linearGradient>
+    <linearGradient id="bws_s_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#695e48" stop-opacity="0.3" />
+      <stop offset="22%" stop-color="#695e48" stop-opacity="0" />
+      <stop offset="78%" stop-color="#695e48" stop-opacity="0" />
+      <stop offset="100%" stop-color="#695e48" stop-opacity="0.3" />
+    </linearGradient>
+  </defs>
+
+  <!-- Spotless pre-war cream-white suit silhouette (ShirtBasic proportions) -->
+  <path d="M204,176 L168,192 L156,208 L156,224 L152,240 L152,256 L152,272 L156,288 L160,304 L164,320 L172,336 L176,352 L176,368 L180,384 L180,400 L192,416 L320,416 L328,400 L332,384 L332,368 L336,352 L340,336 L344,320 L352,304 L356,288 L360,272 L360,256 L360,240 L356,224 L356,208 L344,192 L308,176 Z" fill="url(#bws_s_cream)" />
+  <path d="M204,176 L168,192 L156,208 L152,256 L164,320 L176,368 L180,400 L192,416 L320,416 L328,400 L336,352 L344,320 L360,256 L356,208 L344,192 L308,176 Z" fill="url(#bws_s_shade)" />
+
+  <!-- Crisp white shirt & retro pre-war necktie -->
+  <path d="M214,176 L298,176 L282,232 L256,286 L230,232 Z" fill="url(#bws_s_shirt)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Hidden neural-interface sensors nestled right beneath the collar points -->
+  <rect x="218" y="196" width="22" height="12" rx="4" fill="#2c3540" stroke="#121519" stroke-width="3.5" />
+  <circle cx="229" cy="202" r="3.5" fill="#5ce6ff" />
+  <rect x="272" y="196" width="22" height="12" rx="4" fill="#2c3540" stroke="#121519" stroke-width="3.5" />
+  <circle cx="283" cy="202" r="3.5" fill="#5ce6ff" />
+
+  <!-- Crisp shirt collar wings partially concealing the sensors -->
+  <path d="M216,176 L242,202 L256,190 L270,202 L296,176" fill="none" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+
+  <!-- Pre-war blue-slate tie with gold Vault-Tec-era tie clip -->
+  <polygon points="247,188 265,188 261,206 251,206" fill="url(#bws_s_tie)" stroke="#121519" stroke-width="4" stroke-linejoin="round" />
+  <polygon points="251,206 261,206 267,274 256,288 245,274" fill="url(#bws_s_tie)" stroke="#121519" stroke-width="4" stroke-linejoin="round" />
+  <rect x="244" y="236" width="24" height="8" rx="2" fill="url(#bws_s_gold)" stroke="#121519" stroke-width="3" />
+
+  <!-- Clean tailored cream-white notched lapels -->
+  <path d="M204,176 L220,232 L252,294 L208,268 L216,246 L196,236 L196,190 Z" fill="url(#bws_s_lapel)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M308,176 L292,232 L260,294 L304,268 L296,246 L316,236 L316,190 Z" fill="url(#bws_s_lapel)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Lower buttoned jacket closure & matching cream-white trousers -->
+  <path d="M256,294 L256,356 L224,414 M256,356 L288,414" fill="none" stroke="#121519" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M226,414 L256,358 L286,414 Z" fill="#dcd3be" />
+  <line x1="256" y1="364" x2="256" y2="416" stroke="#121519" stroke-width="4.5" />
+
+  <!-- Gold jacket buttons & subtle pocket square -->
+  <circle cx="256" cy="306" r="5.5" fill="url(#bws_s_gold)" stroke="#121519" stroke-width="3.5" />
+  <circle cx="256" cy="336" r="5.5" fill="url(#bws_s_gold)" stroke="#121519" stroke-width="3.5" />
+  <polygon points="292,256 306,244 320,256" fill="url(#bws_s_tie)" stroke="#121519" stroke-width="4" stroke-linejoin="round" />
+  <line x1="288" y1="258" x2="324" y2="258" stroke="#121519" stroke-width="5" stroke-linecap="round" />
+  <line x1="186" y1="336" x2="226" y2="340" stroke="#121519" stroke-width="5" stroke-linecap="round" />
+  <line x1="326" y1="336" x2="286" y2="340" stroke="#121519" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Sleeves, crisp shirt cuffs & prominent gold cufflinks -->
+  <path d="M188,234 L184,322 M324,234 L328,322" stroke="#121519" stroke-width="5.5" stroke-linecap="round" />
+  <path d="M158,304 L184,308 L182,326 L164,322 Z" fill="url(#bws_s_shirt)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+  <path d="M354,304 L328,308 L330,326 L348,322 Z" fill="url(#bws_s_shirt)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+  <circle cx="171" cy="316" r="6.5" fill="url(#bws_s_gold)" stroke="#121519" stroke-width="4" />
+  <circle cx="341" cy="316" r="6.5" fill="url(#bws_s_gold)" stroke="#121519" stroke-width="4" />
+
+  <!-- Final crisp outer silhouette -->
+  <path d="M204,176 L168,192 L156,208 L156,224 L152,240 L152,256 L152,272 L156,288 L160,304 L164,320 L172,336 L176,352 L176,368 L180,384 L180,400 L192,416 L320,416 L328,400 L332,384 L332,368 L336,352 L340,336 L344,320 L352,304 L356,288 L360,272 L360,256 L360,240 L356,224 L356,208 L344,192 L308,176 Z" fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+</svg>

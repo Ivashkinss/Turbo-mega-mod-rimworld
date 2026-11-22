@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bws_e_cream" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#fcf8ee" />
+      <stop offset="52%" stop-color="#e8dfc9" />
+      <stop offset="100%" stop-color="#c2b69a" />
+    </linearGradient>
+    <linearGradient id="bws_e_sleeve" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c4b89c" />
+      <stop offset="45%" stop-color="#fcf8ee" />
+      <stop offset="100%" stop-color="#bab096" />
+    </linearGradient>
+    <linearGradient id="bws_e_tie" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4e799e" />
+      <stop offset="100%" stop-color="#193047" />
+    </linearGradient>
+    <linearGradient id="bws_e_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0a6" />
+      <stop offset="48%" stop-color="#d6a838" />
+      <stop offset="100%" stop-color="#805b12" />
+    </linearGradient>
+  </defs>
+
+  <!-- Main cream-white suit side silhouette -->
+  <path d="M200,176 L180,192 L172,208 L168,224 L168,240 L172,256 L172,272 L176,288 L180,304 L180,320 L180,336 L180,352 L176,368 L176,384 L180,400 L196,416 L288,416 L300,400 L300,384 L304,368 L312,352 L316,336 L324,320 L332,304 L340,288 L344,272 L344,256 L344,240 L344,224 L336,208 L324,192 L296,176 Z" fill="url(#bws_e_cream)" />
+
+  <!-- Crisp shirt, tie & hidden neural sensor beneath collar -->
+  <path d="M286,176 L296,176 L324,192 L338,214 L344,236 L332,254 L310,242 L292,204 Z" fill="#ffffff" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M322,190 L336,208 L344,234 L344,258 L330,260 L324,222 Z" fill="url(#bws_e_tie)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+
+  <!-- Neural-interface sensor peeking right under collar edge -->
+  <rect x="268" y="176" width="24" height="12" rx="4" fill="#2c3540" stroke="#121519" stroke-width="3.5" />
+  <circle cx="280" cy="182" r="3.5" fill="#5ce6ff" />
+
+  <!-- Lapel & collar -->
+  <path d="M266,184 L294,184 L314,228 L334,272 L302,268 L296,244 L276,234 Z" fill="#f7f2e4" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M200,180 Q242,192 278,184 L282,198 Q238,208 190,194 Z" fill="#f7f2e4" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <line x1="268" y1="334" x2="306" y2="334" stroke="#121519" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Tailored side sleeve, white shirt cuff & gold cufflink -->
+  <path d="M214,210 C202,244 204,290 214,324 L268,324 C274,288 274,244 260,210 C248,198 226,198 214,210 Z" fill="url(#bws_e_sleeve)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <rect x="214" y="314" width="52" height="18" rx="4" fill="#ffffff" stroke="#121519" stroke-width="5" />
+  <circle cx="248" cy="323" r="6.5" fill="url(#bws_e_gold)" stroke="#121519" stroke-width="4" />
+
+  <!-- Final crisp outer silhouette -->
+  <path d="M200,176 L180,192 L172,208 L168,224 L168,240 L172,256 L172,272 L176,288 L180,304 L180,320 L180,336 L180,352 L176,368 L176,384 L180,400 L196,416 L288,416 L300,400 L300,384 L304,368 L312,352 L316,336 L324,320 L332,304 L340,288 L344,272 L344,256 L344,240 L344,224 L336,208 L324,192 L296,176 Z" fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+</svg>

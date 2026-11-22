@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="nac_n_velvet" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#2c2f42"/>
+      <stop offset="45%" stop-color="#171824"/>
+      <stop offset="100%" stop-color="#0b0c12"/>
+    </linearGradient>
+    <linearGradient id="nac_n_sheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#454a66"/>
+      <stop offset="52%" stop-color="#202233"/>
+      <stop offset="100%" stop-color="#0f101a"/>
+    </linearGradient>
+    <linearGradient id="nac_n_leather" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#353742"/>
+      <stop offset="55%" stop-color="#1b1c23"/>
+      <stop offset="100%" stop-color="#0d0e13"/>
+    </linearGradient>
+    <linearGradient id="nac_n_crimson" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9e1e2c"/>
+      <stop offset="100%" stop-color="#3d070e"/>
+    </linearGradient>
+    <linearGradient id="nac_n_silver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ebf0f7"/>
+      <stop offset="50%" stop-color="#9aa4b5"/>
+      <stop offset="100%" stop-color="#535a69"/>
+    </linearGradient>
+    <linearGradient id="nac_n_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#08090f" stop-opacity="0.56"/>
+      <stop offset="22%" stop-color="#08090f" stop-opacity="0"/>
+      <stop offset="78%" stop-color="#08090f" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#08090f" stop-opacity="0.56"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Long midnight-black velvet & leather coat back silhouette -->
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L144,288 L148,304 L148,320 L148,336 L144,352 L140,368 L136,384 L132,400 L140,416 L176,432 L344,432 L380,416 L384,400 L380,384 L376,368 L372,352 L368,336 L368,320 L368,304 L372,288 L376,272 L412,256 L408,240 L400,224 L388,208 L372,192 L348,176 L312,160 Z"
+        fill="url(#nac_n_velvet)"/>
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L148,320 L132,400 L140,416 L176,432 L344,432 L380,416 L384,400 L368,320 L376,272 L412,256 L400,224 L372,192 L348,176 L312,160 Z"
+        fill="url(#nac_n_shade)"/>
+
+  <!-- Pointed leather shoulder yoke sweeping across upper back -->
+  <path d="M164,178 L348,178 L368,226 L256,282 L144,226 Z"
+        fill="url(#nac_n_leather)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Aristocratic nocturnal silver crest filigree on upper back -->
+  <g fill="none" stroke="url(#nac_n_silver)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.88">
+    <path d="M222,210 L256,256 L290,210"/>
+    <polygon points="256,196 272,218 256,240 240,218"/>
+    <circle cx="256" cy="218" r="5" fill="#9e1e2c" stroke="none"/>
+  </g>
+
+  <!-- Towering high flared standing velvet collar (back view) -->
+  <path d="M180,174 L172,128 Q256,144 340,128 L332,174 Q256,194 180,174 Z"
+        fill="url(#nac_n_sheen)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M184,142 Q256,156 328,142" fill="none" stroke="url(#nac_n_silver)" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="256" y1="142" x2="256" y2="184" stroke="#121519" stroke-width="5"/>
+
+  <!-- Sleek tailored velvet back pleats & crimson-lined rear tail vent -->
+  <path d="M202,258 Q216,320 182,428" fill="none" stroke="#3f435e" stroke-width="5" stroke-linecap="round" opacity="0.72"/>
+  <path d="M310,258 Q296,320 330,428" fill="none" stroke="#3f435e" stroke-width="5" stroke-linecap="round" opacity="0.72"/>
+  <line x1="256" y1="282" x2="256" y2="356" stroke="#121519" stroke-width="5.5"/>
+  <polygon points="256,350 274,432 238,432" fill="url(#nac_n_crimson)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Sculpted leather waist sash & silver rear clasp -->
+  <path d="M148,312 Q256,326 364,312 L366,338 Q256,352 146,338 Z"
+        fill="url(#nac_n_leather)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <polygon points="228,318 284,318 274,344 238,344" fill="url(#nac_n_silver)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Sleeve seams & leather cuffs -->
+  <path d="M158,216 L142,272 M354,216 L370,272" stroke="#121519" stroke-width="6" stroke-linecap="round"/>
+  <path d="M114,228 L152,244 L140,272 L100,256 Z" fill="url(#nac_n_leather)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M398,228 L360,244 L372,272 L412,256 Z" fill="url(#nac_n_leather)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <line x1="116" y1="238" x2="146" y2="250" stroke="url(#nac_n_silver)" stroke-width="4" stroke-linecap="round"/>
+  <line x1="396" y1="238" x2="366" y2="250" stroke="url(#nac_n_silver)" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M180,174 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L144,288 L148,304 L148,320 L148,336 L144,352 L140,368 L136,384 L132,400 L140,416 L176,432 L344,432 L380,416 L384,400 L380,384 L376,368 L372,352 L368,336 L368,320 L368,304 L372,288 L376,272 L412,256 L408,240 L400,224 L388,208 L372,192 L348,176 L332,174"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

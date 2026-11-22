@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="rac_e_coat" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#8c6a4e"/>
+      <stop offset="50%" stop-color="#694c35"/>
+      <stop offset="100%" stop-color="#402c1e"/>
+    </linearGradient>
+    <linearGradient id="rac_e_lapel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9e7a5c"/>
+      <stop offset="55%" stop-color="#73543b"/>
+      <stop offset="100%" stop-color="#4a3524"/>
+    </linearGradient>
+    <linearGradient id="rac_e_sleeve" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4d3726"/>
+      <stop offset="45%" stop-color="#8a684c"/>
+      <stop offset="100%" stop-color="#453020"/>
+    </linearGradient>
+    <linearGradient id="rac_e_weave" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#465261"/>
+      <stop offset="55%" stop-color="#2c3540"/>
+      <stop offset="100%" stop-color="#1c2229"/>
+    </linearGradient>
+    <linearGradient id="rac_e_patch1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9c8665"/>
+      <stop offset="100%" stop-color="#6b5940"/>
+    </linearGradient>
+    <linearGradient id="rac_e_patch2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6d735b"/>
+      <stop offset="100%" stop-color="#464b3a"/>
+    </linearGradient>
+    <linearGradient id="rac_e_belt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4d3424"/>
+      <stop offset="100%" stop-color="#291a11"/>
+    </linearGradient>
+    <linearGradient id="rac_e_brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d9bd73"/>
+      <stop offset="100%" stop-color="#785c24"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Brown wasteland heavy coat profile silhouette (fits Duster_Male_east, facing right) -->
+  <path d="M224,160 L196,176 L172,192 L160,208 L148,224 L144,240 L136,256 L152,272 L160,288 L160,304 L164,320 L168,336 L168,352 L164,368 L160,384 L156,400 L152,416 L148,432 L140,448 L136,464 L144,464 L196,448 L312,432 L312,416 L316,400 L320,384 L324,368 L332,352 L336,336 L344,320 L348,304 L356,288 L360,272 L324,256 L300,240 L288,224 L276,208 L268,192 L268,176 L288,160 Z"
+        fill="url(#rac_e_coat)"/>
+
+  <!-- Secret ballistic-weave lining peeking at lower rear hem & chest V opening -->
+  <polygon points="140,448 136,464 144,464 202,446 190,428" fill="url(#rac_e_weave)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M276,162 L288,160 L268,176 L268,192 L288,224 L324,256 L358,272 L344,296 L302,262 L266,202 Z"
+        fill="url(#rac_e_weave)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Shoulder yoke & collar lapel -->
+  <path d="M224,160 L196,176 L172,192 L148,224 L136,256 L186,266 L224,254 L234,184 Z"
+        fill="url(#rac_e_lapel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M224,160 L276,160 L264,188 L286,232 L334,274 L306,286 L278,258 L260,214 L232,194 L214,178 Z"
+        fill="url(#rac_e_lapel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Patched lower coat pocket & stitched olive patch -->
+  <polygon points="174,366 232,364 224,420 166,424" fill="url(#rac_e_patch2)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M184,368 L184,376 M218,366 L218,374" stroke="#d9ccb4" stroke-width="4" stroke-linecap="round"/>
+  <path d="M254,352 L316,348 L310,402 L250,406 Z" fill="url(#rac_e_lapel)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M254,364 Q285,374 314,362" fill="none" stroke="#121519" stroke-width="5"/>
+
+  <!-- Worn leather belt with brass buckle -->
+  <path d="M164,314 L346,310 L338,336 L168,340 Z"
+        fill="url(#rac_e_belt)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <rect x="302" y="308" width="26" height="32" rx="4" fill="none" stroke="#121519" stroke-width="9"/>
+  <rect x="302" y="308" width="26" height="32" rx="4" fill="none" stroke="url(#rac_e_brass)" stroke-width="4.5"/>
+
+  <!-- Patched sleeve with dark ballistic-weave folded cuff -->
+  <path d="M214,202 C202,238 204,282 214,318 L272,318 C278,280 278,238 264,202 C252,190 226,190 214,202 Z"
+        fill="url(#rac_e_sleeve)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Tan elbow patch -->
+  <rect x="212" y="246" width="44" height="34" rx="8" fill="url(#rac_e_patch1)" stroke="#121519" stroke-width="5"/>
+  <!-- Folded dark ballistic weave cuff -->
+  <rect x="214" y="294" width="58" height="22" rx="4" fill="url(#rac_e_weave)" stroke="#121519" stroke-width="5"/>
+  <line x1="224" y1="305" x2="262" y2="305" stroke="#5b6a7d" stroke-width="4" stroke-dasharray="6 6"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M224,160 L196,176 L172,192 L160,208 L148,224 L144,240 L136,256 L152,272 L160,288 L160,304 L164,320 L168,336 L168,352 L164,368 L160,384 L156,400 L152,416 L148,432 L140,448 L136,464 L144,464 L196,448 L312,432 L312,416 L316,400 L320,384 L324,368 L332,352 L336,336 L344,320 L348,304 L356,288 L360,272 L324,256 L300,240 L288,224 L276,208 L268,192 L268,176 L288,160 Z"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

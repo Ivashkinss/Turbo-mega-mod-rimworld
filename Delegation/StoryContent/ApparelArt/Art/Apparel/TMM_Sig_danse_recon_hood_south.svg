@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="drh_s_olive" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#707a56" />
+      <stop offset="50%" stop-color="#4e573b" />
+      <stop offset="100%" stop-color="#2e3422" />
+    </linearGradient>
+    <linearGradient id="drh_s_pad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4a5244" />
+      <stop offset="55%" stop-color="#2e332a" />
+      <stop offset="100%" stop-color="#191c17" />
+    </linearGradient>
+    <linearGradient id="drh_s_strap" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3f4536" />
+      <stop offset="100%" stop-color="#1e211a" />
+    </linearGradient>
+    <linearGradient id="drh_s_steel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c2ccd6" />
+      <stop offset="55%" stop-color="#737e8a" />
+      <stop offset="100%" stop-color="#3a414a" />
+    </linearGradient>
+  </defs>
+
+  <!-- Tight olive ballistic skullcap framing the face (head interior left transparent!) -->
+  <path d="M210,152
+           L256,148 L302,152
+           C336,164 356,198 356,246
+           L352,292 L342,324 L318,348 L286,360 L226,360 L194,348 L170,324 L160,292 L156,246
+           C156,198 176,164 210,152 Z
+           M190,236
+           C190,214 214,202 256,202
+           C298,202 322,214 322,236
+           L320,288
+           C316,316 292,334 256,334
+           C220,334 196,316 192,288 Z" fill="url(#drh_s_olive)" fill-rule="evenodd" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+
+  <!-- Quilted ballistic crown rib seams -->
+  <path d="M230,152 L236,202 M282,152 L276,202" stroke="#121519" stroke-width="5" stroke-linecap="round" />
+  <path d="M180,192 Q256,174 332,192" fill="none" stroke="#8c9670" stroke-width="4.5" stroke-linecap="round" opacity="0.6" />
+  <path d="M200,206 Q256,196 312,206" fill="none" stroke="#121519" stroke-width="5.5" stroke-linecap="round" />
+
+  <!-- Reinforced padded ballistic ear cups (left & right) -->
+  <g stroke="#121519" stroke-linejoin="round">
+    <rect x="148" y="232" width="38" height="72" rx="14" fill="url(#drh_s_pad)" stroke-width="7.5" />
+    <rect x="156" y="246" width="16" height="44" rx="7" fill="url(#drh_s_steel)" stroke-width="4.5" />
+
+    <rect x="326" y="232" width="38" height="72" rx="14" fill="url(#drh_s_pad)" stroke-width="7.5" />
+    <rect x="340" y="246" width="16" height="44" rx="7" fill="url(#drh_s_steel)" stroke-width="4.5" />
+  </g>
+
+  <!-- Snug padded ballistic chin strap & steel side buckle -->
+  <path d="M174,300 L204,334 Q256,346 308,334 L338,300 L344,322 L318,348 Q256,368 194,348 L168,322 Z" fill="url(#drh_s_strap)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round" />
+  <!-- Padded chin cup & steel snap -->
+  <path d="M224,334 Q256,342 288,334 L284,358 Q256,364 228,358 Z" fill="url(#drh_s_pad)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <rect x="304" y="328" width="18" height="22" rx="4" transform="rotate(-24 313 339)" fill="url(#drh_s_steel)" stroke="#121519" stroke-width="4.5" />
+</svg>

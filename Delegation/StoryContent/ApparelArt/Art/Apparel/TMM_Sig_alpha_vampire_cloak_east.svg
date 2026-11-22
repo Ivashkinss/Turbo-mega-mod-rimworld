@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="avc_e_obsidian" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#2c2d3d" />
+      <stop offset="48%" stop-color="#151621" />
+      <stop offset="100%" stop-color="#08090f" />
+    </linearGradient>
+    <linearGradient id="avc_e_silk" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#444761" />
+      <stop offset="52%" stop-color="#1e2030" />
+      <stop offset="100%" stop-color="#0c0d14" />
+    </linearGradient>
+    <linearGradient id="avc_e_crimson" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ab1b2c" />
+      <stop offset="55%" stop-color="#6e0c18" />
+      <stop offset="100%" stop-color="#36050b" />
+    </linearGradient>
+    <linearGradient id="avc_e_leather" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#383640" />
+      <stop offset="55%" stop-color="#1c1b23" />
+      <stop offset="100%" stop-color="#0d0c11" />
+    </linearGradient>
+    <linearGradient id="avc_e_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7de94" />
+      <stop offset="48%" stop-color="#bd8f35" />
+      <stop offset="100%" stop-color="#664711" />
+    </linearGradient>
+  </defs>
+
+  <!-- Towering vampiric collar in profile -->
+  <path d="M184,180 L166,122 C208,126 248,140 282,164 L276,190 L194,194 Z" fill="url(#avc_e_silk)" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+  <path d="M242,142 L282,164 L276,188 L246,174 Z" fill="url(#avc_e_crimson)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M178,136 C214,140 246,150 272,168" fill="none" stroke="url(#avc_e_gold)" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Sweeping floor-length obsidian cloak side silhouette -->
+  <path d="M224,160 L192,176 L166,196 L146,226 L134,264 L144,308 L152,356 L142,414 L132,464 L196,450 L314,434 L318,396 L332,344 L356,282 L334,248 L298,212 L276,176 L288,160 Z" fill="url(#avc_e_obsidian)" />
+
+  <!-- Dark crimson velvet inner lining glimpsed at front chest opening & lower sweeping hem -->
+  <path d="M276,162 L288,160 L276,176 L298,212 L334,248 L356,282 L334,338 L314,432 L288,436 L306,334 L274,226 Z" fill="url(#avc_e_crimson)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <polygon points="138,442 132,464 196,450 184,430" fill="url(#avc_e_crimson)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+
+  <!-- Flowing obsidian silk cloak folds & gold front border -->
+  <path d="M214,256 Q192,344 166,442 M268,266 Q262,346 250,432" stroke="#3c405c" stroke-width="5.5" stroke-linecap="round" opacity="0.72" />
+  <path d="M294,252 L308,334 L288,434" fill="none" stroke="url(#avc_e_gold)" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Sculpted leather shoulder mantle & ornate gold cloak clasp -->
+  <path d="M224,160 L192,176 L166,196 L146,226 L134,264 L196,268 L272,248 L286,216 L268,176 Z" fill="url(#avc_e_leather)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M144,254 Q210,258 272,238" fill="none" stroke="url(#avc_e_gold)" stroke-width="4.5" stroke-linecap="round" />
+
+  <polygon points="282,184 298,200 282,216 266,200" fill="url(#avc_e_gold)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <circle cx="282" cy="200" r="5" fill="#9e1526" />
+
+  <!-- Final crisp outer silhouette -->
+  <path d="M192,176 L166,196 L146,226 L134,264 L144,308 L152,356 L142,414 L132,464 L196,450 L314,434 L318,396 L332,344 L356,282 L334,248 L298,212 L276,176 L288,160" fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+</svg>

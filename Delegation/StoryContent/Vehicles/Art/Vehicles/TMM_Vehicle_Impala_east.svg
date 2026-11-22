@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="imp_e_top" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#444d5e" />
+      <stop offset="55%" stop-color="#2a303b" />
+      <stop offset="100%" stop-color="#191d24" />
+    </linearGradient>
+    <linearGradient id="imp_e_side" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#353c4a" />
+      <stop offset="48%" stop-color="#1f232c" />
+      <stop offset="100%" stop-color="#11141a" />
+    </linearGradient>
+    <linearGradient id="imp_e_glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7692ad" />
+      <stop offset="45%" stop-color="#35485c" />
+      <stop offset="100%" stop-color="#18222e" />
+    </linearGradient>
+    <linearGradient id="imp_e_chrome" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="45%" stop-color="#cdd7e2" />
+      <stop offset="100%" stop-color="#6b7685" />
+    </linearGradient>
+    <linearGradient id="imp_e_wheel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#383e47" />
+      <stop offset="100%" stop-color="#16191e" />
+    </linearGradient>
+    <radialGradient id="imp_e_headlight" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="60%" stop-color="#ffefad" />
+      <stop offset="100%" stop-color="#c99e3e" />
+    </radialGradient>
+  </defs>
+
+  <!-- Main sleek 1967 Impala silhouette (3/4 top-down side view facing East / Right) -->
+  <path d="M62,256
+           L72,226
+           L144,216
+           L188,176
+           L294,174
+           L336,214
+           L438,224
+           L452,252
+           L450,316
+           L430,330
+           L80,330
+           L60,312 Z" fill="url(#imp_e_side)" stroke="#121519" stroke-width="12" stroke-linejoin="round" />
+
+  <!-- Upper angled top-planes (trunk deck, roof, hood) for RimWorld top-down depth -->
+  <!-- Trunk top deck -->
+  <path d="M72,226 L146,216 L160,248 L64,254 Z" fill="url(#imp_e_top)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <!-- Hood top deck -->
+  <path d="M336,214 L438,224 L448,256 L326,250 Z" fill="url(#imp_e_top)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <line x1="336" y1="234" x2="438" y2="240" stroke="#616d82" stroke-width="4.5" stroke-linecap="round" opacity="0.65" />
+
+  <!-- Cabin roof plane -->
+  <path d="M188,176 L294,174 L306,204 L178,204 Z" fill="url(#imp_e_top)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round" />
+  <path d="M196,184 L288,182" stroke="#75839c" stroke-width="4.5" stroke-linecap="round" opacity="0.55" />
+
+  <!-- Sloped front windshield (East) -->
+  <path d="M294,174 L336,214 L326,250 L304,204 Z" fill="url(#imp_e_glass)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <line x1="306" y1="188" x2="326" y2="226" stroke="#c7e2fa" stroke-width="4.5" stroke-linecap="round" opacity="0.55" />
+
+  <!-- Fastback rear window (West) -->
+  <path d="M188,176 L146,216 L160,248 L180,204 Z" fill="url(#imp_e_glass)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+
+  <!-- Pillarless 4-door hardtop side windows -->
+  <path d="M180,204 L304,204 L322,248 L164,248 Z" fill="url(#imp_e_glass)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <!-- Subtle glass diagonal reflection & thin window division -->
+  <polygon points="204,208 228,208 214,244 190,244" fill="#b8d6f0" opacity="0.34" />
+  <polygon points="258,208 272,208 258,244 244,244" fill="#ffffff" opacity="0.25" />
+  <line x1="242" y1="204" x2="242" y2="248" stroke="#182029" stroke-width="4.5" />
+  <!-- Chrome window surround -->
+  <path d="M178,204 L306,204" stroke="url(#imp_e_chrome)" stroke-width="4.5" stroke-linecap="round" />
+
+  <!-- Four-door panel seams & chrome handles -->
+  <path d="M188,252 L188,322 M244,252 L244,324 M308,252 L310,322" stroke="#121519" stroke-width="5" stroke-linecap="round" />
+  <rect x="200" y="262" width="18" height="7" rx="3" fill="url(#imp_e_chrome)" stroke="#121519" stroke-width="3" />
+  <rect x="256" y="262" width="18" height="7" rx="3" fill="url(#imp_e_chrome)" stroke="#121519" stroke-width="3" />
+
+  <!-- Iconic full-length chrome body spear molding -->
+  <path d="M64,278 Q256,286 446,278" fill="none" stroke="url(#imp_e_chrome)" stroke-width="6.5" stroke-linecap="round" />
+  <path d="M66,284 Q256,292 444,284" fill="none" stroke="#121519" stroke-width="3.5" stroke-linecap="round" />
+
+  <!-- Side chrome mirror -->
+  <rect x="302" y="236" width="16" height="12" rx="4" fill="url(#imp_e_chrome)" stroke="#121519" stroke-width="4.5" />
+
+  <!-- Front headlight & rear taillight profile lenses -->
+  <rect x="438" y="256" width="14" height="24" rx="5" fill="url(#imp_e_headlight)" stroke="#121519" stroke-width="5" />
+  <rect x="58" y="258" width="14" height="24" rx="4" fill="#d9242c" stroke="#121519" stroke-width="5" />
+
+  <!-- Front & rear wrap-around chrome bumpers -->
+  <path d="M428,292 L458,292 L456,318 L426,322 Z" fill="url(#imp_e_chrome)" stroke="#121519" stroke-width="7" stroke-linejoin="round" />
+  <path d="M54,292 L84,292 L86,322 L56,318 Z" fill="url(#imp_e_chrome)" stroke="#121519" stroke-width="7" stroke-linejoin="round" />
+
+  <!-- Wheel arches & classic chrome-hubcap tires -->
+  <!-- Rear wheel -->
+  <path d="M102,326 A 42,40 0 0 1 186,326 Z" fill="#101216" stroke="#121519" stroke-width="6" />
+  <circle cx="144" cy="322" r="34" fill="url(#imp_e_wheel)" stroke="#121519" stroke-width="10" />
+  <circle cx="144" cy="322" r="20" fill="none" stroke="#dce4ed" stroke-width="4" />
+  <circle cx="144" cy="322" r="14" fill="url(#imp_e_chrome)" stroke="#121519" stroke-width="4.5" />
+  <circle cx="144" cy="322" r="5" fill="#2c333d" />
+
+  <!-- Front wheel -->
+  <path d="M326,326 A 42,40 0 0 1 410,326 Z" fill="#101216" stroke="#121519" stroke-width="6" />
+  <circle cx="368" cy="322" r="34" fill="url(#imp_e_wheel)" stroke="#121519" stroke-width="10" />
+  <circle cx="368" cy="322" r="20" fill="none" stroke="#dce4ed" stroke-width="4" />
+  <circle cx="368" cy="322" r="14" fill="url(#imp_e_chrome)" stroke="#121519" stroke-width="4.5" />
+  <circle cx="368" cy="322" r="5" fill="#2c333d" />
+
+  <!-- Crisp outer silhouette reinforcement -->
+  <path d="M62,256
+           L72,226
+           L144,216
+           L188,176
+           L294,174
+           L336,214
+           L438,224
+           L452,252
+           L450,316
+           L430,330" fill="none" stroke="#121519" stroke-width="11" stroke-linejoin="round" stroke-linecap="round" />
+</svg>

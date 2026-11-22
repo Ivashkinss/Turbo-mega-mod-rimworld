@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="opa_s_black" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#3c4148"/>
+      <stop offset="48%" stop-color="#24272c"/>
+      <stop offset="100%" stop-color="#15171b"/>
+    </linearGradient>
+    <linearGradient id="opa_s_plate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4b5159"/>
+      <stop offset="50%" stop-color="#2c3036"/>
+      <stop offset="100%" stop-color="#181b1f"/>
+    </linearGradient>
+    <linearGradient id="opa_s_red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#bd282c"/>
+      <stop offset="52%" stop-color="#8c181c"/>
+      <stop offset="100%" stop-color="#520b0e"/>
+    </linearGradient>
+    <linearGradient id="opa_s_steel" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4d555e"/>
+      <stop offset="48%" stop-color="#aeb8c2"/>
+      <stop offset="100%" stop-color="#3a4047"/>
+    </linearGradient>
+    <linearGradient id="opa_s_dark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#262a2e"/>
+      <stop offset="100%" stop-color="#131518"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outcast refurbished T-45d power armor silhouette (fits PowerArmor_Male_south) -->
+  <path d="M216,160 L176,176 L160,192 L148,208 L132,224 L132,240 L128,256 L124,272 L120,288 L132,304 L152,320 L168,336 L152,352 L152,368 L156,384 L160,400 L172,416 L188,432 L324,432 L340,416 L352,400 L356,384 L356,368 L360,352 L344,336 L360,320 L380,304 L392,288 L388,272 L384,256 L380,240 L376,224 L364,208 L352,192 L332,176 L296,160 Z"
+        fill="url(#opa_s_dark)"/>
+
+  <!-- Heavy matte-black hydraulic gauntlets with blood-red cuff trim -->
+  <path d="M132,248 L178,254 L180,322 L152,320 L132,304 L120,288 Z"
+        fill="url(#opa_s_black)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M126,282 L176,288 L178,306 L132,302 Z"
+        fill="url(#opa_s_red)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <path d="M380,248 L334,254 L332,322 L360,320 L380,304 L392,288 Z"
+        fill="url(#opa_s_black)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M386,282 L336,288 L334,306 L380,302 Z"
+        fill="url(#opa_s_red)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Armored matte-black thigh cuisses with stark blood-red knee trim -->
+  <path d="M156,348 L244,352 L248,430 L188,430 L160,400 L152,368 Z"
+        fill="url(#opa_s_black)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M168,392 L242,392 L244,414 L180,414 Z"
+        fill="url(#opa_s_red)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <path d="M356,348 L268,352 L264,430 L324,430 L352,400 L360,368 Z"
+        fill="url(#opa_s_black)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M344,392 L270,392 L268,414 L332,414 Z"
+        fill="url(#opa_s_red)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Exposed T-45d abdominal steel pistons & pelvic guard -->
+  <rect x="200" y="294" width="16" height="44" rx="4" fill="url(#opa_s_steel)" stroke="#121519" stroke-width="5"/>
+  <rect x="296" y="294" width="16" height="44" rx="4" fill="url(#opa_s_steel)" stroke="#121519" stroke-width="5"/>
+  <path d="M168,322 L344,322 L348,348 L164,348 Z"
+        fill="url(#opa_s_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M222,322 L290,322 L282,388 L256,400 L230,388 Z"
+        fill="url(#opa_s_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <polygon points="256,336 274,364 256,384 238,364" fill="url(#opa_s_red)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Iconic T-45d matte-black chestplate with stark blood-red upper trim & central intake box -->
+  <path d="M184,184 L328,184 L344,234 L334,302 L294,316 L218,316 L178,302 L168,234 Z"
+        fill="url(#opa_s_plate)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+  <!-- Stark blood-red chevron trim across T-45d chestplate -->
+  <path d="M186,208 L256,228 L326,208 L332,232 L256,254 L180,232 Z"
+        fill="url(#opa_s_red)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- T-45d signature protruding central chest vent housing & side conduit pipes -->
+  <path d="M214,226 L228,226 L228,304 L214,304 Z" fill="url(#opa_s_steel)" stroke="#121519" stroke-width="5"/>
+  <path d="M284,226 L298,226 L298,304 L284,304 Z" fill="url(#opa_s_steel)" stroke="#121519" stroke-width="5"/>
+  <rect x="228" y="220" width="56" height="76" rx="8" fill="url(#opa_s_black)" stroke="#121519" stroke-width="6"/>
+  <!-- Horizontal T-45d radiator louver slats -->
+  <g stroke="#8e9aa6" stroke-width="4.5" stroke-linecap="round">
+    <line x1="238" y1="240" x2="274" y2="240"/>
+    <line x1="238" y1="256" x2="274" y2="256"/>
+    <line x1="238" y1="272" x2="274" y2="272"/>
+  </g>
+  <!-- Small Outcast crimson stencil bar under chest box -->
+  <rect x="234" y="294" width="44" height="12" rx="3" fill="url(#opa_s_red)" stroke="#121519" stroke-width="4"/>
+
+  <!-- Heavy T-45d steel neck-guard & collar -->
+  <path d="M210,162 L302,162 L318,194 Q256,210 194,194 Z"
+        fill="url(#opa_s_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M216,172 Q256,184 296,172" fill="none" stroke="#bd282c" stroke-width="5.5" stroke-linecap="round"/>
+
+  <!-- Stark BLOOD-RED T-45d rounded-beveled shoulder plates (signature Outcast paint scheme) -->
+  <path d="M206,166 L160,188 L134,222 L128,258 L178,266 L196,212 Z"
+        fill="url(#opa_s_red)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+  <!-- Matte-black outer trim flange on left pauldron -->
+  <path d="M132,240 L180,248 L178,266 L128,258 Z" fill="url(#opa_s_black)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="164" cy="212" r="5" fill="#aeb8c2" stroke="#121519" stroke-width="3.5"/>
+
+  <path d="M306,166 L352,188 L378,222 L384,258 L334,266 L316,212 Z"
+        fill="url(#opa_s_red)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+  <!-- Matte-black outer trim flange on right pauldron -->
+  <path d="M380,240 L332,248 L334,266 L384,258 Z" fill="url(#opa_s_black)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="348" cy="212" r="5" fill="#aeb8c2" stroke="#121519" stroke-width="3.5"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M216,160 L176,176 L160,192 L148,208 L132,224 L132,240 L128,256 L124,272 L120,288 L132,304 L152,320 L168,336 L152,352 L152,368 L156,384 L160,400 L172,416 L188,432 L324,432 L340,416 L352,400 L356,384 L356,368 L360,352 L344,336 L360,320 L380,304 L392,288 L388,272 L384,256 L380,240 L376,224 L364,208 L352,192 L332,176 L296,160 Z"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <!-- Neutral light-grey material palette (base #d0d0d0) for RimWorld stuff tinting -->
+    <linearGradient id="msh_s_plate" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#dedede"/>
+      <stop offset="48%" stop-color="#bcbcbc"/>
+      <stop offset="100%" stop-color="#878787"/>
+    </linearGradient>
+    <linearGradient id="msh_s_sign" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0f0f0"/>
+      <stop offset="52%" stop-color="#d4d4d4"/>
+      <stop offset="100%" stop-color="#9e9e9e"/>
+    </linearGradient>
+    <linearGradient id="msh_s_iron" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a8a8a8"/>
+      <stop offset="50%" stop-color="#787878"/>
+      <stop offset="100%" stop-color="#4d4d4d"/>
+    </linearGradient>
+    <linearGradient id="msh_s_strap" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8a8a8a"/>
+      <stop offset="100%" stop-color="#575757"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Heavy crossed leather/iron harness straps (open gaps leave hulking torso visible underneath) -->
+  <path d="M180,174 L214,166 L346,318 L314,336 Z" fill="url(#msh_s_strap)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M332,174 L298,166 L166,318 L198,336 Z" fill="url(#msh_s_strap)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- Thick iron chain draped diagonally across torso & shoulder -->
+  <g fill="none" stroke="#121519" stroke-width="16" stroke-linecap="round">
+    <path d="M168,214 L344,322"/>
+  </g>
+  <g fill="url(#msh_s_iron)" stroke="#121519" stroke-width="5.5">
+    <ellipse cx="188" cy="226" rx="14" ry="9" transform="rotate(32 188 226)"/>
+    <ellipse cx="218" cy="244" rx="14" ry="9" transform="rotate(32 218 244)"/>
+    <ellipse cx="248" cy="262" rx="14" ry="9" transform="rotate(32 248 262)"/>
+    <ellipse cx="278" cy="280" rx="14" ry="9" transform="rotate(32 278 280)"/>
+    <ellipse cx="308" cy="298" rx="14" ry="9" transform="rotate(32 308 298)"/>
+  </g>
+
+  <!-- Welded scrap bracer plate on left forearm & iron chain wrap on right forearm -->
+  <path d="M126,258 L174,264 L176,318 L142,318 L122,292 Z"
+        fill="url(#msh_s_plate)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+  <line x1="130" y1="286" x2="172" y2="290" stroke="#121519" stroke-width="5"/>
+
+  <path d="M386,258 L338,264 L336,318 L370,318 L390,292 Z"
+        fill="url(#msh_s_iron)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M340,278 L384,282 M338,298 L382,302" stroke="#d8d8d8" stroke-width="5" stroke-dasharray="10 6" stroke-linecap="round"/>
+
+  <!-- Bent diamond highway-sign chest armor plate crudely bolted to center harness -->
+  <polygon points="256,184 328,236 312,306 256,320 198,296 184,234"
+           fill="url(#msh_s_sign)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+  <!-- Geometric highway warning border & chevron emblem (NO text!) -->
+  <polygon points="256,198 312,238 298,296 256,308 212,288 198,238"
+           fill="none" stroke="#4f4f4f" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M234,260 L256,230 L278,260 M240,280 L256,258 L272,280"
+        fill="none" stroke="#404040" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Welded rebar crack & crude iron bolts -->
+  <path d="M192,262 L236,248" stroke="#121519" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#595959" stroke="#121519" stroke-width="3.5">
+    <circle cx="256" cy="206" r="5.5"/>
+    <circle cx="212" cy="242" r="5.5"/>
+    <circle cx="300" cy="242" r="5.5"/>
+    <circle cx="222" cy="288" r="5.5"/>
+    <circle cx="290" cy="288" r="5.5"/>
+  </g>
+
+  <!-- Massive asymmetrical bolted shoulder scrap plates (pauldrons) -->
+  <!-- Left shoulder: huge jagged welded steel sheet with rebar spikes -->
+  <polygon points="154,174 134,146 172,168" fill="url(#msh_s_iron)" stroke="#121519" stroke-width="7" stroke-linejoin="round"/>
+  <polygon points="128,204 104,186 140,192" fill="url(#msh_s_iron)" stroke="#121519" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M204,162 L152,174 L124,212 L118,262 L176,264 L198,212 Z"
+        fill="url(#msh_s_plate)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+  <line x1="130" y1="226" x2="184" y2="232" stroke="#121519" stroke-width="5.5"/>
+  <circle cx="154" cy="202" r="6" fill="#616161" stroke="#121519" stroke-width="3.5"/>
+  <circle cx="168" cy="246" r="6" fill="#616161" stroke="#121519" stroke-width="3.5"/>
+
+  <!-- Right shoulder: crudely bolted curved truck-fender / tire-tread scrap plate -->
+  <path d="M308,166 L362,182 L390,220 L388,264 L334,262 L316,210 Z"
+        fill="url(#msh_s_iron)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+  <g stroke="#d8d8d8" stroke-width="5" stroke-linecap="round">
+    <line x1="330" y1="194" x2="366" y2="206"/>
+    <line x1="328" y1="216" x2="376" y2="230"/>
+    <line x1="334" y1="240" x2="378" y2="250"/>
+  </g>
+
+  <!-- Heavy iron-plate & chain waist belt with hanging scrap tassets -->
+  <path d="M156,316 L356,316 L360,350 L152,350 Z" fill="url(#msh_s_strap)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+  <!-- Hanging bolted scrap thigh/groin plates -->
+  <polygon points="164,348 220,352 214,418 172,412 156,380" fill="url(#msh_s_plate)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+  <polygon points="348,348 292,352 298,418 340,412 356,380" fill="url(#msh_s_plate)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+  <!-- Center bent octagonal stop-sign groin guard -->
+  <polygon points="234,344 278,344 294,364 286,404 256,422 226,404 218,364"
+           fill="url(#msh_s_sign)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+  <polygon points="240,354 272,354 282,368 276,396 256,408 236,396 230,368"
+           fill="none" stroke="#525252" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Massive bolted center iron belt buckle -->
+  <rect x="228" y="310" width="56" height="42" rx="6" fill="url(#msh_s_iron)" stroke="#121519" stroke-width="7"/>
+  <circle cx="242" cy="331" r="5" fill="#e6e6e6" stroke="#121519" stroke-width="3"/>
+  <circle cx="270" cy="331" r="5" fill="#e6e6e6" stroke="#121519" stroke-width="3"/>
+</svg>

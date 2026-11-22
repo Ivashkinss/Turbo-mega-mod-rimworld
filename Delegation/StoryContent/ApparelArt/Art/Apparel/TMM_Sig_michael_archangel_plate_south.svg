@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="map_s_white" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="48%" stop-color="#edf2fa" />
+      <stop offset="85%" stop-color="#c8d4e6" />
+      <stop offset="100%" stop-color="#9aa9bf" />
+    </linearGradient>
+    <linearGradient id="map_s_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0b3" />
+      <stop offset="45%" stop-color="#e3b642" />
+      <stop offset="100%" stop-color="#8c6314" />
+    </linearGradient>
+    <linearGradient id="map_s_royal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#355280" />
+      <stop offset="55%" stop-color="#1e3254" />
+      <stop offset="100%" stop-color="#111d33" />
+    </linearGradient>
+    <linearGradient id="map_s_rune" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="45%" stop-color="#9ee8ff" />
+      <stop offset="100%" stop-color="#38b6ff" />
+    </linearGradient>
+    <radialGradient id="map_s_core" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="45%" stop-color="#8ce6ff" />
+      <stop offset="100%" stop-color="#1f85cc" />
+    </radialGradient>
+  </defs>
+
+  <!-- Main commanding archangel armor outer base (royal blue underskirt & gambeson) -->
+  <path d="M204,156 L160,174 L132,194 L116,218 L104,248 L100,268 L138,282 L146,320 L144,368 L138,404 L168,432 L344,432 L374,404 L368,368 L366,320 L374,282 L412,268 L408,248 L396,218 L380,194 L352,174 L308,156 Z" fill="url(#map_s_royal)" />
+
+  <!-- Layered white-gold armored vambraces -->
+  <path d="M114,230 L152,246 L142,280 L102,266 Z" fill="url(#map_s_white)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M112,248 L146,262" stroke="url(#map_s_gold)" stroke-width="6" stroke-linecap="round" />
+  <path d="M398,230 L360,246 L370,280 L410,266 Z" fill="url(#map_s_white)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M400,248 L366,262" stroke="url(#map_s_gold)" stroke-width="6" stroke-linecap="round" />
+
+  <!-- Ornate commander armored tassets & royal blue/gold tabard -->
+  <path d="M148,324 L222,334 L214,430 L168,430 L138,404 L144,368 Z" fill="url(#map_s_white)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M364,324 L290,334 L298,430 L344,430 L374,404 L368,368 Z" fill="url(#map_s_white)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M144,376 L218,384 M368,376 L294,384" stroke="url(#map_s_gold)" stroke-width="6.5" stroke-linecap="round" />
+  <path d="M150,404 L214,414 M362,404 L298,414" stroke="#121519" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Central royal archangel tabard with blazing celestial rune & gold border -->
+  <path d="M222,332 L290,332 L296,430 L216,430 Z" fill="url(#map_s_royal)" stroke="url(#map_s_gold)" stroke-width="7" stroke-linejoin="round" />
+  <path d="M222,332 L290,332 L296,430 L216,430 Z" fill="none" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <g fill="none" stroke="url(#map_s_rune)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="256" y1="350" x2="256" y2="416" />
+    <polygon points="256,362 272,382 256,402 240,382" />
+    <line x1="242" y1="412" x2="270" y2="412" />
+  </g>
+
+  <!-- Sculpted radiant white-gold breastplate cuirass -->
+  <path d="M178,176 L334,176 L352,222 L340,296 L296,318 L256,332 L216,318 L172,296 L160,222 Z" fill="url(#map_s_white)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round" />
+  <!-- Gold winged filigree sweeping across chestplate -->
+  <path d="M174,218 L256,256 L338,218 L342,240 L256,280 L170,240 Z" fill="url(#map_s_gold)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M188,284 Q256,308 324,284" fill="none" stroke="url(#map_s_gold)" stroke-width="6" stroke-linecap="round" />
+
+  <!-- Blazing celestial Enochian runes & radiant starburst on cuirass -->
+  <polygon points="256,200 278,230 256,262 234,230" fill="url(#map_s_gold)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <polygon points="256,212 267,230 256,248 245,230" fill="url(#map_s_core)" stroke="#121519" stroke-width="3.5" />
+  <g fill="none" stroke="url(#map_s_rune)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M196,204 L216,204 L208,220 L224,220" />
+    <path d="M316,204 L296,204 L304,220 L288,220" />
+    <path d="M214,270 L236,282 M298,270 L276,282" />
+  </g>
+
+  <!-- High regal gold gorget collar -->
+  <path d="M204,156 L256,174 L308,156 L324,186 Q256,208 188,186 Z" fill="url(#map_s_gold)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+
+  <!-- Towering winged archangel shoulder pauldrons -->
+  <path d="M202,162 C164,158 130,180 110,226 L158,248 L184,218 L200,188 Z" fill="url(#map_s_white)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round" />
+  <path d="M192,174 C162,174 136,194 122,224" fill="none" stroke="url(#map_s_gold)" stroke-width="6.5" stroke-linecap="round" />
+  <path d="M142,208 L178,224 M152,190 L186,206" stroke="#121519" stroke-width="4.5" stroke-linecap="round" />
+
+  <path d="M310,162 C348,158 382,180 402,226 L354,248 L328,218 L312,188 Z" fill="url(#map_s_white)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round" />
+  <path d="M320,174 C350,174 376,194 390,224" fill="none" stroke="url(#map_s_gold)" stroke-width="6.5" stroke-linecap="round" />
+  <path d="M370,208 L334,224 M360,190 L326,206" stroke="#121519" stroke-width="4.5" stroke-linecap="round" />
+
+  <!-- Ornate gold commander belt & radiant buckle -->
+  <path d="M146,308 Q256,328 366,308 L368,336 Q256,356 144,336 Z" fill="url(#map_s_gold)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <polygon points="256,304 286,330 256,356 226,330" fill="url(#map_s_white)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <circle cx="256" cy="330" r="11" fill="url(#map_s_core)" stroke="#121519" stroke-width="4" />
+
+  <!-- Crisp outer silhouette -->
+  <path d="M204,156 L160,174 L132,194 L116,218 L104,248 L100,268 L138,282 L146,320 L144,368 L138,404 L168,432 L344,432 L374,404 L368,368 L366,320 L374,282 L412,268 L408,248 L396,218 L380,194 L352,174 L308,156 Z" fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="mct_n_navy" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#2a3547"/>
+      <stop offset="48%" stop-color="#1a212e"/>
+      <stop offset="100%" stop-color="#0e131a"/>
+    </linearGradient>
+    <linearGradient id="mct_n_yoke" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#39475e"/>
+      <stop offset="58%" stop-color="#222b3b"/>
+      <stop offset="100%" stop-color="#131822"/>
+    </linearGradient>
+    <linearGradient id="mct_n_kevlar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#465161"/>
+      <stop offset="100%" stop-color="#1c2129"/>
+    </linearGradient>
+    <linearGradient id="mct_n_brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7dc86"/>
+      <stop offset="48%" stop-color="#c49739"/>
+      <stop offset="100%" stop-color="#705116"/>
+    </linearGradient>
+    <linearGradient id="mct_n_belt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#262c36"/>
+      <stop offset="100%" stop-color="#12161c"/>
+    </linearGradient>
+    <linearGradient id="mct_n_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0a0e14" stop-opacity="0.54"/>
+      <stop offset="22%" stop-color="#0a0e14" stop-opacity="0"/>
+      <stop offset="78%" stop-color="#0a0e14" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0a0e14" stop-opacity="0.54"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Tailored navy-black trenchcoat back silhouette -->
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L144,288 L148,304 L148,320 L148,336 L144,352 L140,368 L136,384 L132,400 L140,416 L176,432 L344,432 L380,416 L384,400 L380,384 L376,368 L372,352 L368,336 L368,320 L368,304 L372,288 L376,272 L412,256 L408,240 L400,224 L388,208 L372,192 L348,176 L312,160 Z"
+        fill="url(#mct_n_navy)"/>
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L148,320 L132,400 L140,416 L176,432 L344,432 L380,416 L384,400 L368,320 L376,272 L412,256 L400,224 L372,192 L348,176 L312,160 Z"
+        fill="url(#mct_n_shade)"/>
+
+  <!-- Waterproof storm yoke with integrated kevlar shoulder-blade armor -->
+  <path d="M164,178 L348,178 L364,242 L256,282 L148,242 Z"
+        fill="url(#mct_n_yoke)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M174,194 L224,200 L224,258 L168,242 Z" fill="url(#mct_n_kevlar)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M338,194 L288,200 L288,258 L344,242 Z" fill="url(#mct_n_kevlar)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Prominent central brass binding-sigil ward plate on upper back -->
+  <polygon points="256,192 292,226 256,278 220,226"
+           fill="url(#mct_n_brass)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <g fill="none" stroke="#2e2008" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="256" cy="232" r="15"/>
+    <line x1="256" y1="204" x2="256" y2="262"/>
+    <line x1="234" y1="232" x2="278" y2="232"/>
+  </g>
+
+  <!-- High standing waterproof collar -->
+  <path d="M204,160 L312,160 L322,190 Q256,204 190,190 Z"
+        fill="url(#mct_n_yoke)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M214,172 Q256,182 298,172" fill="none" stroke="url(#mct_n_brass)" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Rear coat seams & kevlar-lined center vent -->
+  <line x1="256" y1="282" x2="256" y2="352" stroke="#121519" stroke-width="5.5"/>
+  <polygon points="256,350 274,430 238,430" fill="url(#mct_n_kevlar)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M188,348 L174,424 M324,348 L338,424" stroke="#2b374a" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Sleeve seams & brass cuffs -->
+  <path d="M158,216 L142,272 M354,216 L370,272" stroke="#121519" stroke-width="6" stroke-linecap="round"/>
+  <path d="M110,238 L146,254 L140,270 L102,254 Z" fill="url(#mct_n_brass)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M402,238 L366,254 L372,270 L410,254 Z" fill="url(#mct_n_brass)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Tactical belt & rear brass ward bar -->
+  <rect x="148" y="310" width="216" height="28" rx="4" fill="url(#mct_n_belt)" stroke="#121519" stroke-width="6"/>
+  <rect x="226" y="312" width="60" height="24" rx="4" fill="url(#mct_n_brass)" stroke="#121519" stroke-width="5"/>
+  <line x1="238" y1="324" x2="274" y2="324" stroke="#2e2008" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L144,288 L148,304 L148,320 L148,336 L144,352 L140,368 L136,384 L132,400 L140,416 L176,432 L344,432 L380,416 L384,400 L380,384 L376,368 L372,352 L368,336 L368,320 L368,304 L372,288 L376,272 L412,256 L408,240 L400,224 L388,208 L372,192 L348,176 L312,160 Z"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

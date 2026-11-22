@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="cph_s_black" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#40454d" />
+      <stop offset="45%" stop-color="#22252b" />
+      <stop offset="100%" stop-color="#111317" />
+    </linearGradient>
+    <linearGradient id="cph_s_plate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#505661" />
+      <stop offset="50%" stop-color="#2c3038" />
+      <stop offset="100%" stop-color="#15171c" />
+    </linearGradient>
+    <linearGradient id="cph_s_red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#cf2b30" />
+      <stop offset="52%" stop-color="#99191e" />
+      <stop offset="100%" stop-color="#590b0e" />
+    </linearGradient>
+    <linearGradient id="cph_s_steel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c2ccd6" />
+      <stop offset="52%" stop-color="#707a85" />
+      <stop offset="100%" stop-color="#353b42" />
+    </linearGradient>
+    <radialGradient id="cph_s_optic" cx="42%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="32%" stop-color="#ff6b6b" />
+      <stop offset="75%" stop-color="#c91822" />
+      <stop offset="100%" stop-color="#59070c" />
+    </radialGradient>
+    <linearGradient id="cph_s_visor" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#732e35" />
+      <stop offset="45%" stop-color="#331519" />
+      <stop offset="100%" stop-color="#14090b" />
+    </linearGradient>
+    <linearGradient id="cph_s_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0b0c0f" stop-opacity="0.5" />
+      <stop offset="22%" stop-color="#0b0c0f" stop-opacity="0" />
+      <stop offset="78%" stop-color="#0b0c0f" stop-opacity="0" />
+      <stop offset="100%" stop-color="#0b0c0f" stop-opacity="0.5" />
+    </linearGradient>
+  </defs>
+
+  <!-- Main matte-black T-45d power armor helmet silhouette -->
+  <path d="M240,144 L200,160 L184,176 L168,192 L160,208 L152,224 L152,240 L156,256 L160,272 L172,288 L176,304 L184,320 L192,336 L212,352 L296,352 L320,336 L328,320 L336,304 L340,288 L352,272 L356,256 L360,240 L356,224 L352,208 L344,192 L324,176 L312,160 L272,144 Z" fill="url(#cph_s_black)" />
+  <path d="M240,144 L200,160 L184,176 L168,192 L152,224 L152,240 L160,272 L176,304 L192,336 L212,352 L296,352 L320,336 L336,304 L352,272 L360,240 L356,224 L344,192 L324,176 L312,160 L272,144 Z" fill="url(#cph_s_shade)" />
+
+  <!-- Top central commander ridge -->
+  <path d="M238,144 L274,144 L282,194 L230,194 Z" fill="url(#cph_s_plate)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+
+  <!-- Stark Outcast crimson brow stripe painted across helmet forehead -->
+  <path d="M168,194 L256,182 L344,194 L352,222 L256,210 L160,222 Z" fill="url(#cph_s_red)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+
+  <!-- Side tactical headlamp / comms pod (left) & target-acquisition laser rangefinder (right) -->
+  <rect x="148" y="218" width="24" height="52" rx="6" fill="url(#cph_s_steel)" stroke="#121519" stroke-width="6" />
+  <rect x="340" y="206" width="24" height="62" rx="6" fill="url(#cph_s_plate)" stroke="#121519" stroke-width="6" />
+  <circle cx="352" cy="224" r="7" fill="url(#cph_s_optic)" stroke="#121519" stroke-width="3.5" />
+
+  <!-- Armored visor slit with crimson-tinted glare -->
+  <path d="M178,236 L256,226 L334,236 L326,268 L274,272 L256,260 L238,272 L186,268 Z" fill="url(#cph_s_visor)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round" />
+  <!-- Upgraded glowing target-acquisition optical lens assembly over right eye -->
+  <rect x="272" y="230" width="58" height="40" rx="8" fill="url(#cph_s_steel)" stroke="#121519" stroke-width="5.5" />
+  <circle cx="301" cy="250" r="15" fill="url(#cph_s_optic)" stroke="#121519" stroke-width="4.5" />
+  <circle cx="296" cy="245" r="4.5" fill="#ffffff" />
+  <!-- Visor glint on left side -->
+  <path d="M194,244 L236,240 L226,262 L192,260 Z" fill="#e6919a" opacity="0.4" />
+
+  <!-- Heavy angular T-45d cheek plates & hoses -->
+  <path d="M172,270 L218,278 L224,334 L192,334 L176,304 Z" fill="url(#cph_s_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M340,270 L294,278 L288,334 L320,334 L336,304 Z" fill="url(#cph_s_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+
+  <!-- Dual filtration hoses & canisters -->
+  <circle cx="204" cy="316" r="20" fill="url(#cph_s_steel)" stroke="#121519" stroke-width="6" />
+  <circle cx="204" cy="316" r="10" fill="#181b20" stroke="#121519" stroke-width="4" />
+  <circle cx="308" cy="316" r="20" fill="url(#cph_s_steel)" stroke="#121519" stroke-width="6" />
+  <circle cx="308" cy="316" r="10" fill="#181b20" stroke="#121519" stroke-width="4" />
+
+  <!-- Iconic T-45d snout respirator with crimson chin trim -->
+  <path d="M230,264 L282,264 L292,336 L256,350 L220,336 Z" fill="url(#cph_s_plate)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round" />
+  <path d="M238,288 L274,288 L278,324 L256,334 L234,324 Z" fill="#14171c" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <g stroke="#9ca6b0" stroke-width="4.5" stroke-linecap="round">
+    <line x1="244" y1="300" x2="268" y2="300" />
+    <line x1="243" y1="312" x2="269" y2="312" />
+    <line x1="246" y1="324" x2="266" y2="324" />
+  </g>
+  <!-- Crimson accent bar on jaw -->
+  <path d="M236,336 L276,336 L256,348 Z" fill="url(#cph_s_red)" stroke="#121519" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Final crisp outer silhouette -->
+  <path d="M240,144 L200,160 L184,176 L168,192 L160,208 L152,224 L152,240 L156,256 L160,272 L172,288 L176,304 L184,320 L192,336 L212,352 L296,352 L320,336 L328,320 L336,304 L340,288 L352,272 L356,256 L360,240 L356,224 L352,208 L344,192 L324,176 L312,160 L272,144 Z" fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+</svg>

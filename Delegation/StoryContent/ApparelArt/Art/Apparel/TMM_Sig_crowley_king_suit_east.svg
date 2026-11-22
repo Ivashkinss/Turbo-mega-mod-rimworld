@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="cks_e_wool" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#363942" />
+      <stop offset="50%" stop-color="#1f2128" />
+      <stop offset="100%" stop-color="#111217" />
+    </linearGradient>
+    <linearGradient id="cks_e_sleeve" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#16181e" />
+      <stop offset="45%" stop-color="#363a45" />
+      <stop offset="100%" stop-color="#14161c" />
+    </linearGradient>
+    <linearGradient id="cks_e_lapel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#484d59" />
+      <stop offset="58%" stop-color="#2b2e36" />
+      <stop offset="100%" stop-color="#17191f" />
+    </linearGradient>
+    <linearGradient id="cks_e_crimson" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d62b3d" />
+      <stop offset="100%" stop-color="#590a13" />
+    </linearGradient>
+    <linearGradient id="cks_e_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fae08c" />
+      <stop offset="100%" stop-color="#705012" />
+    </linearGradient>
+  </defs>
+
+  <!-- Main side Savile Row suit silhouette -->
+  <path d="M200,176 L180,192 L172,208 L168,224 L168,240 L172,256 L172,272 L176,288 L180,304 L180,320 L180,336 L180,352 L176,368 L176,384 L180,400 L196,416 L288,416 L300,400 L300,384 L304,368 L312,352 L316,336 L324,320 L332,304 L340,288 L344,272 L344,256 L344,240 L344,224 L336,208 L324,192 L296,176 Z" fill="url(#cks_e_wool)" />
+
+  <!-- Dark shirt, crimson tie & waistcoat front -->
+  <path d="M286,176 L296,176 L324,192 L338,214 L344,236 L332,254 L310,242 L292,204 Z" fill="#292d36" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M322,190 L336,208 L344,234 L344,258 L330,260 L324,222 Z" fill="url(#cks_e_crimson)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+  <path d="M330,256 L344,254 L342,282 L332,306 L316,336 L304,366 L294,362 L306,314 Z" fill="#292227" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+  <!-- Gold watch chain glint on waistcoat -->
+  <path d="M304,320 Q318,332 330,318" fill="none" stroke="url(#cks_e_gold)" stroke-width="4" stroke-linecap="round" />
+
+  <!-- Peaked lapel with hidden crimson sigil stitch & bold crimson pocket square -->
+  <path d="M266,178 L294,178 L314,226 L334,272 L302,268 L296,244 L276,236 Z" fill="url(#cks_e_lapel)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M284,232 L322,262" fill="none" stroke="#b82334" stroke-width="3.5" stroke-dasharray="6 5" stroke-linecap="round" />
+  <path d="M200,178 Q242,190 278,180 L282,196 Q238,206 190,192 Z" fill="url(#cks_e_lapel)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+
+  <polygon points="292,254 302,236 312,248 320,238 326,254" fill="url(#cks_e_crimson)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+  <line x1="288" y1="256" x2="328" y2="256" stroke="#121519" stroke-width="5" stroke-linecap="round" />
+  <line x1="268" y1="334" x2="306" y2="334" stroke="#121519" stroke-width="5" stroke-linecap="round" />
+  <!-- Side crimson-lined vent -->
+  <polygon points="178,364 190,414 178,400 174,384" fill="url(#cks_e_crimson)" stroke="#121519" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Sleeve & gold cufflink -->
+  <path d="M214,210 C202,244 204,290 214,324 L268,324 C274,288 274,244 260,210 C248,198 226,198 214,210 Z" fill="url(#cks_e_sleeve)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <rect x="214" y="314" width="52" height="18" rx="4" fill="#2c2429" stroke="#121519" stroke-width="5" />
+  <circle cx="248" cy="323" r="5.5" fill="url(#cks_e_gold)" stroke="#121519" stroke-width="3.5" />
+
+  <!-- Final crisp outer silhouette -->
+  <path d="M200,176 L180,192 L172,208 L168,224 L168,240 L172,256 L172,272 L176,288 L180,304 L180,320 L180,336 L180,352 L176,368 L176,384 L180,400 L196,416 L288,416 L300,400 L300,384 L304,368 L312,352 L316,336 L324,320 L332,304 L340,288 L344,272 L344,256 L344,240 L344,224 L336,208 L324,192 L296,176 Z" fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+</svg>

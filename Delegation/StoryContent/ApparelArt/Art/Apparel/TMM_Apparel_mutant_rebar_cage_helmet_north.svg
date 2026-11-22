@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="mrc_n_steel" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#767e87"/>
+      <stop offset="48%" stop-color="#484e54"/>
+      <stop offset="100%" stop-color="#25292d"/>
+    </linearGradient>
+    <linearGradient id="mrc_n_rust" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9c5836"/>
+      <stop offset="52%" stop-color="#6b381f"/>
+      <stop offset="100%" stop-color="#3a1c0e"/>
+    </linearGradient>
+    <linearGradient id="mrc_n_rebar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#363a3e"/>
+      <stop offset="44%" stop-color="#787d82"/>
+      <stop offset="76%" stop-color="#574033"/>
+      <stop offset="100%" stop-color="#25282c"/>
+    </linearGradient>
+    <linearGradient id="mrc_n_rebar_h" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#848a91"/>
+      <stop offset="45%" stop-color="#4e5258"/>
+      <stop offset="100%" stop-color="#26292c"/>
+    </linearGradient>
+    <linearGradient id="mrc_n_plate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#666d75"/>
+      <stop offset="55%" stop-color="#3e4349"/>
+      <stop offset="100%" stop-color="#222529"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Bent welded rebar crown spikes -->
+  <polygon points="212,150 198,122 232,144" fill="url(#mrc_n_rebar)" stroke="#121519" stroke-width="7" stroke-linejoin="round"/>
+  <polygon points="300,150 314,122 280,144" fill="url(#mrc_n_rebar)" stroke="#121519" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Lower rear iron rebar cage bars protecting back of neck (open gaps between bars) -->
+  <g stroke="#121519" stroke-width="6.5" stroke-linejoin="round">
+    <rect x="196" y="294" width="16" height="54" rx="5" fill="url(#mrc_n_rebar)"/>
+    <rect x="248" y="298" width="16" height="54" rx="5" fill="url(#mrc_n_rebar)"/>
+    <rect x="300" y="294" width="16" height="54" rx="5" fill="url(#mrc_n_rebar)"/>
+  </g>
+  <path d="M180,328 Q256,346 332,328 L322,350 Q256,366 190,350 Z"
+        fill="url(#mrc_n_rebar_h)" stroke="#121519" stroke-width="7.5" stroke-linejoin="round"/>
+
+  <!-- Massive bolted scrap-steel shell covering back of skull -->
+  <path d="M236,140 L196,154 L168,180 L152,216 L154,264 L172,306 Q256,320 340,306 L358,264 L360,216 L344,180 L316,154 L276,140 Z"
+        fill="url(#mrc_n_steel)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- Overlapping crudely welded scrap metal patches across back of helmet -->
+  <polygon points="164,198 256,184 252,262 158,256" fill="url(#mrc_n_rust)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <polygon points="254,220 352,214 342,298 256,304" fill="url(#mrc_n_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <polygon points="172,260 258,266 254,308 180,302" fill="url(#mrc_n_plate)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Heavy external rebar cage ribs welded vertically & horizontally over back dome -->
+  <path d="M244,138 L268,138 L270,316 L242,316 Z"
+        fill="url(#mrc_n_rebar)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+  <path d="M150,214 Q256,226 362,214 L360,234 Q256,246 152,234 Z"
+        fill="url(#mrc_n_rebar_h)" stroke="#121519" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M164,284 Q256,300 348,284 L344,304 Q256,320 168,304 Z"
+        fill="url(#mrc_n_rebar_h)" stroke="#121519" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Rebar rib ridges & heavy hex bolts -->
+  <g stroke="#24272b" stroke-width="4" stroke-linecap="round">
+    <line x1="246" y1="164" x2="266" y2="168"/>
+    <line x1="246" y1="186" x2="266" y2="190"/>
+    <line x1="246" y1="256" x2="266" y2="260"/>
+    <line x1="246" y1="276" x2="266" y2="280"/>
+  </g>
+  <g fill="#9aa2ab" stroke="#121519" stroke-width="4">
+    <circle cx="188" cy="224" r="6"/>
+    <circle cx="256" cy="230" r="6.5"/>
+    <circle cx="324" cy="224" r="6"/>
+    <circle cx="204" cy="294" r="5.5"/>
+    <circle cx="256" cy="300" r="6"/>
+    <circle cx="308" cy="294" r="5.5"/>
+    <circle cx="204" cy="176" r="5.5"/>
+    <circle cx="308" cy="176" r="5.5"/>
+  </g>
+</svg>

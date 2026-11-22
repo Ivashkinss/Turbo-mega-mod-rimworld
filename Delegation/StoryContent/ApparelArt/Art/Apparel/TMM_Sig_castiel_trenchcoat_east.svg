@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="cst_e_coat" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#d6c4a3" />
+      <stop offset="50%" stop-color="#b5a07d" />
+      <stop offset="100%" stop-color="#877354" />
+    </linearGradient>
+    <linearGradient id="cst_e_lapel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e3d3b5" />
+      <stop offset="58%" stop-color="#bfa984" />
+      <stop offset="100%" stop-color="#917d5d" />
+    </linearGradient>
+    <linearGradient id="cst_e_sleeve" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8f7a5a" />
+      <stop offset="45%" stop-color="#d4c2a1" />
+      <stop offset="100%" stop-color="#826e50" />
+    </linearGradient>
+    <linearGradient id="cst_e_scorch" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2b211a" stop-opacity="0" />
+      <stop offset="48%" stop-color="#2e2119" stop-opacity="0.58" />
+      <stop offset="85%" stop-color="#1a1412" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#121012" stop-opacity="0.96" />
+    </linearGradient>
+    <linearGradient id="cst_e_belt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#b09974" />
+      <stop offset="100%" stop-color="#69563c" />
+    </linearGradient>
+    <linearGradient id="cst_e_tie" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4e7ec2" />
+      <stop offset="100%" stop-color="#1b365e" />
+    </linearGradient>
+  </defs>
+
+  <!-- Main battered trenchcoat side silhouette -->
+  <path d="M224,160 L196,176 L172,192 L160,208 L148,224 L144,240 L136,256 L152,272 L160,288 L160,304 L164,320 L168,336 L168,352 L164,368 L160,384 L156,400 L152,416 L148,432 L140,448 L136,464 L144,464 L196,448 L312,432 L312,416 L316,400 L320,384 L324,368 L332,352 L336,336 L344,320 L348,304 L356,288 L360,272 L324,256 L300,240 L288,224 L276,208 L268,192 L268,176 L288,160 Z" fill="url(#cst_e_coat)" />
+
+  <!-- Scorched celestial-fire lower skirt hem -->
+  <path d="M160,382 Q244,394 322,374 L312,432 L196,448 L144,464 L136,464 L156,400 Z" fill="url(#cst_e_scorch)" />
+  <path d="M150,448 L198,436 L304,422" fill="none" stroke="#8cd6ff" stroke-width="4" stroke-dasharray="10 9" stroke-linecap="round" opacity="0.72" />
+
+  <!-- Dark suit, rumpled white shirt & crooked blue tie peeking at front -->
+  <path d="M276,162 L288,160 L268,176 L268,192 L288,224 L324,256 L360,272 L352,296 L320,280 L282,238 L264,194 Z" fill="#232830" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M276,164 L286,162 L268,176 L268,192 L288,224 L318,252 L302,256 L274,218 L266,184 Z" fill="#eceff4" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+  <path d="M270,188 L284,216 L316,248 L340,262 L328,276 L298,252 L274,216 Z" fill="url(#cst_e_tie)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+
+  <!-- Back storm cape yoke & reinforced angel-wing slit -->
+  <path d="M224,160 L196,176 L172,192 L160,208 L148,224 L144,240 L136,256 L184,268 L224,256 L234,184 Z" fill="url(#cst_e_lapel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <path d="M196,188 L176,208 L162,254 L182,262 L196,214 L210,196 Z" fill="#6b563e" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M196,198 L182,218 L174,250" fill="none" stroke="#161920" stroke-width="6.5" stroke-linecap="round" />
+  <path d="M196,200 L184,220 L176,248" fill="none" stroke="#9be0ff" stroke-width="4" stroke-linecap="round" opacity="0.65" />
+
+  <!-- Front collar lapel -->
+  <path d="M224,160 L276,160 L264,186 L284,228 L334,274 L306,288 L280,262 L262,218 L234,196 L216,180 Z" fill="url(#cst_e_lapel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+
+  <!-- Rumpled waist belt & dangling end -->
+  <path d="M164,316 Q256,326 346,312 L338,338 Q252,350 168,342 Z" fill="url(#cst_e_belt)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <path d="M282,334 L274,404 L296,408 L306,332 Z" fill="url(#cst_e_belt)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Rumpled coat sleeve & cuff strap -->
+  <path d="M214,202 C202,238 204,282 214,318 L272,318 C278,280 278,238 264,202 C252,190 226,190 214,202 Z" fill="url(#cst_e_sleeve)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M216,256 Q238,266 264,254 M218,274 Q240,282 262,272" fill="none" stroke="#6b563e" stroke-width="4.5" stroke-linecap="round" />
+  <rect x="214" y="294" width="58" height="18" rx="4" fill="url(#cst_e_belt)" stroke="#121519" stroke-width="5" />
+
+  <!-- Final crisp outer silhouette -->
+  <path d="M224,160 L196,176 L172,192 L160,208 L148,224 L144,240 L136,256 L152,272 L160,288 L160,304 L164,320 L168,336 L168,352 L164,368 L160,384 L156,400 L152,416 L148,432 L140,448 L136,464 L144,464 L196,448 L312,432 L312,416 L316,400 L320,384 L324,368 L332,352 L336,336 L344,320 L348,304 L356,288 L360,272 L324,256 L300,240 L288,224 L276,208 L268,192 L268,176 L288,160 Z" fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+</svg>

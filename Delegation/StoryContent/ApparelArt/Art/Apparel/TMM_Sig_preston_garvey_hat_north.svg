@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="pgh_n_crown" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#cbb48a" />
+      <stop offset="50%" stop-color="#a38a60" />
+      <stop offset="100%" stop-color="#705d3e" />
+    </linearGradient>
+    <linearGradient id="pgh_n_brim" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#d9c49c" />
+      <stop offset="52%" stop-color="#b0986d" />
+      <stop offset="100%" stop-color="#786443" />
+    </linearGradient>
+    <linearGradient id="pgh_n_band" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#593c28" />
+      <stop offset="100%" stop-color="#2e1d12" />
+    </linearGradient>
+    <linearGradient id="pgh_n_brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#edd17c" />
+      <stop offset="100%" stop-color="#614716" />
+    </linearGradient>
+  </defs>
+
+  <!-- Sweeping wide brim (viewer's right side unpinned, viewer's left side pinned up) -->
+  <path d="M126,216
+           C136,178 176,162 256,162
+           C338,162 388,180 398,218
+           C384,246 326,258 256,258
+           C198,258 146,246 126,216 Z" fill="url(#pgh_n_brim)" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+
+  <!-- Rounded felt colonial crown -->
+  <path d="M180,212
+           C178,154 206,114 256,114
+           C306,114 334,154 332,212
+           Q256,226 180,212 Z" fill="url(#pgh_n_crown)" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+
+  <!-- Dark leather hatband & brass rear buckle -->
+  <path d="M180,188 Q256,200 332,188 L332,212 Q256,224 180,212 Z" fill="url(#pgh_n_band)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <rect x="242" y="190" width="28" height="28" rx="4" fill="none" stroke="url(#pgh_n_brass)" stroke-width="6" />
+  <rect x="242" y="190" width="28" height="28" rx="4" fill="none" stroke="#121519" stroke-width="4" />
+
+  <!-- Back view of the folded-up brim on viewer's left -->
+  <path d="M148,132
+           C172,164 208,196 246,212
+           L246,256
+           C190,256 148,250 132,226
+           C120,196 128,156 148,132 Z" fill="url(#pgh_n_brim)" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+
+  <!-- Wide right brim rim -->
+  <path d="M244,212 C316,204 374,196 400,216 C380,248 316,256 244,256 Z" fill="url(#pgh_n_brim)" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+</svg>

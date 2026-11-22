@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="dhm_e_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff2b0" />
+      <stop offset="45%" stop-color="#d6a636" />
+      <stop offset="100%" stop-color="#7a5610" />
+    </linearGradient>
+    <radialGradient id="dhm_e_crystal" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#e3fbff" stop-opacity="0.9" />
+      <stop offset="48%" stop-color="#7cd6f5" stop-opacity="0.65" />
+      <stop offset="85%" stop-color="#2c7fa8" stop-opacity="0.54" />
+      <stop offset="100%" stop-color="#174463" stop-opacity="0.74" />
+    </radialGradient>
+  </defs>
+
+  <!-- Fine gold monocle chain sweeping back across cheek to hook behind ear & dangle down -->
+  <path d="M318,274 C294,296 262,296 242,272 C226,282 226,320 244,344" fill="none" stroke="#121519" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M318,274 C294,296 262,296 242,272 C226,282 226,320 244,344" fill="none" stroke="url(#dhm_e_gold)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Ear clasp & lower gold fob bead -->
+  <circle cx="242" cy="272" r="8" fill="url(#dhm_e_gold)" stroke="#121519" stroke-width="4.5" />
+  <circle cx="244" cy="344" r="7" fill="url(#dhm_e_gold)" stroke="#121519" stroke-width="4.5" />
+
+  <!-- Gold-rimmed arcane crystal monocle seated on pawn's right eye in side profile -->
+  <ellipse cx="336" cy="264" rx="22" ry="30" fill="url(#dhm_e_crystal)" stroke="#121519" stroke-width="8" />
+
+  <!-- Glowing etched Enochian sigils visible inside crystal lens -->
+  <g fill="none" stroke="#e6fcff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.92">
+    <polygon points="336,248 346,264 336,280 326,264" />
+    <line x1="336" y1="242" x2="336" y2="286" stroke-width="3" />
+    <circle cx="336" cy="264" r="4" fill="#ffffff" stroke="none" />
+  </g>
+  <path d="M326,248 A 16,22 0 0 1 344,246" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.88" />
+
+  <!-- Heavy gold rim & chain lug -->
+  <ellipse cx="336" cy="264" rx="22" ry="30" fill="none" stroke="#121519" stroke-width="14" />
+  <ellipse cx="336" cy="264" rx="22" ry="30" fill="none" stroke="url(#dhm_e_gold)" stroke-width="7" />
+  <circle cx="315" cy="272" r="8" fill="url(#dhm_e_gold)" stroke="#121519" stroke-width="4.5" />
+</svg>

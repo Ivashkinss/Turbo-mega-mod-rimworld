@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="htr_e_paint" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#587594" />
+      <stop offset="50%" stop-color="#3c5169" />
+      <stop offset="100%" stop-color="#222e3d" />
+    </linearGradient>
+    <linearGradient id="htr_e_top" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6b89ab" />
+      <stop offset="100%" stop-color="#3f556e" />
+    </linearGradient>
+    <linearGradient id="htr_e_armor" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#85909c" />
+      <stop offset="52%" stop-color="#535d66" />
+      <stop offset="100%" stop-color="#2d333b" />
+    </linearGradient>
+    <linearGradient id="htr_e_wood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#946f48" />
+      <stop offset="55%" stop-color="#735334" />
+      <stop offset="100%" stop-color="#4d3620" />
+    </linearGradient>
+    <linearGradient id="htr_e_glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#88adc9" />
+      <stop offset="48%" stop-color="#3a5266" />
+      <stop offset="100%" stop-color="#1a2630" />
+    </linearGradient>
+    <linearGradient id="htr_e_steel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#85909c" />
+      <stop offset="50%" stop-color="#4d5661" />
+      <stop offset="100%" stop-color="#272c33" />
+    </linearGradient>
+    <linearGradient id="htr_e_wheel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3c434d" />
+      <stop offset="100%" stop-color="#16191e" />
+    </linearGradient>
+    <radialGradient id="htr_e_lamp" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="60%" stop-color="#ffefad" />
+      <stop offset="100%" stop-color="#c99c38" />
+    </radialGradient>
+  </defs>
+
+  <!-- Main armored pickup silhouette (3/4 top-down profile facing East / Right) -->
+  <path d="M60,224
+           L216,220
+           L232,162
+           L318,162
+           L348,214
+           L436,222
+           L446,246
+           L446,326
+           L428,338
+           L78,338
+           L60,322 Z" fill="url(#htr_e_paint)" stroke="#121519" stroke-width="12" stroke-linejoin="round" />
+
+  <!-- Open rear cargo bed top-down depth interior (West / Left) -->
+  <path d="M68,224 L216,220 L216,258 L64,258 Z" fill="url(#htr_e_wood)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round" />
+  <line x1="72" y1="240" x2="214" y2="240" stroke="#452f1b" stroke-width="4" />
+
+  <!-- Turret pintle pedestal base rising inside the cargo bed -->
+  <path d="M120,256 L126,220 L166,220 L172,256 Z" fill="url(#htr_e_steel)" stroke="#121519" stroke-width="7" stroke-linejoin="round" />
+  <ellipse cx="146" cy="220" rx="22" ry="8" fill="url(#htr_e_armor)" stroke="#121519" stroke-width="5.5" />
+
+  <!-- Heavy steel rollbar rising behind the cab -->
+  <path d="M214,254 L214,168 L232,168 L232,254 Z" fill="url(#htr_e_steel)" stroke="#121519" stroke-width="7" stroke-linejoin="round" />
+  <path d="M180,252 L214,196 L214,218 L194,254 Z" fill="url(#htr_e_steel)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+
+  <!-- Bedside wooden slat & steel armor rail -->
+  <rect x="64" y="254" width="152" height="16" rx="3" fill="url(#htr_e_armor)" stroke="#121519" stroke-width="5.5" />
+
+  <!-- Cab roof plane & roof spotlight bar -->
+  <path d="M232,162 L318,162 L328,194 L224,194 Z" fill="url(#htr_e_top)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round" />
+  <rect x="302" y="152" width="18" height="22" rx="5" fill="#2a3138" stroke="#121519" stroke-width="6" />
+  <ellipse cx="318" cy="163" rx="5" ry="7" fill="url(#htr_e_lamp)" />
+
+  <!-- Angled front windshield -->
+  <path d="M318,162 L348,214 L334,250 L318,194 Z" fill="url(#htr_e_glass)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <line x1="326" y1="178" x2="340" y2="218" stroke="#c7e2fa" stroke-width="4.5" stroke-linecap="round" opacity="0.55" />
+
+  <!-- Cab side window with armored vertical bars -->
+  <path d="M232,194 L318,194 L328,248 L232,248 Z" fill="url(#htr_e_glass)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round" />
+  <polygon points="246,198 272,198 258,244 238,244" fill="#c7e2fa" opacity="0.36" />
+  <line x1="274" y1="194" x2="274" y2="248" stroke="#121519" stroke-width="6" />
+
+  <!-- Hood top deck with bolted steel armor plate -->
+  <path d="M348,214 L436,222 L444,254 L334,250 Z" fill="url(#htr_e_top)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M354,222 L422,228 L426,246 L346,242 Z" fill="url(#htr_e_armor)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+
+  <!-- Bolted steel armor door panel (salt & iron lined) -->
+  <rect x="234" y="256" width="90" height="66" rx="5" fill="url(#htr_e_armor)" stroke="#121519" stroke-width="6" />
+  <rect x="248" y="266" width="20" height="8" rx="2" fill="#232830" stroke="#121519" stroke-width="3.5" />
+  <!-- Rivets on door armor -->
+  <g fill="#aeb8c2" stroke="#121519" stroke-width="2.5">
+    <circle cx="244" cy="264" r="3.5" />
+    <circle cx="314" cy="264" r="3.5" />
+    <circle cx="244" cy="314" r="3.5" />
+    <circle cx="314" cy="314" r="3.5" />
+  </g>
+  <!-- Side mirror -->
+  <rect x="314" y="226" width="16" height="16" rx="4" fill="url(#htr_e_armor)" stroke="#121519" stroke-width="4.5" />
+
+  <!-- Cream trim stripe along side body -->
+  <line x1="66" y1="286" x2="230" y2="286" stroke="#d6c296" stroke-width="6" stroke-linecap="round" opacity="0.82" />
+  <line x1="328" y1="286" x2="438" y2="286" stroke="#d6c296" stroke-width="6" stroke-linecap="round" opacity="0.82" />
+
+  <!-- Headlight & taillight lenses -->
+  <rect x="434" y="256" width="14" height="24" rx="4" fill="url(#htr_e_lamp)" stroke="#121519" stroke-width="5" />
+  <rect x="56" y="262" width="14" height="24" rx="4" fill="#d9292e" stroke="#121519" stroke-width="5" />
+
+  <!-- Heavy front steel bullbar & rear steel bumper -->
+  <path d="M438,244 L458,246 L460,324 L430,330 L430,300 L444,300 L444,256 Z" fill="url(#htr_e_steel)" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+  <path d="M52,298 L82,298 L82,328 L54,324 Z" fill="url(#htr_e_steel)" stroke="#121519" stroke-width="7.5" stroke-linejoin="round" />
+
+  <!-- Wheel arches & heavy off-road tires -->
+  <!-- Rear wheel -->
+  <path d="M98,334 A 46,44 0 0 1 190,334 Z" fill="#101317" stroke="#121519" stroke-width="6" />
+  <circle cx="144" cy="330" r="38" fill="url(#htr_e_wheel)" stroke="#121519" stroke-width="11" />
+  <circle cx="144" cy="330" r="20" fill="url(#htr_e_steel)" stroke="#121519" stroke-width="5" />
+  <circle cx="144" cy="330" r="7" fill="#232830" stroke="#121519" stroke-width="3.5" />
+
+  <!-- Front wheel -->
+  <path d="M320,334 A 46,44 0 0 1 412,334 Z" fill="#101317" stroke="#121519" stroke-width="6" />
+  <circle cx="366" cy="330" r="38" fill="url(#htr_e_wheel)" stroke="#121519" stroke-width="11" />
+  <circle cx="366" cy="330" r="20" fill="url(#htr_e_steel)" stroke="#121519" stroke-width="5" />
+  <circle cx="366" cy="330" r="7" fill="#232830" stroke="#121519" stroke-width="3.5" />
+
+  <!-- Crisp outer silhouette reinforcement -->
+  <path d="M60,224
+           L216,220
+           L232,162
+           L318,162
+           L348,214
+           L436,222
+           L446,246
+           L446,326" fill="none" stroke="#121519" stroke-width="11" stroke-linejoin="round" stroke-linecap="round" />
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="tvd_steel" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2c333b" />
+      <stop offset="35%" stop-color="#8794a1" />
+      <stop offset="68%" stop-color="#535e69" />
+      <stop offset="100%" stop-color="#21262c" />
+    </linearGradient>
+    <linearGradient id="tvd_motor" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#697582" />
+      <stop offset="50%" stop-color="#3e464f" />
+      <stop offset="100%" stop-color="#1e2228" />
+    </linearGradient>
+    <linearGradient id="tvd_brass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8f6b24" />
+      <stop offset="50%" stop-color="#f0cb67" />
+      <stop offset="100%" stop-color="#785719" />
+    </linearGradient>
+  </defs>
+
+  <!-- Heavy pintle gimbal collar centered at 256,256 -->
+  <circle cx="256" cy="256" r="48" fill="url(#tvd_steel)" stroke="#121519" stroke-width="11" />
+
+  <!-- Curved armored ammunition feed chute on right side -->
+  <path d="M292,226 C334,226 352,254 352,294 L322,300 C322,272 310,258 292,258 Z" fill="url(#tvd_brass)" stroke="#121519" stroke-width="9" stroke-linejoin="round" />
+  <g stroke="#121519" stroke-width="4.5">
+    <line x1="312" y1="230" x2="306" y2="258" />
+    <line x1="336" y1="246" x2="316" y2="268" />
+    <line x1="348" y1="274" x2="322" y2="282" />
+  </g>
+
+  <!-- Rear dual spade grips & trigger guard -->
+  <path d="M210,336 L210,394 L242,394 M302,336 L302,394 L270,394" fill="none" stroke="#121519" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M210,336 L210,394 L242,394 M302,336 L302,394 L270,394" fill="none" stroke="url(#tvd_steel)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Heavy cylindrical electric drive motor housing -->
+  <rect x="210" y="196" width="92" height="148" rx="22" fill="url(#tvd_motor)" stroke="#121519" stroke-width="11" />
+  <!-- Side drive motor cylinder -->
+  <rect x="176" y="216" width="38" height="96" rx="14" fill="url(#tvd_steel)" stroke="#121519" stroke-width="9" />
+  <!-- Top motor cooling ribs & status LED -->
+  <g stroke="#1a1e24" stroke-width="5" stroke-linecap="round">
+    <line x1="228" y1="234" x2="284" y2="234" />
+    <line x1="228" y1="254" x2="284" y2="254" />
+    <line x1="228" y1="274" x2="284" y2="274" />
+    <line x1="228" y1="294" x2="284" y2="294" />
+  </g>
+  <circle cx="256" cy="322" r="7" fill="#ff5447" stroke="#121519" stroke-width="4" />
+
+  <!-- Multi-barrel rotary minigun cluster (5 visible top-down steel barrels pointing North) -->
+  <g stroke="#121519" stroke-width="7" stroke-linejoin="round">
+    <rect x="224" y="44" width="14" height="158" rx="5" fill="url(#tvd_steel)" />
+    <rect x="274" y="44" width="14" height="158" rx="5" fill="url(#tvd_steel)" />
+    <rect x="238" y="38" width="14" height="164" rx="5" fill="url(#tvd_steel)" />
+    <rect x="260" y="38" width="14" height="164" rx="5" fill="url(#tvd_steel)" />
+    <rect x="249" y="36" width="14" height="166" rx="5" fill="url(#tvd_steel)" />
+  </g>
+
+  <!-- Twin heavy rotary barrel clamp rings -->
+  <rect x="216" y="64" width="80" height="22" rx="6" fill="url(#tvd_motor)" stroke="#121519" stroke-width="8" />
+  <rect x="216" y="138" width="80" height="22" rx="6" fill="url(#tvd_motor)" stroke="#121519" stroke-width="8" />
+  <line x1="226" y1="75" x2="286" y2="75" stroke="#9eaab8" stroke-width="4" stroke-linecap="round" />
+  <line x1="226" y1="149" x2="286" y2="149" stroke="#9eaab8" stroke-width="4" stroke-linecap="round" />
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="t60h_e_steel" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#aeb8c2"/>
+      <stop offset="48%" stop-color="#707b87"/>
+      <stop offset="100%" stop-color="#3b424a"/>
+    </linearGradient>
+    <linearGradient id="t60h_e_plate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#bcc6cf"/>
+      <stop offset="50%" stop-color="#7b8691"/>
+      <stop offset="100%" stop-color="#454d57"/>
+    </linearGradient>
+    <linearGradient id="t60h_e_dark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3a4148"/>
+      <stop offset="100%" stop-color="#1a1e22"/>
+    </linearGradient>
+    <linearGradient id="t60h_e_visor" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6993ab"/>
+      <stop offset="45%" stop-color="#294354"/>
+      <stop offset="100%" stop-color="#121d26"/>
+    </linearGradient>
+    <radialGradient id="t60h_e_lamp" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#ffeaa8"/>
+      <stop offset="100%" stop-color="#c99a3a"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Main T-60 profile silhouette (fits PowerArmorHelmet_east, facing right) -->
+  <path d="M216,144 L192,160 L168,176 L156,192 L148,208 L144,224 L144,240 L148,256 L152,272 L160,288 L168,304 L184,320 L204,336 L248,352 L316,352 L336,336 L344,320 L348,304 L348,288 L352,272 L352,256 L352,240 L352,224 L344,208 L336,192 L324,176 L304,160 L248,144 Z"
+        fill="url(#t60h_e_steel)"/>
+
+  <!-- Dark underside neck-seal & jaw mechanics -->
+  <path d="M174,306 L344,306 L336,336 L316,352 L248,352 L204,336 L184,320 Z"
+        fill="url(#t60h_e_dark)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Armored brow overhang & tactical headlamp protruding on right forehead -->
+  <path d="M266,184 L336,192 L352,224 L348,242 L286,232 L256,214 Z"
+        fill="url(#t60h_e_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Protruding headlamp housing & glowing lens -->
+  <path d="M316,174 L344,186 L348,214 L318,214 Z"
+        fill="url(#t60h_e_dark)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <ellipse cx="342" cy="199" rx="7" ry="12" fill="url(#t60h_e_lamp)" stroke="#121519" stroke-width="4"/>
+
+  <!-- Tinted armored glass visor slit in profile -->
+  <path d="M294,234 L352,240 L352,268 L302,270 L288,256 Z"
+        fill="url(#t60h_e_visor)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M306,242 L342,246 L336,260 L304,258 Z" fill="#b8e3fa" opacity="0.42"/>
+
+  <!-- Angular protruding T-60 respirator snout (front right jaw) -->
+  <path d="M286,272 L350,272 L348,308 L336,336 L316,350 L276,342 L274,296 Z"
+        fill="url(#t60h_e_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Front grill vent bars on snout -->
+  <path d="M322,292 L346,294 L340,328 L318,328 Z" fill="url(#t60h_e_dark)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Side rebreather filter canister & armored ribbed hose running to back -->
+  <path d="M180,294 Q224,316 274,314" fill="none" stroke="#121519" stroke-width="18" stroke-linecap="round"/>
+  <path d="M180,294 Q224,316 274,314" fill="none" stroke="#626d78" stroke-width="8" stroke-linecap="round"/>
+  <path d="M180,294 Q224,316 274,314" fill="none" stroke="#121519" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="round"/>
+
+  <circle cx="290" cy="316" r="22" fill="url(#t60h_e_dark)" stroke="#121519" stroke-width="6"/>
+  <circle cx="290" cy="316" r="12" fill="url(#t60h_e_steel)" stroke="#121519" stroke-width="4.5"/>
+
+  <!-- Side ear sensor / comms pod & structural crown seam -->
+  <path d="M156,192 Q226,184 282,216" fill="none" stroke="#121519" stroke-width="5.5" stroke-linecap="round"/>
+  <rect x="208" y="226" width="54" height="54" rx="12" fill="url(#t60h_e_plate)" stroke="#121519" stroke-width="6"/>
+  <circle cx="235" cy="253" r="14" fill="url(#t60h_e_dark)" stroke="#121519" stroke-width="5"/>
+  <circle cx="235" cy="253" r="5" fill="#9eaab5"/>
+
+  <!-- Rear cooling box on back of skull -->
+  <path d="M148,224 L178,224 L184,284 L160,288 L144,240 Z"
+        fill="url(#t60h_e_dark)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <line x1="154" y1="246" x2="172" y2="246" stroke="#85929e" stroke-width="4" stroke-linecap="round"/>
+  <line x1="156" y1="262" x2="174" y2="262" stroke="#85929e" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M216,144 L192,160 L168,176 L156,192 L148,208 L144,224 L144,240 L148,256 L152,272 L160,288 L168,304 L184,320 L204,336 L248,352 L316,352 L336,336 L344,320 L348,304 L348,288 L352,272 L352,256 L352,240 L352,224 L344,208 L336,192 L324,176 L304,160 L248,144 Z"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

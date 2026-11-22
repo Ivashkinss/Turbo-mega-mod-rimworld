@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TMM_TrafficTrade>Trade with {0}</TMM_TrafficTrade>
+  <TMM_TrafficTradeDesc>Open trade with this passing faction caravan using its real carried cargo.\n\n{0}</TMM_TrafficTradeDesc>
+  <TMM_TrafficAttack>Attack {0}</TMM_TrafficAttack>
+  <TMM_TrafficAttackDesc>Ambush this passing faction caravan on the road and seize its cargo. Relations with the faction will plummet.\n\n{0}</TMM_TrafficAttackDesc>
+  <TMM_TrafficAttackConfirmTitle>Attack caravan</TMM_TrafficAttackConfirmTitle>
+  <TMM_TrafficAttackConfirm>Attack the passing {0} caravan?\n\nThis will make {0} hostile and start an immediate road ambush against its crew.</TMM_TrafficAttackConfirm>
+  <TMM_TrafficTooltip>Faction: {0}\nCrew: {1}\nEstimated cargo: ~{2} kg</TMM_TrafficTooltip>
+  <TMM_TrafficNoNegotiator>No colonist capable of social negotiation in this caravan.</TMM_TrafficNoNegotiator>
+  <TMM_TrafficNoTraderKind>This caravan has no compatible trader profile.</TMM_TrafficNoTraderKind>
+</LanguageData>

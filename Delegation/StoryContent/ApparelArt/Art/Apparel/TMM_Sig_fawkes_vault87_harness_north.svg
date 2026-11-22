@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="fv87_n_blue" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#3a6ab2" />
+      <stop offset="50%" stop-color="#22447d" />
+      <stop offset="100%" stop-color="#13274d" />
+    </linearGradient>
+    <linearGradient id="fv87_n_yellow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fae06b" />
+      <stop offset="55%" stop-color="#cca027" />
+      <stop offset="100%" stop-color="#7d5c0d" />
+    </linearGradient>
+    <linearGradient id="fv87_n_leather" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#704a32" />
+      <stop offset="55%" stop-color="#4a2e1d" />
+      <stop offset="100%" stop-color="#29170d" />
+    </linearGradient>
+    <linearGradient id="fv87_n_steel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9aa4ad" />
+      <stop offset="48%" stop-color="#5d6670" />
+      <stop offset="100%" stop-color="#2c3138" />
+    </linearGradient>
+    <linearGradient id="fv87_n_patch" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8c7a5c" />
+      <stop offset="100%" stop-color="#574a35" />
+    </linearGradient>
+    <linearGradient id="fv87_n_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0d182e" stop-opacity="0.46" />
+      <stop offset="22%" stop-color="#0d182e" stop-opacity="0" />
+      <stop offset="78%" stop-color="#0d182e" stop-opacity="0" />
+      <stop offset="100%" stop-color="#0d182e" stop-opacity="0.46" />
+    </linearGradient>
+  </defs>
+
+  <!-- Main torn Vault 87 jumpsuit back silhouette -->
+  <path d="M206,164 L162,180 L138,202 L126,232 L124,264 L142,272 L152,258 L162,276 L160,318 L156,368 L162,408 L184,424 L212,414 L232,426 L280,426 L300,412 L328,424 L350,408 L356,368 L352,318 L350,276 L360,258 L370,272 L388,264 L386,232 L374,202 L350,180 L306,164 Z" fill="url(#fv87_n_blue)" />
+  <path d="M206,164 L162,180 L138,202 L126,232 L124,264 L162,276 L156,368 L162,408 L184,424 L328,424 L350,408 L356,368 L350,276 L388,264 L386,232 L374,202 L350,180 L306,164 Z" fill="url(#fv87_n_shade)" />
+
+  <!-- Yellow Vault collar & shoulder yoke -->
+  <path d="M206,164 L306,164 L300,192 Q256,202 212,192 Z" fill="url(#fv87_n_yellow)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+
+  <!-- Pure vector geometric "87" Vault numerals across upper back (no <text>) -->
+  <g fill="url(#fv87_n_yellow)" stroke="#121519" stroke-width="5" stroke-linejoin="round">
+    <!-- Digit '8' (left, x=204..250, y=214..294) -->
+    <path fill-rule="evenodd" d="M206,214 L248,214 L252,226 L252,248 L244,254 L252,260 L252,284 L246,294 L208,294 L202,284 L202,260 L210,254 L202,248 L202,226 Z
+             M218,228 L236,228 L236,246 L218,246 Z
+             M218,262 L236,262 L236,280 L218,280 Z" />
+    <!-- Digit '7' (right, x=264..310, y=214..294) -->
+    <polygon points="264,214 310,214 310,232 288,294 270,294 290,230 264,230" />
+  </g>
+
+  <!-- Heavy crossed mutant harness straps framing the 87 -->
+  <path d="M180,176 L204,174 L218,324 L192,326 Z" fill="url(#fv87_n_leather)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M332,176 L308,174 L294,324 L320,326 Z" fill="url(#fv87_n_leather)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+
+  <!-- Shoulder armor (viewer's right from behind) & yellow shoulder strip (viewer's left) -->
+  <path d="M206,164 L162,180 L138,202 L130,226 L180,232 L210,194 Z" fill="url(#fv87_n_yellow)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <path d="M306,164 L356,178 L384,214 L388,256 L334,258 L314,208 Z" fill="url(#fv87_n_steel)" stroke="#121519" stroke-width="7" stroke-linejoin="round" />
+  <line x1="378" y1="224" x2="326" y2="228" stroke="#121519" stroke-width="5.5" />
+
+  <!-- Rear leather belt, heavy pouch & patched lower jumpsuit -->
+  <rect x="156" y="314" width="200" height="30" rx="5" fill="url(#fv87_n_leather)" stroke="#121519" stroke-width="6.5" />
+  <rect x="218" y="312" width="76" height="48" rx="8" fill="url(#fv87_n_leather)" stroke="#121519" stroke-width="5.5" />
+  <path d="M218,330 Q256,342 294,330" fill="none" stroke="#121519" stroke-width="5" />
+
+  <polygon points="168,354 222,358 218,408 166,400" fill="url(#fv87_n_steel)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <polygon points="292,358 344,354 346,402 296,406" fill="url(#fv87_n_patch)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Final crisp outer silhouette -->
+  <path d="M206,164 L162,180 L138,202 L126,232 L124,264 L142,272 L152,258 L162,276 L160,318 L156,368 L162,408 L184,424 L212,414 L232,426 L280,426 L300,412 L328,424 L350,408 L356,368 L352,318 L350,276 L360,258 L370,272 L388,264 L386,232 L374,202 L350,180 L306,164 Z" fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+</svg>

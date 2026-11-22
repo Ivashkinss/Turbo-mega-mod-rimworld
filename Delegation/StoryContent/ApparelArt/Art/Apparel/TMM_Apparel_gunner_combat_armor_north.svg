@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gca_n_fatigue" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#3c4838"/>
+      <stop offset="50%" stop-color="#283325"/>
+      <stop offset="100%" stop-color="#181f16"/>
+    </linearGradient>
+    <linearGradient id="gca_n_plate" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#78825f"/>
+      <stop offset="48%" stop-color="#565f42"/>
+      <stop offset="100%" stop-color="#373d29"/>
+    </linearGradient>
+    <linearGradient id="gca_n_plate_hi" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#87916c"/>
+      <stop offset="55%" stop-color="#606a4a"/>
+      <stop offset="100%" stop-color="#3d442e"/>
+    </linearGradient>
+    <linearGradient id="gca_n_strap" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3e4238"/>
+      <stop offset="100%" stop-color="#1e211b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Dark green fatigues back silhouette -->
+  <path d="M204,170 L160,186 L142,206 L134,228 L134,258 L140,290 L152,324 L166,350 L170,384 L176,412 L192,424 L320,424 L336,412 L342,384 L346,350 L358,324 L372,290 L378,258 L378,228 L370,206 L352,186 L308,170 Z"
+        fill="url(#gca_n_fatigue)"/>
+
+  <!-- Forearm vambraces -->
+  <path d="M136,260 L180,266 L182,324 L152,324 L140,290 Z"
+        fill="url(#gca_n_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M376,260 L332,266 L330,324 L358,324 L372,290 Z"
+        fill="url(#gca_n_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Rear thigh armor plates -->
+  <path d="M168,354 L252,354 L252,422 L192,422 L176,412 L170,384 Z"
+        fill="url(#gca_n_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M344,354 L260,354 L260,422 L320,422 L336,412 L342,384 Z"
+        fill="url(#gca_n_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Rear tactical belt & buttpack pouch -->
+  <rect x="164" y="320" width="184" height="28" rx="4" fill="url(#gca_n_strap)" stroke="#121519" stroke-width="6"/>
+  <rect x="208" y="316" width="96" height="48" rx="8" fill="#4b523c" stroke="#121519" stroke-width="5.5"/>
+  <line x1="210" y1="334" x2="302" y2="334" stroke="#121519" stroke-width="5"/>
+  <rect x="232" y="328" width="10" height="18" rx="2" fill="#8c9674" stroke="#121519" stroke-width="3.5"/>
+  <rect x="270" y="328" width="10" height="18" rx="2" fill="#8c9674" stroke="#121519" stroke-width="3.5"/>
+
+  <!-- Heavy olive-drab dorsal backplate & spine guard -->
+  <path d="M186,184 L326,184 L336,242 L322,316 L190,316 L176,242 Z"
+        fill="url(#gca_n_plate_hi)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+  <path d="M228,186 L284,186 L290,312 L222,312 Z"
+        fill="url(#gca_n_plate)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <g stroke="#121519" stroke-width="5" stroke-linecap="round">
+    <line x1="230" y1="224" x2="282" y2="224"/>
+    <line x1="228" y1="258" x2="284" y2="258"/>
+    <line x1="226" y1="290" x2="286" y2="290"/>
+  </g>
+
+  <!-- Harness straps across upper back -->
+  <path d="M192,184 L228,220 L228,242 L182,212 Z" fill="url(#gca_n_strap)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M320,184 L284,220 L284,242 L330,212 Z" fill="url(#gca_n_strap)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Rear armored collar -->
+  <path d="M204,170 L308,170 L302,196 Q256,206 210,196 Z"
+        fill="url(#gca_n_plate)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Angular olive-drab shoulder guards (viewer-left = wearer-right with stenciled skull) -->
+  <path d="M200,174 L154,192 L134,224 L134,258 L182,262 L196,214 Z"
+        fill="url(#gca_n_plate_hi)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+  <g transform="translate(164 222)">
+    <path d="M-13,-6 C-13,-16 13,-16 13,-6 C13,2 9,6 8,12 L-8,12 C-9,6 -13,2 -13,-6 Z"
+          fill="#eef2f0" stroke="#121519" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="-5" cy="-4" r="3.2" fill="#121519"/>
+    <circle cx="5" cy="-4" r="3.2" fill="#121519"/>
+    <line x1="0" y1="4" x2="0" y2="11" stroke="#121519" stroke-width="3.5"/>
+  </g>
+
+  <path d="M312,174 L358,192 L378,224 L378,258 L330,262 L316,214 Z"
+        fill="url(#gca_n_plate_hi)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+  <line x1="370" y1="234" x2="328" y2="240" stroke="#121519" stroke-width="5"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M204,170 L160,186 L142,206 L134,228 L134,258 L140,290 L152,324 L166,350 L170,384 L176,412 L192,424 L320,424 L336,412 L342,384 L346,350 L358,324 L372,290 L378,258 L378,228 L370,206 L352,186 L308,170 Z"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

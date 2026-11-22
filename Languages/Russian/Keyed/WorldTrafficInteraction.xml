@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TMM_TrafficTrade>Торговать ({0})</TMM_TrafficTrade>
+  <TMM_TrafficTradeDesc>Открыть торговлю с проходящим караваном фракции — обмениваться можно его реальным грузом.\n\n{0}</TMM_TrafficTradeDesc>
+  <TMM_TrafficAttack>Напасть ({0})</TMM_TrafficAttack>
+  <TMM_TrafficAttackDesc>Устроить засаду на проходящий караван фракции и захватить его груз. Отношения с фракцией резко упадут.\n\n{0}</TMM_TrafficAttackDesc>
+  <TMM_TrafficAttackConfirmTitle>Нападение на караван</TMM_TrafficAttackConfirmTitle>
+  <TMM_TrafficAttackConfirm>Напасть на караван фракции {0}?\n\nФракция {0} станет враждебной, и сразу начнётся бой с охраной каравана.</TMM_TrafficAttackConfirm>
+  <TMM_TrafficTooltip>Фракция: {0}\nЛюдей: {1}\nПримерный вес груза: ~{2} кг</TMM_TrafficTooltip>
+  <TMM_TrafficNoNegotiator>В вашем караване нет переговорщика, способного вести торговлю.</TMM_TrafficNoNegotiator>
+  <TMM_TrafficNoTraderKind>У этого каравана нет доступного профиля торговца.</TMM_TrafficNoTraderKind>
+</LanguageData>

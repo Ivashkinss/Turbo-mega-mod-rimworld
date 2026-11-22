@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="kab_n_charcoal" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#3a404a" />
+      <stop offset="48%" stop-color="#22262e" />
+      <stop offset="100%" stop-color="#13161b" />
+    </linearGradient>
+    <linearGradient id="kab_n_collar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4c5461" />
+      <stop offset="100%" stop-color="#262b33" />
+    </linearGradient>
+    <linearGradient id="kab_n_mesh" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4a5769" />
+      <stop offset="100%" stop-color="#181d24" />
+    </linearGradient>
+    <linearGradient id="kab_n_silver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2f8fc" />
+      <stop offset="100%" stop-color="#5c6875" />
+    </linearGradient>
+    <linearGradient id="kab_n_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0d0f12" stop-opacity="0.52" />
+      <stop offset="22%" stop-color="#0d0f12" stop-opacity="0" />
+      <stop offset="78%" stop-color="#0d0f12" stop-opacity="0" />
+      <stop offset="100%" stop-color="#0d0f12" stop-opacity="0.52" />
+    </linearGradient>
+  </defs>
+
+  <!-- Main charcoal assassin suit back silhouette -->
+  <path d="M204,176 L168,192 L156,208 L156,224 L152,240 L152,256 L152,272 L156,288 L160,304 L164,320 L172,336 L176,352 L176,368 L180,384 L180,400 L192,416 L320,416 L328,400 L332,384 L332,368 L336,352 L340,336 L344,320 L352,304 L356,288 L360,272 L360,256 L360,240 L356,224 L356,208 L340,192 L308,176 Z" fill="url(#kab_n_charcoal)" />
+  <path d="M204,176 L168,192 L156,208 L152,256 L164,320 L176,368 L180,400 L192,416 L320,416 L328,400 L336,352 L344,320 L360,256 L356,208 L340,192 L308,176 Z" fill="url(#kab_n_shade)" />
+
+  <!-- Subtle flexible ballistic-mesh panel integrated into upper back -->
+  <path d="M202,196 L310,196 L316,256 L256,274 L196,256 Z" fill="url(#kab_n_mesh)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M214,224 L298,224 M218,246 L294,246" stroke="#64758a" stroke-width="3.5" opacity="0.48" stroke-linecap="round" />
+
+  <!-- Crisp tailored center back seam & twin British side vents showing ballistic mesh -->
+  <line x1="256" y1="274" x2="256" y2="414" stroke="#121519" stroke-width="5" />
+  <polygon points="212,356 220,414 204,414" fill="url(#kab_n_mesh)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+  <polygon points="300,356 308,414 292,414" fill="url(#kab_n_mesh)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+
+  <!-- Concealed small-of-back enchanted dagger sheath peeking cleanly along waist seam -->
+  <rect x="218" y="324" width="68" height="18" rx="5" fill="#42291a" stroke="#121519" stroke-width="4.5" />
+  <path d="M286,326 L306,324 L306,342 L286,340 Z" fill="url(#kab_n_silver)" stroke="#121519" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Crisp shirt & charcoal suit collar -->
+  <path d="M214,174 L298,174 L294,184 L218,184 Z" fill="#f2f5f7" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+  <path d="M204,178 Q256,188 308,178 L314,196 Q256,208 198,196 Z" fill="url(#kab_n_collar)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Sleeves, white cuffs & silver cufflinks -->
+  <path d="M188,234 L184,322 M324,234 L328,322" stroke="#121519" stroke-width="5.5" stroke-linecap="round" />
+  <path d="M158,304 L184,308 L182,324 L164,320 Z" fill="#f2f5f7" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+  <path d="M354,304 L328,308 L330,324 L348,320 Z" fill="#f2f5f7" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+  <circle cx="171" cy="316" r="5.5" fill="url(#kab_n_silver)" stroke="#121519" stroke-width="3.5" />
+  <circle cx="341" cy="316" r="5.5" fill="url(#kab_n_silver)" stroke="#121519" stroke-width="3.5" />
+
+  <!-- Final crisp outer silhouette -->
+  <path d="M204,176 L168,192 L156,208 L156,224 L152,240 L152,256 L152,272 L156,288 L160,304 L164,320 L172,336 L176,352 L176,368 L180,384 L180,400 L192,416 L320,416 L328,400 L332,384 L332,368 L336,352 L340,336 L344,320 L352,304 L356,288 L360,272 L360,256 L360,240 L356,224 L356,208 L340,192 L308,176 Z" fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+</svg>

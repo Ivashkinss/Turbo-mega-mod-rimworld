@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gsh_n_helm" x1="18%" y1="0%" x2="82%" y2="100%">
+      <stop offset="0%" stop-color="#808c65"/>
+      <stop offset="50%" stop-color="#566042"/>
+      <stop offset="100%" stop-color="#323826"/>
+    </linearGradient>
+    <linearGradient id="gsh_n_band" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#485038"/>
+      <stop offset="100%" stop-color="#282d1f"/>
+    </linearGradient>
+    <linearGradient id="gsh_n_cloth" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#383d44"/>
+      <stop offset="50%" stop-color="#22252a"/>
+      <stop offset="100%" stop-color="#14161a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Lower-head dark bandana band & trailing knot tails tied behind nape -->
+  <path d="M174,284 Q256,296 338,284 L330,322 Q256,334 182,322 Z"
+        fill="url(#gsh_n_cloth)" stroke="#121519" stroke-width="7.5" stroke-linejoin="round"/>
+  <!-- Trailing bandana knot tails hanging down center nape -->
+  <path d="M244,312 L222,354 L244,358 L256,324 Z" fill="url(#gsh_n_cloth)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+  <path d="M268,312 L290,354 L268,358 L256,324 Z" fill="url(#gsh_n_cloth)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+  <circle cx="256" cy="312" r="14" fill="#2c3036" stroke="#121519" stroke-width="6"/>
+
+  <!-- Olive-green army combat helmet rear shell (flared rear nape guard) -->
+  <path d="M150,256
+           C150,192 176,144 220,136
+           L292,136
+           C336,144 362,192 362,256
+           L354,284
+           Q256,300 158,284 Z"
+        fill="url(#gsh_n_helm)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- Subtle rear dome highlight -->
+  <path d="M192,166 C218,148 278,146 314,164" fill="none" stroke="#a0ad80" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- Tactical olive helmet retention band with rear luminous cat-eye strips -->
+  <path d="M154,234 Q256,248 358,234 L358,254 Q256,268 154,254 Z"
+        fill="url(#gsh_n_band)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <rect x="220" y="242" width="24" height="12" rx="3" fill="#dce6d1" stroke="#121519" stroke-width="4"/>
+  <rect x="268" y="242" width="24" height="12" rx="3" fill="#dce6d1" stroke="#121519" stroke-width="4"/>
+
+  <!-- Rear helmet bolts -->
+  <circle cx="182" cy="268" r="5.5" fill="#2b3021" stroke="#121519" stroke-width="3.5"/>
+  <circle cx="330" cy="268" r="5.5" fill="#2b3021" stroke="#121519" stroke-width="3.5"/>
+</svg>

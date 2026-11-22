@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="thl_steel" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2e343b" />
+      <stop offset="38%" stop-color="#7c8791" />
+      <stop offset="72%" stop-color="#4e565e" />
+      <stop offset="100%" stop-color="#23282e" />
+    </linearGradient>
+    <linearGradient id="thl_body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5d6770" />
+      <stop offset="50%" stop-color="#3c434a" />
+      <stop offset="100%" stop-color="#202429" />
+    </linearGradient>
+    <linearGradient id="thl_wood" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9e6d44" />
+      <stop offset="55%" stop-color="#6e4628" />
+      <stop offset="100%" stop-color="#3d2413" />
+    </linearGradient>
+    <linearGradient id="thl_ammo" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#66754f" />
+      <stop offset="100%" stop-color="#333b27" />
+    </linearGradient>
+  </defs>
+
+  <!-- Pintle swivel mount ring centered at 256,256 -->
+  <circle cx="256" cy="256" r="44" fill="url(#thl_steel)" stroke="#121519" stroke-width="11" />
+  <circle cx="256" cy="256" r="24" fill="#23282e" stroke="#121519" stroke-width="6" />
+
+  <!-- Side ammo box & brass belt -->
+  <rect x="164" y="216" width="52" height="68" rx="8" fill="url(#thl_ammo)" stroke="#121519" stroke-width="10" />
+  <rect x="208" y="236" width="28" height="28" rx="4" fill="#d4aa44" stroke="#121519" stroke-width="6" />
+  <line x1="214" y1="244" x2="232" y2="244" stroke="#121519" stroke-width="4" />
+  <line x1="214" y1="256" x2="232" y2="256" stroke="#121519" stroke-width="4" />
+
+  <!-- Rear wooden buttstock & grip -->
+  <path d="M236,312 L276,312 L286,412 L226,412 Z" fill="url(#thl_wood)" stroke="#121519" stroke-width="10" stroke-linejoin="round" />
+  <rect x="224" y="394" width="64" height="20" rx="5" fill="url(#thl_steel)" stroke="#121519" stroke-width="8" />
+
+  <!-- Main LMG receiver housing -->
+  <rect x="224" y="188" width="64" height="132" rx="12" fill="url(#thl_body)" stroke="#121519" stroke-width="11" />
+  <rect x="238" y="204" width="36" height="92" rx="5" fill="#2c3238" stroke="#121519" stroke-width="5.5" />
+
+  <!-- Compact curved armored gun shield -->
+  <path d="M172,196 Q256,162 340,196 L332,218 Q256,188 180,218 Z" fill="url(#thl_steel)" stroke="#121519" stroke-width="10" stroke-linejoin="round" />
+
+  <!-- Perforated cooling shroud & barrel pointing North -->
+  <rect x="242" y="54" width="28" height="138" rx="8" fill="url(#thl_steel)" stroke="#121519" stroke-width="10" />
+  <!-- Cooling slots -->
+  <g fill="#181c20">
+    <circle cx="256" cy="98" r="5" />
+    <circle cx="256" cy="118" r="5" />
+    <circle cx="256" cy="138" r="5" />
+    <circle cx="256" cy="158" r="5" />
+  </g>
+  <!-- Flash hider muzzle brake -->
+  <rect x="236" y="42" width="40" height="24" rx="6" fill="url(#thl_body)" stroke="#121519" stroke-width="9" />
+</svg>

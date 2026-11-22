@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="cph_n_black" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#3c4149" />
+      <stop offset="48%" stop-color="#202329" />
+      <stop offset="100%" stop-color="#101216" />
+    </linearGradient>
+    <linearGradient id="cph_n_plate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4c525c" />
+      <stop offset="50%" stop-color="#2a2e36" />
+      <stop offset="100%" stop-color="#14161b" />
+    </linearGradient>
+    <linearGradient id="cph_n_red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#cf2b30" />
+      <stop offset="52%" stop-color="#99191e" />
+      <stop offset="100%" stop-color="#590b0e" />
+    </linearGradient>
+    <linearGradient id="cph_n_steel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c2ccd6" />
+      <stop offset="52%" stop-color="#707a85" />
+      <stop offset="100%" stop-color="#353b42" />
+    </linearGradient>
+    <linearGradient id="cph_n_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0b0c0f" stop-opacity="0.5" />
+      <stop offset="22%" stop-color="#0b0c0f" stop-opacity="0" />
+      <stop offset="78%" stop-color="#0b0c0f" stop-opacity="0" />
+      <stop offset="100%" stop-color="#0b0c0f" stop-opacity="0.5" />
+    </linearGradient>
+  </defs>
+
+  <!-- Main matte-black T-45d power armor helmet back silhouette -->
+  <path d="M240,144 L200,160 L184,176 L168,192 L160,208 L152,224 L152,240 L156,256 L160,272 L172,288 L176,304 L184,320 L192,336 L212,352 L296,352 L320,336 L328,320 L336,304 L340,288 L352,272 L356,256 L360,240 L356,224 L352,208 L344,192 L324,176 L312,160 L272,144 Z" fill="url(#cph_n_black)" />
+  <path d="M240,144 L200,160 L184,176 L168,192 L152,224 L152,240 L160,272 L176,304 L192,336 L212,352 L296,352 L320,336 L336,304 L352,272 L360,240 L356,224 L344,192 L324,176 L312,160 L272,144 Z" fill="url(#cph_n_shade)" />
+
+  <!-- Crimson Outcast stripe wrapping around back of helmet -->
+  <path d="M164,196 L348,196 L354,224 L158,224 Z" fill="url(#cph_n_red)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+
+  <!-- Central rear armored spine & heat-exhaust block -->
+  <path d="M236,144 L276,144 L286,262 L226,262 Z" fill="url(#cph_n_plate)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <rect x="218" y="256" width="76" height="58" rx="10" fill="url(#cph_n_plate)" stroke="#121519" stroke-width="6" />
+  <g stroke="#9ca6b0" stroke-width="4.5" stroke-linecap="round">
+    <line x1="232" y1="274" x2="280" y2="274" />
+    <line x1="232" y1="288" x2="280" y2="288" />
+    <line x1="232" y1="302" x2="280" y2="302" />
+  </g>
+
+  <!-- Side sensor & headlamp housings visible from back -->
+  <rect x="148" y="206" width="24" height="62" rx="6" fill="url(#cph_n_plate)" stroke="#121519" stroke-width="6" />
+  <rect x="340" y="218" width="24" height="52" rx="6" fill="url(#cph_n_steel)" stroke="#121519" stroke-width="6" />
+
+  <!-- Lower rear respirator tubing & neck seal -->
+  <path d="M180,302 Q256,318 332,302 L320,336 L296,352 L212,352 L192,336 Z" fill="#14171c" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M184,322 Q256,342 328,322" fill="none" stroke="url(#cph_n_steel)" stroke-width="9" stroke-linecap="round" />
+
+  <!-- Final crisp outer silhouette -->
+  <path d="M240,144 L200,160 L184,176 L168,192 L160,208 L152,224 L152,240 L156,256 L160,272 L172,288 L176,304 L184,320 L192,336 L212,352 L296,352 L320,336 L328,320 L336,304 L340,288 L352,272 L356,256 L360,240 L356,224 L352,208 L344,192 L324,176 L312,160 L272,144 Z" fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+</svg>

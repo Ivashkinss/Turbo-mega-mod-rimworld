@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="eou_s_black" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#2e343d"/>
+      <stop offset="50%" stop-color="#1d2128"/>
+      <stop offset="100%" stop-color="#12151a"/>
+    </linearGradient>
+    <linearGradient id="eou_s_slate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#535d6b"/>
+      <stop offset="52%" stop-color="#3a424d"/>
+      <stop offset="100%" stop-color="#252b33"/>
+    </linearGradient>
+    <linearGradient id="eou_s_silver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2f6fa"/>
+      <stop offset="48%" stop-color="#b6c2cf"/>
+      <stop offset="100%" stop-color="#6b7685"/>
+    </linearGradient>
+    <linearGradient id="eou_s_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0e1014" stop-opacity="0.52"/>
+      <stop offset="24%" stop-color="#0e1014" stop-opacity="0"/>
+      <stop offset="76%" stop-color="#0e1014" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0e1014" stop-opacity="0.52"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Crisp Enclave officer uniform silhouette (fits ShirtBasic_Male_south) -->
+  <path d="M204,176 L168,192 L156,208 L156,224 L152,240 L152,256 L152,272 L156,288 L160,304 L164,320 L172,336 L176,352 L176,368 L180,384 L180,400 L192,416 L320,416 L328,400 L332,384 L332,368 L336,352 L340,336 L344,320 L352,304 L356,288 L360,272 L360,256 L360,240 L356,224 L356,208 L344,192 L308,176 Z"
+        fill="url(#eou_s_slate)"/>
+
+  <!-- Crisp black double-breasted tunic body over slate sleeves/skirts -->
+  <path d="M196,184 L316,184 L326,318 L332,384 L320,416 L192,416 L180,384 L186,318 Z"
+        fill="url(#eou_s_black)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Subtle outer volume shading -->
+  <path d="M204,176 L168,192 L156,208 L152,256 L164,320 L176,368 L180,400 L192,416 L320,416 L328,400 L336,352 L344,320 L360,256 L356,208 L344,192 L308,176 Z"
+        fill="url(#eou_s_shade)"/>
+
+  <!-- Double-breasted overlapping slate-black chest plastron -->
+  <path d="M214,196 L298,196 L288,334 L224,334 Z"
+        fill="url(#eou_s_slate)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M224,196 L288,196 L280,334 L216,334 Z"
+        fill="url(#eou_s_black)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- High authoritarian officer standing collar with silver gorget tabs -->
+  <path d="M204,176 L308,176 L300,204 Q256,216 212,204 Z"
+        fill="url(#eou_s_black)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <polygon points="218,184 246,188 242,202 214,198" fill="url(#eou_s_silver)" stroke="#121519" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="294,184 266,188 270,202 298,198" fill="url(#eou_s_silver)" stroke="#121519" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Crisp silver officer shoulder boards (epaulettes) -->
+  <path d="M204,178 L164,194 L172,212 L212,196 Z"
+        fill="url(#eou_s_silver)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M308,178 L348,194 L340,212 L300,196 Z"
+        fill="url(#eou_s_silver)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <line x1="172" y1="201" x2="204" y2="188" stroke="#2c333d" stroke-width="4" stroke-linecap="round"/>
+  <line x1="340" y1="201" x2="308" y2="188" stroke="#2c333d" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Double-breasted twin rows of polished silver buttons -->
+  <g fill="url(#eou_s_silver)" stroke="#121519" stroke-width="3.5">
+    <circle cx="232" cy="232" r="5.5"/>
+    <circle cx="280" cy="232" r="5.5"/>
+    <circle cx="232" cy="264" r="5.5"/>
+    <circle cx="280" cy="264" r="5.5"/>
+    <circle cx="232" cy="296" r="5.5"/>
+    <circle cx="280" cy="296" r="5.5"/>
+  </g>
+
+  <!-- Enclave Eagle-and-Stars silver insignia on right viewer / left chest -->
+  <g transform="translate(302 238)">
+    <!-- Eagle spread wings -->
+    <polygon points="0,-6 -18,-10 -12,2 0,0 12,2 18,-10" fill="url(#eou_s_silver)" stroke="#121519" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Eagle crest body -->
+    <polygon points="0,-14 5,8 0,14 -5,8" fill="url(#eou_s_silver)" stroke="#121519" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Tiny stars arc above -->
+    <circle cx="-10" cy="-16" r="3" fill="#f2f6fa"/>
+    <circle cx="0" cy="-20" r="3.5" fill="#f2f6fa"/>
+    <circle cx="10" cy="-16" r="3" fill="#f2f6fa"/>
+  </g>
+
+  <!-- Officer Sam Browne diagonal cross-strap & glossy black belt with silver buckle -->
+  <path d="M196,196 L214,196 L328,320 L310,332 Z"
+        fill="#191c21" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="172" y="318" width="168" height="24" rx="4" fill="#181b20" stroke="#121519" stroke-width="5.5"/>
+  <rect x="238" y="314" width="36" height="32" rx="4" fill="url(#eou_s_silver)" stroke="#121519" stroke-width="5"/>
+  <rect x="247" y="322" width="18" height="16" rx="2" fill="#1b1f26" stroke="#121519" stroke-width="3"/>
+
+  <!-- Skirt flap pockets & central coat tail crease -->
+  <line x1="256" y1="348" x2="256" y2="416" stroke="#121519" stroke-width="5"/>
+  <path d="M190,368 L234,372" stroke="url(#eou_s_silver)" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M322,368 L278,372" stroke="url(#eou_s_silver)" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Slate sleeve seams & silver-trimmed officer cuffs -->
+  <path d="M188,236 L184,322" stroke="#121519" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M324,236 L328,322" stroke="#121519" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M158,296 L184,300 L182,318 L162,314 Z" fill="url(#eou_s_black)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M354,296 L328,300 L330,318 L350,314 Z" fill="url(#eou_s_black)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+  <line x1="160" y1="296" x2="182" y2="299" stroke="#d5dfe8" stroke-width="4" stroke-linecap="round"/>
+  <line x1="352" y1="296" x2="330" y2="299" stroke="#d5dfe8" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M204,176 L168,192 L156,208 L156,224 L152,240 L152,256 L152,272 L156,288 L160,304 L164,320 L172,336 L176,352 L176,368 L180,384 L180,400 L192,416 L320,416 L328,400 L332,384 L332,368 L336,352 L340,336 L344,320 L352,304 L356,288 L360,272 L360,256 L360,240 L356,224 L356,208 L344,192 L308,176 Z"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="grf_s_crimson" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#a3363a"/>
+      <stop offset="48%" stop-color="#7a2226"/>
+      <stop offset="100%" stop-color="#4a1316"/>
+    </linearGradient>
+    <linearGradient id="grf_s_lapel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b54448"/>
+      <stop offset="55%" stop-color="#87292d"/>
+      <stop offset="100%" stop-color="#57171a"/>
+    </linearGradient>
+    <linearGradient id="grf_s_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e3ca84"/>
+      <stop offset="55%" stop-color="#b3934b"/>
+      <stop offset="100%" stop-color="#6e5621"/>
+    </linearGradient>
+    <linearGradient id="grf_s_vest" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#52463d"/>
+      <stop offset="55%" stop-color="#382f29"/>
+      <stop offset="100%" stop-color="#211b18"/>
+    </linearGradient>
+    <linearGradient id="grf_s_shirt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e6dec8"/>
+      <stop offset="100%" stop-color="#b8ae95"/>
+    </linearGradient>
+    <linearGradient id="grf_s_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1f0b0c" stop-opacity="0.46"/>
+      <stop offset="22%" stop-color="#1f0b0c" stop-opacity="0"/>
+      <stop offset="78%" stop-color="#1f0b0c" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#1f0b0c" stop-opacity="0.46"/>
+    </linearGradient>
+    <linearGradient id="grf_s_grime" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2b1e16" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#2b1e16" stop-opacity="0.48"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Faded, bullet-nicked crimson colonial frock coat (fits Duster_Male_south) -->
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L144,288 L148,304 L148,320 L148,336 L144,352 L140,368 L136,384 L132,400 L140,416 L160,425 L168,412 L176,432 L240,432 L256,374 L272,432 L338,432 L348,416 L356,426 L380,416 L384,400 L380,384 L376,368 L372,352 L368,336 L368,320 L368,304 L372,288 L376,272 L412,256 L408,240 L400,224 L388,208 L372,192 L348,176 L312,160 Z"
+        fill="url(#grf_s_crimson)"/>
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L148,320 L132,400 L140,416 L176,432 L240,432 L256,374 L272,432 L344,432 L380,416 L384,400 L368,320 L376,272 L412,256 L400,224 L372,192 L348,176 L312,160 Z"
+        fill="url(#grf_s_shade)"/>
+  <path d="M134,364 L378,364 L384,400 L380,416 L344,432 L176,432 L140,416 L132,400 Z"
+        fill="url(#grf_s_grime)"/>
+
+  <!-- Battered dark colonial waistcoat & rumpled dirty cravat underneath -->
+  <path d="M214,164 L298,164 L292,356 L256,374 L220,356 Z"
+        fill="url(#grf_s_vest)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Rumpled colonial shirt & cravat -->
+  <path d="M224,164 L288,164 L274,222 L256,242 L238,222 Z"
+        fill="url(#grf_s_shirt)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M242,192 Q256,204 270,192 M246,214 Q256,224 266,214" fill="none" stroke="#857a64" stroke-width="4" stroke-linecap="round"/>
+  <line x1="256" y1="242" x2="256" y2="370" stroke="#121519" stroke-width="4.5"/>
+  <!-- Mismatched waistcoat buttons (one missing) -->
+  <g fill="url(#grf_s_gold)" stroke="#121519" stroke-width="3">
+    <circle cx="256" cy="264" r="4.5"/>
+    <circle cx="256" cy="290" r="4.5"/>
+    <circle cx="256" cy="340" r="4.5"/>
+  </g>
+  <!-- Stitched mend on battered waistcoat -->
+  <path d="M228,306 L246,316 M232,316 L238,306" stroke="#a6977c" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Wide frayed gold-trimmed colonial coat lapels -->
+  <path d="M204,160 L224,166 L236,248 L226,324 L182,272 L194,236 L174,222 L190,174 Z"
+        fill="url(#grf_s_lapel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M312,160 L288,166 L276,248 L286,324 L330,272 L318,236 L338,222 L322,174 Z"
+        fill="url(#grf_s_lapel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Faded gold colonial braid edging on lapels -->
+  <path d="M196,176 L186,216 L204,232 L192,266 L224,306" fill="none" stroke="url(#grf_s_gold)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M316,176 L326,216 L308,232 L320,266 L288,306" fill="none" stroke="url(#grf_s_gold)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Open frock coat vertical edges with faded gold trim -->
+  <path d="M226,324 L216,428 M286,324 L296,428" fill="none" stroke="#121519" stroke-width="6" stroke-linecap="round"/>
+  <path d="M218,334 L208,424 M294,334 L304,424" fill="none" stroke="url(#grf_s_gold)" stroke-width="4.5" stroke-dasharray="14 8" stroke-linecap="round"/>
+
+  <!-- Tarnished brass colonial coat buttons & horizontal gold buttonhole frogs -->
+  <g stroke="#121519" stroke-width="3.5">
+    <line x1="184" y1="274" x2="210" y2="274" stroke="url(#grf_s_gold)" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="212" cy="274" r="6" fill="url(#grf_s_gold)"/>
+    <line x1="184" y1="302" x2="210" y2="302" stroke="url(#grf_s_gold)" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="212" cy="302" r="6" fill="url(#grf_s_gold)"/>
+    <line x1="302" y1="274" x2="328" y2="274" stroke="url(#grf_s_gold)" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="300" cy="274" r="6" fill="url(#grf_s_gold)"/>
+    <line x1="302" y1="302" x2="328" y2="302" stroke="url(#grf_s_gold)" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="300" cy="302" r="6" fill="url(#grf_s_gold)"/>
+  </g>
+
+  <!-- Broad weathered colonial pocket flaps -->
+  <path d="M150,342 L212,348 L208,370 L146,364 Z" fill="url(#grf_s_lapel)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M362,342 L300,348 L304,370 L366,364 Z" fill="url(#grf_s_lapel)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <line x1="154" y1="360" x2="204" y2="365" stroke="url(#grf_s_gold)" stroke-width="4" stroke-linecap="round"/>
+  <line x1="358" y1="360" x2="308" y2="365" stroke="url(#grf_s_gold)" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Wide turned-back colonial sleeve cuffs with gold trim -->
+  <path d="M158,216 L142,272 M354,216 L370,272" stroke="#121519" stroke-width="6" stroke-linecap="round"/>
+  <path d="M114,228 L154,244 L140,272 L100,256 Z" fill="url(#grf_s_lapel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M398,228 L358,244 L372,272 L412,256 Z" fill="url(#grf_s_lapel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <line x1="116" y1="238" x2="146" y2="250" stroke="url(#grf_s_gold)" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="396" y1="238" x2="366" y2="250" stroke="url(#grf_s_gold)" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Distinct bullet-nick holes with charred rims on coat skirt & shoulder -->
+  <g stroke="#291214" stroke-width="4">
+    <circle cx="332" cy="396" r="7" fill="#171212"/>
+    <circle cx="316" cy="408" r="5" fill="#171212"/>
+    <circle cx="174" cy="212" r="5.5" fill="#171212"/>
+    <path d="M180,394 L196,406" stroke="#171212" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L144,288 L148,304 L148,320 L148,336 L144,352 L140,368 L136,384 L132,400 L140,416 L160,425 L168,412 L176,432 L240,432 L256,374 L272,432 L338,432 L348,416 L356,426 L380,416 L384,400 L380,384 L376,368 L372,352 L368,336 L368,320 L368,304 L372,288 L376,272 L412,256 L408,240 L400,224 L388,208 L372,192 L348,176 L312,160 Z"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

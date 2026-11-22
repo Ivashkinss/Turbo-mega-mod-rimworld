@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="nac_e_velvet" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#2f3245"/>
+      <stop offset="48%" stop-color="#181926"/>
+      <stop offset="100%" stop-color="#0b0c12"/>
+    </linearGradient>
+    <linearGradient id="nac_e_sheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#484d69"/>
+      <stop offset="52%" stop-color="#212334"/>
+      <stop offset="100%" stop-color="#0f101a"/>
+    </linearGradient>
+    <linearGradient id="nac_e_sleeve" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#12131c"/>
+      <stop offset="45%" stop-color="#33374d"/>
+      <stop offset="100%" stop-color="#10111a"/>
+    </linearGradient>
+    <linearGradient id="nac_e_leather" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#353742"/>
+      <stop offset="55%" stop-color="#1b1c23"/>
+      <stop offset="100%" stop-color="#0d0e13"/>
+    </linearGradient>
+    <linearGradient id="nac_e_crimson" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9e1e2c"/>
+      <stop offset="100%" stop-color="#3d070e"/>
+    </linearGradient>
+    <linearGradient id="nac_e_silver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ebf0f7"/>
+      <stop offset="50%" stop-color="#9aa4b5"/>
+      <stop offset="100%" stop-color="#535a69"/>
+    </linearGradient>
+  </defs>
+
+  <!-- High curved aristocratic standing velvet collar sweeping up behind neck -->
+  <path d="M188,180 L176,128 C212,130 246,142 276,162 L272,188 L196,192 Z"
+        fill="url(#nac_e_sheen)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+  <!-- Deep crimson silk inner collar edge facing forward -->
+  <path d="M242,144 L276,162 L272,186 L246,174 Z"
+        fill="url(#nac_e_crimson)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M188,142 C216,144 242,152 264,166" fill="none" stroke="url(#nac_e_silver)" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Long midnight-black velvet elder coat profile (fits Duster_Male_east) -->
+  <path d="M224,160 L196,176 L172,192 L160,208 L148,224 L144,240 L136,256 L152,272 L160,288 L160,304 L164,320 L168,336 L168,352 L164,368 L160,384 L156,400 L152,416 L148,432 L140,448 L136,464 L144,464 L196,448 L312,432 L312,416 L316,400 L320,384 L324,368 L332,352 L336,336 L344,320 L348,304 L356,288 L360,272 L324,256 L300,240 L288,224 L276,208 L268,192 L268,176 L288,160 Z"
+        fill="url(#nac_e_velvet)"/>
+
+  <!-- Crimson silk lining flashing along trailing hem & front collar chest -->
+  <polygon points="140,448 136,464 144,464 196,448 184,430" fill="url(#nac_e_crimson)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M276,164 L288,160 L268,176 L268,192 L288,224 L318,250 L294,252 L268,208 Z"
+        fill="url(#nac_e_crimson)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Sculpted leather shoulder mantle & front frog clasps -->
+  <path d="M224,160 L196,176 L172,192 L148,224 L136,256 L188,266 L224,252 L234,184 Z"
+        fill="url(#nac_e_leather)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <g stroke="url(#nac_e_silver)" stroke-width="5" stroke-linecap="round">
+    <line x1="300" y1="256" x2="342" y2="266"/>
+    <line x1="296" y1="282" x2="344" y2="292"/>
+  </g>
+  <circle cx="300" cy="256" r="5" fill="url(#nac_e_silver)" stroke="#121519" stroke-width="3.5"/>
+  <circle cx="296" cy="282" r="5" fill="url(#nac_e_silver)" stroke="#121519" stroke-width="3.5"/>
+
+  <!-- Subtle flowing velvet highlights on trailing skirt -->
+  <path d="M204,344 L174,442 M260,344 L248,434" stroke="#3f435e" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Sculpted leather waist sash & silver medallion buckle -->
+  <path d="M164,314 L346,310 L338,338 L168,342 Z" fill="url(#nac_e_leather)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <polygon points="312,306 330,324 312,342 294,324" fill="url(#nac_e_silver)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Tailored midnight-velvet sleeve with leather shoulder cap & gauntleted cuff -->
+  <path d="M214,202 C202,238 204,282 214,318 L272,318 C278,280 278,238 264,202 C252,190 226,190 214,202 Z"
+        fill="url(#nac_e_sleeve)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M210,202 C226,190 252,190 266,202 L274,238 Q240,250 204,238 Z"
+        fill="url(#nac_e_leather)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <rect x="212" y="286" width="60" height="32" rx="4" fill="url(#nac_e_leather)" stroke="#121519" stroke-width="5.5"/>
+  <line x1="216" y1="296" x2="268" y2="296" stroke="url(#nac_e_silver)" stroke-width="4.5"/>
+  <circle cx="254" cy="308" r="5" fill="url(#nac_e_silver)" stroke="#121519" stroke-width="3"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M196,176 L172,192 L160,208 L148,224 L144,240 L136,256 L152,272 L160,288 L160,304 L164,320 L168,336 L168,352 L164,368 L160,384 L156,400 L152,416 L148,432 L140,448 L136,464 L144,464 L196,448 L312,432 L312,416 L316,400 L320,384 L324,368 L332,352 L336,336 L344,320 L348,304 L356,288 L360,272 L324,256 L300,240 L288,224 L276,208 L268,192 L268,176 L288,160"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

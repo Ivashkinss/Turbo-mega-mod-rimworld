@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="vte_n_hull" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#13161c" />
+      <stop offset="25%" stop-color="#2c333d" />
+      <stop offset="50%" stop-color="#3c4552" />
+      <stop offset="75%" stop-color="#242a33" />
+      <stop offset="100%" stop-color="#0f1217" />
+    </linearGradient>
+    <linearGradient id="vte_n_plate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#485261" />
+      <stop offset="50%" stop-color="#262c36" />
+      <stop offset="100%" stop-color="#13161c" />
+    </linearGradient>
+    <linearGradient id="vte_n_wing" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3f4857" />
+      <stop offset="55%" stop-color="#222730" />
+      <stop offset="100%" stop-color="#12151a" />
+    </linearGradient>
+    <linearGradient id="vte_n_amber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0a6" />
+      <stop offset="42%" stop-color="#f0a82e" />
+      <stop offset="85%" stop-color="#9e4e0e" />
+      <stop offset="100%" stop-color="#4a1f04" />
+    </linearGradient>
+    <linearGradient id="vte_n_silver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2f6fa" />
+      <stop offset="55%" stop-color="#9eaab8" />
+      <stop offset="100%" stop-color="#535d6b" />
+    </linearGradient>
+    <linearGradient id="vte_n_blade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#111317" />
+      <stop offset="50%" stop-color="#353c45" />
+      <stop offset="100%" stop-color="#0d0f12" />
+    </linearGradient>
+  </defs>
+
+  <!-- Twin angled tail stabilizer fins at South rear -->
+  <polygon points="228,396 154,438 164,468 236,442" fill="url(#vte_n_wing)" stroke="#121519" stroke-width="11" stroke-linejoin="round" />
+  <polygon points="284,396 358,438 348,468 276,442" fill="url(#vte_n_wing)" stroke="#121519" stroke-width="11" stroke-linejoin="round" />
+  <polygon points="174,434 198,422 204,448 182,456" fill="#9c1c24" stroke="#121519" stroke-width="4.5" />
+  <polygon points="338,434 314,422 308,448 330,456" fill="#9c1c24" stroke="#121519" stroke-width="4.5" />
+
+  <!-- Swept high-mounted wings -->
+  <path d="M96,174 L214,158 L214,232 L96,238 Z" fill="url(#vte_n_wing)" stroke="#121519" stroke-width="11" stroke-linejoin="round" />
+  <path d="M416,174 L298,158 L298,232 L416,238 Z" fill="url(#vte_n_wing)" stroke="#121519" stroke-width="11" stroke-linejoin="round" />
+  <!-- Sleek silver/crimson Enclave tactical wing stripes -->
+  <polygon points="134,170 154,167 154,234 134,235" fill="url(#vte_n_silver)" stroke="#121519" stroke-width="4.5" />
+  <polygon points="378,170 358,167 358,234 378,235" fill="url(#vte_n_silver)" stroke="#121519" stroke-width="4.5" />
+
+  <!-- Stealth-black Enclave Vertibird fuselage (facing North) -->
+  <path d="M256,38
+           C288,40 310,64 314,104
+           L320,174
+           C326,226 320,276 304,316
+           L282,438
+           Q256,450 230,438
+           L208,316
+           C192,276 186,226 192,174
+           L198,104
+           C202,64 224,40 256,38 Z" fill="url(#vte_n_hull)" stroke="#121519" stroke-width="12" stroke-linejoin="round" />
+
+  <!-- Glowing amber-gold Enclave armored cockpit canopy (echoing X-01 visor) -->
+  <path d="M256,48
+           C282,50 302,72 304,106
+           L296,136
+           Q256,126 216,136
+           L208,106
+           C210,72 230,50 256,48 Z" fill="url(#vte_n_amber)" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+  <line x1="256" y1="48" x2="256" y2="132" stroke="#121519" stroke-width="7" />
+  <path d="M214,88 Q256,74 298,88" fill="none" stroke="#121519" stroke-width="6" />
+  <path d="M222,68 C232,58 242,56 248,58 L244,80 L218,82 Z" fill="#ffffff" opacity="0.5" />
+
+  <!-- Dorsal composite armor shroud -->
+  <path d="M214,142 L298,142 L308,292 L280,322 L232,322 L204,292 Z" fill="url(#vte_n_plate)" stroke="#121519" stroke-width="7" stroke-linejoin="round" />
+  <rect x="234" y="156" width="44" height="24" rx="5" fill="#101318" stroke="#121519" stroke-width="5" />
+  <path d="M224,146 L216,288 M288,146 L296,288" stroke="#647285" stroke-width="3.5" opacity="0.55" stroke-linecap="round" />
+
+  <!-- Enclave silver star-ring emblem on dorsal roof (pure geometry, no text) -->
+  <g transform="translate(256 238)">
+    <circle cx="0" cy="0" r="24" fill="none" stroke="url(#vte_n_silver)" stroke-width="4.5" stroke-dasharray="7 5" />
+    <polygon points="0,-16 4,-5 16,-5 6,3 10,15 0,8 -10,15 -6,3 -16,-5 -4,-5" fill="url(#vte_n_silver)" stroke="#121519" stroke-width="3" stroke-linejoin="round" />
+  </g>
+
+  <!-- Tail boom dorsal fin -->
+  <rect x="248" y="328" width="16" height="114" rx="6" fill="url(#vte_n_plate)" stroke="#121519" stroke-width="6.5" />
+
+  <!-- Twin stealth-black wingtip tilt-rotor nacelles -->
+  <rect x="58" y="146" width="54" height="106" rx="18" fill="url(#vte_n_plate)" stroke="#121519" stroke-width="10" />
+  <rect x="400" y="146" width="54" height="106" rx="18" fill="url(#vte_n_plate)" stroke="#121519" stroke-width="10" />
+  <rect x="68" y="216" width="34" height="22" rx="5" fill="#101318" stroke="#121519" stroke-width="4.5" />
+  <rect x="410" y="216" width="34" height="22" rx="5" fill="#101318" stroke="#121519" stroke-width="4.5" />
+
+  <!-- Left 3-blade rotor -->
+  <circle cx="85" cy="194" r="76" fill="none" stroke="#9eb0c4" stroke-width="4" stroke-dasharray="16 14" opacity="0.4" />
+  <g transform="translate(85 194)" stroke="#121519" stroke-width="7" stroke-linejoin="round">
+    <path d="M-9,-6 L-7,-78 L7,-78 L9,-6 Z" fill="url(#vte_n_blade)" />
+    <path d="M-9,-6 L-7,-78 L7,-78 L9,-6 Z" fill="url(#vte_n_blade)" transform="rotate(120)" />
+    <path d="M-9,-6 L-7,-78 L7,-78 L9,-6 Z" fill="url(#vte_n_blade)" transform="rotate(240)" />
+    <rect x="-6" y="-76" width="12" height="12" fill="#c92930" stroke="none" />
+    <rect x="-6" y="-76" width="12" height="12" fill="#c92930" stroke="none" transform="rotate(120)" />
+    <rect x="-6" y="-76" width="12" height="12" fill="#c92930" stroke="none" transform="rotate(240)" />
+    <circle cx="0" cy="0" r="18" fill="url(#vte_n_silver)" stroke="#121519" stroke-width="7" />
+    <circle cx="0" cy="0" r="7" fill="#1d2229" stroke="#121519" stroke-width="4" />
+  </g>
+
+  <!-- Right 3-blade rotor -->
+  <circle cx="427" cy="194" r="76" fill="none" stroke="#9eb0c4" stroke-width="4" stroke-dasharray="16 14" opacity="0.4" />
+  <g transform="translate(427 194) rotate(60)" stroke="#121519" stroke-width="7" stroke-linejoin="round">
+    <path d="M-9,-6 L-7,-78 L7,-78 L9,-6 Z" fill="url(#vte_n_blade)" />
+    <path d="M-9,-6 L-7,-78 L7,-78 L9,-6 Z" fill="url(#vte_n_blade)" transform="rotate(120)" />
+    <path d="M-9,-6 L-7,-78 L7,-78 L9,-6 Z" fill="url(#vte_n_blade)" transform="rotate(240)" />
+    <rect x="-6" y="-76" width="12" height="12" fill="#c92930" stroke="none" />
+    <rect x="-6" y="-76" width="12" height="12" fill="#c92930" stroke="none" transform="rotate(120)" />
+    <rect x="-6" y="-76" width="12" height="12" fill="#c92930" stroke="none" transform="rotate(240)" />
+    <circle cx="0" cy="0" r="18" fill="url(#vte_n_silver)" stroke="#121519" stroke-width="7" />
+    <circle cx="0" cy="0" r="7" fill="#1d2229" stroke="#121519" stroke-width="4" />
+  </g>
+</svg>

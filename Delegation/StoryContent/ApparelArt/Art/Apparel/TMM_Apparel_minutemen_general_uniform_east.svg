@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="mgu_e_navy" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#3e5575"/>
+      <stop offset="50%" stop-color="#273852"/>
+      <stop offset="100%" stop-color="#152030"/>
+    </linearGradient>
+    <linearGradient id="mgu_e_sleeve" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1b283b"/>
+      <stop offset="45%" stop-color="#3a5170"/>
+      <stop offset="100%" stop-color="#162133"/>
+    </linearGradient>
+    <linearGradient id="mgu_e_buff" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dbc9a4"/>
+      <stop offset="55%" stop-color="#b8a27b"/>
+      <stop offset="100%" stop-color="#877352"/>
+    </linearGradient>
+    <linearGradient id="mgu_e_leather" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#85593b"/>
+      <stop offset="52%" stop-color="#5c3a24"/>
+      <stop offset="100%" stop-color="#362013"/>
+    </linearGradient>
+    <linearGradient id="mgu_e_strap" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#69452d"/>
+      <stop offset="100%" stop-color="#382214"/>
+    </linearGradient>
+    <linearGradient id="mgu_e_brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7de88"/>
+      <stop offset="50%" stop-color="#c49a3b"/>
+      <stop offset="100%" stop-color="#785819"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Navy colonial frock coat profile (fits Duster_Male_east) -->
+  <path d="M224,160 L196,176 L172,192 L160,208 L148,224 L144,240 L136,256 L152,272 L160,288 L160,304 L164,320 L168,336 L168,352 L164,368 L160,384 L156,400 L152,416 L148,432 L140,448 L136,464 L144,464 L196,448 L312,432 L312,416 L316,400 L320,384 L324,368 L332,352 L336,336 L344,320 L348,304 L356,288 L360,272 L324,256 L300,240 L288,224 L276,208 L268,192 L268,176 L288,160 Z"
+        fill="url(#mgu_e_navy)"/>
+
+  <!-- Buff colonial waistcoat & cravat at chest front -->
+  <path d="M274,162 L288,160 L268,176 L268,192 L288,224 L324,256 L358,272 L346,314 L310,314 L276,244 L264,192 Z"
+        fill="url(#mgu_e_buff)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M272,174 L288,220 L314,244 L298,254 L270,216 Z" fill="#f0ede4" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Turned-back buff front coat tail & rear buff lining corner -->
+  <polygon points="140,448 136,464 144,464 196,448 184,424" fill="url(#mgu_e_buff)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+  <polygon points="274,344 334,340 312,430 264,436" fill="url(#mgu_e_buff)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Diagonal colonial bandolier across torso -->
+  <path d="M254,182 L276,186 L348,298 L330,316 Z" fill="url(#mgu_e_strap)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <circle cx="316" cy="264" r="7" fill="url(#mgu_e_brass)" stroke="#121519" stroke-width="3.5"/>
+
+  <!-- High colonial standing collar -->
+  <path d="M224,160 L284,160 L268,186 L210,184 Z" fill="url(#mgu_e_buff)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Leather waist belt & brass buckle -->
+  <path d="M164,316 L346,312 L338,338 L168,342 Z" fill="url(#mgu_e_strap)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="296" y="310" width="28" height="34" rx="5" fill="url(#mgu_e_brass)" stroke="#121519" stroke-width="4.5"/>
+
+  <!-- Navy colonial sleeve with broad buff turnback cuff & brass buttons -->
+  <path d="M214,208 C202,242 204,284 214,320 L272,320 C278,282 278,242 264,208 Z"
+        fill="url(#mgu_e_sleeve)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="212" y="286" width="60" height="32" rx="4" fill="url(#mgu_e_buff)" stroke="#121519" stroke-width="5.5"/>
+  <circle cx="232" cy="302" r="4.5" fill="url(#mgu_e_brass)" stroke="#121519" stroke-width="3"/>
+  <circle cx="254" cy="302" r="4.5" fill="url(#mgu_e_brass)" stroke="#121519" stroke-width="3"/>
+
+  <!-- Heavy boiled-leather armored shoulder plate (pauldron) in profile -->
+  <path d="M200,196 C220,176 266,178 286,204 L290,248 L244,260 L194,246 Z"
+        fill="url(#mgu_e_leather)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+  <line x1="200" y1="226" x2="284" y2="230" stroke="#121519" stroke-width="5"/>
+  <circle cx="224" cy="208" r="5" fill="url(#mgu_e_brass)" stroke="#121519" stroke-width="3.5"/>
+  <circle cx="264" cy="210" r="5" fill="url(#mgu_e_brass)" stroke="#121519" stroke-width="3.5"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M224,160 L196,176 L172,192 L160,208 L148,224 L144,240 L136,256 L152,272 L160,288 L160,304 L164,320 L168,336 L168,352 L164,368 L160,384 L156,400 L152,416 L148,432 L140,448 L136,464 L144,464 L196,448 L312,432 L312,416 L316,400 L320,384 L324,368 L332,352 L336,336 L344,320 L348,304 L356,288 L360,272 L324,256 L300,240 L288,224 L276,208 L268,192 L268,176 L288,160 Z"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

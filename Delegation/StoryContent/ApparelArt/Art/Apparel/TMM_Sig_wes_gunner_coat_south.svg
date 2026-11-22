@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="wgc_s_coat" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#5a6345" />
+      <stop offset="48%" stop-color="#3e452f" />
+      <stop offset="100%" stop-color="#24291b" />
+    </linearGradient>
+    <linearGradient id="wgc_s_lapel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6b7552" />
+      <stop offset="55%" stop-color="#485037" />
+      <stop offset="100%" stop-color="#2a3020" />
+    </linearGradient>
+    <linearGradient id="wgc_s_armor" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c8763" />
+      <stop offset="52%" stop-color="#535c40" />
+      <stop offset="100%" stop-color="#303625" />
+    </linearGradient>
+    <linearGradient id="wgc_s_strap" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#353930" />
+      <stop offset="100%" stop-color="#191c17" />
+    </linearGradient>
+    <linearGradient id="wgc_s_silver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5f8fc" />
+      <stop offset="50%" stop-color="#b4c0cc" />
+      <stop offset="100%" stop-color="#677380" />
+    </linearGradient>
+    <linearGradient id="wgc_s_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14170f" stop-opacity="0.48" />
+      <stop offset="22%" stop-color="#14170f" stop-opacity="0" />
+      <stop offset="78%" stop-color="#14170f" stop-opacity="0" />
+      <stop offset="100%" stop-color="#14170f" stop-opacity="0.48" />
+    </linearGradient>
+  </defs>
+
+  <!-- Dark olive mercenary greatcoat silhouette (Duster proportions) -->
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L144,288 L148,304 L148,320 L148,336 L144,352 L140,368 L136,384 L132,400 L140,416 L176,432 L242,432 L256,382 L270,432 L344,432 L380,416 L384,400 L380,384 L376,368 L372,352 L368,336 L368,320 L368,304 L372,288 L376,272 L412,256 L408,240 L400,224 L388,208 L372,192 L348,176 L312,160 Z" fill="url(#wgc_s_coat)" />
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L148,320 L132,400 L140,416 L176,432 L242,432 L256,382 L270,432 L344,432 L380,416 L384,400 L368,320 L376,272 L412,256 L400,224 L372,192 L348,176 L312,160 Z" fill="url(#wgc_s_shade)" />
+
+  <!-- Underlying reinforced combat armor chestplate visible inside open command coat -->
+  <path d="M208,164 L304,164 L298,358 L256,382 L214,358 Z" fill="#272e22" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M214,190 L298,190 L306,246 L292,306 L220,306 L206,246 Z" fill="url(#wgc_s_armor)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <path d="M214,244 L256,256 L298,244" fill="none" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <line x1="226" y1="278" x2="286" y2="278" stroke="#121519" stroke-width="4.5" stroke-linecap="round" />
+
+  <!-- White stenciled Gunners' skull emblem on center chest plate -->
+  <g transform="translate(256 222)">
+    <path d="M-14,-6 C-14,-18 14,-18 14,-6 C14,2 10,7 9,14 L-9,14 C-10,7 -14,2 -14,-6 Z" fill="#eef2ec" stroke="#121519" stroke-width="4" stroke-linejoin="round" />
+    <circle cx="-5.5" cy="-4" r="3.5" fill="#121519" />
+    <circle cx="5.5" cy="-4" r="3.5" fill="#121519" />
+    <line x1="0" y1="5" x2="0" y2="12" stroke="#121519" stroke-width="3.5" />
+  </g>
+
+  <!-- Heavy command greatcoat lapels framing the combat armor -->
+  <path d="M204,160 L220,164 L232,244 L228,312 L180,266 L192,232 L174,220 L190,174 Z" fill="url(#wgc_s_lapel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <path d="M312,160 L292,164 L280,244 L284,312 L332,266 L320,232 L338,220 L322,174 Z" fill="url(#wgc_s_lapel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+
+  <!-- Shoulder armor plates overlaid on greatcoat with twin silver Captain rank bars -->
+  <path d="M202,164 L152,184 L126,216 L136,246 L180,238 L198,198 Z" fill="url(#wgc_s_armor)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M310,164 L360,184 L386,216 L376,246 L332,238 L314,198 Z" fill="url(#wgc_s_armor)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+
+  <!-- Silver Captain bars (twin parallel bars on both shoulders) -->
+  <g fill="url(#wgc_s_silver)" stroke="#121519" stroke-width="3.5" stroke-linejoin="round">
+    <rect x="150" y="184" width="11" height="24" rx="2" transform="rotate(-24 155 196)" />
+    <rect x="166" y="178" width="11" height="24" rx="2" transform="rotate(-24 171 190)" />
+    <rect x="335" y="178" width="11" height="24" rx="2" transform="rotate(24 340 190)" />
+    <rect x="351" y="184" width="11" height="24" rx="2" transform="rotate(24 356 196)" />
+  </g>
+
+  <!-- Coat front skirt seams, cargo flaps & tactical thigh plates peeking -->
+  <path d="M226,336 L216,430 M286,336 L296,430" stroke="#121519" stroke-width="6" stroke-linecap="round" />
+  <path d="M154,348 L212,354 L206,404 L148,396 Z" fill="url(#wgc_s_lapel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <path d="M358,348 L300,354 L306,404 L364,396 Z" fill="url(#wgc_s_lapel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <line x1="154" y1="366" x2="210" y2="372" stroke="#121519" stroke-width="4.5" />
+  <line x1="358" y1="366" x2="302" y2="372" stroke="#121519" stroke-width="4.5" />
+
+  <!-- Sleeves & armored cuffs -->
+  <path d="M158,216 L142,272 M354,216 L370,272" stroke="#121519" stroke-width="6" stroke-linecap="round" />
+  <path d="M112,232 L150,248 L140,272 L100,256 Z" fill="url(#wgc_s_armor)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <path d="M400,232 L362,248 L372,272 L412,256 Z" fill="url(#wgc_s_armor)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+
+  <!-- Tactical mercenary belt with silver buckle & utility ammo pouches -->
+  <rect x="148" y="312" width="216" height="28" rx="4" fill="url(#wgc_s_strap)" stroke="#121519" stroke-width="6" />
+  <rect x="234" y="308" width="44" height="36" rx="5" fill="url(#wgc_s_silver)" stroke="#121519" stroke-width="5.5" />
+  <rect x="246" y="318" width="20" height="16" rx="2" fill="#24291b" stroke="#121519" stroke-width="3.5" />
+  <rect x="164" y="310" width="38" height="44" rx="5" fill="#464d36" stroke="#121519" stroke-width="5" />
+  <rect x="310" y="310" width="38" height="44" rx="5" fill="#464d36" stroke="#121519" stroke-width="5" />
+
+  <!-- Final crisp outer silhouette -->
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L144,288 L148,304 L148,320 L148,336 L144,352 L140,368 L136,384 L132,400 L140,416 L176,432 L242,432 L256,382 L270,432 L344,432 L380,416 L384,400 L380,384 L376,368 L372,352 L368,336 L368,320 L368,304 L372,288 L376,272 L412,256 L408,240 L400,224 L388,208 L372,192 L348,176 L312,160 Z" fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+</svg>

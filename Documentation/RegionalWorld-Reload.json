@@ -2,16 +2,16 @@
     "regionalWorldReload":  {
                                 "passed":  true,
                                 "checks":  22,
-                                "relocated":  79,
-                                "retained":  0,
-                                "distanceBefore":  132.694,
-                                "distanceAfter":  46.87352,
-                                "lowBuildings":  418,
-                                "highBuildings":  2950,
-                                "lowBeds":  19,
-                                "highBeds":  88,
+                                "relocated":  72,
+                                "retained":  1,
+                                "distanceBefore":  121.5997,
+                                "distanceAfter":  29.56972,
+                                "lowBuildings":  339,
+                                "highBuildings":  2362,
+                                "lowBeds":  8,
+                                "highBeds":  110,
                                 "lowPawns":  6,
-                                "highPawns":  57,
+                                "highPawns":  58,
                                 "errors":  [
 
                                            ]
@@ -19,8 +19,8 @@
     "mapActivity":  {
                         "mapLoaded":  true,
                         "observedActiveSeconds":  30,
-                        "framesAdvanced":  4223,
-                        "ticksAdvanced":  1774,
+                        "framesAdvanced":  3868,
+                        "ticksAdvanced":  1738,
                         "newsWindowsDismissedInTest":  0
                     },
     "runtimeErrors":  0,
@@ -28,6 +28,6 @@
     "gpuLost":  false,
     "isolatedFixtureSave":  true,
     "userSaveTested":  false,
-    "productionAssemblySha256":  "f57fb508ad426d010c98462143097d669ae75fe9bd9d0149f825fd25147c9f71",
+    "productionAssemblySha256":  "fb4a1e750520fb0e3df6857c4cbe86403968f3326ac0e67f1ae6cf7198e93b9b",
     "passed":  true
 }

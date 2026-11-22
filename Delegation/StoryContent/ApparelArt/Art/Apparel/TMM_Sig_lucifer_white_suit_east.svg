@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="lws_e_white" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="52%" stop-color="#edf2f7" />
+      <stop offset="100%" stop-color="#c4cedb" />
+    </linearGradient>
+    <linearGradient id="lws_e_sleeve" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c8d2df" />
+      <stop offset="45%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#bec9d9" />
+    </linearGradient>
+    <linearGradient id="lws_e_silver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eef4fa" />
+      <stop offset="50%" stop-color="#a5b2c2" />
+      <stop offset="100%" stop-color="#5d6978" />
+    </linearGradient>
+    <linearGradient id="lws_e_tie" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8c99ab" />
+      <stop offset="100%" stop-color="#353d4a" />
+    </linearGradient>
+  </defs>
+
+  <!-- Main side white suit silhouette -->
+  <path d="M200,176 L180,192 L172,208 L168,224 L168,240 L172,256 L172,272 L176,288 L180,304 L180,320 L180,336 L180,352 L176,368 L176,384 L180,400 L196,416 L288,416 L300,400 L300,384 L304,368 L312,352 L316,336 L324,320 L332,304 L340,288 L344,272 L344,256 L344,240 L344,224 L336,208 L324,192 L296,176 Z" fill="url(#lws_e_white)" />
+
+  <!-- Subtle vertical silver pinstripes -->
+  <g stroke="#9aa8ba" stroke-width="3.5" opacity="0.52" stroke-linecap="round">
+    <line x1="194" y1="210" x2="194" y2="404" />
+    <line x1="286" y1="274" x2="282" y2="404" />
+  </g>
+
+  <!-- Sleek front shirt & silver-slate tie -->
+  <path d="M286,176 L296,176 L324,192 L338,214 L344,236 L332,254 L310,242 L292,204 Z" fill="#ffffff" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M322,190 L336,208 L344,234 L344,258 L330,260 L324,222 Z" fill="url(#lws_e_tie)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+
+  <!-- Sharp peak lapel & collar -->
+  <path d="M266,178 L294,178 L314,226 L334,274 L302,268 L296,244 L276,232 Z" fill="#edf2f7" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M200,178 Q242,190 278,180 L282,196 Q238,206 190,192 Z" fill="#edf2f7" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <polygon points="296,256 308,244 320,256" fill="url(#lws_e_silver)" stroke="#121519" stroke-width="4" stroke-linejoin="round" />
+  <line x1="268" y1="334" x2="306" y2="334" stroke="#121519" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Tailored white sleeve with pinstripe & silver cufflink -->
+  <path d="M214,210 C202,244 204,290 214,324 L268,324 C274,288 274,244 260,210 C248,198 226,198 214,210 Z" fill="url(#lws_e_sleeve)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <line x1="238" y1="210" x2="238" y2="310" stroke="#9aa8ba" stroke-width="3.5" opacity="0.52" stroke-linecap="round" />
+  <rect x="214" y="314" width="52" height="18" rx="4" fill="#ffffff" stroke="#121519" stroke-width="5" />
+  <circle cx="248" cy="323" r="5.5" fill="url(#lws_e_silver)" stroke="#121519" stroke-width="3.5" />
+
+  <!-- Final crisp outer silhouette -->
+  <path d="M200,176 L180,192 L172,208 L168,224 L168,240 L172,256 L172,272 L176,288 L180,304 L180,320 L180,336 L180,352 L176,368 L176,384 L180,400 L196,416 L288,416 L300,400 L300,384 L304,368 L312,352 L316,336 L324,320 L332,304 L340,288 L344,272 L344,256 L344,240 L344,224 L336,208 L324,192 L296,176 Z" fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+</svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="glp_e_canvas" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#dedede"/>
+      <stop offset="50%" stop-color="#c2c2c2"/>
+      <stop offset="100%" stop-color="#949494"/>
+    </linearGradient>
+    <linearGradient id="glp_e_cowl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ececec"/>
+      <stop offset="58%" stop-color="#cccccc"/>
+      <stop offset="100%" stop-color="#999999"/>
+    </linearGradient>
+    <linearGradient id="glp_e_patch1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b2b2b2"/>
+      <stop offset="100%" stop-color="#808080"/>
+    </linearGradient>
+    <linearGradient id="glp_e_patch2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#999999"/>
+      <stop offset="100%" stop-color="#696969"/>
+    </linearGradient>
+    <linearGradient id="glp_e_lead" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5f5f5"/>
+      <stop offset="42%" stop-color="#c4c4c4"/>
+      <stop offset="72%" stop-color="#e0e0e0"/>
+      <stop offset="100%" stop-color="#878787"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Heavy draped poncho profile silhouette (fits Duster_Male_east envelope) -->
+  <path d="M224,160 L192,176 L164,196 L144,226 L134,264 L144,306 L154,352 L148,402 L138,448 L194,436 L246,422 L316,414 L328,370 L346,326 L362,280 L344,244 L310,208 L286,164 Z"
+        fill="url(#glp_e_canvas)"/>
+
+  <!-- Draped side cape folds -->
+  <g fill="none" stroke="#787878" stroke-width="5" stroke-linecap="round">
+    <path d="M214,226 Q192,314 176,424"/>
+    <path d="M286,236 Q284,322 276,406"/>
+  </g>
+
+  <!-- Stitched scrap patches on side of poncho -->
+  <polygon points="154,334 218,328 212,388 152,396" fill="url(#glp_e_patch1)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M166,334 L166,344 M202,330 L202,340" stroke="#efefef" stroke-width="4" stroke-linecap="round"/>
+
+  <polygon points="274,234 334,244 328,296 268,288" fill="url(#glp_e_patch2)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Riveted thin lead-foil radiation shielding strip draping down shoulder/arm -->
+  <polygon points="218,202 268,204 260,368 208,366" fill="url(#glp_e_lead)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <g stroke="#121519" stroke-width="4.5" stroke-linecap="round">
+    <line x1="214" y1="258" x2="264" y2="260"/>
+    <line x1="212" y1="312" x2="262" y2="314"/>
+  </g>
+  <g fill="#616161" stroke="#121519" stroke-width="3">
+    <circle cx="242" cy="230" r="4"/>
+    <circle cx="240" cy="286" r="4"/>
+    <circle cx="236" cy="340" r="4"/>
+  </g>
+
+  <!-- Front edge lead-foil strip peeking at chest -->
+  <polygon points="316,250 356,278 338,348 308,338" fill="url(#glp_e_lead)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Heavy folded storm cowl / hood draped at neck & back -->
+  <path d="M224,160 L286,164 L302,196 L246,216 L168,214 L164,196 L192,176 Z"
+        fill="url(#glp_e_cowl)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M180,198 Q232,208 286,188" fill="none" stroke="#787878" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Rough waist cinch rope -->
+  <path d="M150,318 L344,312 L338,332 L154,338 Z" fill="url(#glp_e_patch2)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M224,160 L192,176 L164,196 L144,226 L134,264 L144,306 L154,352 L148,402 L138,448 L194,436 L246,422 L316,414 L328,370 L346,326 L362,280 L344,244 L310,208 L286,164 Z"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

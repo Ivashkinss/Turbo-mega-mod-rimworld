@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="drh_e_olive" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#707a56" />
+      <stop offset="50%" stop-color="#4e573b" />
+      <stop offset="100%" stop-color="#2e3422" />
+    </linearGradient>
+    <linearGradient id="drh_e_pad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4a5244" />
+      <stop offset="55%" stop-color="#2e332a" />
+      <stop offset="100%" stop-color="#191c17" />
+    </linearGradient>
+    <linearGradient id="drh_e_strap" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3f4536" />
+      <stop offset="100%" stop-color="#1e211a" />
+    </linearGradient>
+    <linearGradient id="drh_e_steel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c2ccd6" />
+      <stop offset="55%" stop-color="#737e8a" />
+      <stop offset="100%" stop-color="#3a414a" />
+    </linearGradient>
+  </defs>
+
+  <!-- Snug olive ballistic skullcap in side profile (open across face on right) -->
+  <path d="M214,152
+           C252,144 300,152 332,178
+           L352,208 L346,222
+           C322,216 298,216 286,232
+           C276,256 276,294 294,318
+           L278,348
+           C236,356 196,340 172,314
+           C154,290 148,256 154,222
+           C162,184 184,160 214,152 Z" fill="url(#drh_e_olive)" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+
+  <!-- Quilted ballistic impact seams across crown -->
+  <path d="M190,174 C228,166 280,172 324,196" fill="none" stroke="#8c9670" stroke-width="4.5" stroke-linecap="round" opacity="0.6" />
+  <path d="M160,224 Q224,210 290,220" fill="none" stroke="#121519" stroke-width="5.5" />
+  <path d="M222,152 L226,220" stroke="#121519" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Chin strap looping forward under jaw -->
+  <path d="M244,296 L288,328 L334,332 L328,354 L274,354 L228,324 Z" fill="url(#drh_e_strap)" stroke="#121519" stroke-width="7" stroke-linejoin="round" />
+  <!-- Padded chin cup & steel fastener -->
+  <path d="M300,328 L336,330 L330,354 L294,354 Z" fill="url(#drh_e_pad)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <rect x="266" y="324" width="22" height="18" rx="4" transform="rotate(24 277 333)" fill="url(#drh_e_steel)" stroke="#121519" stroke-width="4.5" />
+
+  <!-- Large padded tactical ear cup & integrated radio comms headset -->
+  <ellipse cx="236" cy="268" rx="34" ry="40" fill="url(#drh_e_pad)" stroke="#121519" stroke-width="7.5" />
+  <ellipse cx="236" cy="268" rx="20" ry="25" fill="#3a4035" stroke="#121519" stroke-width="5" />
+  <circle cx="236" cy="268" r="10" fill="url(#drh_e_steel)" stroke="#121519" stroke-width="4" />
+  <!-- Short boom mic arm extending toward mouth -->
+  <path d="M256,288 L302,306" stroke="#121519" stroke-width="11" stroke-linecap="round" />
+  <path d="M256,288 L302,306" stroke="#66707a" stroke-width="4.5" stroke-linecap="round" />
+  <circle cx="306" cy="308" r="7" fill="#1e2226" stroke="#121519" stroke-width="4.5" />
+</svg>

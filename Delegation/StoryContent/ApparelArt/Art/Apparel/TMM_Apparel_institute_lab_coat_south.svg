@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="ilc_s_white" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="52%" stop-color="#e8eef5"/>
+      <stop offset="100%" stop-color="#c3cedb"/>
+    </linearGradient>
+    <linearGradient id="ilc_s_panel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5f8fc"/>
+      <stop offset="58%" stop-color="#dce4ee"/>
+      <stop offset="100%" stop-color="#b4c1d1"/>
+    </linearGradient>
+    <linearGradient id="ilc_s_under" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4e5966"/>
+      <stop offset="100%" stop-color="#2c333b"/>
+    </linearGradient>
+    <linearGradient id="ilc_s_blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#46b0e6"/>
+      <stop offset="55%" stop-color="#247fb3"/>
+      <stop offset="100%" stop-color="#17557a"/>
+    </linearGradient>
+    <linearGradient id="ilc_s_orange" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f29b4b"/>
+      <stop offset="100%" stop-color="#bd621c"/>
+    </linearGradient>
+    <linearGradient id="ilc_s_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4a586b" stop-opacity="0.32"/>
+      <stop offset="22%" stop-color="#4a586b" stop-opacity="0"/>
+      <stop offset="78%" stop-color="#4a586b" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#4a586b" stop-opacity="0.32"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sterile Institute division lab coat silhouette (fits ShirtBasic_Male_south) -->
+  <path d="M204,176 L168,192 L156,208 L156,224 L152,240 L152,256 L152,272 L156,288 L160,304 L164,320 L172,336 L176,352 L176,368 L180,384 L180,400 L192,416 L320,416 L328,400 L332,384 L332,368 L336,352 L340,336 L344,320 L352,304 L356,288 L360,272 L360,256 L360,240 L356,224 L356,208 L344,192 L308,176 Z"
+        fill="url(#ilc_s_white)"/>
+
+  <!-- Subtle clean volume shading -->
+  <path d="M204,176 L168,192 L156,208 L152,256 L164,320 L176,368 L180,400 L192,416 L320,416 L328,400 L336,352 L344,320 L360,256 L356,208 L344,192 L308,176 Z"
+        fill="url(#ilc_s_shade)"/>
+
+  <!-- Colored Institute Division Stripes wrapping cleanly along both sleeves -->
+  <!-- Left sleeve division stripes (Bioscience/Synth cyan + orange accent) -->
+  <path d="M154,232 L188,238 L186,262 L152,256 Z" fill="url(#ilc_s_blue)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M152,262 L186,268 L185,280 L154,274 Z" fill="url(#ilc_s_orange)" stroke="#121519" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Right sleeve division stripes -->
+  <path d="M358,232 L324,238 L326,262 L360,256 Z" fill="url(#ilc_s_blue)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M360,262 L326,268 L327,280 L358,274 Z" fill="url(#ilc_s_orange)" stroke="#121519" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Clean geometric synthetic dark-grey undersuit V-neck peek -->
+  <path d="M214,176 L298,176 L278,224 L256,236 L234,224 Z"
+        fill="url(#ilc_s_under)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Asymmetric futuristic geometric Institute coat front wrap & seams -->
+  <path d="M204,176 L234,224 L268,242 L268,416 L192,416 L180,384 L188,232 Z"
+        fill="url(#ilc_s_white)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M308,176 L278,224 L268,242 L268,416 L320,416 L332,384 L324,232 Z"
+        fill="url(#ilc_s_panel)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Sleek geometric division chest bar & magnetic seal clasp -->
+  <path d="M188,226 L234,226 L268,246 L324,226" fill="none" stroke="#9aa9ba" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Institute cyan division chest badge / magnetic strip -->
+  <polygon points="282,256 314,256 310,274 282,274" fill="url(#ilc_s_blue)" stroke="#121519" stroke-width="4" stroke-linejoin="round"/>
+  <line x1="286" y1="265" x2="306" y2="265" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Futuristic geometric hip seam & sleek slant lab pockets -->
+  <path d="M182,316 L246,324 L246,374 L182,368 Z" fill="url(#ilc_s_panel)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M330,316 L282,324 L282,374 L330,368 Z" fill="url(#ilc_s_white)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Subtle cyan magnetic seam accents on closure -->
+  <rect x="261" y="274" width="14" height="8" rx="3" fill="url(#ilc_s_blue)" stroke="#121519" stroke-width="3"/>
+  <rect x="261" y="316" width="14" height="8" rx="3" fill="url(#ilc_s_blue)" stroke="#121519" stroke-width="3"/>
+
+  <!-- Geometric sleeve division seams & dark synthetic inner cuffs -->
+  <path d="M188,232 L184,322" stroke="#121519" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M324,232 L328,322" stroke="#121519" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M160,302 L184,306 L182,320 L164,316 Z" fill="url(#ilc_s_under)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M352,302 L328,306 L330,320 L348,316 Z" fill="url(#ilc_s_under)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M204,176 L168,192 L156,208 L156,224 L152,240 L152,256 L152,272 L156,288 L160,304 L164,320 L172,336 L176,352 L176,368 L180,384 L180,400 L192,416 L320,416 L328,400 L332,384 L332,368 L336,352 L340,336 L344,320 L352,304 L356,288 L360,272 L360,256 L360,240 L356,224 L356,208 L344,192 L308,176 Z"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

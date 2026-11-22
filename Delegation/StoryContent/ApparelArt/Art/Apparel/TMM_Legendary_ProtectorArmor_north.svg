@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="lpa_n_black" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#3c424b" />
+      <stop offset="48%" stop-color="#20242a" />
+      <stop offset="100%" stop-color="#101216" />
+    </linearGradient>
+    <linearGradient id="lpa_n_plate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4e5661" />
+      <stop offset="48%" stop-color="#2a2f36" />
+      <stop offset="100%" stop-color="#14171c" />
+    </linearGradient>
+    <linearGradient id="lpa_n_crimson" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d42c34" />
+      <stop offset="50%" stop-color="#961820" />
+      <stop offset="100%" stop-color="#520a0f" />
+    </linearGradient>
+    <linearGradient id="lpa_n_steel" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4c545e" />
+      <stop offset="46%" stop-color="#c9d4de" />
+      <stop offset="100%" stop-color="#353b42" />
+    </linearGradient>
+    <linearGradient id="lpa_n_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fae08c" />
+      <stop offset="50%" stop-color="#c49435" />
+      <stop offset="100%" stop-color="#6e4d12" />
+    </linearGradient>
+    <linearGradient id="lpa_n_serum" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d4fff2" />
+      <stop offset="42%" stop-color="#47f5ba" />
+      <stop offset="100%" stop-color="#14966b" />
+    </linearGradient>
+  </defs>
+
+  <!-- Under-frame dark exo-suit -->
+  <path d="M216,160 L176,176 L160,192 L148,208 L136,224 L132,240 L128,256 L124,272 L120,288 L136,304 L168,320 L168,336 L156,352 L152,368 L156,384 L160,400 L164,416 L168,432 L348,432 L352,416 L356,400 L360,384 L364,368 L360,352 L344,336 L348,320 L372,304 L392,288 L388,272 L384,256 L380,240 L376,224 L360,208 L348,192 L332,176 L300,160 Z" fill="#13161a" />
+
+  <!-- Gauntlets & rear leg plates -->
+  <path d="M132,246 L176,254 L178,320 L136,304 L120,288 Z" fill="url(#lpa_n_black)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M126,280 L176,288 L176,308 L136,302 Z" fill="url(#lpa_n_crimson)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+
+  <path d="M380,246 L336,254 L334,320 L372,304 L392,288 Z" fill="url(#lpa_n_black)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M386,280 L336,288 L336,308 L372,302 Z" fill="url(#lpa_n_crimson)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+
+  <path d="M156,348 L252,348 L252,430 L168,430 L156,384 Z" fill="url(#lpa_n_black)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M162,388 L248,388 L248,410 L166,410 Z" fill="url(#lpa_n_crimson)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+
+  <path d="M356,348 L260,348 L260,430 L348,430 L360,384 Z" fill="url(#lpa_n_black)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M350,388 L264,388 L264,410 L346,410 Z" fill="url(#lpa_n_crimson)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Armored waist block -->
+  <rect x="168" y="320" width="176" height="28" rx="4" fill="url(#lpa_n_plate)" stroke="#121519" stroke-width="6" />
+
+  <!-- Custom Outcast masterwork power-pack & twin med-serum / fusion reservoirs -->
+  <path d="M186,184 L326,184 L340,240 L330,318 L182,318 L172,240 Z" fill="url(#lpa_n_plate)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round" />
+  <path d="M194,190 L318,190 L324,220 L188,220 Z" fill="url(#lpa_n_crimson)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Left & right pressurized serum-reserve tanks flanking central fusion reactor -->
+  <rect x="192" y="220" width="36" height="88" rx="10" fill="url(#lpa_n_steel)" stroke="#121519" stroke-width="5.5" />
+  <rect x="202" y="238" width="16" height="52" rx="6" fill="url(#lpa_n_serum)" stroke="#121519" stroke-width="4" />
+
+  <rect x="284" y="220" width="36" height="88" rx="10" fill="url(#lpa_n_steel)" stroke="#121519" stroke-width="5.5" />
+  <rect x="294" y="238" width="16" height="52" rx="6" fill="url(#lpa_n_serum)" stroke="#121519" stroke-width="4" />
+
+  <!-- Central upgraded fusion core hub with gold masterwork ring -->
+  <rect x="232" y="228" width="48" height="76" rx="8" fill="#171b21" stroke="#121519" stroke-width="5" />
+  <circle cx="256" cy="266" r="19" fill="url(#lpa_n_gold)" stroke="#121519" stroke-width="5" />
+  <circle cx="256" cy="266" r="9" fill="url(#lpa_n_crimson)" stroke="#121519" stroke-width="4" />
+
+  <!-- Upper exhaust collar -->
+  <path d="M210,162 L302,162 L314,192 L198,192 Z" fill="url(#lpa_n_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <rect x="220" y="166" width="22" height="22" rx="4" fill="url(#lpa_n_steel)" stroke="#121519" stroke-width="4.5" />
+  <rect x="270" y="166" width="22" height="22" rx="4" fill="url(#lpa_n_steel)" stroke="#121519" stroke-width="4.5" />
+
+  <!-- Massive crimson Outcast pauldrons with gold trim -->
+  <path d="M204,166 L156,186 L132,220 L124,260 L178,268 L196,212 Z" fill="url(#lpa_n_crimson)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round" />
+  <path d="M128,240 L180,248 L178,268 L124,260 Z" fill="url(#lpa_n_black)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M132,238 L178,246" stroke="url(#lpa_n_gold)" stroke-width="5" stroke-linecap="round" />
+
+  <path d="M308,166 L356,186 L380,220 L388,260 L334,268 L316,212 Z" fill="url(#lpa_n_crimson)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round" />
+  <path d="M384,240 L332,248 L334,268 L388,260 Z" fill="url(#lpa_n_black)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M380,238 L334,246" stroke="url(#lpa_n_gold)" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Final crisp outer silhouette -->
+  <path d="M216,160 L176,176 L160,192 L148,208 L136,224 L132,240 L128,256 L124,272 L120,288 L136,304 L168,320 L168,336 L156,352 L152,368 L156,384 L160,400 L164,416 L168,432 L348,432 L352,416 L356,400 L360,384 L364,368 L360,352 L344,336 L348,320 L372,304 L392,288 L388,272 L384,256 L380,240 L376,224 L360,208 L348,192 L332,176 L300,160 Z" fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+</svg>

@@ -1,0 +1,106 @@
+﻿{
+    "component":  "WorldTrafficInteraction",
+    "originalComponentActive":  false,
+    "fullUserModSet":  true,
+    "gameVersion":  "1.7.5000 rev1275",
+    "localization":  {
+                         "keyed":  3444,
+                         "scalarFields":  4111,
+                         "grammarLines":  94,
+                         "displayPatches":  12,
+                         "passed":  true,
+                         "errors":  [
+
+                                    ]
+                     },
+    "mapActivity":  {
+                        "mapLoaded":  true,
+                        "observedActiveSeconds":  30,
+                        "framesAdvanced":  3759,
+                        "ticksAdvanced":  1775,
+                        "newsWindowsDismissedInTest":  0
+                    },
+    "settingsUi":  {
+                       "passed":  true,
+                       "gizmoCount":  4,
+                       "tradeGizmoFound":  true,
+                       "tradeGizmoEnabled":  true,
+                       "tradeGizmoLabel":  "Торговать (Тхена)",
+                       "tradeGizmoDesc":  "Открыть торговлю с проходящим караваном фракции — обмениваться можно его реальным грузом.\n\nФракция: Тхена\nЛюдей: 3\nПримерный вес груза: ~57.7 кг",
+                       "attackGizmoFound":  true,
+                       "attackGizmoEnabled":  true,
+                       "attackGizmoLabel":  "Напасть (Тхена)",
+                       "attackGizmoDesc":  "Устроить засаду на проходящий караван фракции и захватить его груз. Отношения с фракцией резко упадут.\n\nФракция: Тхена\nЛюдей: 3\nПримерный вес груза: ~57.7 кг",
+                       "legacyDuplicateSuppressed":  true,
+                       "tooltipHasFactionAndCrew":  true,
+                       "localizationResolved":  true,
+                       "tradeDialogOpened":  true,
+                       "attackConfirmDialogOpened":  true,
+                       "attackConfirmHasFactionName":  true,
+                       "gizmosClearedAfterAttack":  true,
+                       "errorCount":  0,
+                       "fatalException":  ""
+                   },
+    "odysseyGrammar":  {
+                           "passed":  true,
+                           "odysseyActive":  true,
+                           "checks":  252,
+                           "errors":  [
+
+                                      ]
+                       },
+    "runtimeErrors":  0,
+    "knownExternalRuntimeErrors":  0,
+    "unexpectedRuntimeErrors":  0,
+    "knownExternalMessages":  [
+
+                              ],
+    "gpuLost":  false,
+    "visualUiVerified":  false,
+    "stoppedByTest":  true,
+    "productionAssemblySha256":  "fb4a1e750520fb0e3df6857c4cbe86403968f3326ac0e67f1ae6cf7198e93b9b",
+    "worldTrafficInteraction":  {
+                                    "passed":  true,
+                                    "trafficStartMode":  "WorldTraffic.TryStart",
+                                    "factionName":  "Тхена",
+                                    "trafficCaravanId":  110,
+                                    "tileId":  79091,
+                                    "traderKindDefName":  "Caravan_Outlander_BulkGoods",
+                                    "buyDefName":  "Pemmican",
+                                    "sellDefName":  "Cloth",
+                                    "playerCaravanCreated":  true,
+                                    "sameTileVerified":  true,
+                                    "gizmosAppeared":  true,
+                                    "tradeSessionActive":  true,
+                                    "tradeLeaderMatches":  true,
+                                    "negotiatorMatches":  true,
+                                    "traderOfferedStacks":  20,
+                                    "realCargoVerified":  true,
+                                    "buyAdjusted":  true,
+                                    "sellAdjusted":  true,
+                                    "tradeExecuted":  true,
+                                    "buyTransferredWithoutDuplication":  true,
+                                    "sellTransferredWithoutDuplication":  true,
+                                    "silverConserved":  true,
+                                    "noDuplicateThingIdsAfterTrade":  true,
+                                    "battleMapCreated":  true,
+                                    "routeRemovedAfterAttack":  true,
+                                    "trafficCaravanRemovedAfterAttack":  true,
+                                    "markedEngagedAfterAttack":  true,
+                                    "goodwillDroppedOrHostile":  true,
+                                    "expectedEnemyCount":  3,
+                                    "matchedEnemyCount":  3,
+                                    "sameEnemiesOnBattleMap":  true,
+                                    "enemyCargoRetained":  true,
+                                    "reattackBlockedNoDuplicates":  true,
+                                    "errorCount":  0,
+                                    "fatalException":  "",
+                                    "notes":  [
+
+                                              ],
+                                    "errors":  [
+
+                                               ]
+                                },
+    "passed":  true
+}

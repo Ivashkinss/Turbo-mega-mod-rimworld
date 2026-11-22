@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="ssc_n_coat" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#8691a1" />
+      <stop offset="48%" stop-color="#5a6473" />
+      <stop offset="100%" stop-color="#323944" />
+    </linearGradient>
+    <linearGradient id="ssc_n_yoke" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a2aebe" />
+      <stop offset="55%" stop-color="#6d788a" />
+      <stop offset="100%" stop-color="#3d4552" />
+    </linearGradient>
+    <linearGradient id="ssc_n_pad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#454e5c" />
+      <stop offset="100%" stop-color="#171b21" />
+    </linearGradient>
+    <linearGradient id="ssc_n_silver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="50%" stop-color="#bcc8d6" />
+      <stop offset="100%" stop-color="#697685" />
+    </linearGradient>
+    <linearGradient id="ssc_n_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#191e26" stop-opacity="0.46" />
+      <stop offset="22%" stop-color="#191e26" stop-opacity="0" />
+      <stop offset="78%" stop-color="#191e26" stop-opacity="0" />
+      <stop offset="100%" stop-color="#191e26" stop-opacity="0.46" />
+    </linearGradient>
+  </defs>
+
+  <!-- Main Silver Shroud trenchcoat back silhouette -->
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L144,288 L148,304 L148,320 L148,336 L144,352 L140,368 L136,384 L132,400 L140,416 L176,432 L344,432 L380,416 L384,400 L380,384 L376,368 L372,352 L368,336 L368,320 L368,304 L372,288 L376,272 L412,256 L408,240 L400,224 L388,208 L372,192 L348,176 L312,160 Z" fill="url(#ssc_n_coat)" />
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L148,320 L132,400 L140,416 L176,432 L344,432 L380,416 L384,400 L368,320 L376,272 L412,256 L400,224 L372,192 L348,176 L312,160 Z" fill="url(#ssc_n_shade)" />
+
+  <!-- Dramatic cape-like storm yoke reinforced with ballistic panels -->
+  <path d="M164,178 L348,178 L368,248 Q256,282 144,248 Z" fill="url(#ssc_n_yoke)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M188,200 L324,200 L316,254 Q256,272 196,254 Z" fill="url(#ssc_n_pad)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <line x1="256" y1="202" x2="256" y2="262" stroke="#6d788a" stroke-width="4.5" stroke-linecap="round" />
+
+  <!-- High popped noir collar -->
+  <path d="M182,174 L176,132 Q256,148 336,132 L330,174 Q256,192 182,174 Z" fill="url(#ssc_n_yoke)" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+  <path d="M192,152 Q256,166 320,152" fill="none" stroke="url(#ssc_n_silver)" stroke-width="4.5" stroke-linecap="round" />
+
+  <!-- Lower coat seams, deep rear vent & flowing shadow lines -->
+  <line x1="256" y1="274" x2="256" y2="352" stroke="#121519" stroke-width="5.5" />
+  <polygon points="256,348 274,430 238,430" fill="url(#ssc_n_pad)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <path d="M190,346 L174,424 M322,346 L338,424" stroke="#2c333d" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Sleeves & dark armored cuffs -->
+  <path d="M158,216 L142,272 M354,216 L370,272" stroke="#121519" stroke-width="6" stroke-linecap="round" />
+  <path d="M110,236 L148,252 L140,272 L100,256 Z" fill="url(#ssc_n_pad)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <path d="M402,236 L364,252 L372,272 L412,256 Z" fill="url(#ssc_n_pad)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+
+  <!-- Wide belt & silver loops -->
+  <rect x="148" y="312" width="216" height="28" rx="4" fill="url(#ssc_n_pad)" stroke="#121519" stroke-width="6" />
+  <rect x="192" y="308" width="16" height="36" rx="3" fill="url(#ssc_n_silver)" stroke="#121519" stroke-width="4.5" />
+  <rect x="304" y="308" width="16" height="36" rx="3" fill="url(#ssc_n_silver)" stroke="#121519" stroke-width="4.5" />
+
+  <!-- Final crisp outer silhouette -->
+  <path d="M182,174 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L144,288 L148,304 L148,320 L148,336 L144,352 L140,368 L136,384 L132,400 L140,416 L176,432 L344,432 L380,416 L384,400 L380,384 L376,368 L372,352 L368,336 L368,320 L368,304 L372,288 L376,272 L412,256 L408,240 L400,224 L388,208 L372,192 L348,176 L330,174" fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+</svg>

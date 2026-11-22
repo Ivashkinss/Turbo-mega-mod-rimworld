@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bsc_e_navy" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#526a8a" />
+      <stop offset="50%" stop-color="#354761" />
+      <stop offset="100%" stop-color="#1e2a3b" />
+    </linearGradient>
+    <linearGradient id="bsc_e_mesh" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#425670" />
+      <stop offset="100%" stop-color="#1c2736" />
+    </linearGradient>
+    <linearGradient id="bsc_e_visor" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b4f6b" />
+      <stop offset="60%" stop-color="#243145" />
+      <stop offset="100%" stop-color="#141c29" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rear mesh half of trucker cap -->
+  <path d="M150,236
+           C148,176 178,132 238,126
+           L264,126
+           L268,224
+           L150,236 Z" fill="url(#bsc_e_mesh)" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+
+  <!-- Rear mesh ventilation texture -->
+  <g stroke="#182230" stroke-width="4" stroke-dasharray="5 6" stroke-linecap="round" opacity="0.72">
+    <line x1="176" y1="168" x2="254" y2="168" />
+    <line x1="164" y1="188" x2="256" y2="188" />
+    <line x1="158" y1="208" x2="258" y2="208" />
+  </g>
+  <!-- Rear snapback band -->
+  <path d="M150,220 L188,218 L188,236 L150,236 Z" fill="#233042" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Front structured foam crown half -->
+  <path d="M254,126
+           C306,126 342,158 352,216
+           L264,224
+           L254,126 Z" fill="url(#bsc_e_navy)" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+
+  <!-- Top button -->
+  <ellipse cx="252" cy="126" rx="12" ry="6" fill="#28364a" stroke="#121519" stroke-width="6" />
+
+  <!-- Side view of front mechanic patch & oil smudges -->
+  <path d="M312,158 L342,162 L348,192 L316,196 Z" fill="#e0d6bf" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+  <path d="M316,174 L344,176 L346,188 L318,190 Z" fill="#9c322c" />
+  <ellipse cx="288" cy="204" rx="18" ry="10" fill="#181c16" opacity="0.45" />
+
+  <!-- Long curved trucker visor projecting forward (East) -->
+  <path d="M262,218
+           L352,208
+           C384,210 406,220 408,234
+           C384,244 334,242 264,234 Z" fill="url(#bsc_e_visor)" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+  <path d="M280,224 Q344,218 394,228" fill="none" stroke="#567091" stroke-width="4" stroke-linecap="round" opacity="0.65" />
+  <ellipse cx="364" cy="226" rx="18" ry="6" fill="#181c16" opacity="0.48" />
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="msh_e_plate" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#dedede"/>
+      <stop offset="50%" stop-color="#bababa"/>
+      <stop offset="100%" stop-color="#828282"/>
+    </linearGradient>
+    <linearGradient id="msh_e_sign" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0f0f0"/>
+      <stop offset="52%" stop-color="#d2d2d2"/>
+      <stop offset="100%" stop-color="#999999"/>
+    </linearGradient>
+    <linearGradient id="msh_e_iron" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a8a8a8"/>
+      <stop offset="50%" stop-color="#757575"/>
+      <stop offset="100%" stop-color="#4a4a4a"/>
+    </linearGradient>
+    <linearGradient id="msh_e_strap" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8a8a8a"/>
+      <stop offset="100%" stop-color="#545454"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rear welded steel backplate in profile -->
+  <path d="M174,184 L218,184 L218,318 L160,308 L148,256 L160,210 Z"
+        fill="url(#msh_e_plate)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+  <line x1="160" y1="248" x2="212" y2="252" stroke="#121519" stroke-width="5"/>
+
+  <!-- Bent highway-sign chest armor jutting forward on right -->
+  <path d="M276,184 L322,214 L354,256 L354,308 L280,316 L272,222 Z"
+        fill="url(#msh_e_sign)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M294,234 L340,264 M294,264 L340,288" stroke="#4d4d4d" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Heavy harness strap & draped iron chains across side ribs -->
+  <path d="M180,224 L334,274 L324,306 L172,256 Z" fill="url(#msh_e_strap)" stroke="#121519" stroke-width="7" stroke-linejoin="round"/>
+  <g fill="url(#msh_e_iron)" stroke="#121519" stroke-width="5.5">
+    <ellipse cx="192" cy="278" rx="14" ry="9" transform="rotate(14 192 278)"/>
+    <ellipse cx="226" cy="288" rx="14" ry="9" transform="rotate(14 226 288)"/>
+    <ellipse cx="260" cy="296" rx="14" ry="9" transform="rotate(14 260 296)"/>
+    <ellipse cx="294" cy="304" rx="14" ry="9" transform="rotate(14 294 304)"/>
+  </g>
+
+  <!-- Heavy bolted waist belt & hanging scrap leg plates -->
+  <path d="M164,316 L346,312 L338,348 L164,352 Z" fill="url(#msh_e_strap)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+  <polygon points="172,348 256,346 250,422 184,414 162,380" fill="url(#msh_e_plate)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+  <polygon points="262,346 334,344 316,422 256,428" fill="url(#msh_e_sign)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- Forearm scrap bracer guard -->
+  <path d="M214,258 L286,258 L292,326 L220,330 Z" fill="url(#msh_e_plate)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+  <line x1="216" y1="294" x2="286" y2="294" stroke="#121519" stroke-width="5.5"/>
+
+  <!-- Massive bolted scrap shoulder pauldron with rebar spikes in profile -->
+  <polygon points="212,182 192,148 236,176" fill="url(#msh_e_iron)" stroke="#121519" stroke-width="7" stroke-linejoin="round"/>
+  <polygon points="266,184 292,154 282,196" fill="url(#msh_e_iron)" stroke="#121519" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M196,196 C224,172 276,174 298,204 L302,262 L246,274 L190,256 Z"
+        fill="url(#msh_e_plate)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+  <line x1="196" y1="228" x2="296" y2="232" stroke="#121519" stroke-width="6"/>
+  <g fill="#595959" stroke="#121519" stroke-width="3.5">
+    <circle cx="222" cy="208" r="5.5"/>
+    <circle cx="272" cy="210" r="5.5"/>
+    <circle cx="246" cy="252" r="5.5"/>
+  </g>
+</svg>

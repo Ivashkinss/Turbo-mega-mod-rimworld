@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="cbc_s_chitin" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#4d2832"/>
+      <stop offset="44%" stop-color="#261218"/>
+      <stop offset="85%" stop-color="#14090d"/>
+      <stop offset="100%" stop-color="#0b0507"/>
+    </linearGradient>
+    <linearGradient id="cbc_s_plate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#693441"/>
+      <stop offset="48%" stop-color="#331720"/>
+      <stop offset="100%" stop-color="#170a0f"/>
+    </linearGradient>
+    <linearGradient id="cbc_s_sinew" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9e1e2e"/>
+      <stop offset="55%" stop-color="#5e0d18"/>
+      <stop offset="100%" stop-color="#2b060b"/>
+    </linearGradient>
+    <radialGradient id="cbc_s_core" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#ff8a96"/>
+      <stop offset="42%" stop-color="#d92136"/>
+      <stop offset="100%" stop-color="#610914"/>
+    </radialGradient>
+    <linearGradient id="cbc_s_crest" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#874857"/>
+      <stop offset="55%" stop-color="#451f29"/>
+      <stop offset="100%" stop-color="#1f0d12"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Living monster-blood sinew underlayer (fits PowerArmor_Male_south envelope) -->
+  <path d="M216,160 L176,176 L160,192 L148,208 L132,224 L132,240 L128,256 L124,272 L120,288 L132,304 L152,320 L168,336 L152,352 L152,368 L156,384 L160,400 L172,416 L188,432 L324,432 L340,416 L352,400 L356,384 L356,368 L360,352 L344,336 L360,320 L380,304 L392,288 L388,272 L384,256 L380,240 L376,224 L364,208 L352,192 L332,176 L296,160 Z"
+        fill="url(#cbc_s_sinew)"/>
+
+  <!-- Segmented living chitin forearm gauntlets with jagged bone-ferrite spurs -->
+  <path d="M132,248 L178,256 L182,322 L152,320 L132,304 L120,288 Z"
+        fill="url(#cbc_s_chitin)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M128,274 Q154,284 178,280" fill="none" stroke="#c9283c" stroke-width="4.5" stroke-linecap="round"/>
+
+  <path d="M380,248 L334,256 L330,322 L360,320 L380,304 L392,288 Z"
+        fill="url(#cbc_s_chitin)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M384,274 Q358,284 334,280" fill="none" stroke="#c9283c" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Overlapping organic chitin thigh carapaces -->
+  <path d="M154,348 L242,354 L246,430 L188,430 L160,400 L152,368 Z"
+        fill="url(#cbc_s_chitin)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M162,380 Q204,398 242,388" fill="none" stroke="#c9283c" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M174,406 Q208,420 242,412" fill="none" stroke="#121519" stroke-width="5" stroke-linecap="round"/>
+
+  <path d="M358,348 L270,354 L266,430 L324,430 L352,400 L360,368 Z"
+        fill="url(#cbc_s_chitin)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M350,380 Q308,398 270,388" fill="none" stroke="#c9283c" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M338,406 Q304,420 270,412" fill="none" stroke="#121519" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Segmented insectoid/organic abdominal bioferrite plates & groin shield -->
+  <path d="M178,302 Q256,326 334,302 L344,340 Q256,364 168,340 Z"
+        fill="url(#cbc_s_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M182,324 Q256,344 330,324" fill="none" stroke="#d9293e" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M224,332 L288,332 L278,394 L256,410 L234,394 Z"
+        fill="url(#cbc_s_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <line x1="256" y1="342" x2="256" y2="394" stroke="#d9293e" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Massive fused rib-like organic bioferrite breastplate -->
+  <path d="M178,184 Q256,168 334,184 L348,236 Q334,296 256,318 Q178,296 164,236 Z"
+        fill="url(#cbc_s_plate)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+  <!-- Overlapping rib-like carapace fissures with pulsing monster-blood crimson veins -->
+  <path d="M176,228 Q218,256 244,250 M336,228 Q294,256 268,250" fill="none" stroke="#121519" stroke-width="9" stroke-linecap="round"/>
+  <path d="M176,228 Q218,256 244,250 M336,228 Q294,256 268,250" fill="none" stroke="#db273c" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M186,262 Q222,286 244,280 M326,262 Q290,286 268,280" fill="none" stroke="#121519" stroke-width="8" stroke-linecap="round"/>
+  <path d="M186,262 Q222,286 244,280 M326,262 Q290,286 268,280" fill="none" stroke="#c92438" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Living glowing bioferrite sternum heart-node -->
+  <path d="M256,204 L280,236 L268,288 L256,300 L244,288 L232,236 Z"
+        fill="url(#cbc_s_crest)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <polygon points="256,222 268,244 256,274 244,244" fill="url(#cbc_s_core)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Jagged organic bioferrite gorget collar -->
+  <path d="M208,162 Q256,184 304,162 L320,192 Q256,214 192,192 Z"
+        fill="url(#cbc_s_crest)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Towering curved horned bioferrite chitin shoulder pauldrons -->
+  <path d="M208,166 C168,168 134,196 124,250 C148,266 176,262 190,240 C196,214 202,188 208,166 Z"
+        fill="url(#cbc_s_crest)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+  <path d="M138,218 Q168,202 194,198" fill="none" stroke="#121519" stroke-width="6" stroke-linecap="round"/>
+  <path d="M134,238 Q164,228 188,224" fill="none" stroke="#db273c" stroke-width="4.5" stroke-linecap="round"/>
+
+  <path d="M304,166 C344,168 378,196 388,250 C364,266 336,262 322,240 C316,214 310,188 304,166 Z"
+        fill="url(#cbc_s_crest)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+  <path d="M374,218 Q344,202 318,198" fill="none" stroke="#121519" stroke-width="6" stroke-linecap="round"/>
+  <path d="M378,238 Q348,228 324,224" fill="none" stroke="#db273c" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M216,160 L176,176 L160,192 L148,208 L132,224 L132,240 L128,256 L124,272 L120,288 L132,304 L152,320 L168,336 L152,352 L152,368 L156,384 L160,400 L172,416 L188,432 L324,432 L340,416 L352,400 L356,384 L356,368 L360,352 L344,336 L360,320 L380,304 L392,288 L388,272 L384,256 L380,240 L376,224 L364,208 L352,192 L332,176 L296,160 Z"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

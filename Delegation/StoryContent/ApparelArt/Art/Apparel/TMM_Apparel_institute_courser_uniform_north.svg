@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="icu_n_leather" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#333942"/>
+      <stop offset="48%" stop-color="#1d2127"/>
+      <stop offset="100%" stop-color="#101216"/>
+    </linearGradient>
+    <linearGradient id="icu_n_carbon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#464f5c"/>
+      <stop offset="52%" stop-color="#2a3039"/>
+      <stop offset="100%" stop-color="#171b21"/>
+    </linearGradient>
+    <linearGradient id="icu_n_plate" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#515b69"/>
+      <stop offset="55%" stop-color="#313842"/>
+      <stop offset="100%" stop-color="#1c2026"/>
+    </linearGradient>
+    <linearGradient id="icu_n_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0c0e12" stop-opacity="0.54"/>
+      <stop offset="22%" stop-color="#0c0e12" stop-opacity="0"/>
+      <stop offset="78%" stop-color="#0c0e12" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0c0e12" stop-opacity="0.54"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sleek matte-black Courser trenchcoat back silhouette (fits Duster_Male_north) -->
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L144,288 L148,304 L148,320 L148,336 L144,352 L140,368 L136,384 L132,400 L140,416 L176,432 L344,432 L380,416 L384,400 L380,384 L376,368 L372,352 L368,336 L368,320 L368,304 L372,288 L376,272 L412,256 L408,240 L400,224 L388,208 L372,192 L348,176 L312,160 Z"
+        fill="url(#icu_n_leather)"/>
+
+  <!-- Volume shading -->
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L148,320 L132,400 L140,416 L176,432 L344,432 L380,416 L384,400 L368,320 L376,272 L412,256 L400,224 L372,192 L348,176 L312,160 Z"
+        fill="url(#icu_n_shade)"/>
+
+  <!-- Woven carbon-fiber upper back armor carapace & segmented spine trauma plates -->
+  <path d="M164,178 L348,178 L364,234 L326,298 L186,298 L148,234 Z"
+        fill="url(#icu_n_carbon)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M226,184 L286,184 L294,308 L218,308 Z"
+        fill="url(#icu_n_plate)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <g stroke="#121519" stroke-width="5" stroke-linecap="round">
+    <line x1="226" y1="216" x2="286" y2="216"/>
+    <line x1="224" y1="246" x2="288" y2="246"/>
+    <line x1="224" y1="276" x2="288" y2="276"/>
+  </g>
+  <rect x="242" y="196" width="28" height="10" rx="3" fill="#46b8e8" stroke="#121519" stroke-width="3.5"/>
+
+  <!-- High sleek standing rear collar -->
+  <path d="M204,160 L312,160 L322,190 Q256,204 190,190 Z"
+        fill="url(#icu_n_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Sleeve seams & tactical cuffs -->
+  <path d="M158,216 L142,272" stroke="#121519" stroke-width="6" stroke-linecap="round"/>
+  <path d="M354,216 L370,272" stroke="#121519" stroke-width="6" stroke-linecap="round"/>
+  <path d="M110,238 L146,254 L140,270 L102,254 Z" fill="url(#icu_n_plate)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M402,238 L366,254 L372,270 L410,254 Z" fill="url(#icu_n_plate)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Rear tactical belt & central coat tail vent -->
+  <rect x="148" y="310" width="216" height="28" rx="4" fill="#171a20" stroke="#121519" stroke-width="6"/>
+  <rect x="236" y="308" width="40" height="32" rx="4" fill="url(#icu_n_plate)" stroke="#121519" stroke-width="5"/>
+
+  <path d="M154,348 L244,352 L244,428 L176,428 L142,412 Z"
+        fill="url(#icu_n_carbon)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M358,348 L268,352 L268,428 L344,428 L378,412 Z"
+        fill="url(#icu_n_carbon)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <line x1="256" y1="342" x2="256" y2="432" stroke="#121519" stroke-width="6"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L144,288 L148,304 L148,320 L148,336 L144,352 L140,368 L136,384 L132,400 L140,416 L176,432 L344,432 L380,416 L384,400 L380,384 L376,368 L372,352 L368,336 L368,320 L368,304 L372,288 L376,272 L412,256 L408,240 L400,224 L388,208 L372,192 L348,176 L312,160 Z"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

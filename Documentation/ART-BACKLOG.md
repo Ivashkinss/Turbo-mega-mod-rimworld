@@ -18,10 +18,10 @@ Nearly every new thing now has its own art. A scan of Defs and Patches for textu
   - icons of all 15 factions (Neon 56);
   - icons of 49 genes, abilities and xenotypes (Neon 58);
   - hunters field archive and lit hydroponics basin (Neon 59).
-- **In integration by Antigravity:**
+- **Also done on 22.11 (Claude):**
   - hero appearance and new traits (Neon 55);
-  - synth, PAM, Nick Valentine and Eden models, plus 17 synth gene icons (Neon 57/58);
-  - ghoul, leviathan and female super mutant bodies (Neon 59; PNG ready, the body gene needs code).
+  - ghoul, leviathan and female super mutant bodies (Neon 59; generic custom body gene);
+  - synths of three generations, Nick Valentine, PAM and Eden with their own heads, bodies and xenotype icons, plus 17 synth gene icons (Neon 57/58; tests running).
 - **Not planned yet:** female bodies for the other supernatural races, if the user wants them.
 
 Re-check: `Select-String Defs -Recurse -Pattern 'TODO art'`. A texture path that is not under `Textures/` also marks borrowed vanilla art.

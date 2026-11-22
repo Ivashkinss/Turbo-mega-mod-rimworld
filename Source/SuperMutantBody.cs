@@ -104,8 +104,17 @@ namespace TurboMegaMod
             Resolve(gene.def, out m, out f, out a);
             BodyTypeDef want = p.gender == Gender.Female ? f : m;
             if (want == null || p.story.bodyType == want) return;
+            // Never replace another custom body (a unique hero body such as Nick Valentine's).
+            BodyTypeDef cur = p.story.bodyType;
+            if (cur != null && cur != m && cur != f && !IsVanilla(cur)) return;
             p.story.bodyType = want;
             if (p.Drawer != null && p.Drawer.renderer != null) p.Drawer.renderer.SetAllGraphicsDirty();
+        }
+
+        private static bool IsVanilla(BodyTypeDef b)
+        {
+            return b == BodyTypeDefOf.Male || b == BodyTypeDefOf.Female || b == BodyTypeDefOf.Thin || b == BodyTypeDefOf.Hulk
+                || b == BodyTypeDefOf.Fat || b == BodyTypeDefOf.Child || b == BodyTypeDefOf.Baby;
         }
 
         public static void AfterGenerate(Pawn __result) { Apply(__result); }

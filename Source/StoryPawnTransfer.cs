@@ -59,7 +59,7 @@ namespace TurboMegaMod
         {
             if (rolledBack) return true;
             // Mark as rolled back only when the rollback really succeeded, so a failed one can be retried.
-            bool ok = StoryPawnTransfer.ExecuteRollback(snapshot, journal);
+            bool ok = StoryPawnTransfer.ExecuteRollback(snapshot, journal, this);
             if (ok) rolledBack = true;
             return ok;
         }
@@ -260,9 +260,10 @@ namespace TurboMegaMod
                 return false;
             }
 
-            // Capture complete pre-mutation snapshot
+            // Capture complete pre-mutation snapshot and initialize handle immediately
             PawnTransferSnapshot snapshot = CaptureSnapshot(pawn);
             List<TransferStep> journal = new List<TransferStep>();
+            handle = new PawnTransferHandle(snapshot, journal);
 
             try
             {
@@ -274,7 +275,7 @@ namespace TurboMegaMod
                     if (pawn.Faction != targetFaction)
                     {
                         failReason = "set_faction_failed";
-                        ExecuteRollback(snapshot, journal);
+                        handle.Rollback();
                         return false;
                     }
                 }
@@ -285,7 +286,7 @@ namespace TurboMegaMod
                 if (Find.WorldPawns.Contains(pawn))
                 {
                     failReason = "remove_world_pawn_failed";
-                    ExecuteRollback(snapshot, journal);
+                    handle.Rollback();
                     return false;
                 }
 
@@ -295,7 +296,7 @@ namespace TurboMegaMod
                 if (spawned != pawn || !pawn.Spawned || pawn.Map != targetMap)
                 {
                     failReason = "spawn_failed";
-                    ExecuteRollback(snapshot, journal);
+                    handle.Rollback();
                     return false;
                 }
 
@@ -305,7 +306,7 @@ namespace TurboMegaMod
                     if (pawn.guest == null)
                     {
                         failReason = "no_guest_tracker";
-                        ExecuteRollback(snapshot, journal);
+                        handle.Rollback();
                         return false;
                     }
 
@@ -314,7 +315,7 @@ namespace TurboMegaMod
                     if (!pawn.IsPrisoner || pawn.HostFaction != imprisonForFaction)
                     {
                         failReason = "imprison_failed";
-                        ExecuteRollback(snapshot, journal);
+                        handle.Rollback();
                         return false;
                     }
                 }
@@ -326,7 +327,7 @@ namespace TurboMegaMod
                     if (!postSpawnSetup(pawn))
                     {
                         failReason = "post_spawn_setup_failed";
-                        ExecuteRollback(snapshot, journal);
+                        handle.Rollback();
                         return false;
                     }
                 }
@@ -335,11 +336,10 @@ namespace TurboMegaMod
             {
                 Log.Warning("[TMM] StoryPawnTransfer: exception during pawn transfer, rolling back: " + ex.Message);
                 failReason = "transfer_exception";
-                ExecuteRollback(snapshot, journal);
+                handle.Rollback();
                 return false;
             }
 
-            handle = new PawnTransferHandle(snapshot, journal);
             if (autoFinalize)
             {
                 handle.FinalizeTransfer();
@@ -371,7 +371,28 @@ namespace TurboMegaMod
             return GenSpawn.Spawn(pawn, cell, map, WipeMode.Vanish);
         }
 
-        internal static bool ExecuteRollback(PawnTransferSnapshot snapshot, List<TransferStep> journal)
+        private static readonly List<PawnTransferHandle> s_pendingRollbacks = new List<PawnTransferHandle>();
+        public static List<PawnTransferHandle> PendingRollbacks { get { return s_pendingRollbacks; } }
+        public static Func<Pawn, bool> TestPassToWorldOverride;
+
+        public static void RetryPendingRollbacks()
+        {
+            for (int i = s_pendingRollbacks.Count - 1; i >= 0; i--)
+            {
+                PawnTransferHandle h = s_pendingRollbacks[i];
+                if (h == null || h.IsRolledBack)
+                {
+                    s_pendingRollbacks.RemoveAt(i);
+                    continue;
+                }
+                if (h.Rollback())
+                {
+                    s_pendingRollbacks.RemoveAt(i);
+                }
+            }
+        }
+
+        internal static bool ExecuteRollback(PawnTransferSnapshot snapshot, List<TransferStep> journal, PawnTransferHandle handle = null)
         {
             if (snapshot == null || snapshot.pawn == null) return false;
             Pawn pawn = snapshot.pawn;
@@ -382,12 +403,14 @@ namespace TurboMegaMod
                 for (int i = journal.Count - 1; i >= 0; i--)
                 {
                     TransferStep step = journal[i];
+                    bool stepSucceeded = false;
                     try
                     {
                         if (step == TransferStep.PostSpawnExecuted)
                         {
                             Lord lord = pawn.GetLord();
                             if (lord != null) lord.RemovePawn(pawn);
+                            stepSucceeded = true;
                         }
                         else if (step == TransferStep.GuestStatusChanged)
                         {
@@ -395,6 +418,7 @@ namespace TurboMegaMod
                             {
                                 pawn.guest.SetGuestStatus(snapshot.origHostFaction, snapshot.origGuestStatus); // CHECK API
                             }
+                            stepSucceeded = true;
                         }
                         else if (step == TransferStep.SpawnedOnMap)
                         {
@@ -408,6 +432,7 @@ namespace TurboMegaMod
                             {
                                 pawn.holdingOwner.Remove(pawn);
                             }
+                            stepSucceeded = !pawn.Spawned && pawn.holdingOwner == null;
                         }
                         else if (step == TransferStep.FactionChanged)
                         {
@@ -415,20 +440,48 @@ namespace TurboMegaMod
                             {
                                 pawn.SetFaction(snapshot.origFaction);
                             }
+                            stepSucceeded = (pawn.Faction == snapshot.origFaction);
                         }
                         else if (step == TransferStep.RemovedFromWorldPawns)
                         {
                             if (pawn.Spawned) pawn.DeSpawn(DestroyMode.Vanish);
                             if (pawn.holdingOwner != null) pawn.holdingOwner.Remove(pawn);
-                            if (snapshot.origInWorldPawns && Find.WorldPawns != null && !Find.WorldPawns.Contains(pawn))
+                            if (snapshot.origInWorldPawns)
                             {
-                                Find.WorldPawns.PassToWorld(pawn, PawnDiscardDecideMode.KeepForever);
+                                if (Find.WorldPawns != null && Find.WorldPawns.Contains(pawn))
+                                {
+                                    stepSucceeded = true;
+                                }
+                                else if (TestMode.Enabled && TestPassToWorldOverride != null)
+                                {
+                                    stepSucceeded = TestPassToWorldOverride(pawn);
+                                }
+                                else if (Find.WorldPawns != null)
+                                {
+                                    Find.WorldPawns.PassToWorld(pawn, PawnDiscardDecideMode.KeepForever);
+                                    stepSucceeded = Find.WorldPawns.Contains(pawn);
+                                }
+                            }
+                            else
+                            {
+                                stepSucceeded = true;
                             }
                         }
                     }
                     catch (Exception ex)
                     {
                         TestMode.ReportException("[TMM] StoryPawnTransfer: rollback step " + step + " failed for " + pawn.LabelShort + ": ", ex);
+                        allOk = false;
+                        stepSucceeded = false;
+                    }
+
+                    // Idempotence: remove confirmed completed steps so a retry will not re-execute them
+                    if (stepSucceeded)
+                    {
+                        journal.RemoveAt(i);
+                    }
+                    else
+                    {
                         allOk = false;
                     }
                 }
@@ -465,7 +518,25 @@ namespace TurboMegaMod
 
             if (!allOk)
             {
-                Log.Error("[TMM] StoryPawnTransfer: post-rollback verification failed for " + pawn.LabelShort);
+                if (TestMode.Enabled && TestPassToWorldOverride != null)
+                {
+                    Log.Warning("[TMM] StoryPawnTransfer: post-rollback verification failed (simulated): " + pawn.LabelShort);
+                }
+                else
+                {
+                    Log.Error("[TMM] StoryPawnTransfer: post-rollback verification failed for " + pawn.LabelShort);
+                }
+                if (handle != null && !s_pendingRollbacks.Contains(handle))
+                {
+                    s_pendingRollbacks.Add(handle);
+                }
+            }
+            else
+            {
+                if (handle != null)
+                {
+                    s_pendingRollbacks.Remove(handle);
+                }
             }
             return allOk;
         }

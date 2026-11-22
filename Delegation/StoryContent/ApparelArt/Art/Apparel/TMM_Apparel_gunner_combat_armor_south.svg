@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gca_s_fatigue" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#404d3c"/>
+      <stop offset="50%" stop-color="#2b3628"/>
+      <stop offset="100%" stop-color="#1a2118"/>
+    </linearGradient>
+    <linearGradient id="gca_s_plate" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#7c8763"/>
+      <stop offset="48%" stop-color="#5a6345"/>
+      <stop offset="100%" stop-color="#3a402c"/>
+    </linearGradient>
+    <linearGradient id="gca_s_plate_hi" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b9670"/>
+      <stop offset="55%" stop-color="#646e4e"/>
+      <stop offset="100%" stop-color="#404731"/>
+    </linearGradient>
+    <linearGradient id="gca_s_strap" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3e4238"/>
+      <stop offset="100%" stop-color="#1e211b"/>
+    </linearGradient>
+    <linearGradient id="gca_s_metal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b8c0c7"/>
+      <stop offset="55%" stop-color="#707880"/>
+      <stop offset="100%" stop-color="#3c4247"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Dark green mercenary fatigues base (covers Male torso + armored shoulders) -->
+  <path d="M204,170 L160,186 L142,206 L134,228 L134,258 L140,290 L152,324 L166,350 L170,384 L176,412 L192,424 L320,424 L336,412 L342,384 L346,350 L358,324 L372,290 L378,258 L378,228 L370,206 L352,186 L308,170 Z"
+        fill="url(#gca_s_fatigue)"/>
+
+  <!-- Fatigue folds & leg separation seam -->
+  <path d="M256,356 L256,422" stroke="#121519" stroke-width="5.5"/>
+  <path d="M180,296 L216,302 M332,296 L296,302" stroke="#1a2118" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Olive-drab armored forearm vambraces strapped over fatigues -->
+  <path d="M136,260 L180,266 L182,324 L152,324 L140,290 Z"
+        fill="url(#gca_s_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <line x1="142" y1="292" x2="180" y2="296" stroke="#121519" stroke-width="5"/>
+
+  <path d="M376,260 L332,266 L330,324 L358,324 L372,290 Z"
+        fill="url(#gca_s_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <line x1="370" y1="292" x2="332" y2="296" stroke="#121519" stroke-width="5"/>
+
+  <!-- Modular olive-drab thigh armor plates -->
+  <path d="M168,354 L238,360 L242,422 L192,422 L176,412 L170,384 Z"
+        fill="url(#gca_s_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <line x1="176" y1="388" x2="236" y2="392" stroke="#121519" stroke-width="5"/>
+
+  <path d="M344,354 L274,360 L270,422 L320,422 L336,412 L342,384 Z"
+        fill="url(#gca_s_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <line x1="336" y1="388" x2="276" y2="392" stroke="#121519" stroke-width="5"/>
+
+  <!-- Tactical utility belt, ammo pouches & groin armor plate -->
+  <rect x="164" y="320" width="184" height="28" rx="4" fill="url(#gca_s_strap)" stroke="#121519" stroke-width="6"/>
+  <path d="M226,322 L286,322 L278,386 L256,398 L234,386 Z"
+        fill="url(#gca_s_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="238" y="318" width="36" height="32" rx="4" fill="url(#gca_s_metal)" stroke="#121519" stroke-width="5"/>
+  <!-- Side magazine pouches -->
+  <rect x="174" y="316" width="36" height="44" rx="5" fill="#464d38" stroke="#121519" stroke-width="5"/>
+  <line x1="176" y1="334" x2="208" y2="334" stroke="#121519" stroke-width="4.5"/>
+  <rect x="302" y="316" width="36" height="44" rx="5" fill="#464d38" stroke="#121519" stroke-width="5"/>
+  <line x1="304" y1="334" x2="336" y2="334" stroke="#121519" stroke-width="4.5"/>
+
+  <!-- Heavy olive-drab modular combat chestplate -->
+  <path d="M186,184 L326,184 L338,236 L324,296 L286,314 L226,314 L188,296 L174,236 Z"
+        fill="url(#gca_s_plate_hi)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+
+  <!-- Sculpted pectoral & abdominal trauma-plate bevels -->
+  <path d="M186,240 L234,254 L278,254 L326,240" fill="none" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M224,256 L288,256 L282,306 L230,306 Z"
+        fill="url(#gca_s_plate)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <line x1="230" y1="280" x2="282" y2="280" stroke="#121519" stroke-width="4.5"/>
+  <!-- Small metallic chest star/clip & corner rivets -->
+  <rect x="284" y="206" width="28" height="14" rx="3" fill="url(#gca_s_strap)" stroke="#121519" stroke-width="4"/>
+  <circle cx="204" cy="204" r="4.5" fill="url(#gca_s_metal)" stroke="#121519" stroke-width="3"/>
+  <circle cx="308" cy="204" r="4.5" fill="url(#gca_s_metal)" stroke="#121519" stroke-width="3"/>
+
+  <!-- High armored neck collar & shoulder harness straps -->
+  <path d="M204,170 L308,170 L298,198 Q256,210 214,198 Z"
+        fill="url(#gca_s_plate)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <rect x="194" y="176" width="18" height="32" rx="3" fill="url(#gca_s_strap)" stroke="#121519" stroke-width="4.5"/>
+  <rect x="300" y="176" width="18" height="32" rx="3" fill="url(#gca_s_strap)" stroke="#121519" stroke-width="4.5"/>
+
+  <!-- Angular olive-drab shoulder guards (pauldrons) -->
+  <path d="M200,174 L154,192 L134,224 L134,258 L182,262 L196,214 Z"
+        fill="url(#gca_s_plate_hi)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+  <line x1="142" y1="234" x2="184" y2="240" stroke="#121519" stroke-width="5"/>
+
+  <path d="M312,174 L358,192 L378,224 L378,258 L330,262 L316,214 Z"
+        fill="url(#gca_s_plate_hi)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+  <!-- Stenciled white Gunner skull emblem on right shoulder guard -->
+  <g transform="translate(348 222)">
+    <path d="M-13,-6 C-13,-16 13,-16 13,-6 C13,2 9,6 8,12 L-8,12 C-9,6 -13,2 -13,-6 Z"
+          fill="#eef2f0" stroke="#121519" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="-5" cy="-4" r="3.2" fill="#121519"/>
+    <circle cx="5" cy="-4" r="3.2" fill="#121519"/>
+    <line x1="0" y1="4" x2="0" y2="11" stroke="#121519" stroke-width="3.5"/>
+  </g>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M204,170 L160,186 L142,206 L134,228 L134,258 L140,290 L152,324 L166,350 L170,384 L176,412 L192,424 L320,424 L336,412 L342,384 L346,350 L358,324 L372,290 L378,258 L378,228 L370,206 L352,186 L308,170 Z"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

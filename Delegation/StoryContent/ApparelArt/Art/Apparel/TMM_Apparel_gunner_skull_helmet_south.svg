@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gsh_s_helm" x1="18%" y1="0%" x2="82%" y2="100%">
+      <stop offset="0%" stop-color="#849068"/>
+      <stop offset="48%" stop-color="#5a6445"/>
+      <stop offset="100%" stop-color="#353b28"/>
+    </linearGradient>
+    <linearGradient id="gsh_s_band" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#485038"/>
+      <stop offset="100%" stop-color="#282d1f"/>
+    </linearGradient>
+    <linearGradient id="gsh_s_cloth" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#383d44"/>
+      <stop offset="50%" stop-color="#22252a"/>
+      <stop offset="100%" stop-color="#14161a"/>
+    </linearGradient>
+    <linearGradient id="gsh_s_bone" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f5f5f0"/>
+      <stop offset="100%" stop-color="#cfd2c8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Lower-face tactical skull bandana wrapping nose, cheeks & chin (leaves eyes visible at y=236..268) -->
+  <path d="M170,270
+           Q212,276 256,262
+           Q300,276 342,270
+           L334,312 L316,338 L286,354 L256,362 L226,354 L196,338 L178,312 Z"
+        fill="url(#gsh_s_cloth)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- Fold creases on dark bandana -->
+  <path d="M180,296 Q204,306 218,300 M332,296 Q308,306 294,300" fill="none" stroke="#474d57" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- White printed skeletal nasal cavity, cheekbones & grinning teeth jaw -->
+  <!-- Nasal cavity -->
+  <polygon points="256,272 266,288 246,288" fill="url(#gsh_s_bone)" stroke="#121519" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Cheekbone arches -->
+  <path d="M192,286 Q216,282 232,294 Q212,306 196,298 Z" fill="url(#gsh_s_bone)"/>
+  <path d="M320,286 Q296,282 280,294 Q300,306 316,298 Z" fill="url(#gsh_s_bone)"/>
+  <!-- Upper & lower skeletal teeth row -->
+  <path d="M210,304 Q256,294 302,304 L294,344 Q256,356 218,344 Z"
+        fill="url(#gsh_s_bone)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Horizontal jaw split & vertical tooth gaps -->
+  <path d="M214,324 Q256,332 298,324" fill="none" stroke="#121519" stroke-width="5" stroke-linecap="round"/>
+  <g stroke="#121519" stroke-width="4.5" stroke-linecap="round">
+    <line x1="230" y1="304" x2="232" y2="344"/>
+    <line x1="244" y1="302" x2="244" y2="347"/>
+    <line x1="256" y1="300" x2="256" y2="348"/>
+    <line x1="268" y1="302" x2="268" y2="347"/>
+    <line x1="282" y1="304" x2="280" y2="344"/>
+  </g>
+
+  <!-- Helmet chin straps descending under bandana sides -->
+  <path d="M168,242 L176,276 M344,242 L336,276" stroke="#121519" stroke-width="11" stroke-linecap="round"/>
+  <path d="M168,242 L176,276 M344,242 L336,276" stroke="#4d543c" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Olive-green army combat helmet dome (fits over Male_Average_Normal_south skull) -->
+  <path d="M150,240
+           C150,188 176,144 220,136
+           L292,136
+           C336,144 362,188 362,240
+           L354,254
+           Q256,226 158,254 Z"
+        fill="url(#gsh_s_helm)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- Subtle olive metallic dome specular highlight -->
+  <path d="M190,168 C216,148 274,146 312,162" fill="none" stroke="#a6b386" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Tactical olive helmet retention band with tucked clips/cat-eyes -->
+  <path d="M154,218 Q256,196 358,218 L356,236 Q256,214 156,236 Z"
+        fill="url(#gsh_s_band)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Small white cat-eye tactical patches & shell loop on band -->
+  <rect x="192" y="212" width="16" height="10" rx="2" fill="#d9e0d2" stroke="#121519" stroke-width="3.5"/>
+  <rect x="304" y="212" width="16" height="10" rx="2" fill="#d9e0d2" stroke="#121519" stroke-width="3.5"/>
+  <circle cx="256" cy="212" r="7" fill="#3a402c" stroke="#121519" stroke-width="4"/>
+
+  <!-- Reinforced front brow rim lip -->
+  <path d="M156,246 Q256,220 356,246" fill="none" stroke="#121519" stroke-width="6.5" stroke-linecap="round"/>
+</svg>

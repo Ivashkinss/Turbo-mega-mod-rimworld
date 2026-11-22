@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="cks_s_wool" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#363942" />
+      <stop offset="48%" stop-color="#202229" />
+      <stop offset="100%" stop-color="#121318" />
+    </linearGradient>
+    <linearGradient id="cks_s_lapel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#484d59" />
+      <stop offset="55%" stop-color="#2b2e36" />
+      <stop offset="100%" stop-color="#17191f" />
+    </linearGradient>
+    <linearGradient id="cks_s_vest" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2d262b" />
+      <stop offset="100%" stop-color="#171317" />
+    </linearGradient>
+    <linearGradient id="cks_s_crimson" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d62b3d" />
+      <stop offset="55%" stop-color="#991624" />
+      <stop offset="100%" stop-color="#590a13" />
+    </linearGradient>
+    <linearGradient id="cks_s_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fae08c" />
+      <stop offset="50%" stop-color="#c49533" />
+      <stop offset="100%" stop-color="#705012" />
+    </linearGradient>
+    <linearGradient id="cks_s_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0d0e12" stop-opacity="0.54" />
+      <stop offset="22%" stop-color="#0d0e12" stop-opacity="0" />
+      <stop offset="78%" stop-color="#0d0e12" stop-opacity="0" />
+      <stop offset="100%" stop-color="#0d0e12" stop-opacity="0.54" />
+    </linearGradient>
+  </defs>
+
+  <!-- Main bespoke charcoal-black Savile Row suit silhouette -->
+  <path d="M204,176 L168,192 L156,208 L156,224 L152,240 L152,256 L152,272 L156,288 L160,304 L164,320 L172,336 L176,352 L176,368 L180,384 L180,400 L192,416 L320,416 L328,400 L332,384 L332,368 L336,352 L340,336 L344,320 L352,304 L356,288 L360,272 L360,256 L360,240 L356,224 L356,208 L344,192 L308,176 Z" fill="url(#cks_s_wool)" />
+  <path d="M204,176 L168,192 L156,208 L152,256 L164,320 L176,368 L180,400 L192,416 L320,416 L328,400 L336,352 L344,320 L360,256 L356,208 L344,192 L308,176 Z" fill="url(#cks_s_shade)" />
+
+  <!-- Lower trousers & subtle crimson silk lining glimpse -->
+  <path d="M214,354 L298,354 L298,416 L214,416 Z" fill="#17191f" />
+  <line x1="256" y1="364" x2="256" y2="416" stroke="#121519" stroke-width="5" />
+
+  <!-- Bespoke Savile Row double-breasted waistcoat with gold watch chain & hidden sigil stitching -->
+  <path d="M210,190 L302,190 L292,358 L256,372 L220,358 Z" fill="url(#cks_s_vest)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <line x1="256" y1="246" x2="256" y2="370" stroke="#121519" stroke-width="4.5" />
+
+  <!-- Gold watch chain & regal waistcoat buttons -->
+  <path d="M222,320 Q239,338 256,322 Q273,338 290,320" fill="none" stroke="url(#cks_s_gold)" stroke-width="4.5" stroke-linecap="round" />
+  <g fill="url(#cks_s_gold)" stroke="#121519" stroke-width="2.5">
+    <circle cx="242" cy="274" r="4" />
+    <circle cx="270" cy="274" r="4" />
+    <circle cx="242" cy="298" r="4" />
+    <circle cx="270" cy="298" r="4" />
+    <circle cx="256" cy="322" r="4.5" />
+  </g>
+  <!-- Hidden dark-crimson demonic sigil embroidery along waistcoat hem -->
+  <path d="M226,346 L256,358 L286,346" fill="none" stroke="#b82334" stroke-width="4" stroke-dasharray="6 5" stroke-linecap="round" />
+
+  <!-- Dark charcoal shirt & regal burgundy-crimson silk tie with tiny gold crown tie-pin -->
+  <path d="M212,176 L300,176 L286,222 L256,256 L226,222 Z" fill="#292d36" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M218,176 L238,208 L256,194 L274,208 L294,176" fill="none" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+  <polygon points="246,188 266,188 262,206 250,206" fill="url(#cks_s_crimson)" stroke="#121519" stroke-width="4" stroke-linejoin="round" />
+  <polygon points="250,206 262,206 267,246 256,258 245,246" fill="url(#cks_s_crimson)" stroke="#121519" stroke-width="4" stroke-linejoin="round" />
+  <!-- Tiny golden crown tie-pin -->
+  <polygon points="248,226 251,218 256,223 261,218 264,226" fill="url(#cks_s_gold)" stroke="#121519" stroke-width="3" stroke-linejoin="round" />
+
+  <!-- Wide Savile Row peaked lapels with hidden sigil crimson stitching along edges -->
+  <path d="M204,176 L220,234 L244,296 L206,274 L214,250 L190,236 L194,192 Z" fill="url(#cks_s_lapel)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M308,176 L292,234 L268,296 L306,274 L298,250 L322,236 L318,192 Z" fill="url(#cks_s_lapel)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <!-- Hidden crimson sigil stitch along lapel edge -->
+  <path d="M198,236 L236,282 M314,236 L276,282" fill="none" stroke="#b82334" stroke-width="3.5" stroke-dasharray="6 5" stroke-linecap="round" />
+
+  <!-- Tailored jacket fronts -->
+  <path d="M244,296 L246,356 L224,414 M268,296 L266,356 L288,414" fill="none" stroke="#121519" stroke-width="5.5" stroke-linecap="round" />
+
+  <!-- Prominent folded crimson silk pocket square (Crowley's signature) -->
+  <polygon points="288,254 298,234 308,248 318,236 326,254" fill="url(#cks_s_crimson)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+  <line x1="284" y1="256" x2="328" y2="256" stroke="#121519" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Slant flap pockets & sleeves with crimson-stitched cuffs & gold cufflinks -->
+  <line x1="186" y1="336" x2="224" y2="340" stroke="#121519" stroke-width="5" stroke-linecap="round" />
+  <line x1="326" y1="336" x2="288" y2="340" stroke="#121519" stroke-width="5" stroke-linecap="round" />
+  <path d="M188,234 L184,322 M324,234 L328,322" stroke="#121519" stroke-width="5.5" stroke-linecap="round" />
+  <path d="M160,304 L184,308 L182,324 L164,320 Z" fill="#2c2429" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+  <path d="M352,304 L328,308 L330,324 L348,320 Z" fill="#2c2429" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+  <circle cx="172" cy="316" r="5" fill="url(#cks_s_gold)" stroke="#121519" stroke-width="3.5" />
+  <circle cx="340" cy="316" r="5" fill="url(#cks_s_gold)" stroke="#121519" stroke-width="3.5" />
+
+  <!-- Final crisp outer silhouette -->
+  <path d="M204,176 L168,192 L156,208 L156,224 L152,240 L152,256 L152,272 L156,288 L160,304 L164,320 L172,336 L176,352 L176,368 L180,384 L180,400 L192,416 L320,416 L328,400 L332,384 L332,368 L336,352 L340,336 L344,320 L352,304 L356,288 L360,272 L360,256 L360,240 L356,224 L356,208 L344,192 L308,176 Z" fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+</svg>

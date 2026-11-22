@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="shf_e_olive" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#76805c" />
+      <stop offset="50%" stop-color="#545c40" />
+      <stop offset="100%" stop-color="#323825" />
+    </linearGradient>
+    <linearGradient id="shf_e_sleeve" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3a402b" />
+      <stop offset="45%" stop-color="#727c58" />
+      <stop offset="100%" stop-color="#323825" />
+    </linearGradient>
+    <linearGradient id="shf_e_pocket" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#848f67" />
+      <stop offset="100%" stop-color="#3c422d" />
+    </linearGradient>
+    <linearGradient id="shf_e_hoodie" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#48515c" />
+      <stop offset="55%" stop-color="#2b313a" />
+      <stop offset="100%" stop-color="#191d22" />
+    </linearGradient>
+    <linearGradient id="shf_e_flannel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9e3d35" />
+      <stop offset="100%" stop-color="#4a1613" />
+    </linearGradient>
+  </defs>
+
+  <!-- Main olive canvas parka side silhouette -->
+  <path d="M220,160 L190,176 L168,196 L154,222 L144,256 L158,284 L166,328 L160,384 L154,424 L208,434 L310,424 L322,380 L338,334 L356,282 L334,248 L298,214 L276,178 L288,160 Z" fill="url(#shf_e_olive)" />
+
+  <!-- Layered dark hoodie & red plaid flannel peeking at front edge -->
+  <path d="M276,162 L288,160 L276,178 L298,214 L334,248 L356,282 L340,334 L318,334 L298,248 L266,192 Z" fill="url(#shf_e_hoodie)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M294,212 L334,248 L356,282 L346,312 L322,304 L298,248 Z" fill="url(#shf_e_flannel)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+  <path d="M310,256 L348,266 M318,282 L348,290" stroke="#243040" stroke-width="5" />
+
+  <!-- Draped dark hoodie resting on back of shoulders -->
+  <path d="M220,160 L276,160 L264,192 L200,234 L158,224 L168,196 L190,176 Z" fill="url(#shf_e_hoodie)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M174,210 Q212,212 246,184" fill="none" stroke="#566170" stroke-width="4" stroke-linecap="round" opacity="0.65" />
+
+  <!-- Waist drawstring band -->
+  <path d="M162,312 L340,308 L334,332 L166,336 Z" fill="url(#shf_e_pocket)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Stuffed side cargo pocket with lore notebook & Enochian slip -->
+  <polygon points="246,320 296,316 294,348 244,348" fill="#efe6cf" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+  <rect x="234" y="338" width="68" height="66" rx="7" fill="url(#shf_e_pocket)" stroke="#121519" stroke-width="5.5" />
+  <path d="M234,356 Q268,366 302,356" fill="none" stroke="#121519" stroke-width="5" />
+
+  <!-- Olive canvas sleeve & dark hoodie cuff -->
+  <path d="M214,204 C202,240 204,284 214,320 L272,320 C278,282 278,240 264,204 C252,192 226,192 214,204 Z" fill="url(#shf_e_sleeve)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <rect x="212" y="294" width="60" height="24" rx="4" fill="url(#shf_e_hoodie)" stroke="#121519" stroke-width="5" />
+
+  <!-- Final crisp outer silhouette -->
+  <path d="M220,160 L190,176 L168,196 L154,222 L144,256 L158,284 L166,328 L160,384 L154,424 L208,434 L310,424 L322,380 L338,334 L356,282 L334,248 L298,214 L276,178 L288,160 Z" fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="mws_n_tweed" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#766856"/>
+      <stop offset="48%" stop-color="#574c3e"/>
+      <stop offset="100%" stop-color="#362e25"/>
+    </linearGradient>
+    <linearGradient id="mws_n_collar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#877864"/>
+      <stop offset="100%" stop-color="#4d4336"/>
+    </linearGradient>
+    <linearGradient id="mws_n_patch" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#593f2e"/>
+      <stop offset="100%" stop-color="#362419"/>
+    </linearGradient>
+    <linearGradient id="mws_n_shirt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f7f4eb"/>
+      <stop offset="100%" stop-color="#d6cfc0"/>
+    </linearGradient>
+    <linearGradient id="mws_n_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1c1712" stop-opacity="0.46"/>
+      <stop offset="22%" stop-color="#1c1712" stop-opacity="0"/>
+      <stop offset="78%" stop-color="#1c1712" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#1c1712" stop-opacity="0.46"/>
+    </linearGradient>
+  </defs>
+
+  <!-- British tweed suit back silhouette -->
+  <path d="M204,176 L168,192 L156,208 L156,224 L152,240 L152,256 L152,272 L156,288 L160,304 L164,320 L172,336 L176,352 L176,368 L180,384 L180,400 L192,416 L320,416 L328,400 L332,384 L332,368 L336,352 L340,336 L344,320 L352,304 L356,288 L360,272 L360,256 L360,240 L356,224 L356,208 L340,192 L308,176 Z"
+        fill="url(#mws_n_tweed)"/>
+  <path d="M204,176 L168,192 L156,208 L152,256 L164,320 L176,368 L180,400 L192,416 L320,416 L328,400 L336,352 L344,320 L360,256 L356,208 L340,192 L308,176 Z"
+        fill="url(#mws_n_shade)"/>
+
+  <!-- Fine silver-alloy interwoven filament lines & subtle woven back ward -->
+  <g stroke="#c6d4e0" stroke-width="3" opacity="0.38" stroke-dasharray="10 8" stroke-linecap="round">
+    <line x1="210" y1="210" x2="210" y2="394"/>
+    <line x1="234" y1="210" x2="234" y2="394"/>
+    <line x1="278" y1="210" x2="278" y2="394"/>
+    <line x1="302" y1="210" x2="302" y2="394"/>
+  </g>
+  <!-- Subtle silver-thread Aquarian Star / Men of Letters ward diamond on upper back -->
+  <g fill="none" stroke="#d9e5f0" stroke-width="3.5" opacity="0.58" stroke-linejoin="round">
+    <polygon points="256,222 276,246 256,270 236,246"/>
+    <circle cx="256" cy="246" r="8"/>
+  </g>
+
+  <!-- Tailored back center seam & double British side vents -->
+  <line x1="256" y1="198" x2="256" y2="414" stroke="#121519" stroke-width="5"/>
+  <path d="M214,358 L214,414 M298,358 L298,414" stroke="#121519" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Classic leather elbow patches on back of tweed sleeves -->
+  <ellipse cx="168" cy="272" rx="14" ry="20" fill="url(#mws_n_patch)" stroke="#121519" stroke-width="4.5"/>
+  <ellipse cx="344" cy="272" rx="14" ry="20" fill="url(#mws_n_patch)" stroke="#121519" stroke-width="4.5"/>
+
+  <!-- Ivory shirt collar peeking above tweed jacket collar -->
+  <path d="M214,174 L298,174 L294,184 L218,184 Z" fill="url(#mws_n_shirt)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M204,178 Q256,188 308,178 L314,196 Q256,208 198,196 Z"
+        fill="url(#mws_n_collar)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Sleeve seams & ivory cuffs -->
+  <path d="M188,234 L184,322 M324,234 L328,322" stroke="#121519" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M160,304 L184,308 L182,324 L164,320 Z" fill="url(#mws_n_shirt)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M352,304 L328,308 L330,324 L348,320 Z" fill="url(#mws_n_shirt)" stroke="#121519" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M204,176 L168,192 L156,208 L156,224 L152,240 L152,256 L152,272 L156,288 L160,304 L164,320 L172,336 L176,352 L176,368 L180,384 L180,400 L192,416 L320,416 L328,400 L332,384 L332,368 L336,352 L340,336 L344,320 L352,304 L356,288 L360,272 L360,256 L360,240 L356,224 L356,208 L340,192 L308,176 Z"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

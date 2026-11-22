@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="mxb_s_leather" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#6e4b34" />
+      <stop offset="48%" stop-color="#4d3221" />
+      <stop offset="100%" stop-color="#2b1b11" />
+    </linearGradient>
+    <linearGradient id="mxb_s_panel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#80593e" />
+      <stop offset="55%" stop-color="#593a27" />
+      <stop offset="100%" stop-color="#332014" />
+    </linearGradient>
+    <linearGradient id="mxb_s_shearling" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f2ead8" />
+      <stop offset="55%" stop-color="#d6c8ad" />
+      <stop offset="100%" stop-color="#a8987b" />
+    </linearGradient>
+    <linearGradient id="mxb_s_fatigue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4e5948" />
+      <stop offset="55%" stop-color="#343c30" />
+      <stop offset="100%" stop-color="#1e241c" />
+    </linearGradient>
+    <linearGradient id="mxb_s_steel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eef4fa" />
+      <stop offset="50%" stop-color="#9aa6b5" />
+      <stop offset="100%" stop-color="#525c69" />
+    </linearGradient>
+    <linearGradient id="mxb_s_belt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#422a1b" />
+      <stop offset="100%" stop-color="#1f120b" />
+    </linearGradient>
+    <linearGradient id="mxb_s_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#140c07" stop-opacity="0.48" />
+      <stop offset="22%" stop-color="#140c07" stop-opacity="0" />
+      <stop offset="78%" stop-color="#140c07" stop-opacity="0" />
+      <stop offset="100%" stop-color="#140c07" stop-opacity="0.48" />
+    </linearGradient>
+  </defs>
+
+  <!-- Main heavy bomber trenchcoat silhouette -->
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L144,288 L148,304 L148,320 L148,336 L144,352 L140,368 L136,384 L132,400 L140,416 L176,432 L242,432 L256,374 L270,432 L344,432 L380,416 L384,400 L380,384 L376,368 L372,352 L368,336 L368,320 L368,304 L372,288 L376,272 L412,256 L408,240 L400,224 L388,208 L372,192 L348,176 L312,160 Z" fill="url(#mxb_s_leather)" />
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L148,320 L132,400 L140,416 L176,432 L242,432 L256,374 L270,432 L344,432 L380,416 L384,400 L368,320 L376,272 L412,256 L400,224 L372,192 L348,176 L312,160 Z" fill="url(#mxb_s_shade)" />
+
+  <!-- Brotherhood olive combat fatigues & armored chest harness underneath open battlecoat -->
+  <path d="M214,164 L298,164 L292,354 L256,374 L220,354 Z" fill="url(#mxb_s_fatigue)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <!-- Armored olive combat chestplate on fatigues -->
+  <path d="M222,202 L290,202 L294,274 L256,294 L218,274 Z" fill="#465242" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <line x1="224" y1="242" x2="288" y2="242" stroke="#121519" stroke-width="4.5" />
+  <rect x="220" y="302" width="72" height="22" rx="4" fill="#29221d" stroke="#121519" stroke-width="4.5" />
+
+  <!-- Elder's Steel Brotherhood Crest emblazoned on center chestplate -->
+  <g transform="translate(256 244)">
+    <path d="M-24,-6 L-8,-2 L-10,7 L-22,4 Z" fill="url(#mxb_s_steel)" stroke="#121519" stroke-width="3.5" stroke-linejoin="round" />
+    <path d="M24,-6 L8,-2 L10,7 L22,4 Z" fill="url(#mxb_s_steel)" stroke="#121519" stroke-width="3.5" stroke-linejoin="round" />
+    <circle cx="0" cy="0" r="10" fill="#2e362c" stroke="url(#mxb_s_steel)" stroke-width="4.5" stroke-dasharray="5 3" />
+    <line x1="0" y1="-18" x2="0" y2="18" stroke="#f0f5fa" stroke-width="4.5" stroke-linecap="round" />
+    <line x1="-8" y1="-7" x2="8" y2="-7" stroke="url(#mxb_s_steel)" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  <!-- Sheepskin shearling inner trim along coat opening & bottom hem -->
+  <path d="M214,244 L232,250 L226,374 L242,430 L220,430 L206,368 Z" fill="url(#mxb_s_shearling)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M298,244 L280,250 L286,374 L270,430 L292,430 L306,368 Z" fill="url(#mxb_s_shearling)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M140,404 Q190,418 228,416 L224,432 L176,432 L140,416 Z" fill="url(#mxb_s_shearling)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M372,404 Q322,418 284,416 L288,432 L344,432 L380,416 Z" fill="url(#mxb_s_shearling)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Thick plush sheepskin shearling bomber collar & wide lapels -->
+  <path d="M196,158 C184,174 172,202 174,234 L216,262 L236,236 L220,174 L204,158 Z" fill="url(#mxb_s_shearling)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <path d="M316,158 C328,174 340,202 338,234 L296,262 L276,236 L292,174 L308,158 Z" fill="url(#mxb_s_shearling)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+  <!-- Soft woolly tuft lines on shearling collar -->
+  <g fill="none" stroke="#968567" stroke-width="4" stroke-linecap="round">
+    <path d="M188,204 Q202,212 214,204" />
+    <path d="M188,224 Q204,234 218,226" />
+    <path d="M324,204 Q310,212 298,204" />
+    <path d="M324,224 Q308,234 294,226" />
+  </g>
+
+  <!-- Heavy leather diagonal ammo/utility bandolier strap & steel clasp across chest -->
+  <path d="M182,184 L206,184 L326,336 L304,348 Z" fill="url(#mxb_s_belt)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <rect x="272" y="278" width="24" height="28" rx="4" transform="rotate(-38 284 292)" fill="url(#mxb_s_steel)" stroke="#121519" stroke-width="4.5" />
+
+  <!-- Bomber leather reinforced shoulder seams & cargo pockets -->
+  <path d="M168,176 L136,204 M348,176 L380,204" stroke="#8c6449" stroke-width="4.5" stroke-linecap="round" opacity="0.6" />
+  <path d="M156,340 L210,348 L206,396 L152,388 Z" fill="url(#mxb_s_panel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <path d="M356,340 L302,348 L306,396 L360,388 Z" fill="url(#mxb_s_panel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <line x1="156" y1="358" x2="208" y2="366" stroke="#121519" stroke-width="4.5" />
+  <line x1="356" y1="358" x2="304" y2="366" stroke="#121519" stroke-width="4.5" />
+
+  <!-- Heavy leather sleeves & thick sheepskin shearling cuffs -->
+  <path d="M158,216 L142,272 M354,216 L370,272" stroke="#121519" stroke-width="6" stroke-linecap="round" />
+  <path d="M112,232 L150,248 L140,272 L100,256 Z" fill="url(#mxb_s_shearling)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <path d="M400,232 L362,248 L372,272 L412,256 Z" fill="url(#mxb_s_shearling)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+
+  <!-- Heavy leather waist belt with steel Elder buckle -->
+  <rect x="148" y="314" width="216" height="26" rx="5" fill="url(#mxb_s_belt)" stroke="#121519" stroke-width="6" />
+  <rect x="234" y="308" width="44" height="38" rx="6" fill="url(#mxb_s_steel)" stroke="#121519" stroke-width="5.5" />
+  <circle cx="256" cy="327" r="9" fill="#332014" stroke="#121519" stroke-width="3.5" />
+
+  <!-- Final crisp outer silhouette -->
+  <path d="M204,160 L168,176 L144,192 L128,208 L116,224 L108,240 L100,256 L140,272 L144,288 L148,304 L148,320 L148,336 L144,352 L140,368 L136,384 L132,400 L140,416 L176,432 L242,432 L256,374 L270,432 L344,432 L380,416 L384,400 L380,384 L376,368 L372,352 L368,336 L368,320 L368,304 L372,288 L376,272 L412,256 L408,240 L400,224 L388,208 L372,192 L348,176 L312,160 Z" fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+</svg>

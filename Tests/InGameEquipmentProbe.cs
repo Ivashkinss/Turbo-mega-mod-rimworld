@@ -319,6 +319,15 @@ namespace TurboMegaMod
                 CompEquipmentMod rc = tanksAfter[tanksAfter.Count - 1].TryGetComp<CompEquipmentMod>();
                 if (rc != null) returnedCharges = rc.Charges;
             }
+            else if (hero != null && hero.inventory != null && hero.inventory.innerContainer != null)
+            {
+                Thing inInv = hero.inventory.innerContainer.FirstOrDefault(t => t.def == tankDef);
+                if (inInv != null)
+                {
+                    CompEquipmentMod rc = inInv.TryGetComp<CompEquipmentMod>();
+                    if (rc != null) returnedCharges = rc.Charges;
+                }
+            }
             AddCheck("WeaponMod_RemoveJobReturnsItem",
                 removeJobDone && secondMods != null && secondMods.InstalledMods.Count == 0 && returnedCharges == 19,
                 "removed & returned charges=19",
@@ -352,6 +361,87 @@ namespace TurboMegaMod
                                    hero.apparel.WornApparel.Contains(duster) &&
                                    (powerArmor != null && hero.apparel.WornApparel.Contains(powerArmor));
             AddCheck("Layers_BackpackAndPowerArmorCoexist", wearingAllThree, "all 3 worn simultaneously", wearingAllThree.ToString());
+
+            // ---------------- 7. MODULE REMOVAL WHEN INVENTORY AND CELL ARE BLOCKED (MODULE PRESERVED) ----------------
+            ThingWithComps testWeapon = GenSpawn.Spawn(ThingMaker.MakeThing(ThingDef.Named("Gun_AssaultRifle")), origin + new IntVec3(0, 0, 3), map, WipeMode.Vanish) as ThingWithComps;
+            Thing modToInstall = GenSpawn.Spawn(ThingMaker.MakeThing(tankDef), origin + new IntVec3(-1, 0, 3), map, WipeMode.Vanish);
+            CompWeaponMods testMods = testWeapon != null ? testWeapon.GetComp<CompWeaponMods>() : null;
+            if (testMods != null && modToInstall != null) testMods.InstallMod(modToInstall);
+
+            // Attempt removing when placement is completely impossible (null map / invalid drop pos / null pawn)
+            Thing failedRemoved = testMods != null ? testMods.RemoveMod(0, null, IntVec3.Invalid, null) : null;
+            bool modulePreservedOnFailure = failedRemoved == null && testMods != null && testMods.InstalledMods.Count == 1;
+            AddCheck("Equipment_ModuleRemovalFailurePreservesSlotEntry", modulePreservedOnFailure,
+                "slot entry preserved (count=1, returned=null)",
+                string.Format("returned={0}, count={1}", failedRemoved != null ? failedRemoved.def.defName : "null", testMods != null ? testMods.InstalledMods.Count : -1));
+
+            // ---------------- 8. MULTI-PART MELEE HIT DEDUCTS EXACTLY 1 CHARGE ----------------
+            ThingDef clubDef = DefDatabase<ThingDef>.GetNamedSilentFail("MeleeWeapon_Club") ?? DefDatabase<ThingDef>.GetNamedSilentFail("MeleeWeapon_Mace");
+            ThingWithComps club = GenSpawn.Spawn(ThingMaker.MakeThing(clubDef, clubDef.MadeFromStuff ? ThingDefOf.WoodLog : null), origin + new IntVec3(1, 0, 3), map, WipeMode.Vanish) as ThingWithComps;
+            Thing meleeMod = GenSpawn.Spawn(ThingMaker.MakeThing(tankDef), origin + new IntVec3(1, 0, 4), map, WipeMode.Vanish);
+            CompWeaponMods clubMods = club != null ? club.GetComp<CompWeaponMods>() : null;
+            if (clubMods != null && meleeMod != null)
+            {
+                CompEquipmentMod em = meleeMod.TryGetComp<CompEquipmentMod>();
+                if (em != null) em.Charges = 30;
+                clubMods.InstallMod(meleeMod);
+            }
+
+            Pawn meleeTarget = SpawnPawn("TMM_Demon", FindHostileFaction(), origin + new IntVec3(2, 0, 3));
+            EquipmentSlotsBootstrap.s_currentHitId++;
+            EquipmentSlotsBootstrap.s_currentActiveWeapon = club;
+            // Simulate multi-part hit (two PostApplyDamage calls with the same hitId)
+            EquipmentSlotsBootstrap.Postfix_Pawn_PostApplyDamage(meleeTarget, new DamageInfo(DamageDefOf.Blunt, 5f, 0f, -1f, hero, null, club.def), 5f);
+            EquipmentSlotsBootstrap.Postfix_Pawn_PostApplyDamage(meleeTarget, new DamageInfo(DamageDefOf.Blunt, 3f, 0f, -1f, hero, null, club.def), 3f);
+            EquipmentSlotsBootstrap.s_currentActiveWeapon = null;
+
+            int clubChargesAfter = (clubMods != null && clubMods.InstalledMods.Count > 0) ? clubMods.InstalledMods[0].charges : -1;
+            AddCheck("Equipment_MultipartMeleeDeductsExactlyOneCharge", clubChargesAfter == 29, "charges=29 (deducted 1 for multipart hit)", clubChargesAfter.ToString());
+
+            // ---------------- 9. PROJECTILE IMPACT AFTER WEAPON SWAP DEDUCTS FROM FIRING WEAPON, NOT NEW ----------------
+            ThingWithComps rifleA = GenSpawn.Spawn(ThingMaker.MakeThing(ThingDef.Named("Gun_AssaultRifle")), origin + new IntVec3(3, 0, 3), map, WipeMode.Vanish) as ThingWithComps;
+            Thing modA = GenSpawn.Spawn(ThingMaker.MakeThing(tankDef), origin + new IntVec3(3, 0, 4), map, WipeMode.Vanish);
+            CompWeaponMods modsA = rifleA != null ? rifleA.GetComp<CompWeaponMods>() : null;
+            if (modsA != null && modA != null)
+            {
+                CompEquipmentMod emA = modA.TryGetComp<CompEquipmentMod>();
+                if (emA != null) emA.Charges = 25;
+                modsA.InstallMod(modA);
+            }
+
+            ThingWithComps rifleB = GenSpawn.Spawn(ThingMaker.MakeThing(ThingDef.Named("Gun_AssaultRifle")), origin + new IntVec3(4, 0, 3), map, WipeMode.Vanish) as ThingWithComps;
+            Thing modB = GenSpawn.Spawn(ThingMaker.MakeThing(tankDef), origin + new IntVec3(4, 0, 4), map, WipeMode.Vanish);
+            CompWeaponMods modsB = rifleB != null ? rifleB.GetComp<CompWeaponMods>() : null;
+            if (modsB != null && modB != null)
+            {
+                CompEquipmentMod emB = modB.TryGetComp<CompEquipmentMod>();
+                if (emB != null) emB.Charges = 30;
+                modsB.InstallMod(modB);
+            }
+
+            // Hero equips Rifle B
+            hero.equipment.DestroyAllEquipment();
+            hero.equipment.AddEquipment(rifleB);
+
+            // Bullet fired from Rifle A impacts target
+            Pawn swapTarget = SpawnPawn("TMM_Demon", FindHostileFaction(), origin + new IntVec3(5, 0, 3));
+            Bullet bulletFromA = GenSpawn.Spawn(ThingMaker.MakeThing(ThingDef.Named("Bullet_AssaultRifle")), origin + new IntVec3(5, 0, 4), map, WipeMode.Vanish) as Bullet;
+            if (bulletFromA != null)
+            {
+                bulletFromA.Launch(hero, origin.ToVector3Shifted(), swapTarget, swapTarget, ProjectileHitFlags.All, false, rifleA, null);
+                // Impact target
+                EquipmentSlotsBootstrap.Prefix_Bullet_Impact(bulletFromA);
+                swapTarget.TakeDamage(new DamageInfo(DamageDefOf.Bullet, 10f, 0.16f, -1f, hero, null, rifleA.def));
+                EquipmentSlotsBootstrap.Postfix_Bullet_Impact();
+                bulletFromA.Destroy(DestroyMode.Vanish);
+            }
+
+            int chargesA = (modsA != null && modsA.InstalledMods.Count > 0) ? modsA.InstalledMods[0].charges : -1;
+            int chargesB = (modsB != null && modsB.InstalledMods.Count > 0) ? modsB.InstalledMods[0].charges : -1;
+            bool swapOk = chargesA == 24 && chargesB == 30;
+            AddCheck("Equipment_ProjectileAfterWeaponSwapDoesNotDeductFromNewWeapon", swapOk,
+                "rifleA=24, rifleB=30",
+                string.Format("rifleA={0}, rifleB={1}", chargesA, chargesB));
         }
 
         private void RunReloadLogic()

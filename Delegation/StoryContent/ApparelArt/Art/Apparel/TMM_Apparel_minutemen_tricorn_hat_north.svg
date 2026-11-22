@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="mth_n_crown" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#dcdcdc"/>
+      <stop offset="52%" stop-color="#b8b8b8"/>
+      <stop offset="100%" stop-color="#888888"/>
+    </linearGradient>
+    <linearGradient id="mth_n_brim" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#eaeaea"/>
+      <stop offset="52%" stop-color="#cccccc"/>
+      <stop offset="100%" stop-color="#989898"/>
+    </linearGradient>
+    <linearGradient id="mth_n_in" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7c7c7c"/>
+      <stop offset="100%" stop-color="#4e4e4e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded crown dome rising behind broad rear upturned brim -->
+  <path d="M188,188 C186,142 212,114 256,114 C300,114 326,142 324,188 Z"
+        fill="url(#mth_n_crown)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- Interior brim trough shadow -->
+  <path d="M128,176 Q256,142 384,176 L370,224 Q256,214 142,224 Z"
+        fill="url(#mth_n_in)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- Broad upturned rear fan brim of tricorn hat -->
+  <path d="M124,176
+           Q186,148 256,154
+           Q326,148 388,176
+           C392,196 384,218 366,232
+           Q318,256 256,256
+           Q194,256 146,232
+           C128,218 120,196 124,176 Z"
+        fill="url(#mth_n_brim)" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- Upturned rear brim stitched trim line & subtle center drape shadow -->
+  <path d="M138,184 Q192,162 256,168 Q320,162 374,184" fill="none" stroke="#f5f5f5" stroke-width="4.5" stroke-linecap="round" opacity="0.82"/>
+  <path d="M256,168 L256,246" stroke="#8c8c8c" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Small rear securing tack pin -->
+  <circle cx="256" cy="184" r="7" fill="#ededed" stroke="#121519" stroke-width="4.5"/>
+</svg>

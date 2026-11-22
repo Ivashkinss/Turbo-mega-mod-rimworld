@@ -10,7 +10,8 @@
 
 ## Статус проверок Claude (22.11, ночь)
 - Принято: NeonVehicles, VehicleCaravanCheck, MeleeAnimBeerError, NeonApparelArt2, NeonHeroAppearance, NeonTrafficInteraction (ещё ждёт Codex TrafficInteractionReview), значки фракций и генов, архив и бассейн (сделал Claude).
-- Ждут Antigravity: SignatureGearMigration (приоритет), NeonRankCeremony (в работе), NeonSynthModels с 17 значками генов, NeonRaceBodies (код тела), VertibirdFlightCheck, NeonVehicleRaids (когда придёт Neon 60).
+- Claude 22.11 сделал сам: LegendaryDedupeFix (P1), SignatureGearMigration, NeonRaceBodies, NeonRankCeremony (Antigravity завис), NeonSynthModels (тесты идут).
+- Ждут Antigravity: VertibirdFlightCheck, NeonVehicleRaids (когда придёт Neon 60).
 - Ждут Codex (вторник): FixesRecheck (SaveHygieneFix2, Night, Legendary, Equipment), затем TrafficInteractionReview.
 - Если полёт винтокрыла в 1.7 не работает, в README писать «винтокрылы есть у фракций», а постройку винтокрылов игроком убрать из 0.17.
 - Баланс, на который стоит посмотреть: у пикапа `worldSpeedMultiplier` поднят до 4.0 ради скорости теста, а расход топлива около 0,05 за клетку (80 топлива хватает примерно на 1500 клеток).

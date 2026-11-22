@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="vsa_n_navy" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#33435e"/>
+      <stop offset="50%" stop-color="#1d283d"/>
+      <stop offset="100%" stop-color="#111824"/>
+    </linearGradient>
+    <linearGradient id="vsa_n_pad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#415475"/>
+      <stop offset="52%" stop-color="#25334a"/>
+      <stop offset="100%" stop-color="#151e2c"/>
+    </linearGradient>
+    <linearGradient id="vsa_n_strap" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2d3440"/>
+      <stop offset="100%" stop-color="#151920"/>
+    </linearGradient>
+    <linearGradient id="vsa_n_white" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ced8e3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Dark navy padded ballistic security vest back silhouette -->
+  <path d="M204,172 L166,190 L158,236 L180,244 L176,348 L196,356 L206,392 L256,404 L306,392 L316,356 L336,348 L332,244 L354,236 L346,190 L308,172 Z"
+        fill="url(#vsa_n_navy)"/>
+
+  <!-- Rear ballistic collar & shoulder caps -->
+  <path d="M204,172 L308,172 L302,198 Q256,208 210,198 Z"
+        fill="url(#vsa_n_pad)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M204,172 L166,190 L158,236 L192,244 L212,198 Z"
+        fill="url(#vsa_n_pad)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M308,172 L346,190 L354,236 L320,244 L300,198 Z"
+        fill="url(#vsa_n_pad)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Main rear ballistic Kevlar plate carrier -->
+  <path d="M188,204 L324,204 L334,344 L178,344 Z"
+        fill="url(#vsa_n_pad)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Bold crisp white 'SECURITY' tactical back stencil strip (pure geometric vector blocks) -->
+  <rect x="192" y="220" width="128" height="40" rx="5" fill="#141c2b" stroke="#121519" stroke-width="5"/>
+  <g fill="url(#vsa_n_white)">
+    <rect x="202" y="229" width="13" height="22" rx="2"/>
+    <rect x="220" y="229" width="12" height="22" rx="2"/>
+    <rect x="237" y="229" width="12" height="22" rx="2"/>
+    <rect x="254" y="229" width="13" height="22" rx="2"/>
+    <rect x="272" y="229" width="12" height="22" rx="2"/>
+    <rect x="289" y="229" width="7" height="22" rx="2"/>
+    <rect x="301" y="229" width="10" height="22" rx="2"/>
+  </g>
+
+  <!-- Padded lower back baffle lines & waist cinch strap -->
+  <line x1="186" y1="282" x2="326" y2="282" stroke="#121519" stroke-width="5"/>
+  <rect x="174" y="308" width="164" height="28" rx="4" fill="url(#vsa_n_strap)" stroke="#121519" stroke-width="5.5"/>
+  <!-- Lower padded tailbone flap -->
+  <path d="M196,340 L316,340 L306,392 L256,404 L206,392 Z"
+        fill="url(#vsa_n_pad)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <line x1="214" y1="368" x2="298" y2="368" stroke="#121519" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M204,172 L166,190 L158,236 L180,244 L176,348 L196,356 L206,392 L256,404 L306,392 L316,356 L336,348 L332,244 L354,236 L346,190 L308,172 Z"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

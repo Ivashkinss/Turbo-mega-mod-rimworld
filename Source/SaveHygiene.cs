@@ -47,6 +47,25 @@ namespace TurboMegaMod
                 Corpse c = held[i] as Corpse;
                 if (c != null && c.InnerPawn != null) saved.Add(c.InnerPawn);
             }
+            if (Find.QuestManager != null)
+            {
+                foreach (Quest q in Find.QuestManager.QuestsListForReading)
+                {
+                    if (q == null || q.PartsListForReading == null) continue;
+                    foreach (QuestPart qp in q.PartsListForReading)
+                    {
+                        QuestPart_DropPods dp = qp as QuestPart_DropPods;
+                        if (dp != null && dp.Things != null)
+                        {
+                            foreach (Thing t in dp.Things)
+                            {
+                                Pawn qpawn = t as Pawn;
+                                if (qpawn != null) saved.Add(qpawn);
+                            }
+                        }
+                    }
+                }
+            }
             int removed = 0;
             List<DirectPawnRelation> dead = new List<DirectPawnRelation>();
             foreach (Pawn p in saved)
@@ -57,13 +76,25 @@ namespace TurboMegaMod
                 for (int j = 0; j < rels.Count; j++)
                 {
                     DirectPawnRelation r = rels[j];
-                    if (r != null && (r.otherPawn == null || r.otherPawn.Discarded || !saved.Contains(r.otherPawn))) dead.Add(r);
+                    if (r == null) continue;
+                    Pawn other = r.otherPawn;
+                    if (other == null || other.Discarded) { dead.Add(r); continue; }
+                    if (saved.Contains(other)) continue;
+
+                    bool hasHolder = other.Spawned || other.holdingOwner != null || other.ParentHolder != null || (Find.WorldPawns != null && Find.WorldPawns.Contains(other));
+                    if (!hasHolder || other.Destroyed)
+                    {
+                        dead.Add(r);
+                    }
+                    else if (Prefs.DevMode)
+                    {
+                        Log.Message("[TMM] SaveHygiene: relation of " + p.LabelShort + " to " + other.LabelShort + " not seen in known holders (kept).");
+                    }
                 }
                 for (int j = 0; j < dead.Count; j++)
                 {
-                    try { p.relations.RemoveDirectRelation(dead[j]); }
-                    catch { rels.Remove(dead[j]); }
-                    removed++;
+                    try { p.relations.RemoveDirectRelation(dead[j]); removed++; }
+                    catch (Exception ex) { Log.Warning("[TMM] SaveHygiene: could not remove a relation of " + p.LabelShort + ": " + ex.Message); }
                 }
             }
             removed += CleanRelationshipRecords(saved);
@@ -92,12 +123,19 @@ namespace TurboMegaMod
                     System.Collections.IEnumerable refs = AccessTools.Property(rec.GetType(), "References").GetValue(rec, null) as System.Collections.IEnumerable;
                     if (refs == null) continue;
                     List<Pawn> gone = new List<Pawn>();
-                    foreach (object o in refs) { Pawn rp = o as Pawn; if (rp != null && (rp.Discarded || !saved.Contains(rp))) gone.Add(rp); }
+                    foreach (object o in refs)
+                    {
+                        Pawn rp = o as Pawn;
+                        if (rp == null) continue;
+                        if (rp.Discarded) { gone.Add(rp); continue; }
+                        if (saved.Contains(rp)) continue;
+                        bool hasHolder = rp.Spawned || rp.holdingOwner != null || rp.ParentHolder != null || (Find.WorldPawns != null && Find.WorldPawns.Contains(rp));
+                        if (!hasHolder || rp.Destroyed) gone.Add(rp);
+                        else if (Prefs.DevMode) Log.Message("[TMM] SaveHygiene: journal reference to " + rp.LabelShort + " not seen in known holders (kept).");
+                    }
                     System.Reflection.MethodInfo remove = AccessTools.Method(rec.GetType(), "RemoveReference");
                     foreach (Pawn g in gone) { remove.Invoke(rec, new object[] { g }); removed++; }
                 }
-                System.Reflection.MethodInfo cleanup = AccessTools.Method(records.GetType(), "CleanupUnusedRecords");
-                if (cleanup != null) cleanup.Invoke(records, null);
             }
             catch (Exception ex) { Log.Warning("[TMM] SaveHygiene: relationship records skipped: " + ex.Message); }
             return removed;

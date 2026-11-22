@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="dlj_n_leather" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#5e402d" />
+      <stop offset="48%" stop-color="#422b1d" />
+      <stop offset="100%" stop-color="#261810" />
+    </linearGradient>
+    <linearGradient id="dlj_n_panel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#704e38" />
+      <stop offset="55%" stop-color="#4c3222" />
+      <stop offset="100%" stop-color="#2c1c12" />
+    </linearGradient>
+    <linearGradient id="dlj_n_brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2d680" />
+      <stop offset="52%" stop-color="#bd943c" />
+      <stop offset="100%" stop-color="#6e5018" />
+    </linearGradient>
+    <linearGradient id="dlj_n_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#170e09" stop-opacity="0.48" />
+      <stop offset="22%" stop-color="#170e09" stop-opacity="0" />
+      <stop offset="78%" stop-color="#170e09" stop-opacity="0" />
+      <stop offset="100%" stop-color="#170e09" stop-opacity="0.48" />
+    </linearGradient>
+  </defs>
+
+  <!-- Main worn cowhide car-coat silhouette -->
+  <path d="M204,164 L164,180 L142,196 L126,216 L114,242 L106,264 L142,276 L148,308 L148,344 L142,388 L152,416 L184,426 L328,426 L360,416 L370,388 L364,344 L364,308 L370,276 L406,264 L398,242 L386,216 L370,196 L348,180 L308,164 Z" fill="url(#dlj_n_leather)" />
+  <path d="M204,164 L164,180 L142,196 L126,216 L114,242 L106,264 L142,276 L148,308 L142,388 L152,416 L184,426 L328,426 L360,416 L370,388 L364,308 L370,276 L406,264 L398,242 L386,216 L370,196 L348,180 L308,164 Z" fill="url(#dlj_n_shade)" />
+
+  <!-- Classic cowhide back shoulder yoke -->
+  <path d="M164,180 L348,180 L356,232 Q256,246 156,232 Z" fill="url(#dlj_n_panel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <path d="M164,224 Q256,238 348,224" fill="none" stroke="#916c50" stroke-width="4" stroke-linecap="round" opacity="0.65" />
+
+  <!-- Folded back leather collar -->
+  <path d="M204,164 L308,164 L318,194 Q256,206 194,194 Z" fill="url(#dlj_n_panel)" stroke="#121519" stroke-width="6" stroke-linejoin="round" />
+
+  <!-- Vertical back panel seams with faded leather highlight edges -->
+  <line x1="256" y1="238" x2="256" y2="424" stroke="#121519" stroke-width="5" />
+  <line x1="262" y1="242" x2="262" y2="418" stroke="#8a654a" stroke-width="4" opacity="0.52" />
+  <path d="M200,238 Q210,316 198,420" fill="none" stroke="#121519" stroke-width="5" stroke-linecap="round" />
+  <path d="M312,238 Q302,316 314,420" fill="none" stroke="#121519" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Back waist cinch tabs with brass snaps -->
+  <path d="M150,334 L208,334 L208,358 L148,358 Z" fill="url(#dlj_n_panel)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M362,334 L304,334 L304,358 L364,358 Z" fill="url(#dlj_n_panel)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <circle cx="192" cy="346" r="5.5" fill="url(#dlj_n_brass)" stroke="#121519" stroke-width="3.5" />
+  <circle cx="320" cy="346" r="5.5" fill="url(#dlj_n_brass)" stroke="#121519" stroke-width="3.5" />
+
+  <!-- Subtle scuff wear marks on shoulders & lower hem -->
+  <path d="M220,282 L242,276 M282,374 L302,386" stroke="#8c674c" stroke-width="4" stroke-linecap="round" opacity="0.5" />
+
+  <!-- Sleeves & cuffs -->
+  <path d="M160,218 L144,276 M352,218 L368,276" stroke="#121519" stroke-width="6" stroke-linecap="round" />
+  <path d="M112,246 L148,258 L142,276 L106,264 Z" fill="url(#dlj_n_panel)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M400,246 L364,258 L370,276 L406,264 Z" fill="url(#dlj_n_panel)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Final crisp outer silhouette -->
+  <path d="M204,164 L164,180 L142,196 L126,216 L114,242 L106,264 L142,276 L148,308 L148,344 L142,388 L152,416 L184,426 L328,426 L360,416 L370,388 L364,344 L364,308 L370,276 L406,264 L398,242 L386,216 L370,196 L348,180 L308,164 Z" fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+</svg>

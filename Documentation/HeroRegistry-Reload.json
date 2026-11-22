@@ -1,7 +1,7 @@
 ﻿{
     "heroRegistryReload":  {
                                "passed":  true,
-                               "checksCount":  10,
+                               "checksCount":  20,
                                "stage":  1,
                                "facts":  [
                                              "forcePauseDialogsClosed=1"
@@ -10,8 +10,50 @@
                                               {
                                                   "name":  "RegistryLoaded",
                                                   "passed":  true,
-                                                  "expected":  "86",
-                                                  "actual":  "86"
+                                                  "expected":  "87",
+                                                  "actual":  "87"
+                                              },
+                                              {
+                                                  "name":  "PlayerHaircutPreservedAfterReload",
+                                                  "passed":  true,
+                                                  "expected":  "not Shaved",
+                                                  "actual":  "Messy"
+                                              },
+                                              {
+                                                  "name":  "PlayerRenamePreservedAfterReload",
+                                                  "passed":  true,
+                                                  "expected":  "contains PlayerNick",
+                                                  "actual":  "CustomFirst \u0027PlayerNick\u0027 CustomLast"
+                                              },
+                                              {
+                                                  "name":  "OldRecordMigratedToVersion1",
+                                                  "passed":  true,
+                                                  "expected":  "1",
+                                                  "actual":  "1"
+                                              },
+                                              {
+                                                  "name":  "EnglishAutoNameMigratedToRussian",
+                                                  "passed":  true,
+                                                  "expected":  "РђСЂС‚СѓСЂ",
+                                                  "actual":  "РђСЂС‚СѓСЂ"
+                                              },
+                                              {
+                                                  "name":  "HeroAppearanceApplied",
+                                                  "passed":  true,
+                                                  "expected":  "True",
+                                                  "actual":  "True"
+                                              },
+                                              {
+                                                  "name":  "OldSaveSignatureGearNotReissued",
+                                                  "passed":  true,
+                                                  "expected":  "applied=true, Gun_Autopistol",
+                                                  "actual":  "True, Gun_Autopistol"
+                                              },
+                                              {
+                                                  "name":  "HeroAppearancePreservedAfterReload",
+                                                  "passed":  true,
+                                                  "expected":  "SideCut",
+                                                  "actual":  "SideCut"
                                               },
                                               {
                                                   "name":  "LeaderStillDead",
@@ -46,26 +88,44 @@
                                               {
                                                   "name":  "SameSecondAfterLoad",
                                                   "passed":  true,
-                                                  "expected":  "Human50168",
-                                                  "actual":  "Human50168"
+                                                  "expected":  "Human39881",
+                                                  "actual":  "Human39881"
                                               },
                                               {
                                                   "name":  "FourthSurvivesTwoDays",
                                                   "passed":  true,
                                                   "expected":  "alive record",
-                                                  "actual":  "Human50183"
+                                                  "actual":  "Human39894"
+                                              },
+                                              {
+                                                  "name":  "FourthHaircutStillPreserved",
+                                                  "passed":  true,
+                                                  "expected":  "not Shaved",
+                                                  "actual":  "Messy"
+                                              },
+                                              {
+                                                  "name":  "FourthRenameStillPreserved",
+                                                  "passed":  true,
+                                                  "expected":  "PlayerNick",
+                                                  "actual":  "CustomFirst \u0027PlayerNick\u0027 CustomLast"
+                                              },
+                                              {
+                                                  "name":  "FourthCustomWeaponStillPreserved",
+                                                  "passed":  true,
+                                                  "expected":  "Gun_Autopistol",
+                                                  "actual":  "Gun_Autopistol"
                                               },
                                               {
                                                   "name":  "SecondSurvivesDayAndGC",
                                                   "passed":  true,
-                                                  "expected":  "Human50168",
-                                                  "actual":  "Human50168"
+                                                  "expected":  "Human39881",
+                                                  "actual":  "Human39881"
                                               },
                                               {
                                                   "name":  "NoDuplicateRecords",
                                                   "passed":  true,
                                                   "expected":  "distinct",
-                                                  "actual":  "86"
+                                                  "actual":  "87"
                                               }
                                           ],
                                "errors":  [
@@ -75,8 +135,8 @@
     "mapActivity":  {
                         "mapLoaded":  true,
                         "observedActiveSeconds":  30,
-                        "framesAdvanced":  3169,
-                        "ticksAdvanced":  24482,
+                        "framesAdvanced":  3064,
+                        "ticksAdvanced":  23908,
                         "newsWindowsDismissedInTest":  0
                     },
     "runtimeErrors":  0,
@@ -85,7 +145,7 @@
     "isolatedFixtureSave":  true,
     "userSaveTested":  false,
     "compatibilityReload":  false,
-    "freshAssemblySha256":  "f57fb508ad426d010c98462143097d669ae75fe9bd9d0149f825fd25147c9f71",
-    "productionAssemblySha256":  "f57fb508ad426d010c98462143097d669ae75fe9bd9d0149f825fd25147c9f71",
+    "freshAssemblySha256":  "ba932568d6a69bc191cc7fde117f327f05d544c98c1133ca98a2606f1be24f41",
+    "productionAssemblySha256":  "ba932568d6a69bc191cc7fde117f327f05d544c98c1133ca98a2606f1be24f41",
     "passed":  true
 }

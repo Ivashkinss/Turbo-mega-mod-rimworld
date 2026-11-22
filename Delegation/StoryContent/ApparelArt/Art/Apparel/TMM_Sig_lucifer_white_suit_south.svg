@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="lws_s_white" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="52%" stop-color="#eef2f7" />
+      <stop offset="100%" stop-color="#cbd4e0" />
+    </linearGradient>
+    <linearGradient id="lws_s_lapel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="58%" stop-color="#e3e9f2" />
+      <stop offset="100%" stop-color="#bcc7d6" />
+    </linearGradient>
+    <linearGradient id="lws_s_vest" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f7f9fc" />
+      <stop offset="100%" stop-color="#d2dce8" />
+    </linearGradient>
+    <linearGradient id="lws_s_silver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eef4fa" />
+      <stop offset="48%" stop-color="#a5b2c2" />
+      <stop offset="100%" stop-color="#5d6978" />
+    </linearGradient>
+    <linearGradient id="lws_s_tie" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8c99ab" />
+      <stop offset="55%" stop-color="#5c6778" />
+      <stop offset="100%" stop-color="#353d4a" />
+    </linearGradient>
+    <linearGradient id="lws_s_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4e5c70" stop-opacity="0.3" />
+      <stop offset="22%" stop-color="#4e5c70" stop-opacity="0" />
+      <stop offset="78%" stop-color="#4e5c70" stop-opacity="0" />
+      <stop offset="100%" stop-color="#4e5c70" stop-opacity="0.3" />
+    </linearGradient>
+  </defs>
+
+  <!-- Main razor-sharp tailored white suit silhouette -->
+  <path d="M204,176 L168,192 L156,208 L156,224 L152,240 L152,256 L152,272 L156,288 L160,304 L164,320 L172,336 L176,352 L176,368 L180,384 L180,400 L192,416 L320,416 L328,400 L332,384 L332,368 L336,352 L340,336 L344,320 L352,304 L356,288 L360,272 L360,256 L360,240 L356,224 L356,208 L344,192 L308,176 Z" fill="url(#lws_s_white)" />
+  <path d="M204,176 L168,192 L156,208 L152,256 L164,320 L176,368 L180,400 L192,416 L320,416 L328,400 L336,352 L344,320 L360,256 L356,208 L344,192 L308,176 Z" fill="url(#lws_s_shade)" />
+
+  <!-- Subtle crisp silver pinstripes running down jacket & sleeves -->
+  <g stroke="#9aa8ba" stroke-width="3.5" opacity="0.52" stroke-linecap="round">
+    <line x1="170" y1="212" x2="170" y2="306" />
+    <line x1="200" y1="210" x2="200" y2="404" />
+    <line x1="216" y1="268" x2="216" y2="408" />
+    <line x1="296" y1="268" x2="296" y2="408" />
+    <line x1="312" y1="210" x2="312" y2="404" />
+    <line x1="342" y1="212" x2="342" y2="306" />
+  </g>
+
+  <!-- White tailored waistcoat & immaculate trousers below jacket hem -->
+  <path d="M214,352 L298,352 L298,416 L214,416 Z" fill="#dce4ee" />
+  <line x1="256" y1="354" x2="256" y2="416" stroke="#121519" stroke-width="5" />
+  <path d="M212,190 L300,190 L292,354 L256,368 L220,354 Z" fill="url(#lws_s_vest)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Crisp white shirt collar & sleek silver-slate silk tie -->
+  <path d="M214,176 L298,176 L284,224 L256,262 L228,224 Z" fill="#ffffff" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M218,176 L238,208 L256,194 L274,208 L294,176" fill="none" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+  <polygon points="247,188 265,188 261,206 251,206" fill="url(#lws_s_tie)" stroke="#121519" stroke-width="4" stroke-linejoin="round" />
+  <polygon points="251,206 261,206 265,256 256,268 247,256" fill="url(#lws_s_tie)" stroke="#121519" stroke-width="4" stroke-linejoin="round" />
+  <!-- Razor-sharp silver tie bar -->
+  <line x1="246" y1="234" x2="266" y2="234" stroke="url(#lws_s_silver)" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Sleek razor-sharp peak lapels -->
+  <path d="M204,176 L220,234 L252,302 L206,274 L216,246 L190,224 L196,192 Z" fill="url(#lws_s_lapel)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M308,176 L292,234 L260,302 L306,274 L296,246 L322,224 L316,192 Z" fill="url(#lws_s_lapel)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Single-button theatrical jacket closure & sharply cutaway skirt -->
+  <path d="M252,302 L256,332 L228,414 M260,302 L256,332 L284,414" fill="none" stroke="#121519" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="256" cy="308" r="6" fill="url(#lws_s_silver)" stroke="#121519" stroke-width="3.5" />
+
+  <!-- Sharp silver-edged pocket square & welt pockets -->
+  <polygon points="292,256 308,242 322,256" fill="url(#lws_s_silver)" stroke="#121519" stroke-width="4" stroke-linejoin="round" />
+  <line x1="288" y1="258" x2="326" y2="258" stroke="#121519" stroke-width="5" stroke-linecap="round" />
+  <line x1="186" y1="336" x2="226" y2="342" stroke="#121519" stroke-width="5" stroke-linecap="round" />
+  <line x1="326" y1="336" x2="286" y2="342" stroke="#121519" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Sleeves & immaculate silver cufflinks -->
+  <path d="M188,234 L184,322 M324,234 L328,322" stroke="#121519" stroke-width="5.5" stroke-linecap="round" />
+  <path d="M160,306 L184,310 L182,326 L164,322 Z" fill="#ffffff" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+  <path d="M352,306 L328,310 L330,326 L348,322 Z" fill="#ffffff" stroke="#121519" stroke-width="4.5" stroke-linejoin="round" />
+  <circle cx="172" cy="318" r="5" fill="url(#lws_s_silver)" stroke="#121519" stroke-width="3.5" />
+  <circle cx="340" cy="318" r="5" fill="url(#lws_s_silver)" stroke="#121519" stroke-width="3.5" />
+
+  <!-- Final crisp outer silhouette -->
+  <path d="M204,176 L168,192 L156,208 L156,224 L152,240 L152,256 L152,272 L156,288 L160,304 L164,320 L172,336 L176,352 L176,368 L180,384 L180,400 L192,416 L320,416 L328,400 L332,384 L332,368 L336,352 L340,336 L344,320 L352,304 L356,288 L360,272 L360,256 L360,240 L356,224 L356,208 L344,192 L308,176 Z" fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+</svg>

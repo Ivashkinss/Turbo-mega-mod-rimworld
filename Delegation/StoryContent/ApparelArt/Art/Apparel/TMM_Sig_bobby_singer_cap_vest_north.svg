@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bsc_n_mesh" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#485d78" />
+      <stop offset="50%" stop-color="#2e3e54" />
+      <stop offset="100%" stop-color="#1b2636" />
+    </linearGradient>
+    <linearGradient id="bsc_n_band" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#354761" />
+      <stop offset="100%" stop-color="#1c2736" />
+    </linearGradient>
+  </defs>
+
+  <!-- Trucker cap rear dome with snapback arch cutout -->
+  <path d="M162,232
+           C160,174 184,132 232,126
+           L280,126
+           C328,132 352,174 350,232
+           L302,236
+           C296,204 280,192 256,192
+           C232,192 216,204 210,236 Z" fill="url(#bsc_n_mesh)" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+
+  <!-- Top button -->
+  <ellipse cx="256" cy="126" rx="12" ry="6" fill="#28364a" stroke="#121519" stroke-width="6" />
+
+  <!-- Rear mesh crosshatch lines & panel ribs -->
+  <path d="M256,132 L256,190 M214,134 Q196,176 196,228 M298,134 Q316,176 316,228" fill="none" stroke="#16202e" stroke-width="5" stroke-linecap="round" />
+  <g stroke="#1b2533" stroke-width="4" stroke-dasharray="5 6" stroke-linecap="round" opacity="0.72">
+    <line x1="184" y1="164" x2="328" y2="164" />
+    <line x1="176" y1="182" x2="336" y2="182" />
+    <line x1="172" y1="202" x2="216" y2="202" />
+    <line x1="296" y1="202" x2="340" y2="202" />
+  </g>
+
+  <!-- Sweat-stained lower band & plastic snapback adjustment strap -->
+  <rect x="206" y="216" width="100" height="20" rx="5" fill="url(#bsc_n_band)" stroke="#121519" stroke-width="6" />
+  <g fill="#647c9c" stroke="#121519" stroke-width="3">
+    <circle cx="232" cy="226" r="4" />
+    <circle cx="248" cy="226" r="4" />
+    <circle cx="264" cy="226" r="4" />
+    <circle cx="280" cy="226" r="4" />
+  </g>
+
+  <!-- Oil stain on lower left mesh -->
+  <ellipse cx="190" cy="214" rx="16" ry="10" fill="#181c16" opacity="0.42" />
+</svg>

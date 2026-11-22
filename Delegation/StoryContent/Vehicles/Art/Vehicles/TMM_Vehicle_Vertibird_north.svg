@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="vtb_n_hull" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3c464f" />
+      <stop offset="25%" stop-color="#697682" />
+      <stop offset="50%" stop-color="#82909c" />
+      <stop offset="75%" stop-color="#5d6a75" />
+      <stop offset="100%" stop-color="#343d45" />
+    </linearGradient>
+    <linearGradient id="vtb_n_plate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8c9aa6" />
+      <stop offset="50%" stop-color="#5e6b75" />
+      <stop offset="100%" stop-color="#38414a" />
+    </linearGradient>
+    <linearGradient id="vtb_n_wing" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7c8a96" />
+      <stop offset="55%" stop-color="#54606b" />
+      <stop offset="100%" stop-color="#333c45" />
+    </linearGradient>
+    <linearGradient id="vtb_n_red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#bd3434" />
+      <stop offset="55%" stop-color="#871f20" />
+      <stop offset="100%" stop-color="#4f1012" />
+    </linearGradient>
+    <linearGradient id="vtb_n_glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7eb5bf" />
+      <stop offset="45%" stop-color="#2b4f59" />
+      <stop offset="100%" stop-color="#112229" />
+    </linearGradient>
+    <linearGradient id="vtb_n_blade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#202429" />
+      <stop offset="50%" stop-color="#485059" />
+      <stop offset="100%" stop-color="#1a1e22" />
+    </linearGradient>
+  </defs>
+
+  <!-- Twin angled tail stabilizer fins at South rear -->
+  <polygon points="228,396 154,438 164,468 236,442" fill="url(#vtb_n_wing)" stroke="#121519" stroke-width="11" stroke-linejoin="round" />
+  <polygon points="284,396 358,438 348,468 276,442" fill="url(#vtb_n_wing)" stroke="#121519" stroke-width="11" stroke-linejoin="round" />
+  <!-- BoS red stripes on tail fins -->
+  <polygon points="174,434 198,422 204,448 182,456" fill="url(#vtb_n_red)" stroke="#121519" stroke-width="4.5" />
+  <polygon points="338,434 314,422 308,448 330,456" fill="url(#vtb_n_red)" stroke="#121519" stroke-width="4.5" />
+
+  <!-- Swept high-mounted wings carrying tilt-rotor nacelles -->
+  <path d="M96,174 L214,158 L214,232 L96,238 Z" fill="url(#vtb_n_wing)" stroke="#121519" stroke-width="11" stroke-linejoin="round" />
+  <path d="M416,174 L298,158 L298,232 L416,238 Z" fill="url(#vtb_n_wing)" stroke="#121519" stroke-width="11" stroke-linejoin="round" />
+  <!-- Red wing identification bands -->
+  <polygon points="134,170 162,166 162,234 134,235" fill="url(#vtb_n_red)" stroke="#121519" stroke-width="5" />
+  <polygon points="378,170 350,166 350,234 378,235" fill="url(#vtb_n_red)" stroke="#121519" stroke-width="5" />
+
+  <!-- Main armored Vertibird fuselage (facing North / Up) -->
+  <path d="M256,38
+           C288,40 310,64 314,104
+           L320,174
+           C326,226 320,276 304,316
+           L282,438
+           Q256,450 230,438
+           L208,316
+           C192,276 186,226 192,174
+           L198,104
+           C202,64 224,40 256,38 Z" fill="url(#vtb_n_hull)" stroke="#121519" stroke-width="12" stroke-linejoin="round" />
+
+  <!-- Iconic insectoid armored bubble cockpit at North nose -->
+  <path d="M256,48
+           C282,50 302,72 304,106
+           L296,136
+           Q256,126 216,136
+           L208,106
+           C210,72 230,50 256,48 Z" fill="url(#vtb_n_glass)" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+  <!-- Armored cockpit canopy framing ribs -->
+  <line x1="256" y1="48" x2="256" y2="132" stroke="#121519" stroke-width="7" />
+  <path d="M214,88 Q256,74 298,88" fill="none" stroke="#121519" stroke-width="6" />
+  <path d="M222,68 C232,58 242,56 248,58 L244,80 L218,82 Z" fill="#c7f2fa" opacity="0.4" />
+
+  <!-- Dorsal armored spine & turbine intake shroud -->
+  <path d="M214,142 L298,142 L308,292 L280,322 L232,322 L204,292 Z" fill="url(#vtb_n_plate)" stroke="#121519" stroke-width="7" stroke-linejoin="round" />
+  <rect x="234" y="156" width="44" height="24" rx="5" fill="#232930" stroke="#121519" stroke-width="5" />
+  <!-- Side troop bay door outlines -->
+  <path d="M196,216 L208,220 L212,286 L198,284" fill="none" stroke="#121519" stroke-width="5.5" />
+  <path d="M316,216 L304,220 L300,286 L314,284" fill="none" stroke="#121519" stroke-width="5.5" />
+
+  <!-- Brotherhood of Steel stylized winged-gear insignia on dorsal roof (no text) -->
+  <g transform="translate(256 238)">
+    <path d="M-38,-8 L-12,-2 L-16,10 L-34,5 Z" fill="#eef4fa" stroke="#121519" stroke-width="4" stroke-linejoin="round" />
+    <path d="M38,-8 L12,-2 L16,10 L34,5 Z" fill="#eef4fa" stroke="#121519" stroke-width="4" stroke-linejoin="round" />
+    <circle cx="0" cy="0" r="15" fill="url(#vtb_n_red)" stroke="#eef4fa" stroke-width="5" stroke-dasharray="6 4" />
+    <polygon points="0,-26 5,20 0,26 -5,20" fill="#eef4fa" stroke="#121519" stroke-width="3.5" stroke-linejoin="round" />
+  </g>
+
+  <!-- Tail boom armored dorsal fin -->
+  <rect x="248" y="328" width="16" height="114" rx="6" fill="url(#vtb_n_plate)" stroke="#121519" stroke-width="6.5" />
+
+  <!-- Twin armored wingtip tilt-rotor engine nacelles -->
+  <rect x="58" y="146" width="54" height="106" rx="18" fill="url(#vtb_n_plate)" stroke="#121519" stroke-width="10" />
+  <rect x="400" y="146" width="54" height="106" rx="18" fill="url(#vtb_n_plate)" stroke="#121519" stroke-width="10" />
+  <!-- Nacelle cooling vents -->
+  <rect x="68" y="216" width="34" height="22" rx="5" fill="#1b2026" stroke="#121519" stroke-width="4.5" />
+  <rect x="410" y="216" width="34" height="22" rx="5" fill="#1b2026" stroke="#121519" stroke-width="4.5" />
+
+  <!-- Left 3-blade tilt-rotor assembly (centered on 85, 194) -->
+  <circle cx="85" cy="194" r="76" fill="none" stroke="#dbe5ed" stroke-width="4" stroke-dasharray="16 14" opacity="0.45" />
+  <g transform="translate(85 194)" stroke="#121519" stroke-width="7" stroke-linejoin="round">
+    <path d="M-9,-6 L-7,-78 L7,-78 L9,-6 Z" fill="url(#vtb_n_blade)" />
+    <path d="M-9,-6 L-7,-78 L7,-78 L9,-6 Z" fill="url(#vtb_n_blade)" transform="rotate(120)" />
+    <path d="M-9,-6 L-7,-78 L7,-78 L9,-6 Z" fill="url(#vtb_n_blade)" transform="rotate(240)" />
+    <!-- Yellow blade warning tips -->
+    <rect x="-6" y="-76" width="12" height="12" fill="#e8c34a" stroke="none" />
+    <rect x="-6" y="-76" width="12" height="12" fill="#e8c34a" stroke="none" transform="rotate(120)" />
+    <rect x="-6" y="-76" width="12" height="12" fill="#e8c34a" stroke="none" transform="rotate(240)" />
+    <circle cx="0" cy="0" r="18" fill="url(#vtb_n_red)" stroke="#121519" stroke-width="7" />
+    <circle cx="0" cy="0" r="7" fill="#c7d3de" stroke="#121519" stroke-width="4" />
+  </g>
+
+  <!-- Right 3-blade tilt-rotor assembly (centered on 427, 194) -->
+  <circle cx="427" cy="194" r="76" fill="none" stroke="#dbe5ed" stroke-width="4" stroke-dasharray="16 14" opacity="0.45" />
+  <g transform="translate(427 194) rotate(60)" stroke="#121519" stroke-width="7" stroke-linejoin="round">
+    <path d="M-9,-6 L-7,-78 L7,-78 L9,-6 Z" fill="url(#vtb_n_blade)" />
+    <path d="M-9,-6 L-7,-78 L7,-78 L9,-6 Z" fill="url(#vtb_n_blade)" transform="rotate(120)" />
+    <path d="M-9,-6 L-7,-78 L7,-78 L9,-6 Z" fill="url(#vtb_n_blade)" transform="rotate(240)" />
+    <rect x="-6" y="-76" width="12" height="12" fill="#e8c34a" stroke="none" />
+    <rect x="-6" y="-76" width="12" height="12" fill="#e8c34a" stroke="none" transform="rotate(120)" />
+    <rect x="-6" y="-76" width="12" height="12" fill="#e8c34a" stroke="none" transform="rotate(240)" />
+    <circle cx="0" cy="0" r="18" fill="url(#vtb_n_red)" stroke="#121519" stroke-width="7" />
+    <circle cx="0" cy="0" r="7" fill="#c7d3de" stroke="#121519" stroke-width="4" />
+  </g>
+</svg>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="drc_s_olive" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#5d6659" />
+      <stop offset="48%" stop-color="#424a40" />
+      <stop offset="100%" stop-color="#272c26" />
+    </linearGradient>
+    <linearGradient id="drc_s_panel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6c7567" />
+      <stop offset="55%" stop-color="#4c5449" />
+      <stop offset="100%" stop-color="#2e332c" />
+    </linearGradient>
+    <linearGradient id="drc_s_weave" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#444e59" />
+      <stop offset="55%" stop-color="#2a3138" />
+      <stop offset="100%" stop-color="#181c21" />
+    </linearGradient>
+    <linearGradient id="drc_s_strap" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#42362a" />
+      <stop offset="100%" stop-color="#241c15" />
+    </linearGradient>
+    <linearGradient id="drc_s_brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#edd180" />
+      <stop offset="55%" stop-color="#b08b36" />
+      <stop offset="100%" stop-color="#664b17" />
+    </linearGradient>
+    <linearGradient id="drc_s_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#141713" stop-opacity="0.46" />
+      <stop offset="22%" stop-color="#141713" stop-opacity="0" />
+      <stop offset="78%" stop-color="#141713" stop-opacity="0" />
+      <stop offset="100%" stop-color="#141713" stop-opacity="0.46" />
+    </linearGradient>
+  </defs>
+
+  <!-- Dark olive-grey tactical field jacket silhouette -->
+  <path d="M204,162 L164,178 L140,196 L124,218 L112,246 L104,268 L142,280 L148,312 L148,350 L144,392 L156,418 L188,426 L324,426 L356,418 L368,392 L364,350 L364,312 L370,280 L408,268 L400,246 L388,218 L372,196 L348,178 L308,162 Z" fill="url(#drc_s_olive)" />
+  <path d="M204,162 L164,178 L140,196 L124,218 L112,246 L104,268 L142,280 L148,312 L144,392 L156,418 L188,426 L324,426 L356,418 L368,392 L364,312 L370,280 L408,268 L400,246 L388,218 L372,196 L348,178 L308,162 Z" fill="url(#drc_s_shade)" />
+
+  <!-- Dense ballistic weave shoulder reinforcement yokes -->
+  <path d="M204,162 L164,178 L138,202 L166,226 L216,204 Z" fill="url(#drc_s_weave)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <path d="M308,162 L348,178 L374,202 L346,226 L296,204 Z" fill="url(#drc_s_weave)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <g stroke="#5b6875" stroke-width="3.5" opacity="0.65" stroke-linecap="round">
+    <line x1="158" y1="196" x2="196" y2="184" />
+    <line x1="354" y1="196" x2="316" y2="184" />
+  </g>
+
+  <!-- Dark ballistic-weave collar & inner placket -->
+  <path d="M208,164 L304,164 L290,218 L256,232 L222,218 Z" fill="url(#drc_s_weave)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <path d="M204,162 L222,168 L244,234 L218,248 L186,216 L194,178 Z" fill="url(#drc_s_panel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+  <path d="M308,162 L290,168 L268,234 L294,248 L326,216 L318,178 Z" fill="url(#drc_s_panel)" stroke="#121519" stroke-width="5.5" stroke-linejoin="round" />
+
+  <!-- Subtle brass Railroad Lantern lapel pin -->
+  <circle cx="304" cy="214" r="9" fill="url(#drc_s_brass)" stroke="#121519" stroke-width="4" />
+  <circle cx="304" cy="214" r="3.5" fill="#272c26" />
+
+  <!-- Center concealed zip storm flap -->
+  <rect x="242" y="228" width="28" height="196" rx="4" fill="url(#drc_s_panel)" stroke="#121519" stroke-width="5.5" />
+  <g fill="url(#drc_s_brass)" stroke="#121519" stroke-width="3">
+    <circle cx="256" cy="252" r="5" />
+    <circle cx="256" cy="290" r="5" />
+    <circle cx="256" cy="358" r="5" />
+    <circle cx="256" cy="394" r="5" />
+  </g>
+
+  <!-- Tactical hidden chest pockets with peeking synth holotape & brass zipper -->
+  <rect x="174" y="242" width="56" height="54" rx="6" fill="url(#drc_s_panel)" stroke="#121519" stroke-width="5" />
+  <line x1="178" y1="258" x2="226" y2="258" stroke="url(#drc_s_brass)" stroke-width="4.5" stroke-linecap="round" />
+  <!-- Peeking synth holotape cartridge in right chest pocket -->
+  <rect x="292" y="226" width="32" height="24" rx="3" fill="#46a3cc" stroke="#121519" stroke-width="4" />
+  <rect x="298" y="232" width="16" height="7" rx="1" fill="#e6f2fa" />
+  <rect x="282" y="242" width="56" height="54" rx="6" fill="url(#drc_s_panel)" stroke="#121519" stroke-width="5" />
+  <line x1="286" y1="258" x2="334" y2="258" stroke="url(#drc_s_brass)" stroke-width="4.5" stroke-linecap="round" />
+
+  <!-- Lower expandable field pockets & cipher key tab -->
+  <rect x="160" y="346" width="66" height="62" rx="7" fill="url(#drc_s_weave)" stroke="#121519" stroke-width="5.5" />
+  <path d="M160,362 Q193,372 226,362" fill="none" stroke="#121519" stroke-width="5" />
+  <rect x="286" y="346" width="66" height="62" rx="7" fill="url(#drc_s_weave)" stroke="#121519" stroke-width="5.5" />
+  <path d="M286,362 Q319,372 352,362" fill="none" stroke="#121519" stroke-width="5" />
+  <circle cx="193" cy="366" r="5" fill="url(#drc_s_brass)" stroke="#121519" stroke-width="3" />
+  <circle cx="319" cy="366" r="5" fill="url(#drc_s_brass)" stroke="#121519" stroke-width="3" />
+
+  <!-- Rugged tactical webbing belt -->
+  <rect x="148" y="310" width="216" height="26" rx="4" fill="url(#drc_s_strap)" stroke="#121519" stroke-width="5.5" />
+  <rect x="236" y="306" width="40" height="34" rx="5" fill="url(#drc_s_brass)" stroke="#121519" stroke-width="5" />
+  <rect x="247" y="315" width="18" height="16" rx="2" fill="#272c26" stroke="#121519" stroke-width="3" />
+
+  <!-- Sleeves & ballistic-weave cuffs -->
+  <path d="M158,220 L142,280 M354,220 L370,280" stroke="#121519" stroke-width="6" stroke-linecap="round" />
+  <path d="M110,242 L148,256 L142,278 L104,266 Z" fill="url(#drc_s_weave)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <path d="M402,242 L364,256 L370,278 L408,266 Z" fill="url(#drc_s_weave)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+
+  <!-- Final crisp outer silhouette -->
+  <path d="M204,162 L164,178 L140,196 L124,218 L112,246 L104,268 L142,280 L148,312 L148,350 L144,392 L156,418 L188,426 L324,426 L356,418 L368,392 L364,350 L364,312 L370,280 L408,268 L400,246 L388,218 L372,196 L348,178 L308,162 Z" fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round" />
+</svg>

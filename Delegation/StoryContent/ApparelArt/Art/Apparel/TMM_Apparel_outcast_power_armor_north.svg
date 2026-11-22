@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="opa_n_black" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#3a3f46"/>
+      <stop offset="48%" stop-color="#22252a"/>
+      <stop offset="100%" stop-color="#14161a"/>
+    </linearGradient>
+    <linearGradient id="opa_n_plate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4a5058"/>
+      <stop offset="50%" stop-color="#2a2e34"/>
+      <stop offset="100%" stop-color="#171a1e"/>
+    </linearGradient>
+    <linearGradient id="opa_n_red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#bd282c"/>
+      <stop offset="52%" stop-color="#8a171b"/>
+      <stop offset="100%" stop-color="#4f0a0d"/>
+    </linearGradient>
+    <linearGradient id="opa_n_steel" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4d555e"/>
+      <stop offset="48%" stop-color="#aeb8c2"/>
+      <stop offset="100%" stop-color="#3a4047"/>
+    </linearGradient>
+    <linearGradient id="opa_n_dark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#262a2e"/>
+      <stop offset="100%" stop-color="#131518"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outcast T-45d power armor back silhouette (fits PowerArmor_Male_north) -->
+  <path d="M216,160 L176,176 L160,192 L148,208 L136,224 L132,240 L128,256 L124,272 L120,288 L136,304 L168,320 L168,336 L156,352 L152,368 L156,384 L160,400 L164,416 L168,432 L348,432 L352,416 L356,400 L360,384 L364,368 L360,352 L344,336 L348,320 L372,304 L392,288 L388,272 L384,256 L380,240 L376,224 L360,208 L348,192 L332,176 L300,160 Z"
+        fill="url(#opa_n_dark)"/>
+
+  <!-- Forearm armor plates with red trim -->
+  <path d="M132,248 L176,254 L178,320 L136,304 L120,288 Z"
+        fill="url(#opa_n_black)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M126,282 L176,288 L176,306 L136,302 Z"
+        fill="url(#opa_n_red)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <path d="M380,248 L336,254 L334,320 L372,304 L392,288 Z"
+        fill="url(#opa_n_black)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M386,282 L336,288 L336,306 L372,302 Z"
+        fill="url(#opa_n_red)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Rear matte-black armored leg plates with blood-red bands -->
+  <path d="M156,348 L252,348 L252,430 L168,430 L156,384 Z"
+        fill="url(#opa_n_black)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M162,390 L248,390 L248,410 L166,410 Z"
+        fill="url(#opa_n_red)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <path d="M356,348 L260,348 L260,430 L348,430 L360,384 Z"
+        fill="url(#opa_n_black)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M350,390 L264,390 L264,410 L346,410 Z"
+        fill="url(#opa_n_red)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Lower waist armored belt frame -->
+  <rect x="168" y="320" width="176" height="28" rx="4" fill="url(#opa_n_plate)" stroke="#121519" stroke-width="6"/>
+
+  <!-- Classic T-45d matte-black rear reactor pack with blood-red housing trim -->
+  <path d="M188,184 L324,184 L336,238 L328,318 L184,318 L176,238 Z"
+        fill="url(#opa_n_plate)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+  <!-- Stark blood-red T-45d pack trim shroud -->
+  <path d="M196,192 L316,192 L322,226 L190,226 Z"
+        fill="url(#opa_n_red)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Twin cylindrical steel T-45d battery/coolant drums & central valve -->
+  <rect x="194" y="226" width="38" height="84" rx="10" fill="url(#opa_n_steel)" stroke="#121519" stroke-width="5.5"/>
+  <rect x="280" y="226" width="38" height="84" rx="10" fill="url(#opa_n_steel)" stroke="#121519" stroke-width="5.5"/>
+  <rect x="234" y="236" width="44" height="68" rx="6" fill="url(#opa_n_dark)" stroke="#121519" stroke-width="5"/>
+  <!-- Red pressure valve wheel in center -->
+  <circle cx="256" cy="270" r="15" fill="url(#opa_n_red)" stroke="#121519" stroke-width="5"/>
+  <circle cx="256" cy="270" r="5" fill="#aeb8c2" stroke="#121519" stroke-width="3.5"/>
+
+  <!-- Rear collar & twin steel exhaust stacks -->
+  <path d="M210,162 L302,162 L314,192 L198,192 Z"
+        fill="url(#opa_n_plate)" stroke="#121519" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="220" y="166" width="22" height="22" rx="4" fill="url(#opa_n_steel)" stroke="#121519" stroke-width="4.5"/>
+  <rect x="270" y="166" width="22" height="22" rx="4" fill="url(#opa_n_steel)" stroke="#121519" stroke-width="4.5"/>
+
+  <!-- Stark BLOOD-RED T-45d rear shoulder plates -->
+  <path d="M204,166 L160,188 L136,222 L128,258 L178,266 L194,212 Z"
+        fill="url(#opa_n_red)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+  <path d="M132,240 L180,248 L178,266 L128,258 Z" fill="url(#opa_n_black)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <path d="M308,166 L352,188 L376,222 L384,258 L334,266 L318,212 Z"
+        fill="url(#opa_n_red)" stroke="#121519" stroke-width="6.5" stroke-linejoin="round"/>
+  <path d="M380,240 L332,248 L334,266 L384,258 Z" fill="url(#opa_n_black)" stroke="#121519" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Crisp outer RimWorld contour (8px) -->
+  <path d="M216,160 L176,176 L160,192 L148,208 L136,224 L132,240 L128,256 L124,272 L120,288 L136,304 L168,320 L168,336 L156,352 L152,368 L156,384 L160,400 L164,416 L168,432 L348,432 L352,416 L356,400 L360,384 L364,368 L360,352 L344,336 L348,320 L372,304 L392,288 L388,272 L384,256 L380,240 L376,224 L360,208 L348,192 L332,176 L300,160 Z"
+        fill="none" stroke="#121519" stroke-width="8" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="tgh_steel" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2b3036" />
+      <stop offset="38%" stop-color="#7c858f" />
+      <stop offset="72%" stop-color="#4b5259" />
+      <stop offset="100%" stop-color="#1f2328" />
+    </linearGradient>
+    <linearGradient id="tgh_shield" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#697554" />
+      <stop offset="52%" stop-color="#464f38" />
+      <stop offset="100%" stop-color="#272d1f" />
+    </linearGradient>
+    <linearGradient id="tgh_rust" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a35a30" />
+      <stop offset="100%" stop-color="#522610" />
+    </linearGradient>
+    <linearGradient id="tgh_body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#565e66" />
+      <stop offset="100%" stop-color="#1e2226" />
+    </linearGradient>
+  </defs>
+
+  <!-- Heavy pintle cradle centered at 256,256 -->
+  <circle cx="256" cy="256" r="52" fill="url(#tgh_steel)" stroke="#121519" stroke-width="11" />
+
+  <!-- Dual spade grip handles at South rear -->
+  <path d="M214,344 L214,398 L244,398 M298,344 L298,398 L268,398" fill="none" stroke="#121519" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M214,344 L214,398 L244,398 M298,344 L298,398 L268,398" fill="none" stroke="url(#tgh_steel)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="234" y="344" width="44" height="24" rx="5" fill="url(#tgh_body)" stroke="#121519" stroke-width="8" />
+
+  <!-- Oversized steel ammo drum box & heavy .50 cal brass belt -->
+  <rect x="142" y="218" width="66" height="84" rx="8" fill="#465236" stroke="#121519" stroke-width="10" />
+  <rect x="198" y="240" width="32" height="36" rx="4" fill="#deb447" stroke="#121519" stroke-width="6.5" />
+  <g stroke="#121519" stroke-width="4.5">
+    <line x1="202" y1="250" x2="226" y2="250" />
+    <line x1="202" y1="262" x2="226" y2="262" />
+  </g>
+
+  <!-- Heavy .50-caliber HMG boxy receiver -->
+  <rect x="218" y="182" width="76" height="168" rx="10" fill="url(#tgh_body)" stroke="#121519" stroke-width="11" />
+  <rect x="232" y="200" width="48" height="122" rx="6" fill="#2c3238" stroke="#121519" stroke-width="6" />
+  <line x1="256" y1="206" x2="256" y2="314" stroke="#6c757d" stroke-width="4.5" stroke-linecap="round" />
+
+  <!-- Wide angled scrap-welded armored gun shield with rust plate -->
+  <path d="M144,210 L174,174 L338,174 L368,210 L356,232 L328,200 L184,200 L156,232 Z" fill="url(#tgh_shield)" stroke="#121519" stroke-width="11" stroke-linejoin="round" />
+  <polygon points="284,176 336,176 358,206 346,222 324,198 284,198" fill="url(#tgh_rust)" stroke="#121519" stroke-width="5" stroke-linejoin="round" />
+  <!-- Shield rivets -->
+  <g fill="#aeb6bd" stroke="#121519" stroke-width="3">
+    <circle cx="186" cy="188" r="4.5" />
+    <circle cx="222" cy="188" r="4.5" />
+    <circle cx="290" cy="188" r="4.5" />
+    <circle cx="326" cy="188" r="4.5" />
+  </g>
+
+  <!-- Heavy fluted barrel jacket & large muzzle brake pointing North -->
+  <rect x="238" y="48" width="36" height="136" rx="8" fill="url(#tgh_steel)" stroke="#121519" stroke-width="10" />
+  <rect x="230" y="128" width="52" height="44" rx="7" fill="url(#tgh_body)" stroke="#121519" stroke-width="8" />
+  <rect x="228" y="32" width="56" height="28" rx="6" fill="url(#tgh_rust)" stroke="#121519" stroke-width="9" />
+</svg>
