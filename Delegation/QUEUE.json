@@ -1996,6 +1996,19 @@
       "note": "Priority: take right after the current task. One-line migration for old saves plus a probe."
     },
     {
+      "id": "NeonVehicleRaids",
+      "state": "pending",
+      "assignee": "gemini",
+      "kind": "implement",
+      "afterTask": "VertibirdFlightCheck",
+      "taskFile": "Delegation/NeonVehicleRaids/TASK.md",
+      "outputDir": "Tools/Build/GeminiNeonVehicleRaids",
+      "expectedOutputs": [
+        "REPORT.md"
+      ],
+      "createdUtc": "2026-11-22T04:20:00Z",
+      "note": "Integrate Neon 60 once Delegation/StoryContent/VehicleRaids has files; blocked (skip) while empty."
+    },    {
       "id": "VertibirdFlightCheck",
       "state": "pending",
       "assignee": "gemini",
