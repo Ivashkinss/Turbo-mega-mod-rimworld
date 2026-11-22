@@ -1959,6 +1959,18 @@
       "note": "Run after Codex reset (Tue 24.11). Antigravity's SaveHygieneFix deviated from Claude's conservative patch (still removes relations to unheld, unspawned non-world pawns); Codex decides."
     },
     {
+      "id": "FinalRecheck017",
+      "state": "hold",
+      "assignee": "codex",
+      "kind": "accept",
+      "taskFile": "Delegation/FinalRecheck017/TASK.md",
+      "outputDir": "Tools/Build/CodexFinalRecheck017",
+      "expectedOutputs": [
+        "REPORT.md"
+      ],
+      "createdUtc": "2026-11-22T14:00:00Z",
+      "note": "Hold until AtomicityFix and TrafficInteractionFix are done. Claude sets this to pending. Final gate before the 0.17 release."
+    },    {
       "id": "TrafficInteractionFix",
       "state": "pending",
       "assignee": "gemini",
