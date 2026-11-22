@@ -1983,6 +1983,18 @@
       "note": "Run after Codex reset (Tue 24.11), after SaveHygieneRecheck. High-risk: silver/pawn lifecycle in traffic trade and attack."
     },
     {
+      "id": "LegendaryDedupeFix",
+      "state": "pending",
+      "assignee": "gemini",
+      "kind": "implement",
+      "taskFile": "Delegation/LegendaryDedupeFix/TASK.md",
+      "outputDir": "Tools/Build/GeminiLegendaryDedupeFix",
+      "expectedOutputs": [
+        "REPORT.md"
+      ],
+      "createdUtc": "2026-11-22T04:40:00Z",
+      "note": "P1 HIGHEST PRIORITY: take right after the current task. A legendary dropped from inventory or delivered by drop pod destroys itself."
+    },    {
       "id": "SignatureGearMigration",
       "state": "pending",
       "assignee": "gemini",
