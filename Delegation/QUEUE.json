@@ -1984,8 +1984,8 @@
     },
     {
       "id": "LegendaryDedupeFix",
-      "state": "pending",
-      "assignee": "gemini",
+      "state": "accepted",
+      "assignee": "claude",
       "kind": "implement",
       "taskFile": "Delegation/LegendaryDedupeFix/TASK.md",
       "outputDir": "Tools/Build/GeminiLegendaryDedupeFix",
@@ -1993,7 +1993,7 @@
         "REPORT.md"
       ],
       "createdUtc": "2026-11-22T04:40:00Z",
-      "note": "P1 HIGHEST PRIORITY: take right after the current task. A legendary dropped from inventory or delivered by drop pod destroys itself."
+      "note": "Done by Claude 22.11. HasActiveInstance ignores a reservation that belongs to the excluded thing; the comp destroys only when another live instance exists; new ClaimReservation; keyed message EN/RU; new probe check Uniqueness_OnlyInstanceSurvivesDropFromInventory. Legendary and Equipment FullSet passed."
     },    {
       "id": "SignatureGearMigration",
       "state": "pending",

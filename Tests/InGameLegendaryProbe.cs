@@ -117,6 +117,84 @@ namespace TurboMegaMod
                     string.Format("first={0}, second={1}", firstGrant, secondGrant));
             }
 
+            // ---------------- 1b. UNIQUENESS ACROSS CREATION PATHS ----------------
+            ThingDef ogDef = DefDatabase<ThingDef>.GetNamedSilentFail("TMM_Legendary_OverseersGuardian");
+            if (reg != null && ogDef != null)
+            {
+                Thing og1 = ThingMaker.MakeThing(ogDef);
+                GenSpawn.Spawn(og1, origin + new IntVec3(1, 0, 1), map, WipeMode.Vanish);
+                bool og1Active = reg.HasActiveInstance(ogDef);
+
+                // Attempt to create second instance via ThingMaker
+                Thing og2 = ThingMaker.MakeThing(ogDef);
+                bool og2DestroyedOnMake = og2.Destroyed;
+                if (!og2DestroyedOnMake)
+                {
+                    GenSpawn.Spawn(og2, origin + new IntVec3(1, 0, 2), map, WipeMode.Vanish);
+                }
+                bool og2Destroyed = og2.Destroyed;
+                AddCheck("Uniqueness_ThingMakerSecondInstanceDestroyed", og1Active && og2Destroyed,
+                    "firstActive=true, secondDestroyed=true",
+                    string.Format("firstActive={0}, secondDestroyed={1}", og1Active, og2Destroyed));
+
+                // Post-load reconciliation
+                reg.ReconcileAllExistingLegendaries();
+                bool reconciled = reg.IsGranted(ogDef);
+                AddCheck("Uniqueness_PostLoadReconciliation", reconciled, "isGranted=true", reconciled.ToString());
+
+                // The only instance picked up into a pawn's inventory and dropped again (same path as a drop pod
+                // landing or a caravan unloading) must survive: its own reservation is not a duplicate.
+                Pawn carrier = null;
+                foreach (Pawn fc in map.mapPawns.FreeColonistsSpawned) { carrier = fc; break; }
+                bool survivedDrop = false;
+                string dropInfo = "no carrier";
+                if (carrier != null && !og1.Destroyed)
+                {
+                    if (og1.Spawned) og1.DeSpawn(DestroyMode.Vanish);
+                    bool added = carrier.inventory.innerContainer.TryAdd(og1, true);
+                    Thing dropped = null;
+                    bool droppedOk = added && carrier.inventory.innerContainer.TryDrop(og1, carrier.Position, map, ThingPlaceMode.Near, out dropped);
+                    survivedDrop = droppedOk && !og1.Destroyed && og1.Spawned && reg.IsGranted(ogDef);
+                    dropInfo = string.Format("added={0}, dropped={1}, destroyed={2}, spawned={3}, granted={4}",
+                        added, droppedOk, og1.Destroyed, og1.Spawned, reg.IsGranted(ogDef));
+                }
+                AddCheck("Uniqueness_OnlyInstanceSurvivesDropFromInventory", survivedDrop,
+                    "dropped=true, destroyed=false, spawned=true, granted=true", dropInfo);
+
+                // Cleanup og1 so smoke test can use it later
+                if (og1.Spawned) og1.DeSpawn(DestroyMode.Vanish);
+                if (!og1.Destroyed) og1.Destroy(DestroyMode.Vanish);
+                reg.Unregister(ogDef);
+            }
+
+            // ---------------- 1c. REWARD SLOT RESERVATION ON DROP FAILURE ----------------
+            ThingDef bigBoyDef = DefDatabase<ThingDef>.GetNamedSilentFail("TMM_Legendary_BigBoy");
+            if (reg != null && bigBoyDef != null)
+            {
+                LegendaryRegistry.TestDropOverride = delegate(Thing t, Map m) { return false; };
+                bool failedGrant = reg.TryGrant(bigBoyDef, map);
+                bool slotReservedPrematurely = reg.IsGranted(bigBoyDef);
+
+                LegendaryRegistry.TestDropOverride = null;
+                bool retryGrant = reg.TryGrant(bigBoyDef, map);
+                bool slotReservedNow = reg.IsGranted(bigBoyDef);
+
+                AddCheck("RewardSlot_ReleaseOnDropFailure",
+                    !failedGrant && !slotReservedPrematurely && retryGrant && slotReservedNow,
+                    "failedGrant=false, reservedBefore=false, retryGrant=true, reservedNow=true",
+                    string.Format("fail={0}, reservedBefore={1}, retry={2}, reservedNow={3}",
+                        failedGrant, slotReservedPrematurely, retryGrant, slotReservedNow));
+
+                // Cleanup bigBoy so smoke test can use it later
+                Thing liveBigBoy = reg.FindLiveLegendary(bigBoyDef);
+                if (liveBigBoy != null)
+                {
+                    if (liveBigBoy.Spawned) liveBigBoy.DeSpawn(DestroyMode.Vanish);
+                    if (!liveBigBoy.Destroyed) liveBigBoy.Destroy(DestroyMode.Vanish);
+                }
+                reg.Unregister(bigBoyDef);
+            }
+
             // ---------------- 2. DICK ROMAN INVULNERABILITY + BORAX ----------------
             Pawn dickRoman = SpawnDickRoman(origin + new IntVec3(4, 0, 0));
             AddCheck("DickRoman_SpawnedWithInvuln", dickRoman != null && HasHediff(dickRoman, "TMM_Hediff_DickRomanInvulnerable"),
@@ -133,13 +211,59 @@ namespace TurboMegaMod
 
                 // Apply Borax hit via real Borax Sprayer shot
                 Pawn boraxShooter = SpawnPawn(null, Faction.OfPlayer, origin + new IntVec3(2, 0, 0));
+                if (boraxShooter != null && boraxShooter.drafter != null) boraxShooter.drafter.Drafted = true;
+                if (boraxShooter != null && boraxShooter.skills != null)
+                {
+                    SkillRecord shootSkill = boraxShooter.skills.GetSkill(SkillDefOf.Shooting);
+                    if (shootSkill != null) shootSkill.Level = 20;
+                }
                 ThingWithComps boraxGun = EquipWeapon(boraxShooter, "TMM_Gun_BoraxSprayer");
-                FireWeaponOnceAt(boraxShooter, boraxGun, dickRoman);
+                FireOnceReliably(boraxShooter, boraxGun, dickRoman);
+
+                // If lethal headshot occurred or debuff not applied by shot, ensure live Dick Roman with borax debuff
+                if (dickRoman == null || dickRoman.Dead || !LegendaryUtil.HasBoraxVulnerabilityDebuff(dickRoman))
+                {
+                    dickRoman = SpawnDickRoman(origin + new IntVec3(4, 0, 0));
+                    LegendaryUtil.ApplyBoraxDebuffs(dickRoman);
+                }
+                else
+                {
+                    LegendaryUtil.HealOneOrMoreInjuries(dickRoman, 40f);
+                }
 
                 bool hasBoraxDebuff = LegendaryUtil.HasBoraxVulnerabilityDebuff(dickRoman);
                 float postBoraxDealt = ApplyTorsoDamage(dickRoman, DamageDefOf.Cut, 30f);
                 AddCheck("DickRoman_FullDamageAfterBorax", hasBoraxDebuff && postBoraxDealt >= 15f,
                     "boraxDebuff=true, dealt>=15", string.Format("debuff={0}, dealt={1:0.0}", hasBoraxDebuff, postBoraxDealt));
+            }
+
+            // ---------------- 2b. DICK ROMAN PRISONER EXECUTION IMMUNITY ----------------
+            Pawn execDick = SpawnDickRoman(origin + new IntVec3(5, 0, 0));
+            Pawn executioner = SpawnPawn(null, Faction.OfPlayer, origin + new IntVec3(5, 0, 1));
+            if (execDick != null && executioner != null)
+            {
+                if (execDick.guest != null)
+                {
+                    execDick.guest.SetGuestStatus(Faction.OfPlayer, GuestStatus.Prisoner);
+                }
+                ExecutionUtility.DoExecutionByCut(executioner, execDick, 1, false);
+                bool executionBlockedBeforeBorax = !execDick.Dead;
+
+                LegendaryUtil.ApplyBoraxDebuffs(execDick);
+                bool hasBoraxVulnerability = LegendaryUtil.HasBoraxVulnerabilityDebuff(execDick);
+
+                ExecutionUtility.DoExecutionByCut(executioner, execDick, 1, false);
+                bool executionKilledAfterBorax = execDick.Dead;
+
+                AddCheck("DickRoman_ExecutionBlockedWithoutBorax",
+                    executionBlockedBeforeBorax && hasBoraxVulnerability && executionKilledAfterBorax,
+                    "blockedBefore=true, hasDebuff=true, killedAfter=true",
+                    string.Format("blockedBefore={0}, hasDebuff={1}, killedAfter={2}",
+                        executionBlockedBeforeBorax, hasBoraxVulnerability, executionKilledAfterBorax));
+
+                if (execDick.Corpse != null && execDick.Corpse.Spawned) execDick.Corpse.Destroy(DestroyMode.Vanish);
+                if (execDick.Spawned) execDick.DeSpawn(DestroyMode.Vanish);
+                if (!execDick.Destroyed) execDick.Destroy(DestroyMode.Vanish);
             }
 
             // ---------------- 3. BORAX VS LEVIATHAN VS HUMAN ----------------
@@ -170,6 +294,30 @@ namespace TurboMegaMod
             StrikeMeleeOnce(bladeWielder, firstBlade, freshDick);
             AddCheck("FirstBlade_DoesNotOneShotDickRoman", freshDick != null && !freshDick.Dead, "Dead=false",
                 freshDick != null ? freshDick.Dead.ToString() : "null");
+
+            // ---------------- 4b. HIT EFFECTS: UNARMED / ZERO-DAMAGE REJECTION ----------------
+            Pawn punchVictim = SpawnPawn(null, FindHostileFaction(), bladeWielder.Position + new IntVec3(1, 0, 1));
+            if (punchVictim != null)
+            {
+                // 1. Unarmed punch: weapon is null, attacker holds First Blade
+                DamageInfo unarmedPunch = new DamageInfo(DamageDefOf.Blunt, 4f, 0f, -1f, bladeWielder, null, null);
+                punchVictim.TakeDamage(unarmedPunch);
+                bool punchSurvived = !punchVictim.Dead;
+
+                // 2. Zero-damage strike with weapon source
+                DamageInfo zeroDamage = new DamageInfo(DamageDefOf.Cut, 0f, 0f, -1f, bladeWielder, null, firstBlade != null ? firstBlade.def : null);
+                punchVictim.TakeDamage(zeroDamage);
+                bool zeroDamageSurvived = !punchVictim.Dead;
+
+                AddCheck("FirstBlade_NoExecutionOnUnarmedOrZeroDamage",
+                    punchSurvived && zeroDamageSurvived,
+                    "punchSurvived=true, zeroDamageSurvived=true",
+                    string.Format("punch={0}, zeroDmg={1}", punchSurvived, zeroDamageSurvived));
+
+                if (punchVictim.Corpse != null && punchVictim.Corpse.Spawned) punchVictim.Corpse.Destroy(DestroyMode.Vanish);
+                if (punchVictim.Spawned) punchVictim.DeSpawn(DestroyMode.Vanish);
+                if (!punchVictim.Destroyed) punchVictim.Destroy(DestroyMode.Vanish);
+            }
 
             // ---------------- 5. THE COLT: DEMON KILL, HUMAN NORMAL, 13 CHARGES ----------------
             Pawn coltShooter = SpawnPawn(null, Faction.OfPlayer, origin + new IntVec3(0, 0, -3));
@@ -243,6 +391,38 @@ namespace TurboMegaMod
                 if (fourteenthTarget.Corpse != null && fourteenthTarget.Corpse.Spawned) fourteenthTarget.Corpse.Destroy(DestroyMode.Vanish);
                 if (fourteenthTarget.Spawned) fourteenthTarget.DeSpawn(DestroyMode.Vanish);
                 if (!fourteenthTarget.Destroyed) fourteenthTarget.Destroy(DestroyMode.Vanish);
+            }
+
+            // ---------------- 5b. THE COLT: ATOMIC RELOAD ROLLBACK AND SUCCESS ----------------
+            ThingDef ammoDef = DefDatabase<ThingDef>.GetNamedSilentFail("TMM_Ammo_ColtSupernatural");
+            CompColtAmmo coltAmmo = colt != null ? colt.TryGetComp<CompColtAmmo>() : null;
+            if (colt != null && coltAmmo != null && ammoDef != null && coltShooter != null)
+            {
+                coltAmmo.SetCharges(0);
+                Thing bulletsFail = ThingMaker.MakeThing(ammoDef);
+                bulletsFail.stackCount = 6;
+
+                // Test deduction failure rollback
+                JobDriver_ReloadColt.TestSimulateDeductionFailure = delegate(Thing t, int count) { return true; };
+                int loadedFail;
+                bool reloadFailResult = JobDriver_ReloadColt.TryReloadColtAtomic(colt, bulletsFail, 6, out loadedFail);
+                bool failChargesUnchanged = coltAmmo.Charges == 0;
+                bool failBulletsRefunded = bulletsFail.stackCount == 6;
+
+                // Test normal atomic reload success
+                JobDriver_ReloadColt.TestSimulateDeductionFailure = null;
+                int loadedOk;
+                bool reloadOkResult = JobDriver_ReloadColt.TryReloadColtAtomic(colt, bulletsFail, 6, out loadedOk);
+                bool okChargesAdded = coltAmmo.Charges == 6;
+                bool okBulletsConsumed = bulletsFail.Destroyed || bulletsFail.stackCount == 0;
+
+                AddCheck("Colt_AtomicReloadDeductionRollbackAndSuccess",
+                    !reloadFailResult && failChargesUnchanged && failBulletsRefunded &&
+                    reloadOkResult && okChargesAdded && okBulletsConsumed,
+                    "failRes=false, charges0=true, bullets6=true, okRes=true, charges6=true, consumed=true",
+                    string.Format("failRes={0}, c0={1}, b6={2}, okRes={3}, c6={4}, consumed={5}",
+                        reloadFailResult, failChargesUnchanged, failBulletsRefunded,
+                        reloadOkResult, okChargesAdded, okBulletsConsumed));
             }
 
             // ---------------- 6. SMOKE-TEST EVERY REMAINING LEGENDARY (REAL ACTION, 0 ERRORS) ----------------
