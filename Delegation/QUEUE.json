@@ -1862,7 +1862,8 @@
     },
     {
       "id": "NeonApparelArt2",
-      "state": "pending",
+      "reviewNote": "Accepted by Claude 22.11: all 58 apparel folders (32 faction, 26 signature) have worn views for every body type; south-view sheet checked visually.",
+      "state": "accepted",
       "assignee": "gemini",
       "kind": "implement",
       "afterTask": "NeonApparelArt",
