@@ -1959,6 +1959,19 @@
       "note": "Run after Codex reset (Tue 24.11). Antigravity's SaveHygieneFix deviated from Claude's conservative patch (still removes relations to unheld, unspawned non-world pawns); Codex decides."
     },
     {
+      "id": "TrafficInteractionFix",
+      "state": "pending",
+      "assignee": "gemini",
+      "kind": "implement",
+      "afterTask": "AtomicityFix",
+      "taskFile": "Delegation/TrafficInteractionFix/TASK.md",
+      "outputDir": "Tools/Build/GeminiTrafficInteractionFix",
+      "expectedOutputs": [
+        "REPORT.md"
+      ],
+      "createdUtc": "2026-11-22T13:35:00Z",
+      "note": "Codex rejected traffic trade/attack: 5 P1s (non-atomic trade, mission silver tradable, attack removes route before success, no free tile, diplomacy/truce). Blocks 0.17 unless the feature is disabled."
+    },    {
       "id": "AtomicityFix",
       "state": "pending",
       "assignee": "gemini",
@@ -1985,7 +1998,7 @@
     },
     {
       "id": "TrafficInteractionReview",
-      "state": "pending",
+      "state": "reviewed",
       "assignee": "codex",
       "kind": "accept",
       "taskFile": "Delegation/TrafficInteractionReview/TASK.md",
