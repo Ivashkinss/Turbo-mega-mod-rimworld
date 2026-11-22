@@ -1996,8 +1996,8 @@
       "note": "Done by Claude 22.11. HasActiveInstance ignores a reservation that belongs to the excluded thing; the comp destroys only when another live instance exists; new ClaimReservation; keyed message EN/RU; new probe check Uniqueness_OnlyInstanceSurvivesDropFromInventory. Legendary and Equipment FullSet passed."
     },    {
       "id": "SignatureGearMigration",
-      "state": "pending",
-      "assignee": "gemini",
+      "state": "accepted",
+      "assignee": "claude",
       "kind": "implement",
       "taskFile": "Delegation/SignatureGearMigration/TASK.md",
       "outputDir": "Tools/Build/GeminiSignatureGearMigration",
@@ -2005,7 +2005,7 @@
         "REPORT.md"
       ],
       "createdUtc": "2026-11-22T04:00:00Z",
-      "note": "Priority: take right after the current task. One-line migration for old saves plus a probe."
+      "note": "Done by Claude 22.11. An old record (recordVersion missing, so 0 when vars load) gets signatureGearApplied=true while loading, before any GetOrCreate. New probe check OldSaveSignatureGearNotReissued. HeroRegistry fresh and reload passed, SignatureGear passed."
     },
     {
       "id": "NeonVehicleRaids",
