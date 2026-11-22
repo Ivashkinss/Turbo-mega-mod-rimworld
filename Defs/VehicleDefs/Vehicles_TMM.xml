@@ -96,7 +96,7 @@
         <fuelType>Chemfuel</fuelType>
         <leakDef>Filth_Fuel</leakDef>
         <fuelConsumptionRate>12</fuelConsumptionRate>
-        <fuelConsumptionWorldMultiplier>0.45</fuelConsumptionWorldMultiplier>
+        <fuelConsumptionWorldMultiplier>15</fuelConsumptionWorldMultiplier>
         <fuelCapacity>70</fuelCapacity>
       </li>
     </comps>
@@ -205,7 +205,7 @@
         <fuelType>Chemfuel</fuelType>
         <leakDef>Filth_Fuel</leakDef>
         <fuelConsumptionRate>15</fuelConsumptionRate>
-        <fuelConsumptionWorldMultiplier>0.5</fuelConsumptionWorldMultiplier>
+        <fuelConsumptionWorldMultiplier>15</fuelConsumptionWorldMultiplier>
         <fuelCapacity>80</fuelCapacity>
       </li>
       <li Class="Vehicles.CompProperties_VehicleTurrets">
@@ -329,7 +329,7 @@
         <fuelType>Chemfuel</fuelType>
         <leakDef>Filth_Fuel</leakDef>
         <fuelConsumptionRate>18</fuelConsumptionRate>
-        <fuelConsumptionWorldMultiplier>0.55</fuelConsumptionWorldMultiplier>
+        <fuelConsumptionWorldMultiplier>13</fuelConsumptionWorldMultiplier>
         <fuelCapacity>85</fuelCapacity>
       </li>
       <li Class="Vehicles.CompProperties_VehicleTurrets">
@@ -443,7 +443,7 @@
         <fuelType>Chemfuel</fuelType>
         <leakDef>Filth_Fuel</leakDef>
         <fuelConsumptionRate>22</fuelConsumptionRate>
-        <fuelConsumptionWorldMultiplier>0.65</fuelConsumptionWorldMultiplier>
+        <fuelConsumptionWorldMultiplier>11.5</fuelConsumptionWorldMultiplier>
         <fuelCapacity>160</fuelCapacity>
       </li>
     </comps>
@@ -556,9 +556,10 @@
         <leakDef>Filth_Fuel</leakDef>
         <fuelConsumptionRate>35</fuelConsumptionRate>
         <fuelConsumptionWorldMultiplier>0.8</fuelConsumptionWorldMultiplier>
-        <fuelCapacity>240</fuelCapacity>
+        <fuelCapacity>600</fuelCapacity>
       </li>
       <li Class="Vehicles.CompProperties_VehicleLauncher">
+        <fuelConsumptionWorldMultiplier>80</fuelConsumptionWorldMultiplier>
         <launchProtocol Class="Vehicles.DefaultTakeoff">
           <launchProperties>
             <maxTicks>240</maxTicks>
@@ -569,7 +570,7 @@
             <forcedRotation>East</forcedRotation>
           </landingProperties>
         </launchProtocol>
-        <fixedLaunchDistanceMax>60</fixedLaunchDistanceMax>
+        <fixedLaunchDistanceMax>200</fixedLaunchDistanceMax>
       </li>
       <li Class="Vehicles.CompProperties_VehicleTurrets">
         <turrets>
@@ -696,9 +697,10 @@
         <leakDef>Filth_Fuel</leakDef>
         <fuelConsumptionRate>32</fuelConsumptionRate>
         <fuelConsumptionWorldMultiplier>0.75</fuelConsumptionWorldMultiplier>
-        <fuelCapacity>260</fuelCapacity>
+        <fuelCapacity>650</fuelCapacity>
       </li>
       <li Class="Vehicles.CompProperties_VehicleLauncher">
+        <fuelConsumptionWorldMultiplier>80</fuelConsumptionWorldMultiplier>
         <launchProtocol Class="Vehicles.DefaultTakeoff">
           <launchProperties>
             <maxTicks>220</maxTicks>
@@ -709,7 +711,7 @@
             <forcedRotation>East</forcedRotation>
           </landingProperties>
         </launchProtocol>
-        <fixedLaunchDistanceMax>75</fixedLaunchDistanceMax>
+        <fixedLaunchDistanceMax>200</fixedLaunchDistanceMax>
       </li>
       <li Class="Vehicles.CompProperties_VehicleTurrets">
         <turrets>
