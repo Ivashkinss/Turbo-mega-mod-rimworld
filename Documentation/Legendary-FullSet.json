@@ -4,8 +4,8 @@
     "fullUserModSet":  true,
     "gameVersion":  "1.7.5000 rev1275",
     "localization":  {
-                         "keyed":  3455,
-                         "scalarFields":  4156,
+                         "keyed":  3456,
+                         "scalarFields":  4224,
                          "grammarLines":  94,
                          "displayPatches":  12,
                          "passed":  true,
@@ -16,8 +16,8 @@
     "mapActivity":  {
                         "mapLoaded":  true,
                         "observedActiveSeconds":  30,
-                        "framesAdvanced":  3833,
-                        "ticksAdvanced":  1727,
+                        "framesAdvanced":  4187,
+                        "ticksAdvanced":  1762,
                         "newsWindowsDismissedInTest":  0
                     },
     "settingsUi":  {
@@ -41,7 +41,7 @@
     "gpuLost":  false,
     "visualUiVerified":  false,
     "stoppedByTest":  true,
-    "productionAssemblySha256":  "9f058dc0b535090170bb45e31209b81dc5d8d82ec32bb2b0331048f14e98ecc6",
+    "productionAssemblySha256":  "cdd9eb56927cb7c7faee325dca616a34dfcace67558f24bd52ac7930b5469057",
     "legendary":  {
                       "passed":  true,
                       "checksCount":  31,
@@ -92,13 +92,13 @@
                                          "name":  "DickRoman_Blocks99PctNormalDamage",
                                          "passed":  true,
                                          "expected":  "dealt\u003c1.0 \u0026 loss\u003c1%",
-                                         "actual":  "dealt=0.37, hpLoss=0.49%"
+                                         "actual":  "dealt=0.23, hpLoss=0.30%"
                                      },
                                      {
                                          "name":  "DickRoman_FullDamageAfterBorax",
                                          "passed":  true,
                                          "expected":  "boraxDebuff=true, dealt\u003e=15",
-                                         "actual":  "debuff=True, dealt=36.8"
+                                         "actual":  "debuff=True, dealt=31.8"
                                      },
                                      {
                                          "name":  "DickRoman_ExecutionBlockedWithoutBorax",
