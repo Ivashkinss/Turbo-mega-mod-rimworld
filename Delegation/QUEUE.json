@@ -1964,7 +1964,7 @@
         "REPORT.md"
       ],
       "createdUtc": "2026-11-22T11:40:00Z",
-      "note": "Integrate Neon 59 once Delegation/StoryContent/RaceBodies has files; blocked (skip) while empty."
+      "note": "Claude did the art (all PNG except the female super mutant) plus the archive and basin on 22.11. What remains is code: generalize SuperMutantBody into Gene_ForceBodyType with GeneCustomBodyExtension, then add Neon's ghoul, leviathan and female super mutant XML. See TASK.md."
     },
     {
       "id": "NeonGeneIcons",

@@ -9,16 +9,22 @@
 
 Borrowed vanilla textures are only placeholders. They are marked `<!-- TODO art -->` in the Defs. A content feature counts as finished only when its art is done.
 
-## What needs art now (`TODO art` in Defs, 21.11.2026)
-- `Defs/ThingDefs/Legendary_Weapons.xml`: 22 placeholders (15 legendaries, Colt silver bullets).
-- `Defs/ThingDefs/Borax.xml`: 6 (borax, sprayer, turret).
-- `Defs/ThingDefs/Equipment_WeaponMods.xml`: 6 (holy water tank, rock salt pack, silver engraving, Railroad weave, silver bullet, mod items).
-- `Defs/ThingDefs/Equipment_Backpacks.xml`: 3 backpacks.
-- `Defs/ThingDefs/Legendary_Apparel.xml`: 3 (Protector power armor and others).
-- Faction apparel and hero signature gear (being integrated): all items.
-- Vehicles and vertibirds (planned): all models.
-- Named heroes: unique look or clothing (earlier user request).
+## Status on 22.11.2026
+Nearly every new thing now has its own art. A scan of Defs and Patches for texture paths that do not lead to our own `Textures/` folder finds only placeholders still in progress:
+- **Done:**
+  - legendaries, borax, weapon modules, backpacks;
+  - faction apparel (32) and hero signature gear (26), installed for all body types;
+  - 6 vehicles and 3 turrets;
+  - icons of all 15 factions (Neon 56);
+  - icons of 49 genes, abilities and xenotypes (Neon 58);
+  - hunters field archive and lit hydroponics basin (Neon 59).
+- **In integration by Antigravity:**
+  - hero appearance and new traits (Neon 55);
+  - synth, PAM, Nick Valentine and Eden models, plus 17 synth gene icons (Neon 57/58);
+  - ghoul, leviathan and female super mutant bodies (Neon 59; PNG ready, the body gene needs code).
+- **Not planned yet:** female bodies for the other supernatural races, if the user wants them.
 
+Re-check: `Select-String Defs -Recurse -Pattern 'TODO art'`. A texture path that is not under `Textures/` also marks borrowed vanilla art.
 ## How to produce it
 - Earlier pilots: `XenotypeArtPilot` and `DemonArtSet` (see `Delegation/`). Reuse their pipeline and format: RimWorld textures, PNG with transparency, `_north/_east/_south` for apparel and buildings, `Graphic_StackCount` folders for stackable items.
 - Each art batch is its own queue task. It ends with an in-game check: textures load with 0 `Could not load Texture2D` errors, and a portrait or screenshot is attached to the report.

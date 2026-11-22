@@ -1,16 +1,18 @@
-# NeonRaceBodies — тела гулей, левиафанов, женское тело супермутанта, 2 предмета (ответ Neon 59)
+# NeonRaceBodies — тела гулей, левиафанов и супермутантки (ответ Neon 59), код
 
-kind: integrate + run · assignee: gemini (Antigravity)
+kind: implement + run · assignee: gemini (Antigravity)
 
-Ответ Neon: `Delegation/StoryContent/RaceBodies`. Промпт: `Delegation/Hydrogen/59-Neon-RaceBodies-SVG-PROMPT.md`. Делать после NeonGeneIcons (те же папки значков генов).
+Ответ Neon: `Delegation/StoryContent/RaceBodies/59_1.md`, `59_2.md`. **Claude уже сделал (22.11):** все PNG растрированы и лежат на месте — `Textures/Things/TMM/Xenotypes/{Ghoul,Leviathan}/Naked_TMM_<Race>_{south,north,east}.png`, значки `Textures/UI/Icons/TMM/Genes/TMM_Body_{Ghoul,Leviathan}.png`; архив и гидропонный бассейн встроены. SVG супермутантки не растрированы — сделай их сам (`svg_to_png.ps1`, 128, `Textures/Things/TMM/Xenotypes/SuperMutant/Naked_TMM_SuperMutantFemale_<rot>.png`).
+
+## Проблема ответа Neon
+XML Neon (BodyTypeDef, гены, патчи ксенотипов, RU) ссылается на несуществующие классы `TurboMegaMod.Gene_ForceBodyType` и `TurboMegaMod.GeneCustomBodyExtension`. В моде тело супермутанта делает `Source/SuperMutantBody.cs` (`Gene_SuperMutantBody` + постфикс `PawnGenerator.GeneratePawn` + одежда рисуется как на Hulk).
 
 ## Сделать
-1. XML: BodyTypeDef гуля, левиафана, женского супермутанта; гены; патчи ксенотипов; RU.
-2. Тела SVG → PNG по пайплайну супермутанта (`Textures/Things/TMM/Xenotypes/<Race>/Naked_TMM_<X>_<rot>.png`, размер как у существующих `Naked_TMM_SuperMutant_*`). Значки генов → `Textures/UI/Icons/TMM/Genes/`. Архив → `Textures/Things/Item/Equipment/TMM/` (`install_art.ps1`), бассейн → `Textures/Things/Building/TMM/TMM_LitHydroponicsBasin/` (Graphic_Multi), заменить `texPath`.
-3. Женское тело супермутанта: выбор тела по полу кодом (минимально: постфикс там, где ген `TMM_Body_SuperMutant` назначает `bodyType`, или в `PawnGenerator` после генерации — женщинам с этим ксенотипом `TMM_SuperMutantFemale`). Существующих супермутанток в сохранениях не трогать без причины; описать в отчёте.
-4. Портреты: по пешке каждой расы и пола на тёмном фоне → `Tools/Build/GeminiNeonRaceBodies/portraits.png`.
+1. **Обобщить `SuperMutantBody` в общий механизм**: `GeneCustomBodyExtension` (`bodyType`, `femaleBodyType` (необязательно), `apparelBodyType` — какое ванильное тело использовать для текстур одежды: Hulk для мутантов, Thin для гуля, Male для левиафана) и `Gene_ForceBodyType`. Супермутант переводится на него без изменения поведения (существующие пешки и сохранения — те же тела). Женщинам-супермутантам — `TMM_SuperMutantFemale`, если задан `femaleBodyType`.
+2. Положить XML Neon из 59 (BodyTypeDef гуля, левиафана, супермутантки; гены; патчи `Patches/Xenotype_*Body.xml`; RU `Genes_RaceBodies.xml`), поправив под итоговые классы. Пешки этих ксенотипов в старых сохранениях: тело меняется при загрузке или остаётся — выбери безопасно и опиши.
+3. Портреты: гуль, левиафан, супермутант (м/ж) голые и в одежде → `Tools/Build/GeminiNeonRaceBodies/portraits.png`.
 ## Проверка
-Компонент с ксенотипами fresh + reload, 0 ошибок текстур и 0 ERROR.
+`SuperMutantXenotype`, `GhoulXenotype`, `LeviathanXenotype`, `SupernaturalGenes` fresh (+ reload, если у компонента есть); 0 ERROR, 0 ошибок текстур.
 - Папку ответа Neon создаёт пользователь. Ответы — файлы `.md` (`NN_1.md`, `NN_2.md`…). **Если папки нет или она пуста, запиши `blocked: waiting for Neon` и бери следующую задачу.** Когда файлы появятся, задача снова доступна.
 - Разбор: код — `./Tools/stage_neon_code.ps1 -Folder <папка>` (берёт новейший файл из `Delegation/Hydrogen/Inbox`, поэтому сначала склей части по порядку в один файл в Inbox); SVG — регулярным выражением по путям `Art/...svg` (образец — `Tools/stage_neon_art.ps1`).
 - Собрать: `./Tools/build_assembly.ps1`; строки `// CHECK API` и `// CHECK VF` сверять через `Tools/cecil_methods.ps1`, `Tools/cecil_fields.ps1`, `Tools/check_assembly_refs.ps1` (только из файлов, не inline).
