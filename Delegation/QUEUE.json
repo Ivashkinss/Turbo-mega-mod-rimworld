@@ -1959,8 +1959,20 @@
       "note": "Run after Codex reset (Tue 24.11). Antigravity's SaveHygieneFix deviated from Claude's conservative patch (still removes relations to unheld, unspawned non-world pawns); Codex decides."
     },
     {
-      "id": "FixesRecheck",
+      "id": "AtomicityFix",
       "state": "pending",
+      "assignee": "gemini",
+      "kind": "implement",
+      "taskFile": "Delegation/AtomicityFix/TASK.md",
+      "outputDir": "Tools/Build/GeminiAtomicityFix",
+      "expectedOutputs": [
+        "REPORT.md"
+      ],
+      "createdUtc": "2026-11-22T12:50:00Z",
+      "note": "Priority: the remaining P1s from Codex FixesRecheck (Colt charges, silver in ExposeData and on exceptions, nested SplitOff, pawn rollback retry, signature gear on existing pawns, slot atomicity, per-hit module scope). Blocks 0.17."
+    },    {
+      "id": "FixesRecheck",
+      "state": "reviewed",
       "assignee": "codex",
       "kind": "accept",
       "taskFile": "Delegation/FixesRecheck/TASK.md",

@@ -81,12 +81,9 @@ namespace TurboMegaMod
                     if (other == null || other.Discarded) { dead.Add(r); continue; }
                     if (saved.Contains(other)) continue;
 
-                    bool hasHolder = other.Spawned || other.holdingOwner != null || other.ParentHolder != null || (Find.WorldPawns != null && Find.WorldPawns.Contains(other));
-                    if (!hasHolder || other.Destroyed)
-                    {
-                        dead.Add(r);
-                    }
-                    else if (Prefs.DevMode)
+                    // Not found in the traversal is not proof that the pawn is unsaved: quest parts and other mods
+                    // can save a pawn deeply without any holder. Only null and Discarded are removed (Codex, 22.11).
+                    if (Prefs.DevMode)
                     {
                         Log.Message("[TMM] SaveHygiene: relation of " + p.LabelShort + " to " + other.LabelShort + " not seen in known holders (kept).");
                     }
@@ -129,9 +126,7 @@ namespace TurboMegaMod
                         if (rp == null) continue;
                         if (rp.Discarded) { gone.Add(rp); continue; }
                         if (saved.Contains(rp)) continue;
-                        bool hasHolder = rp.Spawned || rp.holdingOwner != null || rp.ParentHolder != null || (Find.WorldPawns != null && Find.WorldPawns.Contains(rp));
-                        if (!hasHolder || rp.Destroyed) gone.Add(rp);
-                        else if (Prefs.DevMode) Log.Message("[TMM] SaveHygiene: journal reference to " + rp.LabelShort + " not seen in known holders (kept).");
+                        if (Prefs.DevMode) Log.Message("[TMM] SaveHygiene: journal reference to " + rp.LabelShort + " not seen in known holders (kept).");
                     }
                     System.Reflection.MethodInfo remove = AccessTools.Method(rec.GetType(), "RemoveReference");
                     foreach (Pawn g in gone) { remove.Invoke(rec, new object[] { g }); removed++; }

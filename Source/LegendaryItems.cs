@@ -437,10 +437,9 @@ namespace TurboMegaMod
                 {
                     grantedThingIds[def.defName] = live.ThingID;
                 }
-                else
-                {
-                    grantedThingIds.Remove(def.defName);
-                }
+                // Not found is not proof of loss: the search cannot see every holder (cargo of a transporter in
+                // flight, VF or quest containers, orbital traders). The reservation stays until the item is really
+                // destroyed (NotifyDestroyed), so TryGrant never makes a second copy (Codex, 22.11).
             }
         }
 
