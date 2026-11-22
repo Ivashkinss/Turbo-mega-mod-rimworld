@@ -16,3 +16,10 @@ kind: integrate + run · assignee: gemini (Antigravity) · после NeonVehicl
 - Прогоны: `./Tools/test_component.ps1 -Component <X> -FullSet -UseBuiltAssembly -TimeoutSeconds 900`, проверка после загрузки — `Tools/test_<x>_reload.ps1 -Profile <TestRoot>`. Все прогоны на одной итоговой DLL. 0 ERROR, 0 `Could not load Texture2D`. Окна игры держит за краем экрана `Tools/hide_test_windows.ps1` — запусти его в фоне, если он не работает.
 - Логику Neon не менять без причины; каждое изменение — в отчёт. Не коммитить: коммитит Claude.
 Сдача: `Tools/Build/GeminiNeonFactionEvents/REPORT.md` (что сделано, что изменено в коде Neon, все прогоны с SHA256 DLL, раздел «Куда смотреть Claude»).
+
+## Заметки Claude (сверка API до встраивания, 22.11)
+- `Find.UniqueIDsManager.GetNextLetterID()` — есть (`RimWorld.UniqueIDsManager`).
+- `DropPodUtility.DropThingsNear` — 10 параметров (+ `allowFogged`, `faction`); 8 аргументов Neon пройдут, если хвостовые необязательные — проверит компилятор.
+- `TileFinder.TryFindNewSiteTile(out siteTile, 3, 10, false, null, origin)` — **ошибка**: шестой аргумент попадает в `selectLandmarkChance` (float). Нужна перегрузка `TryFindNewSiteTile(out PlanetTile tile, PlanetTile nearTile, int minDist, int maxDist, bool allowCaravans, List<LandmarkDef> ...)`, переменная `PlanetTile`.
+- `SiteMaker.MakeSite(SitePartDef, PlanetTile, Faction, bool, float?, WorldObjectDef)` — тайл `PlanetTile`.
+- `CaravanIncidentUtility.SetupCaravanAttackMap(caravan, List<Pawn>, bool)`, `LordJob_ExitMapBest(LocomotionUrgency, bool, bool)`, `Game.UpdatePlay()` — есть.

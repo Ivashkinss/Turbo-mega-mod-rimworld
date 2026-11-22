@@ -1972,7 +1972,7 @@
       "note": "Hold until AtomicityFix and TrafficInteractionFix are done. Claude sets this to pending. Final gate before the 0.17 release."
     },    {
       "id": "TrafficInteractionFix",
-      "state": "pending",
+      "state": "hold",
       "assignee": "gemini",
       "kind": "implement",
       "afterTask": "AtomicityFix",
@@ -2049,7 +2049,7 @@
     },
     {
       "id": "NeonInstituteRelay",
-      "state": "pending",
+      "state": "hold",
       "assignee": "gemini",
       "kind": "implement",
       "afterTask": "NeonFactionEvents",
@@ -2063,7 +2063,7 @@
     },
     {
       "id": "NeonFactionEvents",
-      "state": "pending",
+      "state": "hold",
       "assignee": "gemini",
       "kind": "implement",
       "afterTask": "NeonVehicleRaids",
