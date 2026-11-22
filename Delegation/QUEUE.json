@@ -1979,7 +1979,19 @@
       ],
       "createdUtc": "2026-11-22T03:40:00Z",
       "note": "Run after Codex reset (Tue 24.11), after SaveHygieneRecheck. High-risk: silver/pawn lifecycle in traffic trade and attack."
-    },    {
+    {
+      "id": "SignatureGearMigration",
+      "state": "pending",
+      "assignee": "gemini",
+      "kind": "implement",
+      "taskFile": "Delegation/SignatureGearMigration/TASK.md",
+      "outputDir": "Tools/Build/GeminiSignatureGearMigration",
+      "expectedOutputs": [
+        "REPORT.md"
+      ],
+      "createdUtc": "2026-11-22T04:00:00Z",
+      "note": "Priority: take right after the current task. One-line migration for old saves plus a probe."
+    },    },    {
       "id": "VertibirdFlightCheck",
       "state": "pending",
       "assignee": "gemini",
