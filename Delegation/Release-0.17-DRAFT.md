@@ -8,6 +8,13 @@
 - [ ] Общий прогон (как в 0.16) на одной DLL, 0 ERROR.
 - [ ] Версия 0.17: About.xml (`modVersion` и первая строка описания), README (бейдж `-v0.17-` и «Ранняя версия 0.17»), `publish_release_branch.ps1 -Version 0.17 -Push`, строка Last push в AGENTS.md.
 
+## Статус проверок Claude (22.11, ночь)
+- Принято: NeonVehicles, VehicleCaravanCheck, MeleeAnimBeerError, NeonApparelArt2, NeonHeroAppearance, NeonTrafficInteraction (ещё ждёт Codex TrafficInteractionReview), значки фракций и генов, архив и бассейн (сделал Claude).
+- Ждут Antigravity: SignatureGearMigration (приоритет), NeonRankCeremony (в работе), NeonSynthModels с 17 значками генов, NeonRaceBodies (код тела), VertibirdFlightCheck, NeonVehicleRaids (когда придёт Neon 60).
+- Ждут Codex (вторник): FixesRecheck (SaveHygieneFix2, Night, Legendary, Equipment), затем TrafficInteractionReview.
+- Если полёт винтокрыла в 1.7 не работает, в README писать «винтокрылы есть у фракций», а постройку винтокрылов игроком убрать из 0.17.
+- Баланс, на который стоит посмотреть: у пикапа `worldSpeedMultiplier` поднят до 4.0 ради скорости теста, а расход топлива около 0,05 за клетку (80 топлива хватает примерно на 1500 клеток).
+
 ## README: «Что уже есть и работает»
 **Фракции и герои** — добавить пункты:
 - **Свой герб у каждой фракции**: 15 новых значков в списке фракций, во вкладке «Фракции» и на карте мира.
