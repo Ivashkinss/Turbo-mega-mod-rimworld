@@ -141,16 +141,32 @@ public sealed class ColonyRolesProbe : MapComponent
         roles.Assign(third, null);
         roles.For(trooper).rank = 0;
         // Stage 3a: promotion requirements and the promote gizmo.
+        // If Ideology has the ceremony precept, temporarily remove it to test the instant promotion flow
+        // (which gives TMM_PromotedCivil and TMM_WitnessedPromotion), exactly as InGameColonyRanksProbe does.
+        PreceptDef ceremonyPreceptDef = DefDatabase<PreceptDef>.GetNamedSilentFail("TMM_PromotionCeremony");
+        Precept_Ritual removedPrecept = null;
+        Ideo pIdeo = Faction.OfPlayer != null && Faction.OfPlayer.ideos != null ? Faction.OfPlayer.ideos.PrimaryIdeo : null;
+        if (pIdeo != null && ceremonyPreceptDef != null)
+        {
+            removedPrecept = pIdeo.PreceptsListForReading.OfType<Precept_Ritual>().FirstOrDefault(p => p.def == ceremonyPreceptDef);
+            if (removedPrecept != null) pIdeo.RemovePrecept(removedPrecept, false);
+        }
+        if (cook.Ideo != null && cook.Ideo != pIdeo && ceremonyPreceptDef != null)
+        {
+            Precept_Ritual pawnPrecept = cook.Ideo.PreceptsListForReading.OfType<Precept_Ritual>().FirstOrDefault(p => p.def == ceremonyPreceptDef);
+            if (pawnPrecept != null) cook.Ideo.RemovePrecept(pawnPrecept, false);
+        }
+
         SkillRecord cookSkill = cook.skills.GetSkill(SkillDefOf.Cooking);
         RecordDef meals = DefDatabase<RecordDef>.GetNamed("MealsCooked");
         cookSkill.Level = 5;
-        Command_Action notReady = cook.GetGizmos().OfType<Command_Action>().FirstOrDefault(g => g.defaultLabel != null && g.defaultLabel.Contains(R("cook").ranks[1].label));
+        Command_Action notReady = cook.GetGizmos().OfType<Command_Action>().FirstOrDefault(g => g.defaultLabel != null && g.defaultLabel.IndexOf(R("cook").ranks[1].label, StringComparison.OrdinalIgnoreCase) >= 0);
         C("PromoteGizmoDisabledWhenNotReady", notReady != null && notReady.Disabled, "disabled", notReady == null ? "none" : notReady.Disabled.ToString());
         cookSkill.Level = 15;
         float needMeals = R("cook").ranks[1].recordMin - cook.records.GetValue(meals);
         if (needMeals > 0) cook.records.AddTo(meals, needMeals);
         C("ReadyWhenRequirementsMet", ColonyPromotion.Ready(cook, roles.For(cook)), true, ColonyPromotion.MissingFor(cook, roles.For(cook)) ?? "ready");
-        Command_Action ready = cook.GetGizmos().OfType<Command_Action>().FirstOrDefault(g => g.defaultLabel != null && g.defaultLabel.Contains(R("cook").ranks[1].label));
+        Command_Action ready = cook.GetGizmos().OfType<Command_Action>().FirstOrDefault(g => g.defaultLabel != null && g.defaultLabel.IndexOf(R("cook").ranks[1].label, StringComparison.OrdinalIgnoreCase) >= 0);
         C("PromoteGizmoEnabledWhenReady", ready != null && !ready.Disabled, "enabled", ready == null ? "none" : ready.Disabled.ToString());
         if (ready != null) ready.action();
         C("PromotedToRank1", roles.For(cook).rank == 1, 1, roles.For(cook).rank);
@@ -158,6 +174,8 @@ public sealed class ColonyRolesProbe : MapComponent
         Pawn witness = colonists.FirstOrDefault(p => p != cook);
         C("WitnessThoughtGained", witness != null && witness.needs.mood.thoughts.memories.GetFirstMemoryOfDef(DefDatabase<ThoughtDef>.GetNamed("TMM_WitnessedPromotion")) != null, "memory", "checked");
         roles.For(cook).rank = 0;
+        if (pIdeo != null) ColonyRankCeremony.EnsurePlayerIdeoPrecept(pIdeo);
+        if (cook.Ideo != null && cook.Ideo != pIdeo) ColonyRankCeremony.EnsurePlayerIdeoPrecept(cook.Ideo);
         Command_Action giz = cook.GetGizmos().OfType<Command_Action>().FirstOrDefault(g => g.defaultLabel != null && g.defaultLabel.Contains(R("cook").LabelCap));
         C("RoleGizmoShowsRole", giz != null, "gizmo with role label", giz == null ? "none" : giz.defaultLabel);
 

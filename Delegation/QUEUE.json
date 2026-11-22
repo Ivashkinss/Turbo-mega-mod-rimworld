@@ -1904,8 +1904,9 @@
     },
     {
       "id": "NeonRankCeremony",
-      "state": "pending",
-      "assignee": "gemini",
+      "takeoverNote": "Antigravity stalled since 02:35 on 22.11 after staging files. Claude took it at 11:30 and finished it: ColonyRanks, ColonyRoles FullSet and the ColonyRoles reload passed on DLL 23E829BC. Antigravity changed one line of Neon code (null-guarded BestPositiveOutcome).",
+      "state": "accepted",
+      "assignee": "claude",
       "kind": "implement",
       "taskFile": "Delegation/NeonRankCeremony/TASK.md",
       "outputDir": "Tools/Build/GeminiNeonRankCeremony",
