@@ -2048,6 +2048,19 @@
       "note": "Done by Claude 22.11. An old record (recordVersion missing, so 0 when vars load) gets signatureGearApplied=true while loading, before any GetOrCreate. New probe check OldSaveSignatureGearNotReissued. HeroRegistry fresh and reload passed, SignatureGear passed."
     },
     {
+      "id": "NeonFactionEvents",
+      "state": "pending",
+      "assignee": "gemini",
+      "kind": "implement",
+      "afterTask": "NeonVehicleRaids",
+      "taskFile": "Delegation/NeonFactionEvents/TASK.md",
+      "outputDir": "Tools/Build/GeminiNeonFactionEvents",
+      "expectedOutputs": [
+        "REPORT.md"
+      ],
+      "createdUtc": "2026-11-22T14:30:00Z",
+      "note": "Integrate Neon 61 once Delegation/StoryContent/FactionEvents has files; blocked (skip) while empty."
+    },    {
       "id": "NeonVehicleRaids",
       "state": "pending",
       "assignee": "gemini",
