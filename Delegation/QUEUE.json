@@ -1807,7 +1807,8 @@
     },
     {
       "id": "VehicleCaravanCheck",
-      "state": "pending",
+      "reviewNote": "Accepted by Claude 22.11: VF vehicle caravan forms, travels, burns fuel, survives save/load with passenger relations. Balance to revisit: worldSpeedMultiplier raised to 4.0 for test speed; fuel use only ~0.05 per tile (80 fuel ~ 1500 tiles).",
+      "state": "accepted",
       "assignee": "gemini",
       "kind": "implement",
       "taskFile": "Delegation/VehicleCaravanCheck/TASK.md",
@@ -1820,7 +1821,8 @@
     },
     {
       "id": "MeleeAnimBeerError",
-      "state": "pending",
+      "reviewNote": "Accepted by Claude 22.11: compat patch makes Melee Animation fall back to natural verbs for weightless improvised weapons (beer, wood), as vanilla does; probe covers both. Side fix in SignatureGear/HeroRegistry (signatureGearApplied set after issuance) goes to Codex recheck with SaveHygieneFix2.",
+      "state": "accepted",
       "assignee": "gemini",
       "kind": "implement",
       "taskFile": "Delegation/MeleeAnimBeerError/TASK.md",
@@ -1874,7 +1876,7 @@
     },
     {
       "id": "NeonVehicles",
-      "state": "pending",
+      "state": "accepted",
       "inputNote": "Prompt 52 complete: 52_1..52_8 (6 vehicles, 3 turrets, research, builds, RU, 21 SVG). All 27 code blocks parse as XML (checked by Claude 21.11).",
       "assignee": "gemini",
       "kind": "implement",
@@ -1951,6 +1953,19 @@
       ],
       "createdUtc": "2026-11-22T10:45:00Z",
       "note": "Run after Codex reset (Tue 24.11). Antigravity's SaveHygieneFix deviated from Claude's conservative patch (still removes relations to unheld, unspawned non-world pawns); Codex decides."
+    },
+    {
+      "id": "VertibirdFlightCheck",
+      "state": "pending",
+      "assignee": "gemini",
+      "kind": "run",
+      "taskFile": "Delegation/VertibirdFlightCheck/TASK.md",
+      "outputDir": "Tools/Build/GeminiVertibirdFlightCheck",
+      "expectedOutputs": [
+        "REPORT.md"
+      ],
+      "createdUtc": "2026-11-22T03:20:00Z",
+      "note": "NeonVehicles was reviewed by Claude: art and defs are good, but vertibird flight is untested. Take this after SaveHygieneFix2."
     },
     {
       "id": "NeonRaceBodies",
