@@ -1931,7 +1931,7 @@
     },
     {
       "id": "SaveHygieneFix2",
-      "state": "pending",
+      "state": "done",
       "assignee": "gemini",
       "kind": "implement",
       "taskFile": "Delegation/SaveHygieneFix2/TASK.md",
@@ -1966,7 +1966,7 @@
         "REPORT.md"
       ],
       "createdUtc": "2026-11-22T03:50:00Z",
-      "note": "Tue 24.11 after Codex reset. Order: SaveHygieneFix2 recheck, then this, then TrafficInteractionReview."
+      "note": "Tue 24.11 after Codex reset; first Codex task. Includes the SaveHygieneFix2 recheck. Then TrafficInteractionReview."
     },
     {
       "id": "TrafficInteractionReview",
