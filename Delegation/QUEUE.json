@@ -1890,7 +1890,7 @@
     },
     {
       "id": "NeonTrafficInteraction",
-      "state": "pending",
+      "state": "accepted",
       "assignee": "gemini",
       "kind": "implement",
       "taskFile": "Delegation/NeonTrafficInteraction/TASK.md",
@@ -1955,6 +1955,18 @@
       "note": "Run after Codex reset (Tue 24.11). Antigravity's SaveHygieneFix deviated from Claude's conservative patch (still removes relations to unheld, unspawned non-world pawns); Codex decides."
     },
     {
+      "id": "TrafficInteractionReview",
+      "state": "pending",
+      "assignee": "codex",
+      "kind": "accept",
+      "taskFile": "Delegation/TrafficInteractionReview/TASK.md",
+      "outputDir": "Tools/Build/CodexTrafficInteractionReview",
+      "expectedOutputs": [
+        "REPORT.md"
+      ],
+      "createdUtc": "2026-11-22T03:40:00Z",
+      "note": "Run after Codex reset (Tue 24.11), after SaveHygieneRecheck. High-risk: silver/pawn lifecycle in traffic trade and attack."
+    },    {
       "id": "VertibirdFlightCheck",
       "state": "pending",
       "assignee": "gemini",
