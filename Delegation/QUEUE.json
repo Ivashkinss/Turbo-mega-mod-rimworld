@@ -2048,6 +2048,20 @@
       "note": "Done by Claude 22.11. An old record (recordVersion missing, so 0 when vars load) gets signatureGearApplied=true while loading, before any GetOrCreate. New probe check OldSaveSignatureGearNotReissued. HeroRegistry fresh and reload passed, SignatureGear passed."
     },
     {
+      "id": "NeonInstituteRelay",
+      "state": "pending",
+      "assignee": "gemini",
+      "kind": "implement",
+      "afterTask": "NeonFactionEvents",
+      "taskFile": "Delegation/NeonInstituteRelay/TASK.md",
+      "outputDir": "Tools/Build/GeminiNeonInstituteRelay",
+      "expectedOutputs": [
+        "REPORT.md"
+      ],
+      "createdUtc": "2026-11-22T16:00:00Z",
+      "note": "Integrate Neon 62 once Delegation/StoryContent/InstituteRelay has files; blocked (skip) while empty. Codex review of pawn spawn/despawn and save before release."
+    },
+    {
       "id": "NeonFactionEvents",
       "state": "pending",
       "assignee": "gemini",
