@@ -15,3 +15,4 @@ kind: implement + run · assignee: gemini (Antigravity)
 - Если правишь `Source/`, сначала `./Tools/build_assembly.ps1`, потом все прогоны на этой DLL (SHA256 в отчёт).
 - Не коммитить: коммитит Claude. Не трогать задачи, помеченные accepted (в т.ч. AtomicityFix — её доделал Claude).
 Сдача: Tools/Build/GeminiFlakyProbes/REPORT.md — по каждому пункту причина, правка, 3 прогона с SHA256 DLL, «Куда смотреть Claude».
+**Подсказка Codex (FinalRecheck017, п.6):** +17 вместо +15 объяснимо ванильным `CalculateAdjustedGoodwillChange`: при движении к NaturalGoodwill добавляется округлённые 25% от меньшего из (расстояние, дельта). Проверь начальное и natural goodwill; в пробе сравнивай с ожидаемым скорректированным значением и отдельно — нулевой эффект повторного вызова.
