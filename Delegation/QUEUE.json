@@ -3,6 +3,33 @@
   "paused": false,
   "tasks": [
     {
+      "id": "FlakyProbes",
+      "state": "pending",
+      "assignee": "gemini",
+      "kind": "implement",
+      "taskFile": "Delegation/FlakyProbes/TASK.md",
+      "outputDir": "Tools/Build/GeminiFlakyProbes",
+      "expectedOutputs": [
+        "REPORT.md"
+      ],
+      "createdUtc": "2026-11-24T09:00:00Z",
+      "note": "Find causes of 4 flaky probes (StoryEngine reload +17, VehicleRaid visit trade, Legendary, RegionalWorld reload)."
+    },
+    {
+      "id": "TrafficProbeGaps",
+      "state": "pending",
+      "assignee": "gemini",
+      "kind": "implement",
+      "afterTask": "FlakyProbes",
+      "taskFile": "Delegation/TrafficProbeGaps/TASK.md",
+      "outputDir": "Tools/Build/GeminiTrafficProbeGaps",
+      "expectedOutputs": [
+        "REPORT.md"
+      ],
+      "createdUtc": "2026-11-24T09:00:00Z",
+      "note": "Probe scenarios: attack blocked by story truce; attack blocked when no free battle tile."
+    },
+    {
       "id": "WholesaleFinalGuide",
       "state": "reviewed",
       "taskFile": "Delegation/WholesaleFinalGuide/TASK.md",
