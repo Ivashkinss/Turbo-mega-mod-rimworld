@@ -1987,7 +1987,7 @@
     },
     {
       "id": "FinalRecheck017",
-      "state": "pending",
+      "state": "reviewed",
       "assignee": "codex",
       "kind": "accept",
       "taskFile": "Delegation/FinalRecheck017/TASK.md",
@@ -1999,7 +1999,7 @@
       "note": "Hold until AtomicityFix and TrafficInteractionFix are done. Claude sets this to pending. Final gate before the 0.17 release."
     },    {
       "id": "TrafficInteractionFix",
-      "state": "accepted",
+      "state": "rejected",
       "assignee": "gemini",
       "kind": "implement",
       "afterTask": "AtomicityFix",
@@ -2012,7 +2012,7 @@
       "note": "Codex rejected traffic trade/attack: 5 P1s (non-atomic trade, mission silver tradable, attack removes route before success, no free tile, diplomacy/truce). Blocks 0.17 unless the feature is disabled."
     },    {
       "id": "AtomicityFix",
-      "state": "accepted",
+      "state": "rejected",
       "assignee": "gemini",
       "kind": "implement",
       "taskFile": "Delegation/AtomicityFix/TASK.md",
@@ -2076,7 +2076,7 @@
     },
     {
       "id": "NeonInstituteRelay",
-      "state": "accepted",
+      "state": "rejected",
       "assignee": "gemini",
       "kind": "implement",
       "afterTask": "NeonFactionEvents",
@@ -2090,7 +2090,7 @@
     },
     {
       "id": "NeonFactionEvents",
-      "state": "accepted",
+      "state": "rejected",
       "assignee": "gemini",
       "kind": "implement",
       "afterTask": "NeonVehicleRaids",
@@ -2103,7 +2103,7 @@
       "note": "Integrate Neon 61 once Delegation/StoryContent/FactionEvents has files; blocked (skip) while empty."
     },    {
       "id": "NeonVehicleRaids",
-      "state": "accepted",
+      "state": "rejected",
       "assignee": "claude",
       "kind": "implement",
       "afterTask": "VertibirdFlightCheck",
@@ -2316,6 +2316,6 @@
       "note": "Done by Claude: HeroDef + HeroRegistry (polling, GC postfix), 3 Minutemen heroes; in game fresh 21/21 + reload 9/9 clean, Outposts regression clean (one flaky map retry, see OutpostsProbeFlakyLevel2)."
     }
   ],
-  "owner": "claude",
-  "note": "Since 2026-11-18 Claude owns this queue. Executors take only pending tasks with their assignee; see Delegation/COORDINATION.md."
+  "owner": "codex",
+  "note": "Since 2026-11-24 Codex owns this queue (technical lead). Executors take only pending tasks with their assignee; see Delegation/COORDINATION.md."
 }
