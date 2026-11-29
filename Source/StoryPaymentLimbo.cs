@@ -14,6 +14,7 @@ namespace TurboMegaMod
     public sealed class StoryPaymentLimbo : WorldComponent, IThingHolder
     {
         private ThingOwner<Thing> held;
+        private List<Thing> strays = new List<Thing>();   // the holder refused them too: kept and saved here until a delivery succeeds
         private static StoryPaymentLimbo instance;
 
         public static Func<Thing, IntVec3, Map, bool> TestLimboDropOverride;
@@ -50,8 +51,9 @@ namespace TurboMegaMod
             if (t.Spawned) t.DeSpawn(DestroyMode.Vanish);
             if (!limbo.held.TryAdd(t, false) || t.holdingOwner != limbo.held)
             {
-                Log.Error("[TMM] StoryPayment: limbo holder refused " + t.LabelShort + ".");
-                return false;
+                if (t.holdingOwner == null && !limbo.strays.Contains(t)) limbo.strays.Add(t);
+                Log.Warning("[TMM] StoryPayment: limbo holder refused " + t.LabelShort + "; it is kept aside until the holder accepts it.");
+                return true;
             }
             Log.Warning("[TMM] StoryPayment: " + t.LabelShort + " is kept safe until a player home map is available.");
             return true;
@@ -71,8 +73,8 @@ namespace TurboMegaMod
                     continue;
                 }
 
+                // The item stays in the holder while it is being placed: spawning moves it out, a failure leaves it where it was.
                 bool placed = false;
-                held.Remove(t);
                 try
                 {
                     if (TestMode.Enabled && TestLimboDropOverride != null)
@@ -105,19 +107,28 @@ namespace TurboMegaMod
                         else if (!t.Destroyed)
                         {
                             if (t.Spawned) t.DeSpawn(DestroyMode.Vanish);
-                            bool reAdded = held.TryAdd(t, false);
-                            if (!reAdded)
-                            {
-                                Log.Error("[TMM] StoryPaymentLimbo: failed to re-add " + t.LabelShort + " to held container!");
-                            }
+                            if (!held.TryAdd(t, false) && !strays.Contains(t)) strays.Add(t);
                         }
                     }
                 }
             }
         }
 
+        private void RetryStrays()
+        {
+            for (int i = strays.Count - 1; i >= 0; i--)
+            {
+                Thing t = strays[i];
+                if (t == null || t.Destroyed || t.Spawned || t.holdingOwner != null) { strays.RemoveAt(i); continue; }
+                if (held.TryAdd(t, false)) strays.RemoveAt(i);
+            }
+        }
+
+        public int HeldCount { get { return held.Count + strays.Count; } }
+
         public override void WorldComponentTick()
         {
+            if (strays.Count > 0 && Find.TickManager.TicksGame % 250 == 0) RetryStrays();
             if (held.Count == 0 || Find.TickManager.TicksGame % 2500 != 0) return;
             Map home = Find.AnyPlayerHomeMap;
             if (home == null) return;
@@ -130,6 +141,9 @@ namespace TurboMegaMod
         {
             base.ExposeData();
             Scribe_Deep.Look(ref held, "held", this);
+            if (Scribe.mode == LoadSaveMode.Saving) strays.RemoveAll(t => t == null || t.Destroyed || t.Spawned || t.holdingOwner != null);
+            Scribe_Collections.Look(ref strays, "strays", LookMode.Deep);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && strays == null) strays = new List<Thing>();
             if (Scribe.mode == LoadSaveMode.PostLoadInit && held == null) held = new ThingOwner<Thing>(this);
             instance = this;
         }

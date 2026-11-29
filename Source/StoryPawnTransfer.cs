@@ -80,8 +80,15 @@ namespace TurboMegaMod
         {
             if (rolledBack) return true;
             // Mark as rolled back only when the rollback really succeeded, so a failed one can be retried.
-            bool ok = StoryPawnTransfer.ExecuteRollback(snapshot, journal, this);
-            if (ok) rolledBack = true;
+            // The handle owns its place in the pending list: it enters on a failed rollback and leaves only here on success.
+            bool ok = StoryPawnTransfer.ExecuteRollback(snapshot, journal);
+            List<PawnTransferHandle> pending = StoryPawnTransfer.PendingRollbacks;
+            if (ok)
+            {
+                rolledBack = true;
+                pending.Remove(this);
+            }
+            else if (!pending.Contains(this)) pending.Add(this);
             return ok;
         }
 
@@ -408,23 +415,15 @@ namespace TurboMegaMod
 
         public static void RetryPendingRollbacks()
         {
-            List<PawnTransferHandle> list = PendingRollbacks;
-            for (int i = list.Count - 1; i >= 0; i--)
+            // Work on a copy: a successful Rollback removes its own handle, and nobody else's.
+            foreach (PawnTransferHandle h in PendingRollbacks.ToArray())
             {
-                PawnTransferHandle h = list[i];
-                if (h == null || h.IsRolledBack)
-                {
-                    list.RemoveAt(i);
-                    continue;
-                }
-                if (h.Rollback())
-                {
-                    list.RemoveAt(i);
-                }
+                if (h == null || h.IsRolledBack) PendingRollbacks.Remove(h);
+                else h.Rollback();
             }
         }
 
-        internal static bool ExecuteRollback(PawnTransferSnapshot snapshot, List<TransferStep> journal, PawnTransferHandle handle = null)
+        internal static bool ExecuteRollback(PawnTransferSnapshot snapshot, List<TransferStep> journal)
         {
             if (snapshot == null || snapshot.pawn == null) return false;
             Pawn pawn = snapshot.pawn;
@@ -558,17 +557,9 @@ namespace TurboMegaMod
                 {
                     Log.Error("[TMM] StoryPawnTransfer: post-rollback verification failed for " + pawn.LabelShort);
                 }
-                if (handle != null && !PendingRollbacks.Contains(handle))
-                {
-                    PendingRollbacks.Add(handle);
-                }
-            }
-            else
-            {
-                if (handle != null)
-                {
-                    PendingRollbacks.Remove(handle);
-                }
+                // Between the map and the world nobody would save the pawn: keep it until the next attempt succeeds.
+                StoryPawnTransferManager manager = StoryPawnTransferManager.Instance;
+                if (manager != null) manager.TakeCustody(pawn);
             }
             return allOk;
         }
@@ -603,16 +594,43 @@ namespace TurboMegaMod
     /// <summary>
     /// Persisted WorldComponent managing pending StoryPawnTransfer rollbacks and retrying them periodically on world tick.
     /// </summary>
-    public sealed class StoryPawnTransferManager : WorldComponent
+    /// It also holds (and saves) a pawn whose rollback stopped between leaving the map and returning to the world: such a pawn
+    /// has exactly one owner at any moment - the map, this custody or the world pawns.
+    public sealed class StoryPawnTransferManager : WorldComponent, IThingHolder
     {
         public static StoryPawnTransferManager Instance { get; private set; }
         private List<PawnTransferHandle> pendingRollbacks = new List<PawnTransferHandle>();
+        private ThingOwner<Pawn> custody;
+
+        public IThingHolder ParentHolder { get { return world; } }
+        public ThingOwner GetDirectlyHeldThings() { return custody; }
+        public void GetChildHolders(List<IThingHolder> outChildren) { ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, custody); }
+        public bool InCustody(Pawn pawn) { return pawn != null && custody.Contains(pawn); }
+
+        public void TakeCustody(Pawn pawn)
+        {
+            if (pawn == null || pawn.Destroyed || pawn.Spawned || pawn.holdingOwner != null) return;
+            if (Find.WorldPawns != null && Find.WorldPawns.Contains(pawn)) return;
+            if (!custody.TryAdd(pawn, false)) Log.Error("[TMM] StoryPawnTransfer: could not take custody of " + pawn.LabelShort);
+        }
+
+        /// A pawn left in custody without its handle (a damaged save) goes back to the world instead of staying here forever.
+        private void ReleaseOrphans()
+        {
+            foreach (Pawn p in custody.InnerListForReading.ToArray())
+            {
+                if (pendingRollbacks.Exists(h => h != null && h.Pawn == p)) continue;
+                custody.Remove(p);
+                if (!p.Destroyed && !Find.WorldPawns.Contains(p)) Find.WorldPawns.PassToWorld(p, PawnDiscardDecideMode.KeepForever);
+            }
+        }
 
         public List<PawnTransferHandle> PendingRollbacks { get { return pendingRollbacks; } }
 
         public StoryPawnTransferManager(World world) : base(world)
         {
             Instance = this;
+            custody = new ThingOwner<Pawn>(this);
         }
 
         public override void WorldComponentTick()
@@ -621,6 +639,7 @@ namespace TurboMegaMod
             if (Find.TickManager.TicksGame % 250 == 0)
             {
                 StoryPawnTransfer.RetryPendingRollbacks();
+                if (custody.Count > 0) ReleaseOrphans();
             }
         }
 
@@ -628,8 +647,10 @@ namespace TurboMegaMod
         {
             base.ExposeData();
             Scribe_Collections.Look(ref pendingRollbacks, "pendingRollbacks", LookMode.Deep);
+            Scribe_Deep.Look(ref custody, "custody", this);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
+                if (custody == null) custody = new ThingOwner<Pawn>(this);
                 if (pendingRollbacks == null) pendingRollbacks = new List<PawnTransferHandle>();
                 pendingRollbacks.RemoveAll(h => h == null || h.IsRolledBack || h.Pawn == null || h.Pawn.Destroyed);
             }

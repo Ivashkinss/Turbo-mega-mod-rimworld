@@ -265,7 +265,9 @@ public sealed class HeroRegistryProbe : MapComponent
 
             // Prisoner of the colony: spawn the third hero on the home map and capture it.
             IntVec3 cell;
-            if (!CellFinder.TryFindRandomCellNear(map.Center, map, 12, c => c.Standable(map) && c.GetDistrict(map) != null, out cell)) cell = map.Center;
+            // The map centre can be solid rock: then the prisoner stood in a cell without a region and the game's own jobs failed on it.
+            IntVec3 free = map.mapPawns.FreeColonistsSpawned[0].Position;
+            if (!CellFinder.TryFindRandomCellNear(map.Center, map, 12, c => c.Standable(map) && c.GetDistrict(map) != null && map.reachability.CanReach(free, c, Verse.AI.PathEndMode.OnCell, TraverseParms.For(TraverseMode.PassDoors)), out cell)) cell = CellFinder.RandomClosewalkCellNear(free, map, 6);
             if (Find.WorldPawns.Contains(third)) Find.WorldPawns.RemovePawn(third);
             GenSpawn.Spawn(third, cell, map);
             third.guest.SetGuestStatus(Faction.OfPlayer, GuestStatus.Prisoner);
@@ -319,6 +321,20 @@ public sealed class HeroRegistryProbe : MapComponent
             // The mod itself now drops relations to pawns the GC removed before every save (SaveHygiene); after it
             // no hero or player pawn may keep one. The reload test checks the save has no unresolved references.
             facts.Add("saveHygieneRemoved=" + SaveHygiene.CleanDanglingRelations());
+            // A generation attempt that the game drops halfway must not stay a relative of anybody (it is never saved).
+            int dropped = SaveHygiene.DroppedAttempts, made = 0;
+            while (made < 1200 && SaveHygiene.DroppedAttempts - dropped < 3)
+            {
+                Pawn soldier = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.AncientSoldier, Faction.OfAncientsHostile, forceGenerateNewPawn: true));
+                made++;
+                Find.WorldPawns.PassToWorld(soldier, PawnDiscardDecideMode.Discard);
+            }
+            List<string> lost = new List<string>();
+            foreach (Pawn p in Find.WorldPawns.AllPawnsAliveOrDead.Concat(map.mapPawns.AllPawns).Distinct())
+                if (p.relations != null)
+                    foreach (DirectPawnRelation rel in p.relations.DirectRelations)
+                        if (rel.otherPawn != null && !rel.otherPawn.Spawned && rel.otherPawn.ParentHolder == null && !Find.WorldPawns.Contains(rel.otherPawn)) lost.Add(p.ThingID + "->" + rel.otherPawn.ThingID + " " + rel.otherPawn.kindDef.defName);
+            C("DroppedAttemptsAreDiscarded", SaveHygiene.DroppedAttempts - dropped >= 1 && lost.Count == 0, "some dropped, no relation to a lost pawn", "dropped=" + (SaveHygiene.DroppedAttempts - dropped) + " of " + made + " since start=" + SaveHygiene.DroppedAttempts + " lost=" + string.Join(", ", lost.Take(5).ToArray()));
             HeroDef deanDef = DefDatabase<HeroDef>.GetNamedSilentFail("TMM_Hero_dean_winchester");
             if (deanDef != null && deanDef.appearance != null)
             {

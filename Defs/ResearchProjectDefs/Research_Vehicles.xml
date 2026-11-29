@@ -13,8 +13,9 @@
       <li>Machining</li>
       <li>Electricity</li>
     </prerequisites>
-    <researchViewX>9.0</researchViewX>
-    <researchViewY>5.6</researchViewY>
+    <researchViewX>4.5</researchViewX>
+    <researchViewY>3.2</researchViewY>
+    <tab>TMM_Wasteland</tab>
   </ResearchProjectDef>
 
   <!-- Aerial tilt-rotor VTOL transport: Brotherhood Vertibird -->
@@ -29,8 +30,9 @@
       <li>TMM_Vehicle_Engines</li>
       <li>MicroelectronicsBasics</li>
     </prerequisites>
-    <researchViewX>11.0</researchViewX>
-    <researchViewY>5.6</researchViewY>
+    <researchViewX>6.5</researchViewX>
+    <researchViewY>3.2</researchViewY>
+    <tab>TMM_Wasteland</tab>
   </ResearchProjectDef>
 
 </Defs>

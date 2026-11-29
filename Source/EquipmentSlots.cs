@@ -145,6 +145,22 @@ namespace TurboMegaMod
             string n = def.defName;
             if (n.NullOrEmpty()) return false;
             if (n == "TMM_Legendary_ProtectorArmor") return true;
+            // The name rule is only for body armor: a helmet named after its suit (T-60, X-01) must keep Overhead as its last
+            // layer, otherwise vanilla appends the body type to its worn texture path.
+            if (!IsTorsoArmorShape(def)) return false;
+            switch (n)
+            {
+                case "Apparel_PowerArmor":
+                case "Apparel_ArmorRecon":
+                case "Apparel_ArmorReconPrestige":
+                case "Apparel_ArmorMarinePrestige":
+                case "Apparel_ArmorCataphract":
+                case "Apparel_ArmorCataphractPrestige":
+                case "Apparel_ArmorLocust":
+                case "Apparel_ArmorMarineGrenadier":
+                case "Apparel_ArmorCataphractPhoenix":
+                    return true;
+            }
             if (n.StartsWith("TMM_", StringComparison.Ordinal) &&
                 (n.IndexOf("PowerArmor", StringComparison.OrdinalIgnoreCase) >= 0 ||
                  n.IndexOf("T60", StringComparison.OrdinalIgnoreCase) >= 0 ||
@@ -154,6 +170,14 @@ namespace TurboMegaMod
                 return true;
             }
             return false;
+        }
+
+        private static bool IsTorsoArmorShape(ThingDef def)
+        {
+            if (def.apparel.bodyPartGroups == null || !def.apparel.bodyPartGroups.Contains(BodyPartGroupDefOf.Torso)) return false;
+            List<ApparelLayerDef> layers = def.apparel.layers;
+            if (layers == null) return true;
+            return !layers.Contains(ApparelLayerDefOf.Overhead) && !layers.Contains(ApparelLayerDefOf.EyeCover);
         }
 
         public static Building FindNearestWorkbench(Pawn pawn)
@@ -369,6 +393,7 @@ namespace TurboMegaMod
         public float extraDamageAmount = 5f;
         public float extraArmorPenetration = 0.40f;
         public int maxCharges = 0; // 0 = permanent / unlimited
+        public bool rangedOnly = false;
         public float armorSharpOffset = 0f;
         public float armorBluntOffset = 0f;
         public float armorHeatOffset = 0f;
@@ -518,6 +543,12 @@ namespace TurboMegaMod
             Scribe_Values.Look(ref charges, "charges", 0);
             Scribe_Values.Look(ref maxCharges, "maxCharges", 0);
             Scribe_Values.Look(ref hitPoints, "hitPoints", 100);
+            if (Scribe.mode == LoadSaveMode.LoadingVars &&
+                (modDefName == "TMM_Mod_HolyWaterTank" || modDefName == "TMM_Mod_RockSaltPack" || modDefName == "TMM_Mod_BoraxTank"))
+            {
+                maxCharges = 0;
+                charges = 0;
+            }
         }
     }
 
@@ -587,6 +618,11 @@ namespace TurboMegaMod
                 failReason = "Not a weapon module";
                 return false;
             }
+            if (mod.Props.rangedOnly && parent != null && parent.def != null && !parent.def.IsRangedWeapon)
+            {
+                failReason = "Requires ranged weapon";
+                return false;
+            }
             if (mod.Props.maxCharges > 0 && mod.Charges <= 0)
             {
                 failReason = "Module tank is empty";
@@ -619,57 +655,13 @@ namespace TurboMegaMod
                 hitPoints = modThing.HitPoints
             };
 
-            bool wasSplit = false;
-            Thing split = null;
-            try
-            {
-                if (modThing.stackCount > 1)
-                {
-                    split = modThing.SplitOff(1);
-                    if (split == null || split.stackCount != 1) return false;
-                    wasSplit = true;
-                    split.Destroy(DestroyMode.Vanish);
-                }
-                else
-                {
-                    modThing.Destroy(DestroyMode.Vanish);
-                }
-
-                InstalledMods.Add(entry);
-                return true;
-            }
-            catch (Exception ex)
-            {
-                TestMode.ReportException("[TMM] EquipmentSlots: exception during InstallMod: ", ex);
-                // Rollback to actual state
-                if (InstalledMods.Contains(entry))
-                {
-                    InstalledMods.Remove(entry);
-                }
-                if (wasSplit)
-                {
-                    if (!modThing.Destroyed) modThing.stackCount += 1;
-                    else
-                    {
-                        Thing refund = entry.CreateReturnedThing();
-                        if (refund != null && parent != null && parent.MapHeld != null)
-                        {
-                            GenPlace.TryPlaceThing(refund, parent.PositionHeld, parent.MapHeld, ThingPlaceMode.Near);
-                        }
-                    }
-                }
-                else if (modThing.Destroyed)
-                {
-                    Thing refund = entry.CreateReturnedThing();
-                    if (refund != null && parent != null && parent.MapHeld != null)
-                    {
-                        GenPlace.TryPlaceThing(refund, parent.PositionHeld, parent.MapHeld, ThingPlaceMode.Near);
-                    }
-                }
-                return false;
-            }
+            // The module moves into the slot only after one piece is confirmed gone; anything else leaves the stack whole.
+            Map map = modThing.MapHeld ?? (parent != null ? parent.MapHeld : null);
+            IntVec3 pos = modThing.MapHeld != null ? modThing.PositionHeld : (parent != null ? parent.PositionHeld : IntVec3.Invalid);
+            if (ItemConsumption.Consume(modThing, 1, pos, map) != 1) return false;
+            InstalledMods.Add(entry);
+            return true;
         }
-
         public Thing RemoveMod(int index, Map map, IntVec3 dropPos, Pawn pawn = null)
         {
             if (index < 0 || index >= InstalledMods.Count) return null;
@@ -754,6 +746,59 @@ namespace TurboMegaMod
         }
     }
 
+    /// Takes items out of a stack so that at any failure the exact rest still has an owner.
+    /// Only a piece that is really Destroyed counts as consumed, whatever Destroy returned or threw.
+    public static class ItemConsumption
+    {
+        public static int Consume(Thing stack, int count, IntVec3 pos, Map map)
+        {
+            if (stack == null || stack.Destroyed || count <= 0 || stack.stackCount < count) return 0;
+            int before = stack.stackCount;
+            Thing piece = stack;
+            if (before > count)
+            {
+                piece = null;
+                try { piece = stack.SplitOff(count); }
+                catch (Exception ex) { TestMode.ReportException("[TMM] ItemConsumption: SplitOff failed: ", ex); }
+                if (piece == null)
+                {
+                    // Nothing was handed over: the stack keeps everything it had.
+                    if (!stack.Destroyed && stack.stackCount < before) stack.stackCount = before;
+                    return 0;
+                }
+            }
+            int amount = piece.stackCount;
+            try { piece.Destroy(DestroyMode.Vanish); }
+            catch (Exception ex) { TestMode.ReportException("[TMM] ItemConsumption: Destroy failed: ", ex); }
+            if (piece.Destroyed) return amount;
+            if (piece != stack && !stack.Destroyed)
+            {
+                stack.stackCount += amount;
+                piece.stackCount = 0; // an empty shell without an owner; its whole amount is back in the stack
+            }
+            else GiveBack(piece, pos, map);
+            return 0;
+        }
+
+        /// Returns consumed items to their stack, to the place, or to the saved limbo holder.
+        public static void Refund(Thing stack, ThingDef def, ThingDef stuff, int count, IntVec3 pos, Map map)
+        {
+            if (count <= 0) return;
+            if (stack != null && !stack.Destroyed) { stack.stackCount += count; return; }
+            Thing back = ThingMaker.MakeThing(def, stuff);
+            back.stackCount = count;
+            GiveBack(back, pos, map);
+        }
+
+        private static void GiveBack(Thing thing, IntVec3 pos, Map map)
+        {
+            if (thing == null || thing.Destroyed || thing.Spawned || thing.holdingOwner != null) return;
+            bool placed = false;
+            try { placed = map != null && pos.InBounds(map) && GenPlace.TryPlaceThing(thing, pos, map, ThingPlaceMode.Near); }
+            catch (Exception ex) { TestMode.ReportException("[TMM] ItemConsumption: could not place an item back: ", ex); }
+            if (!placed && !thing.Destroyed && !thing.Spawned) StoryPaymentLimbo.Hold(thing);
+        }
+    }
     // =========================================================================
     // APPAREL MOD SLOTS COMP (1 SLOT ON COATS / JACKETS / DUSTERS)
     // =========================================================================
@@ -834,57 +879,13 @@ namespace TurboMegaMod
                 hitPoints = modThing.HitPoints
             };
 
-            bool wasSplit = false;
-            Thing split = null;
-            try
-            {
-                if (modThing.stackCount > 1)
-                {
-                    split = modThing.SplitOff(1);
-                    if (split == null || split.stackCount != 1) return false;
-                    wasSplit = true;
-                    split.Destroy(DestroyMode.Vanish);
-                }
-                else
-                {
-                    modThing.Destroy(DestroyMode.Vanish);
-                }
-
-                InstalledMods.Add(entry);
-                return true;
-            }
-            catch (Exception ex)
-            {
-                TestMode.ReportException("[TMM] EquipmentSlots: exception during InstallMod: ", ex);
-                // Rollback to actual state
-                if (InstalledMods.Contains(entry))
-                {
-                    InstalledMods.Remove(entry);
-                }
-                if (wasSplit)
-                {
-                    if (!modThing.Destroyed) modThing.stackCount += 1;
-                    else
-                    {
-                        Thing refund = entry.CreateReturnedThing();
-                        if (refund != null && parent != null && parent.MapHeld != null)
-                        {
-                            GenPlace.TryPlaceThing(refund, parent.PositionHeld, parent.MapHeld, ThingPlaceMode.Near);
-                        }
-                    }
-                }
-                else if (modThing.Destroyed)
-                {
-                    Thing refund = entry.CreateReturnedThing();
-                    if (refund != null && parent != null && parent.MapHeld != null)
-                    {
-                        GenPlace.TryPlaceThing(refund, parent.PositionHeld, parent.MapHeld, ThingPlaceMode.Near);
-                    }
-                }
-                return false;
-            }
+            // The module moves into the slot only after one piece is confirmed gone; anything else leaves the stack whole.
+            Map map = modThing.MapHeld ?? (parent != null ? parent.MapHeld : null);
+            IntVec3 pos = modThing.MapHeld != null ? modThing.PositionHeld : (parent != null ? parent.PositionHeld : IntVec3.Invalid);
+            if (ItemConsumption.Consume(modThing, 1, pos, map) != 1) return false;
+            InstalledMods.Add(entry);
+            return true;
         }
-
         public Thing RemoveMod(int index, Map map, IntVec3 dropPos, Pawn pawn = null)
         {
             if (index < 0 || index >= InstalledMods.Count) return null;
@@ -1364,98 +1365,24 @@ namespace TurboMegaMod
             }
 
             int initialCharges = ammoComp.Charges;
-            Thing splitPiece = null;
-            int deducted = 0;
-            bool bulletsConfirmedConsumed = false;
+            ThingDef ammoDef = ammo.def, ammoStuff = ammo.Stuff;
+            Map map = colt.MapHeld ?? ammo.MapHeld;
+            IntVec3 pos = colt.MapHeld != null ? colt.PositionHeld : ammo.PositionHeld;
+            int consumed = ItemConsumption.Consume(ammo, take, pos, map);
+            if (consumed <= 0) return false;
             try
             {
-                if (ammo.stackCount > take)
-                {
-                    splitPiece = ammo.SplitOff(take);
-                    deducted = splitPiece != null ? splitPiece.stackCount : 0;
-                }
-                else
-                {
-                    deducted = ammo.stackCount;
-                    splitPiece = ammo;
-                }
-
-                if (deducted <= 0 || splitPiece == null)
-                {
-                    return false;
-                }
-
-                // Bullets deduction/destruction must be confirmed FIRST before loading any charges
-                splitPiece.Destroy(DestroyMode.Vanish);
-                bulletsConfirmedConsumed = splitPiece.Destroyed;
-
-                if (!bulletsConfirmedConsumed)
-                {
-                    // If destruction failed, do not load charges and return failure
-                    return false;
-                }
-
-                // Only after bullets are confirmed destroyed/deducted, load charges
-                roundsLoaded = ammoComp.ReloadRounds(deducted);
-                if (roundsLoaded < deducted)
-                {
-                    // Partial load: refund unused portion back to ammo / map
-                    int refund = deducted - roundsLoaded;
-                    if (refund > 0)
-                    {
-                        if (!ammo.Destroyed)
-                        {
-                            ammo.stackCount += refund;
-                        }
-                        else
-                        {
-                            Thing refundThing = ThingMaker.MakeThing(ammo.def, ammo.Stuff);
-                            refundThing.stackCount = refund;
-                            if (colt.MapHeld != null)
-                            {
-                                GenPlace.TryPlaceThing(refundThing, colt.PositionHeld, colt.MapHeld, ThingPlaceMode.Near);
-                            }
-                        }
-                    }
-                }
-                return roundsLoaded > 0;
+                roundsLoaded = ammoComp.ReloadRounds(consumed);
             }
             catch (Exception ex)
             {
-                TestMode.ReportException("[TMM] JobDriver_ReloadColt: exception during atomic reload: ", ex);
-                // Rollback: restore initial charges count
+                TestMode.ReportException("[TMM] JobDriver_ReloadColt: exception while loading rounds: ", ex);
                 ammoComp.SetCharges(initialCharges);
-                // Rollback bullets:
-                if (!bulletsConfirmedConsumed)
-                {
-                    if (splitPiece != null && splitPiece != ammo && !splitPiece.Destroyed && !ammo.Destroyed)
-                    {
-                        ammo.stackCount += splitPiece.stackCount;
-                        splitPiece.Destroy(DestroyMode.Vanish);
-                    }
-                }
-                else
-                {
-                    // Bullets were consumed before exception: refund them back
-                    if (!ammo.Destroyed)
-                    {
-                        ammo.stackCount += deducted;
-                    }
-                    else
-                    {
-                        Thing refundThing = ThingMaker.MakeThing(ammo.def, ammo.Stuff);
-                        refundThing.stackCount = deducted;
-                        if (colt.MapHeld != null)
-                        {
-                            GenPlace.TryPlaceThing(refundThing, colt.PositionHeld, colt.MapHeld, ThingPlaceMode.Near);
-                        }
-                    }
-                }
                 roundsLoaded = 0;
-                return false;
             }
+            ItemConsumption.Refund(ammo, ammoDef, ammoStuff, consumed - roundsLoaded, pos, map);
+            return roundsLoaded > 0;
         }
-
         public override bool TryMakePreToilReservations(bool errorOnFailed)
         {
             if (Ammo != null && Ammo.Spawned)
@@ -1493,8 +1420,263 @@ namespace TurboMegaMod
         }
     }
 
+    public sealed class Dialog_GearSlotPicker : Window
+    {
+        private sealed class SlotOption
+        {
+            public ThingDef Def;
+            public ThingDef PreviewStuff;
+            public string Label;
+            public List<Thing> Available = new List<Thing>();
+            public Thing BestAvailable;
+            public string UnavailableReason;
+        }
+
+        private static bool hideUnavailable = false;
+
+        private readonly Pawn pawn;
+        private readonly string slotKey;
+        private readonly string slotLabel;
+        private readonly bool isApparel;
+        private readonly List<SlotOption> options = new List<SlotOption>();
+        private Vector2 scrollPos = Vector2.zero;
+
+        public override Vector2 InitialSize
+        {
+            get { return new Vector2(360f, 440f); }
+        }
+
+        public Dialog_GearSlotPicker(Pawn pawn, string slotKey, string slotLabel, bool isApparel)
+        {
+            this.pawn = pawn;
+            this.slotKey = slotKey;
+            this.slotLabel = slotLabel;
+            this.isApparel = isApparel;
+            doCloseX = true;
+            closeOnClickedOutside = true;
+            absorbInputAroundWindow = false;
+            draggable = true;
+            RebuildOptions();
+        }
+
+        public override void DoWindowContents(Rect inRect)
+        {
+            Text.Font = GameFont.Small;
+            Widgets.Label(new Rect(0f, 0f, inRect.width - 28f, 24f), string.Format("{0} — {1}", slotLabel, pawn.LabelShortCap));
+
+            bool newHide = hideUnavailable;
+            Widgets.CheckboxLabeled(new Rect(0f, 28f, inRect.width, 24f), "TMM_SlotPicker_HideUnavailable".Translate(), ref newHide);
+            hideUnavailable = newHide;
+
+            Rect listRect = new Rect(0f, 58f, inRect.width, inRect.height - 58f);
+            List<SlotOption> visible = new List<SlotOption>();
+            for (int i = 0; i < options.Count; i++)
+            {
+                if (hideUnavailable && options[i].BestAvailable == null) continue;
+                visible.Add(options[i]);
+            }
+
+            if (visible.Count == 0)
+            {
+                Text.Anchor = TextAnchor.MiddleCenter;
+                GUI.color = Color.gray;
+                Widgets.Label(listRect, "TMM_SlotPicker_Empty".Translate());
+                GUI.color = Color.white;
+                Text.Anchor = TextAnchor.UpperLeft;
+                return;
+            }
+
+            float rowH = 34f;
+            Rect viewRect = new Rect(0f, 0f, listRect.width - 16f, visible.Count * rowH);
+            Widgets.BeginScrollView(listRect, ref scrollPos, viewRect);
+
+            for (int i = 0; i < visible.Count; i++)
+            {
+                SlotOption opt = visible[i];
+                Rect rowRect = new Rect(0f, i * rowH, viewRect.width, rowH);
+                if (i % 2 == 1) Widgets.DrawAltRect(rowRect);
+
+                bool available = opt.BestAvailable != null;
+                if (available && Mouse.IsOver(rowRect))
+                {
+                    Widgets.DrawHighlight(rowRect);
+                }
+
+                GUI.color = available ? Color.white : new Color(0.55f, 0.55f, 0.55f, 0.85f);
+                Rect iconRect = new Rect(rowRect.x + 4f, rowRect.y + 3f, 28f, 28f);
+                if (opt.BestAvailable != null)
+                {
+                    Widgets.ThingIcon(iconRect, opt.BestAvailable);
+                }
+                else
+                {
+                    Widgets.ThingIcon(iconRect, opt.Def, opt.PreviewStuff);
+                }
+
+                string text = opt.Label;
+                if (available)
+                {
+                    QualityCategory qc;
+                    if (opt.BestAvailable.TryGetQuality(out qc))
+                    {
+                        text += " (" + qc.GetLabelShort() + ")";
+                    }
+                    if (opt.Available.Count > 1)
+                    {
+                        text += " x" + opt.Available.Count;
+                    }
+                }
+                else if (!string.IsNullOrEmpty(opt.UnavailableReason))
+                {
+                    text += " — " + opt.UnavailableReason;
+                }
+
+                Text.Anchor = TextAnchor.MiddleLeft;
+                Widgets.Label(new Rect(iconRect.xMax + 6f, rowRect.y, rowRect.width - iconRect.width - 12f, rowRect.height), text);
+                Text.Anchor = TextAnchor.UpperLeft;
+                GUI.color = Color.white;
+
+                if (available && Widgets.ButtonInvisible(rowRect))
+                {
+                    if (QueueEquip(opt.BestAvailable)) Close();
+                    else RebuildOptions();
+                }
+            }
+
+            Widgets.EndScrollView();
+        }
+
+        private void RebuildOptions()
+        {
+            options.Clear();
+            if (pawn == null || pawn.Map == null) return;
+
+            List<ThingDef> allDefs = DefDatabase<ThingDef>.AllDefsListForReading;
+            for (int i = 0; i < allDefs.Count; i++)
+            {
+                ThingDef def = allDefs[i];
+                if (!IsCompatibleDef(def)) continue;
+
+                SlotOption opt = new SlotOption
+                {
+                    Def = def,
+                    PreviewStuff = GenStuff.DefaultStuffFor(def),
+                    Label = def.LabelCap.ToString()
+                };
+
+                List<Thing> mapThings = pawn.Map.listerThings.ThingsOfDef(def);
+                bool sawForbidden = false;
+                bool sawUnreachable = false;
+                string lastCantReason = null;
+
+                for (int j = 0; j < mapThings.Count; j++)
+                {
+                    Thing t = mapThings[j];
+                    if (t == null || t.Destroyed || !t.Spawned || !t.IsInAnyStorage()) continue;
+
+                    if (t.IsForbidden(pawn))
+                    {
+                        sawForbidden = true;
+                        continue;
+                    }
+
+                    string cantReason;
+                    if (!EquipmentUtility.CanEquip(t, pawn, out cantReason))
+                    {
+                        lastCantReason = cantReason;
+                        continue;
+                    }
+
+                    if (!pawn.CanReserveAndReach(t, PathEndMode.ClosestTouch, Danger.Deadly))
+                    {
+                        sawUnreachable = true;
+                        continue;
+                    }
+
+                    opt.Available.Add(t);
+                }
+
+                if (opt.Available.Count > 0)
+                {
+                    opt.BestAvailable = PickBestInstance(opt.Available);
+                }
+                else if (sawUnreachable)
+                {
+                    opt.UnavailableReason = "TMM_SlotPicker_Unreachable".Translate();
+                }
+                else if (sawForbidden)
+                {
+                    opt.UnavailableReason = "TMM_SlotPicker_Forbidden".Translate();
+                }
+                else if (!string.IsNullOrEmpty(lastCantReason))
+                {
+                    opt.UnavailableReason = lastCantReason;
+                }
+                else
+                {
+                    opt.UnavailableReason = "TMM_SlotPicker_Missing".Translate();
+                }
+
+                options.Add(opt);
+            }
+
+            options.Sort(delegate(SlotOption a, SlotOption b)
+            {
+                bool aa = a.BestAvailable != null;
+                bool bb = b.BestAvailable != null;
+                if (aa != bb) return aa ? -1 : 1;
+                return string.Compare(a.Label, b.Label, StringComparison.CurrentCultureIgnoreCase);
+            });
+        }
+
+        private bool IsCompatibleDef(ThingDef def)
+        {
+            if (def == null) return false;
+            if (isApparel)
+            {
+                return def.IsApparel
+                    && ITab_TMM_Equipment.ApparelSlot(def) == slotKey
+                    && ApparelUtility.HasPartsToWear(pawn, def);
+            }
+            return def.IsWeapon && def.equipmentType == EquipmentType.Primary && (def.IsRangedWeapon || def.IsMeleeWeapon);
+        }
+
+        private static Thing PickBestInstance(List<Thing> list)
+        {
+            Thing best = list[0];
+            QualityCategory bestQ;
+            best.TryGetQuality(out bestQ);
+            for (int i = 1; i < list.Count; i++)
+            {
+                Thing cur = list[i];
+                QualityCategory curQ;
+                cur.TryGetQuality(out curQ);
+                int qCmp = ((int)curQ).CompareTo((int)bestQ);
+                if (qCmp > 0 || (qCmp == 0 && cur.HitPoints > best.HitPoints))
+                {
+                    best = cur;
+                    bestQ = curQ;
+                }
+            }
+            return best;
+        }
+
+        private bool QueueEquip(Thing target)
+        {
+            if (pawn == null || pawn.Map == null || !pawn.IsColonistPlayerControlled || pawn.jobs == null
+                || target == null || target.Destroyed || !target.Spawned || target.Map != pawn.Map
+                || !target.IsInAnyStorage() || target.IsForbidden(pawn) || !IsCompatibleDef(target.def)
+                || !pawn.CanReserveAndReach(target, PathEndMode.ClosestTouch, Danger.Deadly)) return false;
+            string cantReason;
+            if (!EquipmentUtility.CanEquip(target, pawn, out cantReason)) return false;
+            JobDef jobDef = isApparel ? JobDefOf.Wear : JobDefOf.Equip;
+            Job job = JobMaker.MakeJob(jobDef, target);
+            return pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);
+        }
+    }
+
     // =========================================================================
-    // WARCRAFT-STYLE EQUIPMENT ITAB (ADDITIVE вЂ” DOES NOT REPLACE VANILLA GEAR)
+    // WARCRAFT-STYLE EQUIPMENT ITAB (ADDITIVE — DOES NOT REPLACE VANILLA GEAR)
     // =========================================================================
 
     public sealed class ITab_TMM_Equipment : ITab
@@ -1548,7 +1730,7 @@ namespace TurboMegaMod
         {
             Text.Font = GameFont.Medium;
             Rect titleRect = new Rect(rect.x, rect.y, rect.width, 30f);
-            Widgets.Label(titleRect, string.Format("{0} вЂ” {1}", pawn.LabelShortCap, "TMM_TabEquipment".Translate()));
+            Widgets.Label(titleRect, string.Format("{0} — {1}", pawn.LabelShortCap, "TMM_TabEquipment".Translate()));
             Text.Font = GameFont.Small;
 
             float topY = rect.y + 34f;
@@ -1568,11 +1750,11 @@ namespace TurboMegaMod
 
             // LEFT COLUMN: Head, Eyes, Torso (Skin, Middle, Shell + Mod)
             float leftX = rect.x + 8f;
-            DrawEquipmentSlot(new Rect(leftX, topY + rowStep * 0f, slotSize, slotSize), head, "TMM_Slot_Head".Translate(), pawn, true);
-            DrawEquipmentSlot(new Rect(leftX, topY + rowStep * 1f, slotSize, slotSize), eyes, "TMM_Slot_Eyes".Translate(), pawn, true);
-            DrawEquipmentSlot(new Rect(leftX, topY + rowStep * 2f, slotSize, slotSize), skinTorso, "TMM_Slot_Skin".Translate(), pawn, true);
-            DrawEquipmentSlot(new Rect(leftX, topY + rowStep * 3f, slotSize, slotSize), midTorso, "TMM_Slot_Middle".Translate(), pawn, true);
-            DrawEquipmentSlot(new Rect(leftX, topY + rowStep * 4f, slotSize, slotSize), shellTorso, "TMM_Slot_Shell".Translate(), pawn, true);
+            DrawEquipmentSlot(new Rect(leftX, topY + rowStep * 0f, slotSize, slotSize), head, "TMM_Slot_Head".Translate(), pawn, true, "head");
+            DrawEquipmentSlot(new Rect(leftX, topY + rowStep * 1f, slotSize, slotSize), eyes, "TMM_Slot_Eyes".Translate(), pawn, true, "eyes");
+            DrawEquipmentSlot(new Rect(leftX, topY + rowStep * 2f, slotSize, slotSize), skinTorso, "TMM_Slot_Skin".Translate(), pawn, true, "skin");
+            DrawEquipmentSlot(new Rect(leftX, topY + rowStep * 3f, slotSize, slotSize), midTorso, "TMM_Slot_Middle".Translate(), pawn, true, "middle");
+            DrawEquipmentSlot(new Rect(leftX, topY + rowStep * 4f, slotSize, slotSize), shellTorso, "TMM_Slot_Shell".Translate(), pawn, true, "shell");
 
             // Apparel Mod mini-slot next to Shell
             DrawApparelModSlot(new Rect(leftX + slotSize + 8f, topY + rowStep * 4f + 15f, 32f, 32f), shellTorso, pawn);
@@ -1593,7 +1775,7 @@ namespace TurboMegaMod
             }
 
             // Stats summary box under portrait
-            Rect statsBox = new Rect(centerX, topY + 200f, centerW, 130f);
+            Rect statsBox = new Rect(centerX - 14f, topY + 188f, centerW + 28f, 155f);
             Widgets.DrawBoxSolid(statsBox, new Color(0.14f, 0.15f, 0.17f, 0.85f));
             GUI.color = SlotBorderColor;
             Widgets.DrawBox(statsBox, 1);
@@ -1601,24 +1783,19 @@ namespace TurboMegaMod
 
             Rect st = statsBox.ContractedBy(8f);
             Text.Font = GameFont.Tiny;
-            float carryStat = pawn.GetStatValue(StatDefOf.CarryingCapacity);
-            float caravanCap = MassUtility.Capacity(pawn); // CHECK API
             float moveSpd = pawn.GetStatValue(StatDefOf.MoveSpeed);
-            float bestSharp = ComputeBestArmor(pawn, StatDefOf.ArmorRating_Sharp);
-            float bestBlunt = ComputeBestArmor(pawn, StatDefOf.ArmorRating_Blunt);
 
-            Widgets.Label(new Rect(st.x, st.y, st.width, 20f), string.Format("{0}: {1:0} / {2:0.#} kg", "TMM_Stat_Carry".Translate(), carryStat, caravanCap));
-            Widgets.Label(new Rect(st.x, st.y + 20f, st.width, 20f), string.Format("{0}: {1:0.00} c/s", "TMM_Stat_Move".Translate(), moveSpd));
-            Widgets.Label(new Rect(st.x, st.y + 42f, st.width, 20f), string.Format("{0}: {1}", "TMM_Stat_Sharp".Translate(), bestSharp.ToStringPercent()));
-            Widgets.Label(new Rect(st.x, st.y + 62f, st.width, 20f), string.Format("{0}: {1}", "TMM_Stat_Blunt".Translate(), bestBlunt.ToStringPercent()));
+            DrawCaravanLoad(new Rect(st.x, st.y, st.width, 20f), pawn);
+            Widgets.Label(new Rect(st.x, st.y + 20f, st.width, 20f), string.Format("{0}: {1}", "TMM_Stat_Move".Translate(), StatDefOf.MoveSpeed.ValueToString(moveSpd)));
+            EquipmentLoadoutStats.WornBy(pawn).Draw(new Rect(st.x, st.y + 40f, st.width, st.height - 40f));
             Text.Font = GameFont.Small;
 
             // RIGHT COLUMN: Legs, Belt, Backpack, Power Armor
             float rightX = rect.xMax - slotSize - 8f;
-            DrawEquipmentSlot(new Rect(rightX, topY + rowStep * 0f, slotSize, slotSize), legs, "TMM_Slot_Legs".Translate(), pawn, true);
-            DrawEquipmentSlot(new Rect(rightX, topY + rowStep * 1f, slotSize, slotSize), belt, "TMM_Slot_Belt".Translate(), pawn, true);
-            DrawEquipmentSlot(new Rect(rightX, topY + rowStep * 2f, slotSize, slotSize), backpack, "TMM_Slot_Backpack".Translate(), pawn, true);
-            DrawEquipmentSlot(new Rect(rightX, topY + rowStep * 3f, slotSize, slotSize), powerArmor, "TMM_Slot_PowerArmor".Translate(), pawn, true);
+            DrawEquipmentSlot(new Rect(rightX, topY + rowStep * 0f, slotSize, slotSize), legs, "TMM_Slot_Legs".Translate(), pawn, true, "legs");
+            DrawEquipmentSlot(new Rect(rightX, topY + rowStep * 1f, slotSize, slotSize), belt, "TMM_Slot_Belt".Translate(), pawn, true, "belt");
+            DrawEquipmentSlot(new Rect(rightX, topY + rowStep * 2f, slotSize, slotSize), backpack, "TMM_Slot_Backpack".Translate(), pawn, true, "backpack");
+            DrawEquipmentSlot(new Rect(rightX, topY + rowStep * 3f, slotSize, slotSize), powerArmor, "TMM_Slot_PowerArmor".Translate(), pawn, true, "powerarmor");
 
             // BOTTOM WEAPONS & MOD SLOTS PANEL
             float weaponsY = topY + rowStep * 5f + 6f;
@@ -1632,7 +1809,7 @@ namespace TurboMegaMod
             ThingWithComps primary = pawn.equipment != null ? pawn.equipment.Primary : null;
 
             // Primary weapon + up to 2 mod slots
-            DrawEquipmentSlot(new Rect(wp.x, wp.y, slotSize, slotSize), primary, "TMM_Slot_Primary".Translate(), pawn, false);
+            DrawEquipmentSlot(new Rect(wp.x, wp.y, slotSize, slotSize), primary, "TMM_Slot_Primary".Translate(), pawn, false, "primary");
             DrawWeaponModSlotsRow(new Rect(wp.x, wp.y + slotSize + 6f, 110f, 30f), primary, pawn);
 
             // Sidearms (Simple Sidearms reflection + inventory weapons)
@@ -1656,13 +1833,27 @@ namespace TurboMegaMod
             }
         }
 
-        private void DrawEquipmentSlot(Rect rect, Thing item, string emptyLabel, Pawn pawn, bool isApparel)
+        internal static void DrawSlotFrame(Rect rect, bool filled)
         {
-            Widgets.DrawBoxSolid(rect, item != null ? FilledSlotBg : EmptySlotBg);
+            Widgets.DrawBoxSolid(rect, filled ? FilledSlotBg : EmptySlotBg);
             GUI.color = SlotBorderColor;
             Widgets.DrawBox(rect, 1);
             GUI.color = Color.white;
+        }
 
+        private void DrawEquipmentSlot(Rect rect, Thing item, string emptyLabel, Pawn pawn, bool isApparel, string slotKey = null)
+        {
+            DrawSlotFrame(rect, item != null);
+            if (!string.IsNullOrEmpty(slotKey) && Mouse.IsOver(rect))
+            {
+                Widgets.DrawHighlight(rect);
+                if (Event.current.type == EventType.MouseDown && Event.current.button == 0 && pawn != null && pawn.IsColonistPlayerControlled && pawn.Map != null)
+                {
+                    Find.WindowStack.Add(new Dialog_GearSlotPicker(pawn, slotKey, emptyLabel, isApparel));
+                    Event.current.Use();
+                    return;
+                }
+            }
             if (item == null)
             {
                 Text.Font = GameFont.Tiny;
@@ -1685,7 +1876,6 @@ namespace TurboMegaMod
                 Text.Font = GameFont.Tiny;
                 Rect qRect = new Rect(rect.x + 2f, rect.y + 1f, rect.width - 4f, 16f);
                 string qShort = qc.GetLabelShort();
-                if (qShort.Length > 3) qShort = qShort.Substring(0, 3);
                 Widgets.Label(qRect, qShort);
                 Text.Font = GameFont.Small;
             }
@@ -1712,7 +1902,7 @@ namespace TurboMegaMod
             }
 
             // Tooltip with stats & mods
-            TooltipHandler.TipRegion(rect, BuildItemTooltip(item));
+            TooltipHandler.TipRegion(rect, BuildItemTooltip(item, pawn));
 
             // Right-click menu: Info / Unequip / Install Mod / Reload Colt
             if (Event.current.type == EventType.MouseDown && Event.current.button == 1 && Mouse.IsOver(rect))
@@ -1952,50 +2142,40 @@ namespace TurboMegaMod
             for (int i = 0; i < worn.Count; i++)
             {
                 Apparel ap = worn[i];
-                if (ap == null || ap.def == null || ap.def.apparel == null || ap.def.apparel.layers == null) continue;
-                List<ApparelLayerDef> layers = ap.def.apparel.layers;
-                List<BodyPartGroupDef> parts = ap.def.apparel.bodyPartGroups;
-
-                if (slotKey == "powerarmor")
-                {
-                    if (HasLayer(layers, "TMM_PowerArmor")) return ap;
-                }
-                else if (slotKey == "backpack")
-                {
-                    if (HasLayer(layers, "TMM_Backpack")) return ap;
-                }
-                else if (slotKey == "belt")
-                {
-                    if (layers.Contains(ApparelLayerDefOf.Belt)) return ap;
-                }
-                else if (slotKey == "eyes")
-                {
-                    if (layers.Contains(ApparelLayerDefOf.EyeCover)) return ap;
-                }
-                else if (slotKey == "head")
-                {
-                    if (layers.Contains(ApparelLayerDefOf.Overhead)) return ap;
-                }
-                else if (slotKey == "shell")
-                {
-                    if (layers.Contains(ApparelLayerDefOf.Shell) && !HasLayer(layers, "TMM_PowerArmor")) return ap;
-                }
-                else if (slotKey == "middle")
-                {
-                    if (layers.Contains(ApparelLayerDefOf.Middle) && parts != null && parts.Contains(BodyPartGroupDefOf.Torso)) return ap;
-                }
-                else if (slotKey == "skin")
-                {
-                    if (layers.Contains(ApparelLayerDefOf.OnSkin) && parts != null && parts.Contains(BodyPartGroupDefOf.Torso)) return ap;
-                }
-                else if (slotKey == "legs")
-                {
-                    bool hasLegs = parts != null && parts.Contains(BodyPartGroupDefOf.Legs);
-                    bool hasTorso = parts != null && parts.Contains(BodyPartGroupDefOf.Torso);
-                    if (hasLegs && !hasTorso && !HasLayer(layers, "TMM_PowerArmor")) return ap;
-                }
+                if (ap != null && ApparelSlot(ap.def) == slotKey) return ap;
             }
             return null;
+        }
+
+        private static readonly string[] ApparelSlotOrder =
+            { "powerarmor", "backpack", "belt", "head", "eyes", "shell", "middle", "skin", "legs" };
+
+        internal static string ApparelSlot(ThingDef def)
+        {
+            foreach (string slot in ApparelSlotOrder)
+                if (MatchesApparelSlot(def, slot)) return slot;
+            return "other";
+        }
+
+        private static bool MatchesApparelSlot(ThingDef def, string slot)
+        {
+            if (def == null || def.apparel == null || def.apparel.layers == null) return false;
+            List<ApparelLayerDef> layers = def.apparel.layers;
+            List<BodyPartGroupDef> parts = def.apparel.bodyPartGroups;
+            bool torso = parts != null && parts.Contains(BodyPartGroupDefOf.Torso);
+            switch (slot)
+            {
+                case "powerarmor": return HasLayer(layers, "TMM_PowerArmor");
+                case "backpack": return HasLayer(layers, "TMM_Backpack");
+                case "belt": return layers.Contains(ApparelLayerDefOf.Belt);
+                case "eyes": return layers.Contains(ApparelLayerDefOf.EyeCover);
+                case "head": return layers.Contains(ApparelLayerDefOf.Overhead);
+                case "shell": return layers.Contains(ApparelLayerDefOf.Shell) && !HasLayer(layers, "TMM_PowerArmor");
+                case "middle": return torso && layers.Contains(ApparelLayerDefOf.Middle);
+                case "skin": return torso && layers.Contains(ApparelLayerDefOf.OnSkin);
+                case "legs": return !torso && parts != null && parts.Contains(BodyPartGroupDefOf.Legs) && !HasLayer(layers, "TMM_PowerArmor");
+                default: return false;
+            }
         }
 
         private static bool HasLayer(List<ApparelLayerDef> layers, string defName)
@@ -2007,21 +2187,32 @@ namespace TurboMegaMod
             return false;
         }
 
-        private static float ComputeBestArmor(Pawn pawn, StatDef stat)
+        private static void DrawCaravanLoad(Rect rect, Pawn pawn)
         {
-            float best = 0f;
-            if (pawn == null || pawn.apparel == null) return best;
-            List<Apparel> worn = pawn.apparel.WornApparel;
-            for (int i = 0; i < worn.Count; i++)
+            float clothing = 0f;
+            float backpack = 0f;
+            if (pawn.apparel != null)
             {
-                if (worn[i] == null) continue;
-                float val = worn[i].GetStatValue(stat);
-                if (val > best) best = val;
+                foreach (Apparel item in pawn.apparel.WornApparel)
+                {
+                    clothing += item.GetStatValue(StatDefOf.Mass);
+                    BackpackExtension extension = item.def.GetModExtension<BackpackExtension>();
+                    if (extension != null) backpack += Mathf.Max(0f, extension.bonusCaravanKg);
+                }
             }
-            return best;
+            float gear = MassUtility.GearMass(pawn);
+            float inventory = pawn.inventory == null ? 0f : MassUtility.InventoryMass(pawn);
+            float capacity = MassUtility.Capacity(pawn);
+            Thing carried = pawn.carryTracker == null ? null : pawn.carryTracker.CarriedThing;
+            float inHands = carried == null ? 0f : carried.GetStatValue(StatDefOf.Mass) * carried.stackCount;
+
+            Widgets.Label(rect, "TMM_Loadout_Mass".Translate((gear + inventory).ToString("0.#"), capacity.ToString("0.#")));
+            TooltipHandler.TipRegion(rect, "TMM_Loadout_MassDetail".Translate(clothing.ToString("0.#"),
+                Mathf.Max(0f, gear - clothing).ToString("0.#"), inventory.ToString("0.#"), inHands.ToString("0.#"),
+                (capacity - backpack).ToString("0.#"), backpack.ToString("0.#")));
         }
 
-        private static string BuildItemTooltip(Thing item)
+        private static string BuildItemTooltip(Thing item, Pawn pawn)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(item.LabelCap);
@@ -2031,29 +2222,21 @@ namespace TurboMegaMod
             }
             if (item is Apparel)
             {
-                sb.AppendLine(string.Format("Sharp: {0}  Blunt: {1}  Heat: {2}",
+                sb.AppendLine("TMM_Loadout_Armor".Translate(
                     item.GetStatValue(StatDefOf.ArmorRating_Sharp).ToStringPercent(),
                     item.GetStatValue(StatDefOf.ArmorRating_Blunt).ToStringPercent(),
                     item.GetStatValue(StatDefOf.ArmorRating_Heat).ToStringPercent()));
             }
-            CompWeaponMods wm = item.TryGetComp<CompWeaponMods>();
-            if (wm != null && wm.InstalledMods.Count > 0)
+            if (item.def.IsWeapon)
             {
-                sb.AppendLine("--- Modules ---");
-                for (int i = 0; i < wm.InstalledMods.Count; i++)
-                {
-                    sb.AppendLine("вЂў " + wm.InstalledMods[i].DisplayLabel());
-                }
+                if (item.def.tools != null && item.def.tools.Count > 0)
+                    sb.AppendLine("TMM_Loadout_MeleeDps".Translate(item.GetStatValue(StatDefOf.MeleeWeapon_AverageDPS).ToString("0.0")));
+                if (item.def.IsRangedWeapon)
+                    sb.AppendLine("TMM_Loadout_RangedDps".Translate(EquipmentLoadoutStats.RangedDps(new EquipmentLoadoutEntry(item), pawn).ToString("0.0")));
             }
-            CompApparelMods am = item.TryGetComp<CompApparelMods>();
-            if (am != null && am.InstalledMods.Count > 0)
-            {
-                sb.AppendLine("--- Lining ---");
-                for (int i = 0; i < am.InstalledMods.Count; i++)
-                {
-                    sb.AppendLine("вЂў " + am.InstalledMods[i].DisplayLabel());
-                }
-            }
+            var bonuses = new List<string>();
+            EquipmentLoadoutStats.AddBonuses(new EquipmentLoadoutEntry(item), bonuses);
+            foreach (string bonus in bonuses) sb.AppendLine("• " + bonus);
             return sb.ToString().TrimEnd();
         }
     }
@@ -2099,12 +2282,9 @@ namespace TurboMegaMod
                 // Power armor layer migration
                 if (powerArmorLayer != null && EquipmentUtil.IsPowerArmorDef(def))
                 {
-                    if (def.apparel.layers == null) def.apparel.layers = new List<ApparelLayerDef>();
-                    if (!def.apparel.layers.Contains(powerArmorLayer))
-                    {
-                        def.apparel.layers.Remove(ApparelLayerDefOf.Shell);
-                        def.apparel.layers.Add(powerArmorLayer);
-                    }
+                    List<ApparelLayerDef> layers = def.apparel.layers;
+                    if (layers == null || layers.Count != 1 || layers[0] != powerArmorLayer)
+                        def.apparel.layers = new List<ApparelLayerDef> { powerArmorLayer };
                 }
 
                 // Universal weapon mod slots
@@ -2205,11 +2385,23 @@ namespace TurboMegaMod
                 harmony.Patch(canStartProp.GetGetMethod(), postfix: new HarmonyMethod(typeof(EquipmentSlotsBootstrap), "Postfix_Research_CanStartNow"));
             }
 
-            // 4. Story gate for Railroad Ballistic Weave recipe (unlock.railroad_ballistic)
+            // 4. Story gate for Railroad Ballistic Weave recipe & legacy refill shutdown
             PropertyInfo availProp = AccessTools.Property(typeof(RecipeDef), "AvailableNow"); // CHECK API
             if (availProp != null && availProp.GetGetMethod() != null)
             {
                 harmony.Patch(availProp.GetGetMethod(), postfix: new HarmonyMethod(typeof(EquipmentSlotsBootstrap), "Postfix_Recipe_AvailableNow"));
+            }
+
+            MethodInfo billShouldDoNow = AccessTools.Method(typeof(Bill_Production), "ShouldDoNow"); // CHECK API
+            if (billShouldDoNow != null)
+            {
+                harmony.Patch(billShouldDoNow, postfix: new HarmonyMethod(typeof(EquipmentSlotsBootstrap), "Postfix_Bill_ShouldDoNow"));
+            }
+
+            MethodInfo doBillToils = AccessTools.Method(typeof(JobDriver_DoBill), "MakeNewToils"); // CHECK API
+            if (doBillToils != null)
+            {
+                harmony.Patch(doBillToils, postfix: new HarmonyMethod(typeof(EquipmentSlotsBootstrap), "Postfix_JobDriver_DoBill_MakeNewToils"));
             }
 
             // 5. Right-click FloatMenu options for module items & Colt silver bullets on map
@@ -2246,6 +2438,25 @@ namespace TurboMegaMod
                     finalizer: new HarmonyMethod(typeof(EquipmentSlotsBootstrap), "Finalizer_Projectile_Impact"));
             }
 
+            // The Lorenzo wave does its damage by an explosion started before base.Impact, so it needs the scope around the whole override.
+            MethodInfo lorenzoImpact = AccessTools.DeclaredMethod(typeof(Projectile_LorenzoWave), "Impact", new Type[] { typeof(Thing), typeof(bool) });
+            if (lorenzoImpact != null)
+            {
+                harmony.Patch(lorenzoImpact,
+                    prefix: new HarmonyMethod(typeof(EquipmentSlotsBootstrap), "Prefix_Projectile_Impact"),
+                    finalizer: new HarmonyMethod(typeof(EquipmentSlotsBootstrap), "Finalizer_Projectile_Impact"));
+            }
+            // An explosion hurts on its own later ticks: it keeps the scope of the impact that started it.
+            MethodInfo explosionStart = AccessTools.DeclaredMethod(typeof(Explosion), "StartExplosion");
+            MethodInfo explosionTick = AccessTools.DeclaredMethod(typeof(Explosion), "Tick");
+            if (explosionStart != null && explosionTick != null)
+            {
+                harmony.Patch(explosionStart, prefix: new HarmonyMethod(typeof(EquipmentSlotsBootstrap), "Prefix_Explosion_Start"));
+                harmony.Patch(explosionTick,
+                    prefix: new HarmonyMethod(typeof(EquipmentSlotsBootstrap), "Prefix_Explosion_Tick"),
+                    finalizer: new HarmonyMethod(typeof(EquipmentSlotsBootstrap), "Finalizer_Projectile_Impact"));
+            }
+
             // 8. Track striking weapon instance and assign unique hit ID on melee attacks
             MethodInfo meleeDamage = AccessTools.Method(typeof(Verb_MeleeAttackDamage), "ApplyMeleeDamageToTarget", new Type[] { typeof(LocalTargetInfo) }); // CHECK API
             if (meleeDamage != null)
@@ -2260,6 +2471,24 @@ namespace TurboMegaMod
         {
             public int hitId;
             public ThingWithComps weapon;
+            public bool applied;   // one impact triggers the modules once, whatever number of hits it causes
+        }
+
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Explosion, ActiveDamageSourceScope> s_explosionScopes =
+            new System.Runtime.CompilerServices.ConditionalWeakTable<Explosion, ActiveDamageSourceScope>();
+
+        public static void Prefix_Explosion_Start(Explosion __instance)
+        {
+            if (__instance == null || s_currentScope == null || s_currentScope.weapon == null) return;
+            s_explosionScopes.Remove(__instance);
+            s_explosionScopes.Add(__instance, s_currentScope);
+        }
+
+        public static void Prefix_Explosion_Tick(Explosion __instance, ref ActiveDamageSourceScope __state)
+        {
+            __state = s_currentScope;
+            ActiveDamageSourceScope scope;
+            s_currentScope = __instance != null && s_explosionScopes.TryGetValue(__instance, out scope) ? scope : null;
         }
 
         public static ActiveDamageSourceScope s_currentScope = null;
@@ -2317,7 +2546,8 @@ namespace TurboMegaMod
 
             // Only deduct from a confirmed active weapon instance scope (no global fallback or picking by Def!)
             if (s_currentScope == null || s_currentScope.weapon == null) return;
-            if (s_currentScope.hitId != 0 && s_lastProcessedHitId == s_currentScope.hitId) return;
+            if (s_currentScope.applied) return;
+            s_currentScope.applied = true;
             s_lastProcessedHitId = s_currentScope.hitId;
 
             Pawn attacker = dinfo.Instigator as Pawn;
@@ -2340,6 +2570,16 @@ namespace TurboMegaMod
 
                     CompProperties_EquipmentMod mp = entry.ModProps;
                     if (mp == null || mp.extraDamageDef.NullOrEmpty() || mp.extraDamageAmount <= 0f) continue;
+
+                    if (mp.rangedOnly && (weapon.def == null || !weapon.def.IsRangedWeapon))
+                    {
+                        continue;
+                    }
+
+                    if (mp.extraDamageDef == "TMM_BoraxBurn" && !LegendaryUtil.IsLeviathan(__instance))
+                    {
+                        continue;
+                    }
 
                     DamageDef extraDef = DefDatabase<DamageDef>.GetNamedSilentFail(mp.extraDamageDef) ?? DamageDefOf.Burn;
                     entry.ConsumeCharge();
@@ -2390,15 +2630,56 @@ namespace TurboMegaMod
             }
         }
 
+        private static bool IsLegacyRefillRecipe(string recipeDefName)
+        {
+            return recipeDefName == "TMM_Refill_HolyWaterTank"
+                || recipeDefName == "TMM_Refill_RockSaltPack"
+                || recipeDefName == "TMM_Refill_BoraxTank";
+        }
+
         public static void Postfix_Recipe_AvailableNow(RecipeDef __instance, ref bool __result)
         {
             if (!__result || __instance == null) return;
+            if (IsLegacyRefillRecipe(__instance.defName))
+            {
+                __result = false;
+                return;
+            }
             if (__instance.defName == "TMM_Make_RailroadBallisticWeave")
             {
                 if (!EquipmentUtil.HasStoryFlag("unlock.railroad_ballistic"))
                 {
                     __result = false;
                 }
+            }
+        }
+
+        public static void Postfix_Bill_ShouldDoNow(Bill __instance, ref bool __result)
+        {
+            if (!__result || __instance == null || __instance.recipe == null) return;
+            if (IsLegacyRefillRecipe(__instance.recipe.defName))
+            {
+                __result = false;
+            }
+        }
+
+        public static IEnumerable<Toil> Postfix_JobDriver_DoBill_MakeNewToils(IEnumerable<Toil> toils, JobDriver_DoBill __instance)
+        {
+            if (__instance != null)
+            {
+                __instance.AddFailCondition(delegate
+                {
+                    return __instance.job != null
+                        && __instance.job.bill != null
+                        && __instance.job.bill.recipe != null
+                        && IsLegacyRefillRecipe(__instance.job.bill.recipe.defName);
+                });
+            }
+
+            if (toils == null) yield break;
+            foreach (Toil t in toils)
+            {
+                yield return t;
             }
         }
 

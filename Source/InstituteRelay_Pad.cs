@@ -264,39 +264,16 @@ namespace TurboMegaMod
             return total;
         }
 
-        private bool TryConsumeSpacerComponent(int count)
+        private Thing FindWorldJumpComponent()
         {
-            if (count <= 0) return true;
-            if (CountAvailableSpacerComponents() < count) return false;
+            Thing component = GetItemsOnPad().Find(IsUsableWorldJumpComponent);
+            return component ?? Map.listerThings.ThingsOfDef(ThingDefOf.ComponentSpacer).Find(IsUsableWorldJumpComponent);
+        }
 
-            int remaining = count;
-            // Prefer consuming a component placed directly on the pad first, then colony storage.
-            List<Thing> padItems = GetItemsOnPad();
-            for (int i = 0; i < padItems.Count && remaining > 0; i++)
-            {
-                Thing t = padItems[i];
-                if (t == null || t.Destroyed || t.def != ThingDefOf.ComponentSpacer || t.IsForbidden(Faction.OfPlayer)) continue;
-                int take = Math.Min(remaining, t.stackCount);
-                Thing split = t.SplitOff(take);
-                split.Destroy(DestroyMode.Vanish);
-                remaining -= take;
-            }
-
-            if (remaining > 0)
-            {
-                List<Thing> stacks = new List<Thing>(Map.listerThings.ThingsOfDef(ThingDefOf.ComponentSpacer));
-                for (int i = 0; i < stacks.Count && remaining > 0; i++)
-                {
-                    Thing t = stacks[i];
-                    if (t == null || t.Destroyed || !t.Spawned || t.IsForbidden(Faction.OfPlayer)) continue;
-                    int take = Math.Min(remaining, t.stackCount);
-                    Thing split = t.SplitOff(take);
-                    split.Destroy(DestroyMode.Vanish);
-                    remaining -= take;
-                }
-            }
-
-            return remaining == 0;
+        private static bool IsUsableWorldJumpComponent(Thing thing)
+        {
+            return thing != null && thing.Spawned && !thing.Destroyed && thing.def == ThingDefOf.ComponentSpacer &&
+                thing.stackCount >= WorldJumpSpacerComponentCost && !thing.IsForbidden(Faction.OfPlayer);
         }
 
         /// <summary>
@@ -448,6 +425,8 @@ namespace TurboMegaMod
         /// transfers pawns and pad items into a new player Caravan at targetTile, and sets 1-day cooldown.
         /// On any failure, zero resources are deducted and all pawns/items remain untouched.
         /// </summary>
+        public static string TestWorldJumpFailure;
+
         public Caravan TryWorldJump(PlanetTile targetTile, out string failReason)
         {
             if (!CanWorldJumpTo(targetTile, out failReason))
@@ -456,58 +435,141 @@ namespace TurboMegaMod
                 return null;
             }
 
+            Map source = Map;
             List<Pawn> pawns = GetPawnsOnPad();
-            // Deduct cost first (guaranteed available by CanWorldJumpTo)
-            if (!TryConsumeSpacerComponent(WorldJumpSpacerComponentCost))
+            Thing component = FindWorldJumpComponent();
+            if (component == null)
             {
                 failReason = "TMM.Relay.FailNoSpacerComponent".Translate(WorldJumpSpacerComponentCost);
                 Messages.Message(failReason, this, MessageTypeDefOf.RejectInput, false);
                 return null;
             }
 
-            // Re-fetch items on pad AFTER consuming cost component so the consumed component is never copied.
-            List<Thing> items = GetItemsOnPad();
-
-            InstituteRelayFx.SpawnRelayFlash(Position, Map, null, 2.8f);
-
-            // Cleanly despawn pawns from map before forming world caravan
-            List<Pawn> departedPawns = new List<Pawn>();
-            for (int i = 0; i < pawns.Count; i++)
+            var pawnPositions = new List<RelayJumpPosition>();
+            var cargoPositions = new List<RelayJumpPosition>();
+            RelayJumpPosition payment = new RelayJumpPosition(component);
+            Thing reservedComponent = null;
+            Caravan caravan = null;
+            string fault = TestMode.Enabled ? TestWorldJumpFailure : null;
+            try
             {
-                Pawn p = pawns[i];
-                if (p == null || p.Dead || p.Destroyed) continue;
-                InstituteRelayFx.ApplyRelaySicknessIfSusceptible(p);
-                if (p.Spawned) p.DeSpawn(DestroyMode.Vanish);
-                departedPawns.Add(p);
-            }
+                reservedComponent = component.SplitOff(WorldJumpSpacerComponentCost);
+                payment.Thing = reservedComponent;
+                if (reservedComponent.Spawned) reservedComponent.DeSpawn(DestroyMode.Vanish);
 
-            Caravan caravan = CaravanMaker.MakeCaravan(departedPawns, Faction.OfPlayer, targetTile, true); // CHECK API
-            if (caravan == null)
-            {
-                // Rollback safety: respawn pawns on pad if CaravanMaker unexpectedly returned null
-                for (int i = 0; i < departedPawns.Count; i++)
+                foreach (Thing item in GetItemsOnPad()) cargoPositions.Add(new RelayJumpPosition(item));
+                foreach (Pawn pawn in pawns)
                 {
-                    if (!departedPawns[i].Spawned) GenSpawn.Spawn(departedPawns[i], Position, Map);
+                    pawnPositions.Add(new RelayJumpPosition(pawn));
+                    pawn.DeSpawn(DestroyMode.Vanish);
+                    if (fault == "pawn") throw new InvalidOperationException("Simulated relay departure failure.");
                 }
-                failReason = "TMM.Relay.FailCaravanCreation".Translate();
-                return null;
-            }
+                caravan = fault == "caravan" ? null : CaravanMaker.MakeCaravan(pawns, Faction.OfPlayer, targetTile, true);
+                if (caravan == null)
+                    throw new InvalidOperationException(fault == "caravan" ? "Simulated missing relay caravan." : "Relay caravan was not created.");
+                foreach (Pawn pawn in pawns)
+                    if (!caravan.ContainsPawn(pawn)) throw new InvalidOperationException("Relay caravan refused a passenger.");
 
-            // Transfer items resting on pad into the newly created caravan
-            for (int i = 0; i < items.Count; i++)
+                foreach (RelayJumpPosition entry in cargoPositions)
+                {
+                    Thing item = entry.Thing;
+                    item.DeSpawn(DestroyMode.Vanish);
+                    if (fault == "cargo") throw new InvalidOperationException("Simulated relay cargo refusal.");
+                    if (!TryLoadRelayCargo(caravan, item)) throw new InvalidOperationException("Relay caravan refused cargo.");
+                }
+
+                try
+                {
+                    reservedComponent.Destroy(DestroyMode.Vanish);
+                }
+                catch (Exception ex)
+                {
+                    if (!reservedComponent.Destroyed) throw;
+                    Log.Warning("[TMM] Relay cost was paid before its destruction handler failed: " + ex.Message);
+                }
+                if (!reservedComponent.Destroyed) throw new InvalidOperationException("Relay cost was not consumed.");
+            }
+            catch (Exception ex)
             {
-                Thing item = items[i];
-                if (item == null || item.Destroyed) continue;
-                if (item.Spawned) item.DeSpawn(DestroyMode.Vanish);
-                CaravanInventoryUtility.GiveThing(caravan, item); // CHECK API
+                TestMode.ReportException("[TMM] Relay jump failed: ", ex);
+                foreach (RelayJumpPosition entry in cargoPositions) RestoreRelayPosition(source, entry);
+                if (reservedComponent != null) RestoreRelayPosition(source, payment);
+                foreach (RelayJumpPosition entry in pawnPositions) RestoreRelayPosition(source, entry);
+                if (caravan != null && caravan.Spawned && caravan.PawnsListForReading.Count == 0) caravan.Destroy();
+                failReason = "TMM.Relay.FailCaravanCreation".Translate();
+                Messages.Message(failReason, this, MessageTypeDefOf.RejectInput, false);
+                return null;
             }
 
             int now = Find.TickManager != null ? Find.TickManager.TicksGame : 0;
             worldCooldownUntilTick = now + WorldCooldownTicks;
             TriggerPeakPowerPulse();
 
-            Messages.Message("TMM.Relay.WorldJumpSuccess".Translate(departedPawns.Count), caravan, MessageTypeDefOf.PositiveEvent);
+            foreach (Pawn pawn in pawns) InstituteRelayFx.ApplyRelaySicknessIfSusceptible(pawn);
+            InstituteRelayFx.SpawnRelayFlash(Position, source, null, 2.8f);
+            Messages.Message("TMM.Relay.WorldJumpSuccess".Translate(pawns.Count), caravan, MessageTypeDefOf.PositiveEvent);
             return caravan;
+        }
+
+        private sealed class RelayJumpPosition
+        {
+            public Thing Thing;
+            public readonly IntVec3 Cell;
+            public readonly Rot4 Rotation;
+
+            public RelayJumpPosition(Thing thing)
+            {
+                Thing = thing;
+                Cell = thing.Position;
+                Rotation = thing.Rotation;
+            }
+        }
+
+        private static bool TryLoadRelayCargo(Caravan caravan, Thing item)
+        {
+            Pawn preferred = CaravanInventoryUtility.FindPawnToMoveInventoryTo(item, caravan.PawnsListForReading, null, null);
+            if (TryPutRelayCargo(preferred, item)) return true;
+            foreach (Pawn pawn in caravan.PawnsListForReading)
+                if (pawn != preferred && TryPutRelayCargo(pawn, item)) return true;
+            return false;
+        }
+
+        private static bool TryPutRelayCargo(Pawn pawn, Thing item)
+        {
+            ThingOwner owner = pawn == null || pawn.inventory == null ? null : pawn.inventory.innerContainer;
+            if (owner == null || item.holdingOwner != null) return false;
+            owner.TryAdd(item, false);
+            return item.holdingOwner == owner;
+        }
+
+        private static void RestoreRelayPosition(Map source, RelayJumpPosition entry)
+        {
+            Thing item = entry.Thing;
+            if (item == null || item.Destroyed || (item.Spawned && item.Map == source)) return;
+            Pawn pawn = item as Pawn;
+            try
+            {
+                Caravan owner = pawn == null ? null : pawn.GetCaravan();
+                if (owner != null && owner.ContainsPawn(pawn)) owner.RemovePawn(pawn);
+                if (item.holdingOwner != null) item.holdingOwner.Remove(item);
+                if (pawn != null)
+                {
+                    if (Find.WorldPawns.Contains(pawn)) Find.WorldPawns.RemovePawn(pawn);
+                    GenSpawn.Spawn(pawn, entry.Cell, source, entry.Rotation);
+                }
+                else if (!GenPlace.TryPlaceThing(item, entry.Cell, source, ThingPlaceMode.Direct) &&
+                    !GenPlace.TryPlaceThing(item, entry.Cell, source, ThingPlaceMode.Near))
+                {
+                    StoryPaymentLimbo.Hold(item);
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Warning("[TMM] Relay rollback could not restore one thing to its cell: " + ex.Message);
+                if (item.Destroyed || item.Spawned || item.holdingOwner != null) return;
+                if (pawn != null) WorldTrafficCustody.Keep(pawn, null, true);
+                else StoryPaymentLimbo.Hold(item);
+            }
         }
 
         private void BeginWorldJumpTargeting()

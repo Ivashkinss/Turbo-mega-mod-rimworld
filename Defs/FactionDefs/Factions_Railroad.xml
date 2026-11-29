@@ -10,6 +10,9 @@
     <leaderTitle>leader</leaderTitle>
     <fixedName>Railroad</fixedName>
     <requiredCountAtGameStart>1</requiredCountAtGameStart>
+    <startingCountAtWorldCreation>1</startingCountAtWorldCreation>
+    <maxConfigurableAtWorldCreation>1</maxConfigurableAtWorldCreation>
+    <configurationListOrderPriority>112</configurationListOrderPriority>
     <settlementGenerationWeight>0.4</settlementGenerationWeight>
     <listOrderPriority>19</listOrderPriority>
     <colorSpectrum Inherit="False">

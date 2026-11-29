@@ -15,4 +15,7 @@
   <TMM_TrafficAttackBlockedNoTile>There is no open ground nearby for a battle. Move off the settlement tile first.</TMM_TrafficAttackBlockedNoTile>
   <TMM_TrafficAttackFailed>The ambush could not be set up. Both caravans stay as they were.</TMM_TrafficAttackFailed>
   <TMM_TrafficTradeStale>The deal fell through: the caravans have parted or the goods have changed. Nothing was exchanged.</TMM_TrafficTradeStale>
+  <TMM_VehicleUnloadHome>Unload vehicle</TMM_VehicleUnloadHome>
+  <TMM_VehicleUnloadHomeDesc>The crew gets out and haulers carry the cargo to storage. Cargo without a storage place is put down near the colony.</TMM_VehicleUnloadHomeDesc>
+  <TMM_VehicleUnloadHomeActive>The vehicle is being unloaded. Press to repeat the order, for example if the crew could not get out or enemies are near.</TMM_VehicleUnloadHomeActive>
 </LanguageData>

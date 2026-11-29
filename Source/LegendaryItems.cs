@@ -251,6 +251,8 @@ namespace TurboMegaMod
     {
         public static Func<Thing, Map, bool> TestDropOverride;
         private Dictionary<string, string> grantedThingIds = new Dictionary<string, string>();
+        private readonly Dictionary<string, System.WeakReference<Thing>> pendingCreations =
+            new Dictionary<string, System.WeakReference<Thing>>();
 
         public LegendaryRegistry(World world) : base(world)
         {
@@ -272,21 +274,68 @@ namespace TurboMegaMod
             if (def == null) return false;
             if (grantedThingIds == null) grantedThingIds = new Dictionary<string, string>();
 
-            Thing live = FindLiveLegendary(def, exclude);
-            if (live != null)
-            {
-                grantedThingIds[def.defName] = live.ThingID;
-                return true;
-            }
-
-            // A tracked reservation counts only when it belongs to another thing: the excluded thing itself
-            // (dropped from inventory, landed from a drop pod) must never be treated as its own duplicate.
             string tracked;
-            if (grantedThingIds.TryGetValue(def.defName, out tracked) && (exclude == null || tracked != exclude.ThingID))
+            if (grantedThingIds.TryGetValue(def.defName, out tracked))
+                return exclude == null || tracked != exclude.ThingID;
+
+            Thing pending = GetPendingCreation(def.defName);
+            if (pending != null)
+                return pending != exclude;
+
+            Thing live = FindLiveLegendary(def, exclude);
+            if (live == null) return false;
+            grantedThingIds.Add(def.defName, live.ThingID);
+            return true;
+        }
+
+        public bool TryReserveCreation(Thing thing)
+        {
+            if (HasActiveInstance(thing.def, thing)) return false;
+
+            // A caller can abandon an unplaced ThingMaker result. Persist only once it has an owner.
+            pendingCreations[thing.def.defName] = new System.WeakReference<Thing>(thing);
+            return true;
+        }
+
+        private readonly Dictionary<string, int> stockScans = new Dictionary<string, int>();
+
+        /// For random trader stock: the same answer as HasActiveInstance, but the maps are searched at most once per tick for a
+        /// free item, because one stock asks about every legendary many times. A copy made meanwhile is a pending creation.
+        public bool ReservedForStock(ThingDef def)
+        {
+            if (def == null) return false;
+            if (grantedThingIds != null && grantedThingIds.ContainsKey(def.defName)) return true;
+            if (GetPendingCreation(def.defName) != null) return true;
+            int scanned;
+            if (stockScans.TryGetValue(def.defName, out scanned) && scanned == Find.TickManager.TicksGame) return false;
+            stockScans[def.defName] = Find.TickManager.TicksGame;
+            return HasActiveInstance(def);
+        }
+
+        private Thing GetPendingCreation(string defName)
+        {
+            System.WeakReference<Thing> reference;
+            if (!pendingCreations.TryGetValue(defName, out reference)) return null;
+
+            Thing thing;
+            if (!reference.TryGetTarget(out thing) || thing.Destroyed)
             {
-                return true;
+                pendingCreations.Remove(defName);
+                return null;
             }
-            return false;
+            return thing;
+        }
+
+        private void ConfirmPendingPlacements()
+        {
+            if (pendingCreations.Count == 0) return;
+
+            foreach (string defName in new List<string>(pendingCreations.Keys))
+            {
+                Thing thing = GetPendingCreation(defName);
+                if (thing != null && (thing.Spawned || thing.holdingOwner != null))
+                    RegisterExisting(thing);
+            }
         }
 
         public Thing FindLiveLegendary(ThingDef def, Thing exclude = null)
@@ -432,21 +481,16 @@ namespace TurboMegaMod
             for (int i = 0; i < legendaryDefs.Count; i++)
             {
                 ThingDef def = legendaryDefs[i];
+                // The recorded original may be in a holder the scan cannot see.
+                if (grantedThingIds.ContainsKey(def.defName)) continue;
                 Thing live = FindLiveLegendary(def);
-                if (live != null)
-                {
-                    grantedThingIds[def.defName] = live.ThingID;
-                }
-                // Not found is not proof of loss: the search cannot see every holder (cargo of a transporter in
-                // flight, VF or quest containers, orbital traders). The reservation stays until the item is really
-                // destroyed (NotifyDestroyed), so TryGrant never makes a second copy (Codex, 22.11).
+                if (live != null) RegisterExisting(live);
             }
         }
 
         /// <summary>
         /// Creates the legendary item and drop-pods it to the given map only if no instance
-        /// of this ThingDef currently exists in the world. Slot reservation occurs ONLY
-        /// after a confirmed holder or spawned status is verified; on refusal, slot is released.
+        /// of this ThingDef is already reserved. The reservation is persisted after confirmed placement.
         /// </summary>
         public bool TryGrant(ThingDef def, Map map)
         {
@@ -483,7 +527,7 @@ namespace TurboMegaMod
 
             if (placed && (item.holdingOwner != null || item.Spawned))
             {
-                grantedThingIds[def.defName] = item.ThingID;
+                RegisterExisting(item);
                 return true;
             }
             else
@@ -492,7 +536,6 @@ namespace TurboMegaMod
                 {
                     item.Destroy(DestroyMode.Vanish);
                 }
-                grantedThingIds.Remove(def.defName);
                 return false;
             }
         }
@@ -502,23 +545,21 @@ namespace TurboMegaMod
             if (thing == null || thing.def == null || thing.Destroyed) return;
             if (thing.def.GetCompProperties<CompProperties_LegendaryItem>() == null) return;
             if (grantedThingIds == null) grantedThingIds = new Dictionary<string, string>();
-            if (!grantedThingIds.ContainsKey(thing.def.defName))
-            {
-                grantedThingIds[thing.def.defName] = thing.ThingID;
-            }
-        }
+            string tracked;
+            if (!grantedThingIds.TryGetValue(thing.def.defName, out tracked))
+                grantedThingIds.Add(thing.def.defName, thing.ThingID);
+            else if (tracked != thing.ThingID)
+                Log.WarningOnce("[TMM] Legendary reservation for " + tracked + " conflicts with " + thing.ThingID,
+                    Gen.HashCombineInt(1526677831, thing.thingIDNumber));
 
-        /// The only live instance takes over the reservation, replacing a stale id.
-        public void ClaimReservation(Thing thing)
-        {
-            if (thing == null || thing.def == null || thing.Destroyed) return;
-            if (grantedThingIds == null) grantedThingIds = new Dictionary<string, string>();
-            grantedThingIds[thing.def.defName] = thing.ThingID;
+            if (GetPendingCreation(thing.def.defName) == thing)
+                pendingCreations.Remove(thing.def.defName);
         }
 
         public void NotifyDestroyed(Thing thing)
         {
             if (thing == null || thing.def == null || grantedThingIds == null) return;
+            GetPendingCreation(thing.def.defName);
             string trackedId;
             if (grantedThingIds.TryGetValue(thing.def.defName, out trackedId) && trackedId == thing.ThingID)
             {
@@ -530,6 +571,7 @@ namespace TurboMegaMod
         {
             if (def == null || grantedThingIds == null) return;
             grantedThingIds.Remove(def.defName);
+            pendingCreations.Remove(def.defName);
         }
 
         public bool IsGranted(ThingDef def)
@@ -538,10 +580,27 @@ namespace TurboMegaMod
             return grantedThingIds.ContainsKey(def.defName);
         }
 
+        private struct LaterPush { public Pawn pawn; public IntVec3 from; public Map map; public int cells; public Thing by; public int tick; }
+        private readonly List<LaterPush> laterPushes = new List<LaterPush>();   // a few ticks long, never saved
+        private const int PushDelayTicks = 6;
+
+        public void PushLater(Pawn pawn, IntVec3 from, Map map, int cells, Thing by)
+        {
+            laterPushes.Add(new LaterPush { pawn = pawn, from = from, map = map, cells = cells, by = by, tick = Find.TickManager.TicksGame + PushDelayTicks });
+        }
+
         public override void WorldComponentTick()
         {
             base.WorldComponentTick();
+            for (int i = laterPushes.Count - 1; i >= 0; i--)
+            {
+                if (Find.TickManager.TicksGame < laterPushes[i].tick) continue;
+                LaterPush push = laterPushes[i];
+                laterPushes.RemoveAt(i);
+                Projectile_LorenzoWave.PushAndStun(push.pawn, push.from, push.map, push.cells, push.by);
+            }
             if (Find.TickManager.TicksGame % 250 != 0) return;
+            ConfirmPendingPlacements();
 
             // Guarantee already-existing Dick Roman pawns receive invulnerability Hediff
             List<Map> maps = Find.Maps;
@@ -563,6 +622,7 @@ namespace TurboMegaMod
         public override void ExposeData()
         {
             base.ExposeData();
+            if (Scribe.mode == LoadSaveMode.Saving) ConfirmPendingPlacements();
             Scribe_Collections.Look(ref grantedThingIds, "grantedThingIds", LookMode.Value, LookMode.Value);
             if (grantedThingIds == null) grantedThingIds = new Dictionary<string, string>();
 
@@ -590,9 +650,8 @@ namespace TurboMegaMod
         public override void PostPostMake()
         {
             base.PostPostMake();
-            // Destroy only a real duplicate: another live instance must exist. A stale reservation alone
-            // (its thing held where the search cannot see) must not cost the player an item.
-            if (LegendaryRegistry.Instance != null && LegendaryRegistry.Instance.FindLiveLegendary(parent.def, parent) != null)
+            LegendaryRegistry registry = LegendaryRegistry.Instance;
+            if (registry != null && !registry.TryReserveCreation(parent))
             {
                 Messages.Message("TMM_LegendaryDuplicateDestroyed".Translate(parent.LabelCap), MessageTypeDefOf.RejectInput, false);
                 parent.Destroy(DestroyMode.Vanish);
@@ -602,24 +661,10 @@ namespace TurboMegaMod
         public override void PostSpawnSetup(bool respawningAfterLoad)
         {
             base.PostSpawnSetup(respawningAfterLoad);
-            if (respawningAfterLoad)
-            {
-                if (LegendaryRegistry.Instance != null)
-                {
-                    LegendaryRegistry.Instance.RegisterExisting(parent);
-                }
-                return;
-            }
-
-            if (LegendaryRegistry.Instance != null && LegendaryRegistry.Instance.FindLiveLegendary(parent.def, parent) != null)
-            {
-                Messages.Message("TMM_LegendaryDuplicateDestroyed".Translate(parent.LabelCap), MessageTypeDefOf.RejectInput, false);
-                parent.Destroy(DestroyMode.Vanish);
-            }
-            else if (LegendaryRegistry.Instance != null)
-            {
-                LegendaryRegistry.Instance.ClaimReservation(parent);
-            }
+            // Spawn also runs when a saved item or the original in transit reappears.
+            // Only the creation path can safely discard a conflicting item.
+            LegendaryRegistry registry = LegendaryRegistry.Instance;
+            if (registry != null) registry.RegisterExisting(parent);
         }
 
         public override void PostDestroy(DestroyMode mode, Map previousMap)
@@ -1052,15 +1097,23 @@ namespace TurboMegaMod
                     if (p == null || p == launcher || p.Dead || p.Destroyed) continue;
                     if (p.Position.DistanceTo(center) > 2.5f) continue;
 
-                    PushPawnBack(p, sourcePos, map, Rand.RangeInclusive(3, 5));
-                    if (p.stances != null && p.stances.stunner != null)
-                    {
-                        p.stances.stunner.StunFor(120, launcher); // CHECK API
-                    }
+                    // The explosion hurts during its first ticks: pushing at once would carry the victims out of it unhurt.
+                    LegendaryRegistry registry = LegendaryRegistry.Instance;
+                    if (registry != null) registry.PushLater(p, sourcePos, map, Rand.RangeInclusive(3, 5), launcher);
                 }
             }
 
             base.Impact(hitThing, blockedByShield);
+        }
+
+        internal static void PushAndStun(Pawn pawn, IntVec3 fromCell, Map map, int cells, Thing by)
+        {
+            if (pawn == null || pawn.Dead || pawn.Destroyed || !pawn.Spawned || pawn.Map != map) return;
+            PushPawnBack(pawn, fromCell, map, cells);
+            if (pawn.stances != null && pawn.stances.stunner != null)
+            {
+                pawn.stances.stunner.StunFor(120, by); // CHECK API
+            }
         }
 
         private static void PushPawnBack(Pawn pawn, IntVec3 fromCell, Map map, int cells)

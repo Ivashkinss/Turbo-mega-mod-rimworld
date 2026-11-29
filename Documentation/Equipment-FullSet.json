@@ -4,8 +4,8 @@
     "fullUserModSet":  true,
     "gameVersion":  "1.7.5000 rev1275",
     "localization":  {
-                         "keyed":  3636,
-                         "scalarFields":  4282,
+                         "keyed":  3652,
+                         "scalarFields":  4292,
                          "grammarLines":  94,
                          "displayPatches":  12,
                          "passed":  true,
@@ -16,8 +16,8 @@
     "mapActivity":  {
                         "mapLoaded":  true,
                         "observedActiveSeconds":  30,
-                        "framesAdvanced":  4245,
-                        "ticksAdvanced":  1784,
+                        "framesAdvanced":  4101,
+                        "ticksAdvanced":  1780,
                         "newsWindowsDismissedInTest":  0
                     },
     "settingsUi":  {
@@ -40,16 +40,16 @@
     "gpuLost":  false,
     "visualUiVerified":  false,
     "stoppedByTest":  true,
-    "productionAssemblySha256":  "2ae6cd2a37abce55ab12fcdcf78541a00b3f18339195fad6706cddad14efc2a5",
+    "productionAssemblySha256":  "3e84b6bc16b9094d824485c498faead686a6fafc8fadb1e4719a974d03ba3ff7",
     "equipment":  {
                       "passed":  true,
-                      "checksCount":  13,
+                      "checksCount":  43,
                       "checks":  [
                                      {
                                          "name":  "Backpack_IncreasesCarryingCapacity",
                                          "passed":  true,
-                                         "expected":  "carry\u003e117, kg\u003e65",
-                                         "actual":  "carry=67-\u003e129, kg=35-\u003e135"
+                                         "expected":  "carry\u003e125, kg\u003e65",
+                                         "actual":  "carry=75-\u003e145, kg=35-\u003e135"
                                      },
                                      {
                                          "name":  "WeaponMod_InstallJobSucceeded",
@@ -61,7 +61,7 @@
                                          "name":  "WeaponMod_HolyWaterTriggersOnHit",
                                          "passed":  true,
                                          "expected":  "holy water burn on the shot demon",
-                                         "actual":  "burn=True, dmg=42.0"
+                                         "actual":  "burn=True, dmg=45.0"
                                      },
                                      {
                                          "name":  "WeaponMod_ChargesDecreased",
@@ -73,7 +73,7 @@
                                          "name":  "WeaponMod_HolyWaterHurtsDemonMoreThanHuman",
                                          "passed":  true,
                                          "expected":  "demon \u003e= 1.4 x human for the same holy water hit",
-                                         "actual":  "demon=12.0(dead=False), human=8.0"
+                                         "actual":  "demon=24.0(dead=False), human=8.0"
                                      },
                                      {
                                          "name":  "WeaponMod_RemoveJobReturnsItem",
@@ -118,10 +118,190 @@
                                          "actual":  "rifleA=24, rifleB=30"
                                      },
                                      {
+                                         "name":  "Install_silent_stack3",
+                                         "passed":  true,
+                                         "expected":  "refused, same amount",
+                                         "actual":  "installed=False slots=0 total 4-\u003e4 stack=3"
+                                     },
+                                     {
+                                         "name":  "Install_silent_stack1",
+                                         "passed":  true,
+                                         "expected":  "refused, same amount",
+                                         "actual":  "installed=False slots=0 total 2-\u003e2 stack=1"
+                                     },
+                                     {
+                                         "name":  "Install_before_stack3",
+                                         "passed":  true,
+                                         "expected":  "refused, same amount",
+                                         "actual":  "installed=False slots=0 total 4-\u003e4 stack=3"
+                                     },
+                                     {
+                                         "name":  "Install_before_stack1",
+                                         "passed":  true,
+                                         "expected":  "refused, same amount",
+                                         "actual":  "installed=False slots=0 total 2-\u003e2 stack=1"
+                                     },
+                                     {
+                                         "name":  "Install_after_stack3",
+                                         "passed":  true,
+                                         "expected":  "installed, one less",
+                                         "actual":  "installed=True slots=1 total 4-\u003e3 stack=2"
+                                     },
+                                     {
+                                         "name":  "Install_after_stack1",
+                                         "passed":  true,
+                                         "expected":  "installed, one less",
+                                         "actual":  "installed=True slots=1 total 2-\u003e1 stack=destroyed"
+                                     },
+                                     {
+                                         "name":  "Colt_silent_stack10",
+                                         "passed":  true,
+                                         "expected":  "rounds spent = charges gained (0)",
+                                         "actual":  "ok=False loaded=0 charges+0 rounds 10-\u003e10"
+                                     },
+                                     {
+                                         "name":  "Colt_silent_stack6",
+                                         "passed":  true,
+                                         "expected":  "rounds spent = charges gained (0)",
+                                         "actual":  "ok=False loaded=0 charges+0 rounds 6-\u003e6"
+                                     },
+                                     {
+                                         "name":  "Colt_before_stack10",
+                                         "passed":  true,
+                                         "expected":  "rounds spent = charges gained (0)",
+                                         "actual":  "ok=False loaded=0 charges+0 rounds 10-\u003e10"
+                                     },
+                                     {
+                                         "name":  "Colt_before_stack6",
+                                         "passed":  true,
+                                         "expected":  "rounds spent = charges gained (0)",
+                                         "actual":  "ok=False loaded=0 charges+0 rounds 6-\u003e6"
+                                     },
+                                     {
+                                         "name":  "Colt_after_stack10",
+                                         "passed":  true,
+                                         "expected":  "rounds spent = charges gained (6)",
+                                         "actual":  "ok=True loaded=6 charges+6 rounds 10-\u003e4"
+                                     },
+                                     {
+                                         "name":  "Colt_after_stack6",
+                                         "passed":  true,
+                                         "expected":  "rounds spent = charges gained (6)",
+                                         "actual":  "ok=True loaded=6 charges+6 rounds 6-\u003e0"
+                                     },
+                                     {
+                                         "name":  "Lorenzo_DamagesAndPushes_0",
+                                         "passed":  true,
+                                         "expected":  "hurt and pushed",
+                                         "actual":  "dealt=81.0 moved=3.0/4.0 dead=False/False"
+                                     },
+                                     {
+                                         "name":  "Lorenzo_ModuleTriggersOncePerImpact",
+                                         "passed":  true,
+                                         "expected":  "charges 19 after an explosion with two victims, scope closed",
+                                         "actual":  "installed=True scopeClosed=True dealt=81.0 charges=19 burn=True"
+                                     },
+                                     {
+                                         "name":  "Lorenzo_DamagesAndPushes_1",
+                                         "passed":  true,
+                                         "expected":  "hurt and pushed",
+                                         "actual":  "dealt=16.9 moved=1.0/1.0 dead=False/False"
+                                     },
+                                     {
+                                         "name":  "Lorenzo_SecondInstanceDoesNotUseFirstsModule",
+                                         "passed":  true,
+                                         "expected":  "charges stay 19",
+                                         "actual":  "dealt=16.9 charges=19"
+                                     },
+                                     {
+                                         "name":  "LegendaryFlight_InFlight",
+                                         "passed":  true,
+                                         "expected":  "held by the transporter, reserved",
+                                         "actual":  "held=True module=True"
+                                     },
+                                     {
+                                         "name":  "LegendaryFlight_Fresh_SecondIssueRefused",
+                                         "passed":  true,
+                                         "expected":  "no grant, copy gone, original reserved",
+                                         "actual":  "granted=False copyGone=True original=True reserved=True"
+                                     },
+                                     {
+                                         "name":  "LegendaryFlight_OldDuplicateTouchesNothing",
+                                         "passed":  true,
+                                         "expected":  "both exist, reservation with the original",
+                                         "actual":  "original=True duplicate=True"
+                                     },
+                                     {
+                                         "name":  "PowerArmor_RealSuitsStillRecognized",
+                                         "passed":  true,
+                                         "expected":  "5 suits recognized",
+                                         "actual":  "5"
+                                     },
+                                     {
+                                         "name":  "PowerArmor_NoHeadgearOnPowerArmorLayer",
+                                         "passed":  true,
+                                         "expected":  "none",
+                                         "actual":  "none"
+                                     },
+                                     {
+                                         "name":  "PowerArmor_WornGraphicsResolve",
+                                         "passed":  true,
+                                         "expected":  "35",
+                                         "actual":  "35"
+                                     },
+                                     {
+                                         "name":  "PowerArmor_Fresh_EqFitT60Female",
+                                         "passed":  true,
+                                         "expected":  "worn, body=Female, tree resolved, portrait drawn without the error material",
+                                         "actual":  "armor=True, helmet=True, body=Female, tree=True, opaquePx=8299, magentaPx=0, onMap=True"
+                                     },
+                                     {
+                                         "name":  "PowerArmor_Fresh_EqFitT60Male",
+                                         "passed":  true,
+                                         "expected":  "worn, body=Male, tree resolved, portrait drawn without the error material",
+                                         "actual":  "armor=True, helmet=True, body=Male, tree=True, opaquePx=9265, magentaPx=0, onMap=True"
+                                     },
+                                     {
+                                         "name":  "PowerArmor_Fresh_EqFitX01Female",
+                                         "passed":  true,
+                                         "expected":  "worn, body=Female, tree resolved, portrait drawn without the error material",
+                                         "actual":  "armor=True, helmet=True, body=Female, tree=True, opaquePx=8274, magentaPx=0, onMap=True"
+                                     },
+                                     {
+                                         "name":  "PowerArmor_Fresh_EqFitX01Male",
+                                         "passed":  true,
+                                         "expected":  "worn, body=Male, tree resolved, portrait drawn without the error material",
+                                         "actual":  "armor=True, helmet=True, body=Male, tree=True, opaquePx=9267, magentaPx=0, onMap=True"
+                                     },
+                                     {
+                                         "name":  "PowerArmor_Fresh_EqFitT45Female",
+                                         "passed":  true,
+                                         "expected":  "worn, body=Female, tree resolved, portrait drawn without the error material",
+                                         "actual":  "armor=True, helmet=n/a, body=Female, tree=True, opaquePx=8148, magentaPx=0, onMap=True"
+                                     },
+                                     {
+                                         "name":  "PowerArmor_Fresh_EqFitT45Male",
+                                         "passed":  true,
+                                         "expected":  "worn, body=Male, tree resolved, portrait drawn without the error material",
+                                         "actual":  "armor=True, helmet=n/a, body=Male, tree=True, opaquePx=9566, magentaPx=0, onMap=True"
+                                     },
+                                     {
+                                         "name":  "PowerArmor_Fresh_NoTextureErrors",
+                                         "passed":  true,
+                                         "expected":  "none",
+                                         "actual":  ""
+                                     },
+                                     {
                                          "name":  "ITab_RepaintNoExceptions",
                                          "passed":  true,
                                          "expected":  "true",
                                          "actual":  "True"
+                                     },
+                                     {
+                                         "name":  "CharacterEditor_Opened",
+                                         "passed":  true,
+                                         "expected":  "editor window drawn for 60 frames",
+                                         "actual":  "windows=1"
                                      }
                                  ],
                       "errors":  [

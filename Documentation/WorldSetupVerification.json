@@ -1,28 +1,19 @@
-{
-  "probe": {
-    "passed": true,
-    "checks": 36,
-    "entryUiFrames": 120,
-    "nativeSiteCount": 224,
-    "meanDistanceBefore": 216.3892,
-    "meanDistanceAfter": 74.66082,
-    "errors": []
-  },
-  "seed": "tmm-regional-cities-20261117",
-  "runtimeErrors": 0,
-  "gpuLost": false,
-  "quicktestUsed": false,
-  "productionAssemblySha256": "450033653018362681f0741e84869770a9e34ae541c0049877b1e8011edf62ce",
-  "passed": true,
-  "testProfile": "TestRuns/WorldSetup-20261117-234141",
-  "scope": [
-    "Native entry screen without quicktest; 120 rendered frames",
-    "Every original surface settlement position preserved; no overlaps",
-    "One level-ten capital per faction; regional-center quotas and ordinary tiers",
-    "Two native tile selections, camera change and inspector redraw"
-  ],
-  "limits": [
-    "Uses native API selection rather than hardware mouse input",
-    "Existing worlds are not migrated; no all-seed or live-1.6 claim"
-  ]
+﻿{
+    "probe":  {
+                  "passed":  true,
+                  "checks":  81,
+                  "entryUiFrames":  120,
+                  "nativeSiteCount":  231,
+                  "meanDistanceBefore":  226.6799,
+                  "meanDistanceAfter":  48.20604,
+                  "errors":  [
+
+                             ]
+              },
+    "seed":  "tmm-factions-b",
+    "runtimeErrors":  0,
+    "gpuLost":  false,
+    "quicktestUsed":  false,
+    "productionAssemblySha256":  "7196a7a90b346a18d71cf284051a4536fc424cf31d2668e6984663b407094ac1",
+    "passed":  true
 }

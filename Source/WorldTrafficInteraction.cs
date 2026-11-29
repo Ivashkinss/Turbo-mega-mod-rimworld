@@ -65,18 +65,25 @@ namespace TurboMegaMod
             PatchSafe(harmony,
                 AccessTools.Method(typeof(TradeDeal), "TryExecute"),
                 new HarmonyMethod(typeof(WorldTrafficInteraction), "TradeDeal_TryExecute_Prefix"),
+                new HarmonyMethod(typeof(WorldTrafficInteraction), "TradeDeal_TryExecute_Postfix"),
+                "TradeDeal.TryExecute",
+                new HarmonyMethod(typeof(WorldTrafficInteraction), "TradeDeal_TryExecute_Finalizer"));
+
+            PatchSafe(harmony,
+                AccessTools.Method(typeof(TradeSession), "SetupWith"),
                 null,
-                "TradeDeal.TryExecute");
+                new HarmonyMethod(typeof(WorldTrafficInteraction), "TradeSession_SetupWith_Postfix"),
+                "TradeSession.SetupWith");
         }
 
-        private static void PatchSafe(Harmony harmony, MethodBase target, HarmonyMethod prefix, HarmonyMethod postfix, string label)
+        private static void PatchSafe(Harmony harmony, MethodBase target, HarmonyMethod prefix, HarmonyMethod postfix, string label, HarmonyMethod finalizer = null)
         {
             if (target == null)
             {
                 Log.Warning("[Turbo mega mod] WorldTrafficInteraction could not find target method: " + label);
                 return;
             }
-            harmony.Patch(target, prefix, postfix);
+            harmony.Patch(target, prefix, postfix, null, finalizer);
         }
 
         private static void SyncWorldState()
@@ -443,7 +450,23 @@ namespace TurboMegaMod
             if (trader == null || trader.trader == null || trader.trader.traderKind == null) return false;
 
             TradeSession.SetupWith(trader, negotiator, false);
+            sessionTrader = trader;
+            sessionNegotiator = negotiator;
             return TradeSession.Active && TradeSession.trader == trader && TradeSession.playerNegotiator == negotiator;
+        }
+
+        // The session that was opened with a travelling caravan stays one even if that caravan or its route is gone meanwhile.
+        private static Pawn sessionTrader, sessionNegotiator;
+
+        private static void TradeSession_SetupWith_Postfix()
+        {
+            sessionTrader = null;
+            sessionNegotiator = null;
+        }
+
+        private static bool IsTrafficSession()
+        {
+            return sessionTrader != null && TradeSession.trader == sessionTrader && TradeSession.playerNegotiator == sessionNegotiator;
         }
 
         public static bool OpenTrade(Caravan playerCaravan, Caravan trafficCaravan)
@@ -494,123 +517,180 @@ namespace TurboMegaMod
             // Mark to prevent duplicate clicks or re-entrant triggers while the battle is prepared.
             EngagedCaravanIds.Add(trafficCaravan.ID);
 
-            // Phase 1: diplomacy. The battle exists only if the faction really is hostile afterwards.
-            if (!enemyFaction.HostileTo(Faction.OfPlayer))
-            {
-                HistoryEventDef reason = DefDatabase<HistoryEventDef>.GetNamedSilentFail("AttackedCaravan");
-                if (reason == null) reason = HistoryEventDefOf.AttackedMember;
-                enemyFaction.TryAffectGoodwillWith(Faction.OfPlayer, HostileGoodwillDelta(enemyFaction), true, true, reason, new GlobalTargetInfo(battleTile));
-                if (!enemyFaction.HostileTo(Faction.OfPlayer))
-                {
-                    EngagedCaravanIds.Remove(trafficCaravan.ID);
-                    Messages.Message("TMM_TrafficAttackBlockedDiplomacy".Translate(enemyFaction.Name), MessageTypeDefOf.RejectInput, false);
-                    return null;
-                }
-            }
-
-            // Phase 2: detach the pawns (cargo stays on them as loot) and build the battle map.
-            playerCaravan.Tile = battleTile;
-            for (int i = 0; i < enemies.Count; i++)
-            {
-                Pawn p = enemies[i];
-                if (trafficCaravan.ContainsPawn(p)) trafficCaravan.RemovePawn(p);
-            }
-
+            List<Pawn> players = new List<Pawn>(playerCaravan.PawnsListForReading);
+            string playerCaravanName = playerCaravan.Name;
+            GoodwillBackup goodwill = new GoodwillBackup(enemyFaction);
             Map battleMap = null;
+            bool entering = false;
             try
             {
-                if (TestMode.Enabled && TestFailAttackMap) throw new InvalidOperationException("probe: forced attack map failure");
-                battleMap = CaravanIncidentUtility.SetupCaravanAttackMap(playerCaravan, enemies, true);
+                // Phase 1: the map and the enemy, while the player's caravan still stands on the world map untouched.
+                TestStep("map");
+                int size = CaravanIncidentUtility.CalculateIncidentMapSize(players, enemies);
+                battleMap = GetOrGenerateMapUtility.GetOrGenerateMap(battleTile, new IntVec3(size, 1, size), WorldObjectDefOf.Ambush);
+                if (battleMap == null) throw new InvalidOperationException("no battle map");
+                IntVec3 playerSpot, enemySpot;
+                MultipleCaravansCellFinder.FindStartingCellsFor2Groups(battleMap, out playerSpot, out enemySpot);
+                for (int i = 0; i < enemies.Count; i++)
+                {
+                    Pawn p = enemies[i];
+                    if (trafficCaravan.ContainsPawn(p)) trafficCaravan.RemovePawn(p);
+                    GenSpawn.Spawn(p, CellFinder.RandomSpawnCellForPawnNear(enemySpot, battleMap, 4), battleMap, Rot4.Random);
+                    TestStep("enemy" + i);
+                }
+                for (int i = 0; i < enemies.Count; i++)
+                    if (!enemies[i].Spawned || enemies[i].Map != battleMap) throw new InvalidOperationException(enemies[i].LabelShort + " did not enter the battle map");
+
+                // Phase 2: diplomacy. The battle exists only if the faction really is hostile afterwards.
+                if (!enemyFaction.HostileTo(Faction.OfPlayer))
+                {
+                    HistoryEventDef reason = DefDatabase<HistoryEventDef>.GetNamedSilentFail("AttackedCaravan");
+                    if (reason == null) reason = HistoryEventDefOf.AttackedMember;
+                    enemyFaction.TryAffectGoodwillWith(Faction.OfPlayer, HostileGoodwillDelta(enemyFaction), true, true, reason, new GlobalTargetInfo(battleTile));
+                    if (!enemyFaction.HostileTo(Faction.OfPlayer)) throw new InvalidOperationException("the faction did not become hostile");
+                }
+                TestStep("diplomacy");
+
+                // Phase 3: the player enters. From here on a failure has to rebuild the player's caravan too.
+                entering = true;
+                battleMap.retainedCaravanData.Notify_GeneratedTempIncidentMapFor(playerCaravan);
+                CaravanEnterMapUtility.Enter(playerCaravan, battleMap, p => CellFinder.RandomSpawnCellForPawnNear(playerSpot, battleMap, 4), CaravanDropInventoryMode.DoNotDrop, true);
+                TestStep("player");
+                for (int i = 0; i < players.Count; i++)
+                    if (!players[i].Destroyed && !players[i].Dead && (!players[i].Spawned || players[i].Map != battleMap)) throw new InvalidOperationException(players[i].LabelShort + " did not enter the battle map");
             }
             catch (Exception ex)
             {
-                Log.Warning("[Turbo mega mod] WorldTrafficInteraction attack map failed, restoring traffic caravan: " + ex);
-                battleMap = null;
-            }
-
-            int spawnedEnemies = 0;
-            if (battleMap != null)
-            {
-                for (int i = 0; i < enemies.Count; i++)
-                    if (enemies[i].Spawned && enemies[i].Map == battleMap) spawnedEnemies++;
-            }
-
-            if (battleMap == null || spawnedEnemies == 0)
-            {
-                RestoreAfterFailedAttack(traffic, route, trafficCaravan, enemies, enemyFaction, trafficTile, playerCaravan, originalPlayerTile);
+                Log.Warning("[Turbo mega mod] WorldTrafficInteraction attack undone: " + ex);
+                UndoAttack(route, trafficCaravan, enemies, enemyFaction, trafficTile, playerCaravan, playerCaravanName, players, originalPlayerTile, battleMap, goodwill, entering);
                 return null;
             }
 
-            // Phase 3: any living pawn the generator left unspawned joins the fight beside the others.
-            Pawn anchor = null;
-            for (int i = 0; i < enemies.Count; i++)
-                if (enemies[i].Spawned && enemies[i].Map == battleMap) { anchor = enemies[i]; break; }
-            for (int i = 0; i < enemies.Count; i++)
-            {
-                Pawn p = enemies[i];
-                if (p.Spawned || p.Dead || p.Destroyed) continue;
-                if (p.holdingOwner != null) p.holdingOwner.Remove(p);
-                IntVec3 cell = CellFinder.RandomClosewalkCellNear(anchor.Position, battleMap, 6);
-                GenSpawn.Spawn(p, cell, battleMap);
-            }
-
-            // Phase 4: only now retire the traffic record; the pawns are on the map.
+            // Phase 4: everybody is on the map. Only now the traffic record is retired.
             traffic.BeforeRemoval(trafficCaravan);
             traffic.routes.Remove(route);
             if (trafficCaravan.Spawned && !trafficCaravan.Destroyed && Find.WorldObjects != null)
                 Find.WorldObjects.Remove(trafficCaravan);
 
-            List<Pawn> unlorded = new List<Pawn>();
-            for (int i = 0; i < enemies.Count; i++)
+            try
             {
-                Pawn p = enemies[i];
-                if (p != null && p.Spawned && p.Map == battleMap && !p.Dead && p.GetLord() == null)
-                    unlorded.Add(p);
+                List<Pawn> unlorded = new List<Pawn>();
+                for (int i = 0; i < enemies.Count; i++)
+                    if (enemies[i].Spawned && !enemies[i].Dead && enemies[i].GetLord() == null) unlorded.Add(enemies[i]);
+                if (unlorded.Count > 0)
+                    LordMaker.MakeNewLord(enemyFaction, new LordJob_AssaultColony(enemyFaction), battleMap, unlorded);
+                PawnRelationUtility.Notify_PawnsSeenByPlayer_Letter_Send(enemies, "LetterRelatedPawnsGroupGeneric".Translate(Faction.OfPlayer.def.pawnsPlural), LetterDefOf.NeutralEvent, true);
+                if (switchCamera) CameraJumper.TryJump(new TargetInfo(enemies[0].Position, battleMap));
             }
-            if (unlorded.Count > 0)
-                LordMaker.MakeNewLord(enemyFaction, new LordJob_AssaultColony(enemyFaction), battleMap, unlorded);
-
-            if (switchCamera)
+            catch (Exception ex)
             {
-                if (anchor != null && anchor.Spawned && anchor.Map == battleMap)
-                    CameraJumper.TryJump(new TargetInfo(anchor.Position, battleMap));
-                else if (Current.Game != null)
-                    Current.Game.CurrentMap = battleMap;
+                Log.Error("[Turbo mega mod] WorldTrafficInteraction: the battle started, a later step failed: " + ex);
             }
             return battleMap;
         }
 
-        /// <summary>
-        /// The battle could not be created: put every unspawned traffic pawn back into a traffic caravan on its
-        /// original tile, keep the route, and return the player caravan to where it stood, so the attack can be retried.
-        /// </summary>
-        private static void RestoreAfterFailedAttack(WorldTraffic traffic, WorldTrafficRoute route, Caravan trafficCaravan,
-            List<Pawn> enemies, Faction faction, PlanetTile trafficTile, Caravan playerCaravan, PlanetTile originalPlayerTile)
+        /// <summary>Test-only (TestMode): throws when the attack reaches this step ("map", "enemy0", "diplomacy", "player").</summary>
+        public static string TestFailAttackStep;
+
+        private static void TestStep(string step)
         {
-            List<Pawn> back = new List<Pawn>();
-            for (int i = 0; i < enemies.Count; i++)
+            if (!TestMode.Enabled) return;
+            if (TestFailAttackMap && step == "map" || TestFailAttackStep == step) throw new InvalidOperationException("probe: forced attack failure at " + step);
+        }
+
+        /// What an attack may change in the relations of two factions, to put it back exactly.
+        private sealed class GoodwillBackup
+        {
+            private readonly Faction faction;
+            private readonly int goodwillA, goodwillB;
+            private readonly FactionRelationKind kindA, kindB;
+
+            public GoodwillBackup(Faction faction)
             {
-                Pawn p = enemies[i];
-                if (p != null && !p.Spawned && !p.Destroyed && !p.Dead) back.Add(p);
+                this.faction = faction;
+                FactionRelation a = faction.RelationWith(Faction.OfPlayer, true), b = Faction.OfPlayer.RelationWith(faction, true);
+                if (a != null) { goodwillA = a.baseGoodwill; kindA = a.kind; }
+                if (b != null) { goodwillB = b.baseGoodwill; kindB = b.kind; }
             }
 
-            Caravan holder = trafficCaravan;
-            if (holder == null || holder.Destroyed || !holder.Spawned)
+            public void Restore()
             {
-                holder = back.Count > 0 ? CaravanMaker.MakeCaravan(back, faction, trafficTile, true) : null;
-                if (holder != null) route.caravan = holder;
+                FactionRelation a = faction.RelationWith(Faction.OfPlayer, true), b = Faction.OfPlayer.RelationWith(faction, true);
+                bool changed = a != null && (a.kind != kindA || a.baseGoodwill != goodwillA);
+                if (a != null) { a.baseGoodwill = goodwillA; a.kind = kindA; }
+                if (b != null) { b.baseGoodwill = goodwillB; b.kind = kindB; }
+                if (!changed) return;
+                foreach (Map map in Find.Maps) if (map.attackTargetsCache != null) map.attackTargetsCache.Notify_FactionHostilityChanged(faction, Faction.OfPlayer);
             }
-            else
-            {
-                for (int i = 0; i < back.Count; i++)
-                    if (!holder.ContainsPawn(back[i])) holder.AddPawn(back[i], true);
-            }
+        }
 
-            if (holder == null) traffic.routes.Remove(route);
-            if (playerCaravan != null && playerCaravan.Spawned && !playerCaravan.Destroyed) playerCaravan.Tile = originalPlayerTile;
+        /// <summary>
+        /// The battle could not be started: the enemy returns to its caravan and route, the player to the caravan and tile
+        /// it came from, the relations to what they were, and the unused battle map is closed. The attack can be retried.
+        /// </summary>
+        private static void UndoAttack(WorldTrafficRoute route, Caravan trafficCaravan, List<Pawn> enemies, Faction faction, PlanetTile trafficTile,
+            Caravan playerCaravan, string playerCaravanName, List<Pawn> players, PlanetTile playerTile, Map battleMap, GoodwillBackup goodwill, bool entering)
+        {
+            int id = trafficCaravan.ID;
+            Guarded("enemy", delegate
+            {
+                trafficCaravan = Regroup(trafficCaravan, enemies, faction, trafficTile, null);
+                if (trafficCaravan != null) route.caravan = trafficCaravan;
+            });
+            if (entering) Guarded("player", delegate { Regroup(playerCaravan, players, Faction.OfPlayer, playerTile, playerCaravanName); });
+            Guarded("relations", delegate { goodwill.Restore(); });
+            Guarded("map", delegate { CloseBattleMap(battleMap); });
+            EngagedCaravanIds.Remove(id);
             if (trafficCaravan != null) EngagedCaravanIds.Remove(trafficCaravan.ID);
-            if (holder != null) EngagedCaravanIds.Remove(holder.ID);
             Messages.Message("TMM_TrafficAttackFailed".Translate(), MessageTypeDefOf.RejectInput, false);
+        }
+
+        private static void Guarded(string what, Action step)
+        {
+            try { step(); }
+            catch (Exception ex) { Log.Error("[Turbo mega mod] WorldTrafficInteraction: undoing the attack (" + what + ") failed: " + ex); }
+        }
+
+        /// Puts every living pawn of the list back into its caravan on the world map, or into a new one when the old one is gone.
+        private static Caravan Regroup(Caravan caravan, List<Pawn> pawns, Faction faction, PlanetTile tile, string name)
+        {
+            bool alive = caravan != null && !caravan.Destroyed && caravan.Spawned;
+            List<Pawn> back = new List<Pawn>();
+            for (int i = 0; i < pawns.Count; i++)
+            {
+                Pawn p = pawns[i];
+                if (p == null || p.Destroyed || p.Dead || alive && caravan.ContainsPawn(p)) continue;
+                if (p.drafter != null && p.Drafted) p.drafter.Drafted = false;
+                if (p.Spawned)
+                {
+                    Lord lord = p.GetLord();
+                    if (lord != null) lord.Notify_PawnLost(p, PawnLostCondition.Vanished);
+                    p.DeSpawn(DestroyMode.Vanish);
+                }
+                if (p.holdingOwner != null) p.holdingOwner.Remove(p);
+                back.Add(p);
+            }
+            if (!alive)
+            {
+                if (back.Count == 0) return null;
+                caravan = CaravanMaker.MakeCaravan(back, faction, tile, true);
+                if (!name.NullOrEmpty()) caravan.Name = name;
+            }
+            for (int i = 0; i < back.Count; i++)
+                if (!caravan.ContainsPawn(back[i])) caravan.AddPawn(back[i], true);
+            caravan.Tile = tile;
+            for (int i = 0; i < back.Count; i++)
+                if (!caravan.ContainsPawn(back[i])) WorldTrafficCustody.Keep(back[i], null, faction == Faction.OfPlayer);
+            return caravan;
+        }
+
+        private static void CloseBattleMap(Map map)
+        {
+            if (map == null || !Find.Maps.Contains(map)) return;
+            MapParent parent = map.Parent;
+            if (map.mapPawns.AnyColonistSpawned || parent == null || parent.def != WorldObjectDefOf.Ambush) return;
+            Current.Game.DeinitAndRemoveMap(map, false);
+            if (!parent.Destroyed) parent.Destroy();
         }
         private static void Caravan_GetGizmos_Postfix(Caravan __instance, ref IEnumerable<Gizmo> __result)
         {
@@ -778,119 +858,192 @@ namespace TurboMegaMod
             return t != null && OutpostCaravanManager.IsMissionSilverThing(t);
         }
 
-        /// <summary>Puts a split-off stack into the first inventory that accepts it. True only if it is now held (or merged).</summary>
+        // ---- One journal for a whole deal: goods, currency and pawns. Nothing is final until every side accepted everything.
+
+        private sealed class TradeMove
+        {
+            public Pawn pawn; public Caravan from, to;                                        // a traded pawn
+            public Thing origin, piece; public int originCount;                               // a traded stack
+            public Pawn ownerPawn;
+            public TradeAction action;
+        }
+
+        /// The deal cannot be carried out. Leaves TradeDeal.TryExecute at once, so that no goodwill, tale or inspiration is counted.
+        private sealed class TradeRefusedException : Exception
+        {
+            public TradeRefusedException(string message) : base(message) { }
+        }
+
+        private static List<TradeMove> journal;   // null outside TradeDeal.TryExecute of a traffic session
+        private static Caravan journalPlayer, journalTraffic;
+
+        /// <summary>Test-only (TestMode): refuses an inventory that should receive a stack / take one back.</summary>
+        public static Func<Thing, Pawn, bool> TestRefuseReceive, TestRefuseReturn;
+
+        private static bool TryPutInto(Pawn holder, Thing thing, bool merge, Func<Thing, Pawn, bool> refuse)
+        {
+            if (holder == null || holder.Dead || holder.Destroyed || holder.inventory == null || holder.inventory.innerContainer == null) return false;
+            if (TestMode.Enabled && refuse != null && refuse(thing, holder)) return false;
+            return holder.inventory.innerContainer.TryAdd(thing, merge) && (merge || thing.holdingOwner == holder.inventory.innerContainer);
+        }
+
+        /// <summary>Puts a split-off stack unmerged into the first inventory that accepts it. True only if it is really held there.</summary>
         private static bool TryStoreInInventories(Thing thing, List<Pawn> candidates, Pawn preferred)
         {
-            if (preferred != null && !preferred.Dead && !preferred.Destroyed && preferred.inventory != null && preferred.inventory.innerContainer != null)
-            {
-                if (preferred.inventory.innerContainer.TryAdd(thing, true)) return true;
-            }
+            if (TryPutInto(preferred, thing, false, TestRefuseReceive)) return true;
             for (int i = 0; i < candidates.Count; i++)
-            {
-                Pawn p = candidates[i];
-                if (p == null || p == preferred || p.Dead || p.Destroyed || p.inventory == null || p.inventory.innerContainer == null) continue;
-                if (p.inventory.innerContainer.TryAdd(thing, true)) return true;
-            }
+                if (candidates[i] != preferred && TryPutInto(candidates[i], thing, false, TestRefuseReceive)) return true;
             return false;
         }
 
-        /// <summary>A transfer was refused: return the stack to the container it came from, never leave it ownerless.</summary>
-        private static void ReturnToOrigin(Thing thing, ThingOwner origin, string side)
+        private static Pawn OwnerPawn(Thing thing)
         {
-            if (thing == null || thing.Destroyed || thing.holdingOwner != null) return;
-            if (origin != null && origin.TryAdd(thing, true)) 
+            Pawn_InventoryTracker inventory = thing.ParentHolder as Pawn_InventoryTracker;
+            return inventory != null ? inventory.pawn : null;
+        }
+
+        /// Moves part of a stack between the caravans. Throws when the receiving side does not take it; the journal then undoes the deal.
+        private static void MoveStack(Thing origin, int count, List<Pawn> receivers, Pawn preferred, TradeAction action)
+        {
+            TradeMove move = new TradeMove { origin = origin, originCount = origin.stackCount, ownerPawn = OwnerPawn(origin), action = action };
+            journal.Add(move);
+            move.piece = origin.SplitOff(count);
+            if (move.piece.holdingOwner != null) move.piece.holdingOwner.Remove(move.piece);
+            if (!TryStoreInInventories(move.piece, receivers, preferred)) throw new TradeRefusedException(origin.LabelShort + " x" + count + " was not accepted");
+        }
+
+        private static void MovePawn(Pawn pawn, Caravan from, Caravan to, TradeAction action)
+        {
+            if (from == null || !from.ContainsPawn(pawn)) throw new TradeRefusedException(pawn.LabelShort + " is not in the caravan that offers it");
+            journal.Add(new TradeMove { pawn = pawn, from = from, to = to, action = action });
+            from.RemovePawn(pawn);
+            if (!(TestMode.Enabled && TestRefuseReceive != null && TestRefuseReceive(pawn, null))) to.AddPawn(pawn, true);
+            if (!to.ContainsPawn(pawn)) throw new TradeRefusedException(pawn.LabelShort + " was not accepted");
+        }
+
+        /// Undoes every move in reverse order. What its old owner does not take back goes to a saved custody, never to nobody.
+        private static void RollbackTrade()
+        {
+            List<TradeMove> moves = journal;
+            journal = null;
+            for (int i = moves.Count - 1; i >= 0; i--)
             {
-                Log.Warning("[Turbo mega mod] WorldTrafficInteraction: " + side + " transfer refused, " + thing.LabelCap + " returned to its owner.");
-                return;
+                TradeMove m = moves[i];
+                try
+                {
+                    if (m.pawn != null)
+                    {
+                        if (m.to.ContainsPawn(m.pawn)) m.to.RemovePawn(m.pawn);
+                        if (m.from.ContainsPawn(m.pawn)) continue;
+                        if (m.from.Spawned && !m.from.Destroyed && !(TestMode.Enabled && TestRefuseReturn != null && TestRefuseReturn(m.pawn, null))) m.from.AddPawn(m.pawn, true);
+                        if (!m.from.ContainsPawn(m.pawn)) WorldTrafficCustody.Keep(m.pawn, null, m.action == TradeAction.PlayerSells);
+                        continue;
+                    }
+                    if (m.piece == null)
+                    {
+                        // SplitOff itself failed: the whole amount is still the origin's, whatever the attempt left behind.
+                        if (!m.origin.Destroyed) m.origin.stackCount = m.originCount;
+                        if (!m.origin.Destroyed && m.origin.holdingOwner == null && !m.origin.Spawned) GiveBack(m, m.origin);
+                        continue;
+                    }
+                    if (m.piece.Destroyed) { Log.Warning("[Turbo mega mod] Traffic trade rollback: " + m.piece.LabelShort + " was destroyed by someone during the deal."); continue; }
+                    if (m.piece.holdingOwner != null) m.piece.holdingOwner.Remove(m.piece);
+                    // Return the exact piece without merging it. Increasing the source count before Destroy
+                    // could grant both the restored count and a surviving split if destruction failed.
+                    GiveBack(m, m.piece);
+                }
+                catch (Exception ex)
+                {
+                    Log.Warning("[Turbo mega mod] Traffic trade rollback of one move failed: " + ex);
+                    Thing left = m.piece != null ? m.piece : m.origin;
+                    if (left != null && !left.Destroyed && !left.Spawned && left.holdingOwner == null) WorldTrafficCustody.Keep(left, m.ownerPawn, m.action == TradeAction.PlayerSells);
+                }
             }
-            Log.Warning("[Turbo mega mod] WorldTrafficInteraction: " + side + " transfer refused and origin rejected " + thing.LabelCap + ".");
+        }
+
+        private static void GiveBack(TradeMove m, Thing thing)
+        {
+            if (TryPutInto(m.ownerPawn, thing, false, TestRefuseReturn)) return;
+            Caravan side = m.action == TradeAction.PlayerSells ? journalPlayer : journalTraffic;
+            if (side != null && !side.Destroyed)
+                foreach (Pawn p in side.PawnsListForReading)
+                    if (p != m.ownerPawn && TryPutInto(p, thing, false, TestRefuseReturn)) return;
+            WorldTrafficCustody.Keep(thing, m.ownerPawn, m.action == TradeAction.PlayerSells);
+        }
+
+        /// Everything is with its new owner. Only now the game is told, and split stacks are merged with what the owner already had.
+        private static void CommitTrade(Pawn traderPawn, Pawn negotiator)
+        {
+            List<TradeMove> moves = journal;
+            journal = null;
+            foreach (TradeMove m in moves)
+            {
+                Thing thing = m.pawn != null ? m.pawn : m.piece;
+                try
+                {
+                    if (!thing.Destroyed) thing.PreTraded(m.action, negotiator, traderPawn);
+                    if (m.pawn != null || thing.Destroyed || thing.holdingOwner == null) continue;
+                    ThingOwner owner = thing.holdingOwner;
+                    for (int i = 0; i < owner.Count && !thing.Destroyed; i++)
+                        if (owner[i] != thing && owner[i].CanStackWith(thing) && owner[i].stackCount < owner[i].def.stackLimit) owner[i].TryAbsorbStack(thing, true);
+                }
+                catch (Exception ex)
+                {
+                    Log.Error("[Turbo mega mod] Traffic trade: a step after the confirmed exchange of " + thing.LabelShort + " failed: " + ex);
+                }
+            }
         }
 
         private static bool TraderTracker_GiveSoldThingToTrader_Prefix(Pawn_TraderTracker __instance, Thing toGive, int countToGive, Pawn playerNegotiator)
         {
-            Pawn traderPawn;
-            Caravan trafficCaravan = FindTrafficCaravanForTrader(__instance, out traderPawn);
-            if (trafficCaravan == null) return true;
-
-            if (toGive == null || toGive.Destroyed || countToGive <= 0) return false;
-            if (IsReservedForMission(toGive)) return false;
-
-            Caravan playerCaravan = playerNegotiator == null ? null : playerNegotiator.GetCaravan();
-            Pawn soldPawn = toGive as Pawn;
-            if (soldPawn != null)
-            {
-                Faction previousFaction = soldPawn.Faction;
-                soldPawn.PreTraded(TradeAction.PlayerSells, playerNegotiator, traderPawn);
-                if (soldPawn.Destroyed) return false;
-                if (playerCaravan != null && playerCaravan.ContainsPawn(soldPawn))
-                    playerCaravan.RemovePawn(soldPawn);
-                if (!trafficCaravan.ContainsPawn(soldPawn))
-                    trafficCaravan.AddPawn(soldPawn, true);
-                if (!trafficCaravan.ContainsPawn(soldPawn))
-                {
-                    // Roll back: the pawn stays with the player under its previous faction.
-                    if (soldPawn.Faction != previousFaction) soldPawn.SetFaction(previousFaction);
-                    if (playerCaravan != null && !playerCaravan.ContainsPawn(soldPawn)) playerCaravan.AddPawn(soldPawn, true);
-                    Log.Warning("[Turbo mega mod] WorldTrafficInteraction: traffic caravan refused sold pawn " + soldPawn.LabelShort + ", rolled back.");
-                }
-                return false;
-            }
-
-            ThingOwner origin = toGive.holdingOwner;
-            Thing thing = toGive.SplitOff(countToGive);
-            if (thing.holdingOwner != null) thing.holdingOwner.Remove(thing);
-
-            thing.PreTraded(TradeAction.PlayerSells, playerNegotiator, traderPawn);
-            if (thing.Destroyed) return false;
-            Pawn carrier = FindBestTrafficCarrier(trafficCaravan, traderPawn, thing);
-            if (TryStoreInInventories(thing, trafficCaravan.PawnsListForReading, carrier))
-                return false;
-            ReturnToOrigin(thing, origin, "sale");
-            return false;
+            return GiveSold(__instance, toGive, countToGive, playerNegotiator, TradeAction.PlayerSells);
         }
 
         private static bool TraderTracker_GiveSoldThingToPlayer_Prefix(Pawn_TraderTracker __instance, Thing toGive, int countToGive, Pawn playerNegotiator)
         {
+            return GiveSold(__instance, toGive, countToGive, playerNegotiator, TradeAction.PlayerBuys);
+        }
+
+        /// True lets vanilla handle a trade that is not with a travelling caravan.
+        private static bool GiveSold(Pawn_TraderTracker tracker, Thing thing, int count, Pawn negotiator, TradeAction action)
+        {
             Pawn traderPawn;
-            Caravan trafficCaravan = FindTrafficCaravanForTrader(__instance, out traderPawn);
-            if (trafficCaravan == null) return true;
-
-            if (toGive == null || toGive.Destroyed || countToGive <= 0) return false;
-
-            Caravan playerCaravan = playerNegotiator == null ? null : playerNegotiator.GetCaravan();
-            if (playerCaravan == null) return false; // nothing moves without a receiving caravan
-
-            Pawn boughtPawn = toGive as Pawn;
-            if (boughtPawn != null)
+            Caravan traffic = FindTrafficCaravanForTrader(tracker, out traderPawn);
+            if (traffic == null)
             {
-                Faction previousFaction = boughtPawn.Faction;
-                boughtPawn.PreTraded(TradeAction.PlayerBuys, playerNegotiator, traderPawn);
-                if (boughtPawn.Destroyed) return false;
-                if (trafficCaravan.ContainsPawn(boughtPawn))
-                    trafficCaravan.RemovePawn(boughtPawn);
-                if (!playerCaravan.ContainsPawn(boughtPawn))
-                    playerCaravan.AddPawn(boughtPawn, true);
-                if (!playerCaravan.ContainsPawn(boughtPawn))
-                {
-                    if (boughtPawn.Faction != previousFaction) boughtPawn.SetFaction(previousFaction);
-                    if (!trafficCaravan.ContainsPawn(boughtPawn)) trafficCaravan.AddPawn(boughtPawn, true);
-                    Log.Warning("[Turbo mega mod] WorldTrafficInteraction: player caravan refused bought pawn " + boughtPawn.LabelShort + ", rolled back.");
-                }
+                if (traderPawn == null || traderPawn != sessionTrader) return true;
+                if (journal != null) throw new TradeRefusedException("the caravan is gone");
+                return false;
+            }
+            Caravan player = negotiator == null ? null : negotiator.GetCaravan();
+            if (player == null || thing == null || thing.Destroyed || count <= 0 || action == TradeAction.PlayerSells && IsReservedForMission(thing))
+            {
+                if (journal != null) throw new TradeRefusedException("nothing to move or nobody to move it");
                 return false;
             }
 
-            ThingOwner origin = toGive.holdingOwner;
-            Thing thing = toGive.SplitOff(countToGive);
-            if (thing.holdingOwner != null) thing.holdingOwner.Remove(thing);
-
-            thing.PreTraded(TradeAction.PlayerBuys, playerNegotiator, traderPawn);
-            if (thing.Destroyed) return false;
-            // Vanilla CaravanInventoryUtility.GiveThing destroys the item when no carrier accepts it; never use it here.
-            List<Pawn> playerPawns = playerCaravan.PawnsListForReading;
-            Pawn carrier = CaravanInventoryUtility.FindPawnToMoveInventoryTo(thing, playerPawns, null, null);
-            if (TryStoreInInventories(thing, playerPawns, carrier != null ? carrier : playerNegotiator))
-                return false;
-            ReturnToOrigin(thing, origin, "purchase");
+            // Outside TradeDeal (another mod, a probe) a single exchange is its own deal.
+            bool single = journal == null;
+            if (single) { journal = new List<TradeMove>(); journalPlayer = player; journalTraffic = traffic; }
+            try
+            {
+                Pawn pawn = thing as Pawn;
+                if (pawn != null) MovePawn(pawn, action == TradeAction.PlayerSells ? player : traffic, action == TradeAction.PlayerSells ? traffic : player, action);
+                else if (action == TradeAction.PlayerSells) MoveStack(thing, count, traffic.PawnsListForReading, FindBestTrafficCarrier(traffic, traderPawn, thing), action);
+                else
+                {
+                    // Vanilla CaravanInventoryUtility.GiveThing destroys the item when no carrier accepts it; never use it here.
+                    Pawn carrier = CaravanInventoryUtility.FindPawnToMoveInventoryTo(thing, player.PawnsListForReading, null, null);
+                    MoveStack(thing, count, player.PawnsListForReading, carrier != null ? carrier : negotiator, action);
+                }
+                if (single) CommitTrade(traderPawn, negotiator);
+            }
+            catch (Exception ex)
+            {
+                if (!single) throw;
+                RollbackTrade();
+                Log.Warning("[Turbo mega mod] Traffic exchange undone: " + ex.Message);
+            }
             return false;
         }
 
@@ -900,15 +1053,17 @@ namespace TurboMegaMod
         /// </summary>
         private static bool TradeDeal_TryExecute_Prefix(TradeDeal __instance, ref bool actuallyTraded, ref bool __result)
         {
+            journal = null;
             Pawn traderPawn = TradeSession.trader as Pawn;
-            if (traderPawn == null || traderPawn.trader == null) return true;
-            Caravan trafficCaravan = traderPawn.GetCaravan();
-            if (trafficCaravan == null || traffic_RouteMissing(trafficCaravan)) return true;
+            bool ours = IsTrafficSession();
+            Caravan trafficCaravan = traderPawn == null ? null : traderPawn.GetCaravan();
+            bool live = traderPawn != null && traderPawn.trader != null && !traderPawn.Destroyed && trafficCaravan != null && !traffic_RouteMissing(trafficCaravan);
+            if (!ours && !live) return true;
 
             Pawn negotiator = TradeSession.playerNegotiator;
             Caravan playerCaravan = negotiator == null ? null : negotiator.GetCaravan();
             string problem = null;
-            if (!IsSameTilePlayerAndTraffic(playerCaravan, trafficCaravan)) problem = "TMM_TrafficTradeStale";
+            if (!live || !IsSameTilePlayerAndTraffic(playerCaravan, trafficCaravan)) problem = "TMM_TrafficTradeStale";
             else if (trafficCaravan.Faction.HostileTo(Faction.OfPlayer)) problem = "TMM_TrafficTradeStale";
             else
             {
@@ -922,7 +1077,13 @@ namespace TurboMegaMod
                         problem = "TMM_TrafficTradeStale";
                 }
             }
-            if (problem == null) return true;
+            if (problem == null)
+            {
+                journal = new List<TradeMove>();
+                journalPlayer = playerCaravan;
+                journalTraffic = trafficCaravan;
+                return true;
+            }
 
             actuallyTraded = false;
             __result = false;
@@ -930,6 +1091,29 @@ namespace TurboMegaMod
             return false;
         }
 
+        private static void TradeDeal_TryExecute_Postfix(bool __result, ref bool actuallyTraded)
+        {
+            if (journal == null) return;
+            if (!__result)
+            {
+                RollbackTrade();
+                actuallyTraded = false;
+                return;
+            }
+            CommitTrade(TradeSession.trader as Pawn, TradeSession.playerNegotiator);
+        }
+
+        private static Exception TradeDeal_TryExecute_Finalizer(Exception __exception, ref bool actuallyTraded, ref bool __result)
+        {
+            if (__exception == null || journal == null) { journal = null; return __exception; }
+            RollbackTrade();
+            actuallyTraded = false;
+            __result = false;
+            if (!(__exception is TradeRefusedException)) Log.Error("[Turbo mega mod] Traffic trade undone after an exception: " + __exception);
+            else Log.Warning("[Turbo mega mod] Traffic trade undone: " + __exception.Message);
+            Messages.Message("TMM_TrafficTradeStale".Translate(), MessageTypeDefOf.RejectInput, false);
+            return null;
+        }
         private static bool traffic_RouteMissing(Caravan caravan)
         {
             WorldTraffic traffic = GetTrafficComponent();
@@ -969,6 +1153,113 @@ namespace TurboMegaMod
                 }
             }
             return best != null ? best : fallbackLeader;
+        }
+    }
+
+    /// Keeps what neither side of an undone deal or attack could take back, saves it and returns it when its owner can take it.
+    public sealed class WorldTrafficCustody : WorldComponent, IThingHolder
+    {
+        private ThingOwner<Thing> held;
+        private List<Entry> entries = new List<Entry>();
+        private const int Interval = 250;
+
+        private sealed class Entry : IExposable
+        {
+            public Thing thing;
+            public Pawn owner;
+            public bool player;
+
+            public void ExposeData()
+            {
+                Scribe_References.Look(ref thing, "thing");
+                Scribe_References.Look(ref owner, "owner");
+                Scribe_Values.Look(ref player, "player");
+            }
+        }
+
+        public WorldTrafficCustody(World world) : base(world) { held = new ThingOwner<Thing>(this); }
+
+        public IThingHolder ParentHolder { get { return null; } }
+        public ThingOwner GetDirectlyHeldThings() { return held; }
+        public void GetChildHolders(List<IThingHolder> children) { ThingOwnerUtility.AppendThingHoldersFromThings(children, held); }
+
+        public static WorldTrafficCustody Instance { get { return Find.World == null ? null : Find.World.GetComponent<WorldTrafficCustody>(); } }
+        public int HeldCount { get { return held.Count; } }
+
+        public static void Keep(Thing thing, Pawn owner, bool player)
+        {
+            WorldTrafficCustody custody = Instance;
+            if (custody == null || thing == null || thing.Destroyed || custody.held.Contains(thing)) return;
+            if (thing.holdingOwner != null) thing.holdingOwner.Remove(thing);
+            if (!custody.held.TryAdd(thing, false)) { Log.Error("[Turbo mega mod] Traffic custody refused " + thing.LabelShort + "."); return; }
+            custody.entries.Add(new Entry { thing = thing, owner = owner, player = player });
+            Log.Warning("[Turbo mega mod] Traffic custody keeps " + thing.LabelShort + " until its owner can take it back.");
+        }
+
+        public override void WorldComponentTick()
+        {
+            if (held.Count > 0 && Find.TickManager.TicksGame % Interval == 0) RetryNow();
+        }
+
+        public void RetryNow()
+        {
+            for (int i = entries.Count - 1; i >= 0; i--)
+            {
+                Entry e = entries[i];
+                try { if (e.thing != null && held.Contains(e.thing)) TryReturn(e.thing, e.owner, e.player); }
+                catch (Exception ex) { Log.Warning("[Turbo mega mod] Traffic custody retry failed: " + ex.Message); }
+                // Thrown out by a failed attempt but not taken by anybody: it stays here.
+                if (e.thing != null && !e.thing.Destroyed && !e.thing.Spawned && e.thing.holdingOwner == null && !(e.thing is Pawn && Find.WorldPawns.Contains((Pawn)e.thing))) held.TryAdd(e.thing, false);
+                if (e.thing == null || !held.Contains(e.thing)) entries.RemoveAt(i);
+            }
+        }
+        private bool TryReturn(Thing thing, Pawn owner, bool player)
+        {
+            Pawn pawn = thing as Pawn;
+            if (pawn == null && owner != null && !owner.Dead && !owner.Destroyed && owner.inventory != null && (owner.holdingOwner != null || owner.Spawned || Find.WorldPawns.Contains(owner)))
+            {
+                if (TestMode.Enabled && WorldTrafficInteraction.TestRefuseReturn != null && WorldTrafficInteraction.TestRefuseReturn(thing, owner)) return false;
+                held.Remove(thing);
+                if (owner.inventory.innerContainer.TryAdd(thing, false)) return true;
+                held.TryAdd(thing, false);
+                return false;
+            }
+            if (!player)
+            {
+                // The travelling side is gone: people go on living in the world, goods stay here until a later owner appears.
+                if (pawn == null) return false;
+                held.Remove(pawn);
+                Find.WorldPawns.PassToWorld(pawn, PawnDiscardDecideMode.KeepForever);
+                return Find.WorldPawns.Contains(pawn) || !held.TryAdd(pawn, false);
+            }
+            foreach (Caravan caravan in Find.WorldObjects.Caravans)
+            {
+                if (caravan.Faction != Faction.OfPlayer || !caravan.Spawned) continue;
+                if (pawn != null) { held.Remove(pawn); caravan.AddPawn(pawn, true); if (caravan.ContainsPawn(pawn)) return true; held.TryAdd(pawn, false); continue; }
+                foreach (Pawn p in caravan.PawnsListForReading)
+                {
+                    if (p.inventory == null || p.Dead) continue;
+                    held.Remove(thing);
+                    if (p.inventory.innerContainer.TryAdd(thing, false)) return true;
+                    held.TryAdd(thing, false);
+                }
+            }
+            Map home = Find.AnyPlayerHomeMap;
+            if (home == null) return false;
+            Thing placed;
+            return held.TryDrop(thing, DropCellFinder.TradeDropSpot(home), home, ThingPlaceMode.Near, out placed);
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Deep.Look(ref held, "held", this);
+            Scribe_Collections.Look(ref entries, "entries", LookMode.Deep);
+            if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+            if (held == null) held = new ThingOwner<Thing>(this);
+            if (entries == null) entries = new List<Entry>();
+            entries.RemoveAll(e => e == null || e.thing == null);
+            foreach (Thing thing in held) if (!entries.Any(e => e.thing == thing)) entries.Add(new Entry { thing = thing, player = true });
         }
     }
 }

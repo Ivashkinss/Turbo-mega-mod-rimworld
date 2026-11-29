@@ -44,6 +44,7 @@ namespace TurboMegaMod
         private PlanetTile m_destTile = PlanetTile.Invalid;
         private float m_fuelBeforeCaravan = -1f;
         private float m_fuelAfterCaravan = -1f;
+        private bool m_caravanStarted;
         private bool m_caravanFormed;
         private bool m_caravanDeparted;
         private bool m_caravanArrived;
@@ -55,7 +56,200 @@ namespace TurboMegaMod
         private const string SaveName = "TMM-Vehicles";
         private const string TruckDef = "TMM_Vehicle_HunterTruck";
 
+        // Return home with crew and cargo (user playtest 24.11.2026, item 10).
+        private Pawn m_impala;
+        private Zone_Stockpile m_store;
+        private int m_homeStart = -1, m_homeStage, m_stageTick;
+        private string m_homeNote = "not started";
+        private List<Pawn> m_homeCrew = new List<Pawn>();
+        private static readonly string[] CargoDefs = { "Gold", "Jade", "ComponentSpacer" };
+        private static readonly int[] CargoCounts = { 35, 20, 4 };
+        private static bool HomeSave { get { return Environment.GetEnvironmentVariable("TMM_VF_SAVE") == "home"; } }
+        private const string HomeSaveName = "TMM-VehiclesHome";
+
         public InGameVehicleFrameworkProbe(Map map) : base(map) { }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_References.Look(ref m_impala, "vfImpala");
+            Scribe_Collections.Look(ref m_base, "vfBase", LookMode.Value);
+        }
+
+        private List<int> m_base = new List<int>();   // the same defs that other pawns carried before the trip
+        private int CountEverywhere(string def)
+        {
+            int at = Array.IndexOf(CargoDefs, def);
+            int n = at >= 0 && m_base != null && at < m_base.Count ? -m_base[at] : 0;
+            foreach (Thing t in map.listerThings.ThingsOfDef(ThingDef.Named(def))) n += t.stackCount;
+            foreach (Pawn p in map.mapPawns.AllPawns)
+            {
+                if (p.inventory != null) n += p.inventory.innerContainer.Where(t => t.def.defName == def).Sum(t => t.stackCount);
+                if (p.carryTracker != null && p.carryTracker.CarriedThing != null && p.carryTracker.CarriedThing.def.defName == def) n += p.carryTracker.CarriedThing.stackCount;
+            }
+            return n;
+        }
+        private int OnGround(string def) { return map.listerThings.ThingsOfDef(ThingDef.Named(def)).Sum(t => t.stackCount); }
+        private int InStore(string def) { return m_store == null ? 0 : map.listerThings.ThingsOfDef(ThingDef.Named(def)).Where(t => t.Position.GetZone(map) == m_store).Sum(t => t.stackCount); }
+        private string Totals() { return string.Join(", ", CargoDefs.Select(d => d + " all=" + CountEverywhere(d) + " ground=" + OnGround(d) + " store=" + InStore(d)).ToArray()); }
+        private void Stage(int s) { m_homeStage = s; m_stageTick = m_ticks; }
+        private static void AddCargo(Pawn vehicle, string def, int count)
+        {
+            Thing t = ThingMaker.MakeThing(ThingDef.Named(def)); t.stackCount = count;
+            if (!vehicle.inventory.innerContainer.TryAdd(t, false)) throw new Exception("cargo not added: " + def);
+        }
+        private Caravan LeaveBy(Pawn vehicle, PlanetTile from)
+        {
+            PlanetTile to = FindPassableNeighborTile(from);
+            var exit = AccessTools.Method(AccessTools.TypeByName("Vehicles.CaravanHelper"), "ExitMapAndCreateVehicleCaravan", new Type[] { typeof(IEnumerable<Pawn>), typeof(Faction), typeof(PlanetTile), typeof(PlanetTile), typeof(PlanetTile), typeof(bool) });
+            return exit.Invoke(null, new object[] { new Pawn[] { vehicle }, Faction.OfPlayer, from, to, to, false }) as Caravan;
+        }
+
+        private void UpdateHome()
+        {
+            try
+            {
+                VehicleHomeArrival home = map.GetComponent<VehicleHomeArrival>();
+                if (m_homeStage == 0)
+                {
+                    if (m_impala == null) { m_homeNote = "no sedan"; Stage(9); return; }
+                    for (int i = 0; i < 4; i++)
+                    {
+                        Pawn hauler = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist, Faction.OfPlayer, forceGenerateNewPawn: true, canGeneratePawnRelations: false));
+                        if (hauler.WorkTypeIsDisabled(WorkTypeDefOf.Hauling)) { i--; continue; }
+                        GenSpawn.Spawn(hauler, CellFinder.RandomClosewalkCellNear(map.Center, map, 10), map);
+                        hauler.workSettings.EnableAndInitialize();
+                        foreach (WorkTypeDef w in DefDatabase<WorkTypeDef>.AllDefs) if (!hauler.WorkTypeIsDisabled(w)) hauler.workSettings.SetPriority(w, w == WorkTypeDefOf.Hauling ? 1 : 0);
+                    }
+                    m_store = new Zone_Stockpile(StorageSettingsPreset.DefaultStockpile, map.zoneManager);
+                    map.zoneManager.RegisterZone(m_store);
+                    foreach (IntVec3 c in GenRadial.RadialCellsAround(map.Center, 5f, true))
+                        if (c.InBounds(map) && c.Standable(map) && c.GetEdifice(map) == null && map.zoneManager.ZoneAt(c) == null && c.GetFirstItem(map) == null) m_store.AddCell(c);
+                    m_store.settings.filter.SetDisallowAll();
+                    foreach (string d in CargoDefs) m_store.settings.filter.SetAllow(ThingDef.Named(d), true);
+                    Pawn rider = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist, Faction.OfPlayer, forceGenerateNewPawn: true, canGeneratePawnRelations: false));
+                    rider.Name = new NameTriple("VFHome", "Rider", "TMM");
+                    GenSpawn.Spawn(rider, m_impala.Position + new IntVec3(2, 0, 0), map);
+                    AccessTools.Method(m_impala.GetType(), "TryAddPawn", new Type[] { typeof(Pawn) }).Invoke(m_impala, new object[] { rider });
+                    m_base.Clear();
+                    foreach (string d in CargoDefs)
+                    {
+                        foreach (Thing t in map.listerThings.ThingsOfDef(ThingDef.Named(d)).ToList()) t.Destroy(); // fixture: none of it lies on the map
+                    }
+                    m_base = CargoDefs.Select(CountEverywhere).ToList();
+                    for (int i = 0; i < CargoDefs.Length; i++) AddCargo(m_impala, CargoDefs[i], CargoCounts[i]);
+                    m_homeCrew = ((System.Collections.IEnumerable)AccessTools.Property(m_impala.GetType(), "AllPawnsAboard").GetValue(m_impala, null)).Cast<Pawn>().ToList();
+                    Check("Home_CrewOfTwoAboard", m_homeCrew.Count == 2, m_homeCrew.Count.ToString());
+                    Caravan trip = LeaveBy(m_impala, map.Tile);
+                    Check("Home_LeftMap", trip != null && !m_impala.Spawned, "caravan=" + (trip != null));
+                    CaravanEnterMapUtility.Enter(trip, map, CaravanEnterMode.Edge, CaravanDropInventoryMode.DoNotDrop, false, null);
+                    Check("Home_VehicleEntered", m_impala.Spawned && m_impala.Map == map, m_impala.Position.ToString());
+                    Check("Home_CrewGotOut", m_homeCrew.All(p => p.Spawned && p.Map == map && !p.Dead) && VehicleHome.CrewCount(m_impala) == 0, "crew=" + string.Join(",", m_homeCrew.Select(p => p.LabelShort + ":" + p.Spawned).ToArray()) + " threat=" + GenHostility.AnyHostileActiveThreatToPlayer(map));
+                    Check("Home_CargoKeptOnArrival", CargoDefs.Select((d, i) => m_impala.inventory.innerContainer.Where(t => t.def.defName == d).Sum(t => t.stackCount) == CargoCounts[i]).All(x => x), Totals());
+                    Check("Home_UnloadingStarted", home.Unloading(m_impala) && VehicleHome.Requested(m_impala), "unloading=" + home.Unloading(m_impala));
+                    m_homeStart = m_ticks;
+                    Stage(1);
+                    return;
+                }
+                if (m_homeStage == 1)
+                {
+                    // Repeated orders through the real button change nothing.
+                    Gizmo order = m_impala.GetGizmos().FirstOrDefault(g => g is Command_Action && ((Command_Action)g).defaultLabel == "TMM_VehicleUnloadHome".Translate());
+                    Check("Home_ButtonPresent", order != null, "checked");
+                    if (order != null) { ((Command_Action)order).action(); ((Command_Action)order).action(); }
+                    Check("Home_RepeatedOrderChangesNothing", home.Unloading(m_impala) && CargoDefs.Select((d, i) => CountEverywhere(d) == CargoCounts[i]).All(x => x), Totals());
+                    Stage(2);
+                    return;
+                }
+                if (m_homeStage == 2)
+                {
+                    bool someOut = CargoDefs.Any(d => OnGround(d) > 0), someIn = CargoDefs.Any(d => m_impala.inventory.innerContainer.Any(t => t.def.defName == d));
+                    if (someOut && someIn)
+                    {
+                        Check("Home_CrewMovesOn", m_homeCrew.All(p => p.Spawned && p.CurJob != null), string.Join(",", m_homeCrew.Select(p => p.CurJobDef == null ? "none" : p.CurJobDef.defName).ToArray()));
+                        GameDataSaveLoader.SaveGame(HomeSaveName);
+                        m_homeNote = "saved in the middle of unloading: " + Totals();
+                        Stage(3);
+                        return;
+                    }
+                    if (m_ticks - m_stageTick > 12000) { Check("Home_HaulersCame", false, Totals()); Stage(9); }
+                    return;
+                }
+                if (m_homeStage == 3)
+                {
+                    bool delivered = CargoDefs.Select((d, i) => InStore(d) == CargoCounts[i]).All(x => x);
+                    if (!delivered && m_ticks - m_stageTick <= 15000) return;
+                    Check("Home_CargoInStorageExactly", delivered && CargoDefs.Select((d, i) => CountEverywhere(d) == CargoCounts[i]).All(x => x), Totals() + " after " + (m_ticks - m_homeStart) + " ticks");
+                    Stage(4);
+                    return;
+                }
+                if (m_homeStage == 4)
+                {
+                    if (m_ticks - m_stageTick < 200) return;
+                    Check("Home_UnloadingEnded", !home.Unloading(m_impala) && !VehicleHome.Requested(m_impala) && !m_impala.inventory.innerContainer.Any, "unloading=" + home.Unloading(m_impala));
+                    // Cargo without any storage: ordered by hand.
+                    AddCargo(m_impala, "Uranium", 15);
+                    VehicleHome.Request(m_impala, false);
+                    Check("Home_ParkedCargoStaysPut", !home.Unloading(m_impala), "checked");
+                    home.Begin(m_impala, true);
+                    Stage(5);
+                    return;
+                }
+                if (m_homeStage == 5)
+                {
+                    bool placed = OnGround("Uranium") == 15;
+                    if (!placed && m_ticks - m_stageTick <= 15000) return;
+                    Check("Home_NoStorageCargoAvailable", placed && CountEverywhere("Uranium") == 15 && map.listerThings.ThingsOfDef(ThingDefOf.Uranium).All(t => !t.IsForbidden(Faction.OfPlayer)), "ground=" + OnGround("Uranium") + " all=" + CountEverywhere("Uranium"));
+                    Stage(9);
+                }
+            }
+            catch (Exception ex) { Check("Home_NoException", false, ex.GetBaseException().Message + " stage " + m_homeStage); Stage(9); }
+        }
+
+        /// Another map and an aircraft: nothing is unloaded there.
+        private void TestElsewhere()
+        {
+            try
+            {
+                Settlement town = Find.WorldObjects.Settlements.First(s => s.Faction != null && !s.Faction.IsPlayer && !s.Faction.HostileTo(Faction.OfPlayer) && s.Faction.def.humanlikeFaction && !s.HasMap);
+                Map townMap = GetOrGenerateMapUtility.GetOrGenerateMap(town.Tile, new IntVec3(150, 1, 150), null);
+                Pawn driver = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist, Faction.OfPlayer, forceGenerateNewPawn: true, canGeneratePawnRelations: false));
+                GenSpawn.Spawn(driver, m_impala.Position + new IntVec3(2, 0, 0), map);
+                AccessTools.Method(m_impala.GetType(), "TryAddPawn", new Type[] { typeof(Pawn) }).Invoke(m_impala, new object[] { driver });
+                AddCargo(m_impala, "Plasteel", 12);
+                Caravan trip = LeaveBy(m_impala, map.Tile);
+                CaravanEnterMapUtility.Enter(trip, townMap, CaravanEnterMode.Edge, CaravanDropInventoryMode.DoNotDrop, false, null);
+                bool listed = townMap.GetComponent<VehicleHomeArrival>() != null && townMap.GetComponent<VehicleHomeArrival>().Unloading(m_impala);
+                Check("Elsewhere_CrewAndCargoStayAboard", m_impala.Spawned && m_impala.Map == townMap && VehicleHome.CrewCount(m_impala) == 1 && !driver.Spawned && !listed && !VehicleHome.Requested(m_impala) &&
+                    m_impala.inventory.innerContainer.Where(t => t.def.defName == "Plasteel").Sum(t => t.stackCount) == 12, "crew=" + VehicleHome.CrewCount(m_impala) + " listed=" + listed);
+                Check("Elsewhere_NoButton", !m_impala.GetGizmos().Any(g => g is Command_Action && ((Command_Action)g).defaultLabel == "TMM_VehicleUnloadHome".Translate()), "checked");
+                Pawn flyer = m_vtb as Pawn;
+                Caravan air = flyer == null ? null : Find.WorldObjects.Caravans.FirstOrDefault(c => c.ContainsPawn(flyer));
+                int crewBefore = flyer == null ? -1 : VehicleHome.CrewCount(flyer);
+                if (air != null) CaravanEnterMapUtility.Enter(air, map, CaravanEnterMode.Edge, CaravanDropInventoryMode.DoNotDrop, false, null);
+                Check("Elsewhere_AircraftCrewStaysAboard", air != null && flyer.Spawned && flyer.Map == map && crewBefore >= 1 && VehicleHome.CrewCount(flyer) == crewBefore && !map.GetComponent<VehicleHomeArrival>().Unloading(flyer), "caravan=" + (air != null) + " crew " + crewBefore + "->" + (flyer == null ? -1 : VehicleHome.CrewCount(flyer)));
+            }
+            catch (Exception ex) { Check("Elsewhere_NoException", false, ex.GetBaseException().Message); }
+        }
+
+        private int m_reloadStart = -1;
+        private void UpdateHomeReload()
+        {
+            VehicleHomeArrival home = map.GetComponent<VehicleHomeArrival>();
+            if (m_reloadStart < 0)
+            {
+                m_reloadStart = m_ticks;
+                Check("HomeReload_VehicleAndOrderKept", m_impala != null && m_impala.Spawned && home.Unloading(m_impala) && VehicleHome.Requested(m_impala) && VehicleHome.CrewCount(m_impala) == 0, m_impala == null ? "null" : "unloading=" + home.Unloading(m_impala));
+                Check("HomeReload_CargoExact", CargoDefs.Select((d, i) => CountEverywhere(d) == CargoCounts[i]).All(x => x), Totals());
+                return;
+            }
+            m_store = map.zoneManager.AllZones.OfType<Zone_Stockpile>().FirstOrDefault(z => z.settings.filter.Allows(ThingDefOf.Gold) && !z.settings.filter.Allows(ThingDefOf.Steel));
+            bool delivered = CargoDefs.Select((d, i) => InStore(d) == CargoCounts[i]).All(x => x);
+            if (!delivered && m_ticks - m_reloadStart < 15000) return;
+            s_done = true;
+            Check("HomeReload_CargoInStorageExactly", delivered && CargoDefs.Select((d, i) => CountEverywhere(d) == CargoCounts[i]).All(x => x), Totals() + " after " + (m_ticks - m_reloadStart) + " ticks");
+            Write("VehicleFrameworkReloadProbe.json", false);
+        }
 
         private static bool Has(string flag)
         {
@@ -75,7 +269,7 @@ namespace TurboMegaMod
                 {
                     if (s_loadRequested || Current.ProgramState != ProgramState.Entry) return;
                     s_loadRequested = true;
-                    GameDataSaveLoader.LoadGame(SaveName);
+                    GameDataSaveLoader.LoadGame(HomeSave ? HomeSaveName : SaveName);
                 });
             }
         }
@@ -182,22 +376,47 @@ namespace TurboMegaMod
             return best.Valid ? best : neighbors.FirstOrDefault(t => !Find.World.Impassable(t));
         }
 
+        private int m_closedDialogs;
+        /// A dialog that pauses the game (a story letter, naming the colony) would stop the ticks this probe counts; nobody is there to close it.
+        public override void MapComponentUpdate()
+        {
+            if (s_done || map != Find.AnyPlayerHomeMap || !Fresh && !Reload) return;
+            if (m_ticks <= 300 || !Find.TickManager.Paused) return;
+            foreach (Window w in Find.WindowStack.Windows.Where(w => w.forcePause).ToList())
+            {
+                Log.Message("[TMM] Vehicle probe closes a pausing window: " + w.GetType().FullName);
+                Find.WindowStack.TryRemove(w, false);
+                m_closedDialogs++;
+            }
+            Find.TickManager.CurTimeSpeed = TimeSpeed.Ultrafast;
+        }
+
         public override void MapComponentTick()
         {
             if (s_done || map != Find.AnyPlayerHomeMap) return;
             if (!Fresh && !Reload) return;
             m_ticks++;
+            if (m_ticks > 300 && Find.TickManager.CurTimeSpeed != TimeSpeed.Ultrafast) Find.TickManager.CurTimeSpeed = TimeSpeed.Ultrafast;
+            if (Reload && HomeSave) { UpdateHomeReload(); return; }
             if (Reload) { if (m_ticks >= 300) FinishReload(); return; }
+            if (m_ticks > 320 && m_homeStage < 9) UpdateHome();
             if (m_ticks == 60) SpawnTruck();
             if (m_ticks == 90) StartDrive();
             if (m_ticks == 120) TestNewVehicles();
-            if (m_ticks == 200) StartWorldCaravan();
-            if (m_ticks > 200) UpdateCaravan();
+            // Driving needs the asynchronous path and real movement: leave the map once the truck has driven 5 cells (800 ticks at most).
+            bool drove = m_vehicle != null && m_vehicle.Spawned && m_startPos.IsValid && m_vehicle.Position.DistanceTo(m_startPos) >= 5f;
+            if (!m_caravanStarted && m_ticks >= 200 && (drove || m_ticks >= 800))
+            {
+                m_caravanStarted = true;
+                m_driveNote += " droveAtTick=" + m_ticks;
+                StartWorldCaravan();
+            }
+            if (m_caravanStarted) UpdateCaravan();
             if (m_ticks == 250) LaunchVertibird();
             if (m_ticks > 250) UpdateFlight();
             bool truckDone = m_caravanArrived && m_ticks >= m_caravanArrivedTick + 30;
             bool flightDone = m_vtbArrived || m_vtbLaunchTick < 0 && m_ticks > 260 || m_vtbLaunchTick >= 0 && m_ticks >= m_vtbLaunchTick + 8000;
-            if ((truckDone && flightDone) || m_ticks >= 9000) FinishFresh();
+            if ((truckDone && flightDone && m_homeStage == 9) || m_ticks >= 60000) FinishFresh();
         }
 
         /// Refuel, put a colonist in the driver's seat, start the engine and drive about 15 cells.
@@ -437,6 +656,7 @@ namespace TurboMegaMod
                         cell = map.Center + new IntVec3(0, 0, 15);
 
                     Thing impala = (Thing)spawn.Invoke(null, new object[] { impalaDef, cell, map, Faction.OfPlayer, (Rot4?)Rot4.North, false });
+                    m_impala = impala as Pawn;
                     Check("Spawned_TMM_Vehicle_Impala", impala != null && impala.Spawned, impala != null ? impala.Position.ToString() : "null");
 
                     if (impala != null)
@@ -621,6 +841,8 @@ namespace TurboMegaMod
 
             try { GameDataSaveLoader.SaveGame(SaveName); Check("SaveWritten", File.Exists(Path.Combine(GenFilePaths.SavedGamesFolderPath, SaveName + ".rws")), "checked"); }
             catch (Exception ex) { Check("SaveWritten", false, ex.GetBaseException().Message); }
+            Check("Home_Note", m_homeStage == 9, m_homeNote);
+            TestElsewhere();
             Write("VehicleFrameworkProbe.json", true);
         }
 

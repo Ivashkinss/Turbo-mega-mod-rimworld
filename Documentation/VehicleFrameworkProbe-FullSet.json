@@ -4,8 +4,8 @@
     "fullUserModSet":  true,
     "gameVersion":  "1.7.5000 rev1275",
     "localization":  {
-                         "keyed":  3636,
-                         "scalarFields":  4282,
+                         "keyed":  3652,
+                         "scalarFields":  4292,
                          "grammarLines":  94,
                          "displayPatches":  12,
                          "passed":  true,
@@ -16,8 +16,8 @@
     "mapActivity":  {
                         "mapLoaded":  true,
                         "observedActiveSeconds":  30,
-                        "framesAdvanced":  4056,
-                        "ticksAdvanced":  1727,
+                        "framesAdvanced":  1085,
+                        "ticksAdvanced":  11546,
                         "newsWindowsDismissedInTest":  0
                     },
     "settingsUi":  {
@@ -40,10 +40,10 @@
     "gpuLost":  false,
     "visualUiVerified":  false,
     "stoppedByTest":  true,
-    "productionAssemblySha256":  "2ae6cd2a37abce55ab12fcdcf78541a00b3f18339195fad6706cddad14efc2a5",
+    "productionAssemblySha256":  "2b35caf04907a1a98ad86e4c6074ff8ee8d640c969688c306de4f4d4d43edbec",
     "vehicleFramework":  {
                              "passed":  true,
-                             "checksCount":  31,
+                             "checksCount":  48,
                              "checks":  [
                                             {
                                                 "name":  "DefLoaded_TMM_Vehicle_Impala",
@@ -73,7 +73,7 @@
                                             {
                                                 "name":  "Spawned_TMM_Vehicle_Impala",
                                                 "passed":  true,
-                                                "actual":  "(127, 0, 127)"
+                                                "actual":  "(132, 0, 125)"
                                             },
                                             {
                                                 "name":  "Impala_CanMoveAndBoarded",
@@ -83,17 +83,17 @@
                                             {
                                                 "name":  "Spawned_TMM_Vehicle_GunnerTechnical",
                                                 "passed":  true,
-                                                "actual":  "(155, 0, 151)"
+                                                "actual":  "(155, 0, 136)"
                                             },
                                             {
                                                 "name":  "Spawned_TMM_Vehicle_CargoHauler",
                                                 "passed":  true,
-                                                "actual":  "(109, 0, 135)"
+                                                "actual":  "(99, 0, 146)"
                                             },
                                             {
                                                 "name":  "Spawned_TMM_Vehicle_Vertibird",
                                                 "passed":  true,
-                                                "actual":  "(139, 0, 95)"
+                                                "actual":  "(128, 0, 88)"
                                             },
                                             {
                                                 "name":  "Vertibird_EngineStartedAndLauncherReady",
@@ -103,7 +103,72 @@
                                             {
                                                 "name":  "Spawned_TMM_Vehicle_VertibirdEnclave",
                                                 "passed":  true,
-                                                "actual":  "(146, 0, 97)"
+                                                "actual":  "(164, 0, 102)"
+                                            },
+                                            {
+                                                "name":  "Home_CrewOfTwoAboard",
+                                                "passed":  true,
+                                                "actual":  "2"
+                                            },
+                                            {
+                                                "name":  "Home_LeftMap",
+                                                "passed":  true,
+                                                "actual":  "caravan=True"
+                                            },
+                                            {
+                                                "name":  "Home_VehicleEntered",
+                                                "passed":  true,
+                                                "actual":  "(246, 0, 116)"
+                                            },
+                                            {
+                                                "name":  "Home_CrewGotOut",
+                                                "passed":  true,
+                                                "actual":  "crew=Driver:True,Rider:True threat=False"
+                                            },
+                                            {
+                                                "name":  "Home_CargoKeptOnArrival",
+                                                "passed":  true,
+                                                "actual":  "Gold all=35 ground=0 store=0, Jade all=20 ground=0 store=0, ComponentSpacer all=4 ground=0 store=0"
+                                            },
+                                            {
+                                                "name":  "Home_UnloadingStarted",
+                                                "passed":  true,
+                                                "actual":  "unloading=True"
+                                            },
+                                            {
+                                                "name":  "Home_ButtonPresent",
+                                                "passed":  true,
+                                                "actual":  "checked"
+                                            },
+                                            {
+                                                "name":  "Home_RepeatedOrderChangesNothing",
+                                                "passed":  true,
+                                                "actual":  "Gold all=35 ground=0 store=0, Jade all=20 ground=0 store=0, ComponentSpacer all=4 ground=0 store=0"
+                                            },
+                                            {
+                                                "name":  "Home_CrewMovesOn",
+                                                "passed":  true,
+                                                "actual":  "GotoWander,GotoWander"
+                                            },
+                                            {
+                                                "name":  "Home_CargoInStorageExactly",
+                                                "passed":  true,
+                                                "actual":  "Gold all=35 ground=35 store=35, Jade all=20 ground=20 store=20, ComponentSpacer all=4 ground=4 store=4 after 11584 ticks"
+                                            },
+                                            {
+                                                "name":  "Home_UnloadingEnded",
+                                                "passed":  true,
+                                                "actual":  "unloading=False"
+                                            },
+                                            {
+                                                "name":  "Home_ParkedCargoStaysPut",
+                                                "passed":  true,
+                                                "actual":  "checked"
+                                            },
+                                            {
+                                                "name":  "Home_NoStorageCargoAvailable",
+                                                "passed":  true,
+                                                "actual":  "ground=15 all=15"
                                             },
                                             {
                                                 "name":  "VehiclesAssemblyLoaded",
@@ -133,17 +198,17 @@
                                             {
                                                 "name":  "HunterTruckSpawned",
                                                 "passed":  true,
-                                                "actual":  "spawned=False pos=(141, 0, 109)"
+                                                "actual":  "spawned=False pos=(123, 0, 143)"
                                             },
                                             {
                                                 "name":  "HunterTruckSurvivesTicks",
                                                 "passed":  true,
-                                                "actual":  "469"
+                                                "actual":  "13807"
                                             },
                                             {
                                                 "name":  "HunterTruckDrives",
                                                 "passed":  true,
-                                                "actual":  "boarded=True passBoarded=True canMove=True dest=(142, 0, 112) moved=10"
+                                                "actual":  "boarded=True passBoarded=True canMove=True dest=(135, 0, 149) droveAtTick=200 moved=6"
                                             },
                                             {
                                                 "name":  "HunterTruckHasFuelComp",
@@ -153,7 +218,7 @@
                                             {
                                                 "name":  "VehicleCaravanFormed",
                                                 "passed":  true,
-                                                "actual":  "arrived at tile=88871,0 (moving=False) fuelBefore=79.97231 fuelAfter=78.96257"
+                                                "actual":  "arrived at tile=48094,0 (moving=False) fuelBefore=79.97231 fuelAfter=78.96257"
                                             },
                                             {
                                                 "name":  "VehicleCaravanDepartedMap",
@@ -163,7 +228,7 @@
                                             {
                                                 "name":  "VehicleCaravanArrivedAtDestination",
                                                 "passed":  true,
-                                                "actual":  "arrived=True tile=88871,0 dest=88871,0"
+                                                "actual":  "arrived=True tile=48094,0 dest=48094,0"
                                             },
                                             {
                                                 "name":  "VehicleCaravanConsumedFuel",
@@ -173,22 +238,22 @@
                                             {
                                                 "name":  "Vertibird_LeftMapOnLaunch",
                                                 "passed":  true,
-                                                "actual":  "launched from 17018,0 to 88875,0 fuel=599.9603; landed as caravan at 88875,0 after 279 ticks"
+                                                "actual":  "launched from 21458,0 to 115564,0 fuel=599.9603; landed as caravan at 115564,0 after 280 ticks"
                                             },
                                             {
                                                 "name":  "Vertibird_FlewAsWorldObject",
                                                 "passed":  true,
-                                                "actual":  "launched from 17018,0 to 88875,0 fuel=599.9603; landed as caravan at 88875,0 after 279 ticks"
+                                                "actual":  "launched from 21458,0 to 115564,0 fuel=599.9603; landed as caravan at 115564,0 after 280 ticks"
                                             },
                                             {
                                                 "name":  "Vertibird_LandedAsCaravanAtDestination",
                                                 "passed":  true,
-                                                "actual":  "launched from 17018,0 to 88875,0 fuel=599.9603; landed as caravan at 88875,0 after 279 ticks"
+                                                "actual":  "launched from 21458,0 to 115564,0 fuel=599.9603; landed as caravan at 115564,0 after 280 ticks"
                                             },
                                             {
                                                 "name":  "Vertibird_FlightConsumedFuel",
                                                 "passed":  true,
-                                                "actual":  "before=599.9603 after=598.0927"
+                                                "actual":  "before=599.9603 after=598.046"
                                             },
                                             {
                                                 "name":  "PassengerRelativeRelationBeforeSave",
@@ -199,6 +264,26 @@
                                                 "name":  "SaveWritten",
                                                 "passed":  true,
                                                 "actual":  "checked"
+                                            },
+                                            {
+                                                "name":  "Home_Note",
+                                                "passed":  true,
+                                                "actual":  "saved in the middle of unloading: Gold all=35 ground=35 store=35, Jade all=20 ground=0 store=0, ComponentSpacer all=4 ground=0 store=0"
+                                            },
+                                            {
+                                                "name":  "Elsewhere_CrewAndCargoStayAboard",
+                                                "passed":  true,
+                                                "actual":  "crew=1 listed=False"
+                                            },
+                                            {
+                                                "name":  "Elsewhere_NoButton",
+                                                "passed":  true,
+                                                "actual":  "checked"
+                                            },
+                                            {
+                                                "name":  "Elsewhere_AircraftCrewStaysAboard",
+                                                "passed":  true,
+                                                "actual":  "caravan=True crew 1-\u003e1"
                                             }
                                         ]
                          },

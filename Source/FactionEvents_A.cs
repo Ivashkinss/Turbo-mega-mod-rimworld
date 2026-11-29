@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using ResourceRequirement = TurboMegaMod.StoryPayment.ResourceRequirement;
 using System.Linq;
 using RimWorld;
 using RimWorld.Planet;
@@ -165,6 +166,18 @@ namespace TurboMegaMod
             return options;
         }
 
+        public bool TryResolvePayment(Func<bool> tryPay)
+        {
+            if (resolved || ArchivedOnly) return false;
+            if (!tryPay())
+            {
+                Messages.Message("TMM.Event.Common.PaymentFailed".Translate(), MessageTypeDefOf.RejectInput);
+                return false;
+            }
+            CompleteAndRemove();
+            return true;
+        }
+
         public void CompleteAndRemove()
         {
             resolved = true;
@@ -180,6 +193,8 @@ namespace TurboMegaMod
             Scribe_Values.Look(ref eventKind, "tmm_eventKind", FactionEventChoiceKind.None);
             Scribe_References.Look(ref faction, "tmm_faction");
             Scribe_References.Look(ref map, "tmm_map");
+            // The archive keeps the letter after its caravan is gone; a destroyed world object is not saved.
+            if (Scribe.mode == LoadSaveMode.Saving && caravan != null && (caravan.Destroyed || !caravan.Spawned)) caravan = null;
             Scribe_References.Look(ref caravan, "tmm_caravan");
             Scribe_References.Look(ref subjectPawn, "tmm_subjectPawn");
             Scribe_References.Look(ref targetThing, "tmm_targetThing");
@@ -495,82 +510,61 @@ namespace TurboMegaMod
             faction.TryAffectGoodwillWith(Faction.OfPlayer, delta, true, true, null, target);
         }
 
+        private static bool IsSpendableSilver(Thing thing)
+        {
+            return thing != null && thing.def == ThingDefOf.Silver && !thing.Destroyed &&
+                thing.stackCount > 0 && !OutpostCaravanManager.IsMissionSilverThing(thing);
+        }
+
         public static int CountSilverOnMap(Map map)
         {
             if (map == null || map.listerThings == null) return 0;
-            int total = 0;
-            List<Thing> stacks = map.listerThings.ThingsOfDef(ThingDefOf.Silver);
-            for (int i = 0; i < stacks.Count; i++)
-            {
-                Thing t = stacks[i];
-                if (t != null && !t.Destroyed && t.Spawned && !t.IsForbidden(Faction.OfPlayer))
-                {
-                    total += t.stackCount;
-                }
-            }
-            return total;
+            return map.listerThings.ThingsOfDef(ThingDefOf.Silver).Where(t =>
+                IsSpendableSilver(t) && StoryPayment.IsEligibleMapItem(map, t, false)).Sum(t => t.stackCount);
         }
 
-        /// <summary>
-        /// Atomically verifies available silver and deducts it only if full amount is available.
-        /// </summary>
-        public static bool TryTakeSilverFromMap(Map map, int amount)
+        public static bool TryTakeSilverFromMap(Map map, int amount, Action onPaymentSecured = null)
         {
-            if (amount <= 0) return true;
-            if (CountSilverOnMap(map) < amount) return false;
-
-            int remaining = amount;
-            List<Thing> stacks = new List<Thing>(map.listerThings.ThingsOfDef(ThingDefOf.Silver));
-            for (int i = 0; i < stacks.Count && remaining > 0; i++)
+            if (map == null) return false;
+            if (amount <= 0)
             {
-                Thing t = stacks[i];
-                if (t == null || t.Destroyed || !t.Spawned || t.IsForbidden(Faction.OfPlayer)) continue;
-                int take = Math.Min(remaining, t.stackCount);
-                Thing split = t.SplitOff(take);
-                split.Destroy(DestroyMode.Vanish);
-                remaining -= take;
+                if (onPaymentSecured != null) onPaymentSecured();
+                return true;
             }
-            return remaining == 0;
+
+            int deducted;
+            return StoryPayment.TryDeductFromMap(map, ThingDefOf.Silver, amount, false, out deducted,
+                onPaymentSecured, IsSpendableSilver) && deducted == amount;
         }
 
         public static int CountSilverInCaravan(Caravan caravan)
         {
-            if (caravan == null || caravan.Destroyed) return 0;
-            int total = 0;
-            List<Thing> items = CaravanInventoryUtility.AllInventoryItems(caravan);
-            for (int i = 0; i < items.Count; i++)
+            if (caravan == null || caravan.Destroyed || caravan.Faction != Faction.OfPlayer) return 0;
+            int silver = 0;
+            foreach (Pawn pawn in caravan.PawnsListForReading)
             {
-                Thing t = items[i];
-                if (t != null && !t.Destroyed && t.def == ThingDefOf.Silver) total += t.stackCount;
+                if (pawn == null || pawn.Dead || pawn.Destroyed || pawn.inventory == null) continue;
+                silver += pawn.inventory.innerContainer.Where(IsSpendableSilver).Sum(t => t.stackCount);
             }
-            return total;
+            return silver;
         }
 
         public static bool TryTakeSilverFromCaravan(Caravan caravan, int amount)
         {
+            if (caravan == null || caravan.Destroyed) return false;
             if (amount <= 0) return true;
-            if (CountSilverInCaravan(caravan) < amount) return false;
-
-            int remaining = amount;
-            List<Thing> items = new List<Thing>(CaravanInventoryUtility.AllInventoryItems(caravan));
-            for (int i = 0; i < items.Count && remaining > 0; i++)
-            {
-                Thing t = items[i];
-                if (t == null || t.Destroyed || t.def != ThingDefOf.Silver) continue;
-                int take = Math.Min(remaining, t.stackCount);
-                Thing split = t.SplitOff(take);
-                split.Destroy(DestroyMode.Vanish);
-                remaining -= take;
-            }
-            return remaining == 0;
+            int deducted;
+            return StoryPayment.TryDeductFromCaravan(caravan, ThingDefOf.Silver, amount, out deducted,
+                null, IsSpendableSilver) && deducted == amount;
         }
 
-        public static bool TryTakeSingleThingFromMap(Map map, Thing target)
+        public static bool TryTakeSingleThingFromMap(Map map, Thing target, Action onPaymentSecured = null)
         {
-            if (map == null || target == null || target.Destroyed || !target.Spawned || target.Map != map) return false;
-            Thing split = target.SplitOff(1);
-            split.Destroy(DestroyMode.Vanish);
-            return true;
+            if (target == null || OutpostCaravanManager.IsMissionSilverThing(target) ||
+                !StoryPayment.IsEligibleMapItem(map, target, false)) return false;
+            int deducted;
+            return StoryPayment.TryDeductFromMap(map, target.def, 1, false, out deducted,
+                onPaymentSecured, t => t == target) && deducted == 1;
         }
 
         public static Thing FindHighTechItemOnMap(Map map)
@@ -611,6 +605,111 @@ namespace TurboMegaMod
                 if (t != null && !t.Destroyed && t.Spawned && !t.IsForbidden(Faction.OfPlayer) && t.stackCount >= 2) return t;
             }
             return FindHighTechItemOnMap(map);
+        }
+
+        internal static Action<string> TestBeforePaidRewardStep;
+
+        public static bool TryDeliverReward(Action deliver)
+        {
+            try
+            {
+                deliver();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Log.Warning("[TMM] FactionEvents: payment reward could not be delivered: " + ex.Message);
+                return false;
+            }
+        }
+
+        public static void DeliverPaidSupplies(Map map, params ResourceRequirement[] requirements)
+        {
+            if (map == null) throw new InvalidOperationException("No recipient map.");
+            ActiveTransporterInfo pod = new ActiveTransporterInfo { openDelay = 110 };
+            List<Thing> cargo = new List<Thing>();
+            try
+            {
+                foreach (ResourceRequirement requirement in requirements)
+                {
+                    ThingDef def = requirement.def;
+                    for (int remaining = requirement.count; remaining > 0;)
+                    {
+                        Thing thing = ThingMaker.MakeThing(def, def.MadeFromStuff ? GenStuff.DefaultStuffFor(def) : null);
+                        cargo.Add(thing);
+                        thing.stackCount = Math.Min(remaining, def.stackLimit);
+                        if (!pod.innerContainer.TryAdd(thing, false) || thing.holdingOwner != pod.innerContainer)
+                            throw new InvalidOperationException("Reward pod refused cargo.");
+                        remaining -= thing.stackCount;
+                    }
+                }
+
+                IntVec3 spot = DropCellFinder.TradeDropSpot(map);
+                if (!spot.IsValid || !spot.InBounds(map))
+                    throw new InvalidOperationException("No valid payment drop cell.");
+                if (TestBeforePaidRewardStep != null) TestBeforePaidRewardStep("pod");
+                DropPodUtility.MakeDropPodAt(spot, map, pod, Faction.OfPlayer);
+                if (cargo.Any(thing => thing.Destroyed || thing.MapHeld != map))
+                    throw new InvalidOperationException("Reward pod did not reach its recipient map.");
+                if (TestBeforePaidRewardStep != null) TestBeforePaidRewardStep("podSpawned");
+            }
+            catch
+            {
+                foreach (Thing thing in cargo)
+                {
+                    if (thing.Destroyed) continue;
+                    if (thing.holdingOwner != null) thing.holdingOwner.Remove(thing);
+                    thing.Destroy(DestroyMode.Vanish);
+                }
+
+                Thing podThing = pod.ParentHolder as Thing;
+                Thing incoming = podThing == null ? null : podThing.ParentHolder as Thing;
+                if (incoming != null && !incoming.Destroyed)
+                    incoming.Destroy(DestroyMode.Vanish);
+                else if (podThing != null && !podThing.Destroyed)
+                    podThing.Destroy(DestroyMode.Vanish);
+                throw;
+            }
+        }
+
+        public static List<Pawn> DeliverPaidMercenaries(Map map, Faction faction)
+        {
+            TMM_FactionEventsManager manager = TMM_FactionEventsManager.Instance;
+            if (map == null || manager == null) throw new InvalidOperationException("No mercenary recipient.");
+            IntVec3 entry = FindSafeEdgeCell(map);
+            if (!entry.IsValid || !entry.InBounds(map)) throw new InvalidOperationException("No mercenary entry cell.");
+            List<Pawn> hired = new List<Pawn>(2);
+            try
+            {
+                for (int i = 0; i < 2; i++)
+                {
+                    Pawn pawn = GenerateFactionPawn(Faction.OfPlayer, map, null, PawnKindDefOf.SpaceRefugee);
+                    if (pawn == null) throw new InvalidOperationException("Mercenary generation failed.");
+                    hired.Add(pawn);
+                    if (TestBeforePaidRewardStep != null) TestBeforePaidRewardStep("mercenary" + i);
+                    GenSpawn.Spawn(pawn, entry, map);
+                    if (!pawn.Spawned || pawn.Map != map)
+                        throw new InvalidOperationException("Mercenary arrival failed.");
+                }
+
+                manager.Schedule(new DelayedFactionTask
+                {
+                    kind = DelayedFactionTaskKind.MercenariesLeave,
+                    triggerTick = Find.TickManager.TicksGame + 60000 * 15,
+                    map = map,
+                    faction = faction,
+                    pawns = hired
+                });
+                return hired;
+            }
+            catch
+            {
+                foreach (Pawn pawn in hired)
+                {
+                    SaveHygiene.DiscardUnused(pawn);
+                }
+                throw;
+            }
         }
 
         public static void DropItemsNearCenter(Map map, ThingDef def, int count)
@@ -777,12 +876,9 @@ namespace TurboMegaMod
             }
             surrender.action = delegate
             {
-                if (FactionEventHelper.TryTakeSingleThingFromMap(letter.map, letter.targetThing))
-                {
-                    FactionEventHelper.AdjustGoodwill(letter.faction, 15, letter.map);
-                    Messages.Message("TMM.Event.BosTechDemand.AcceptMsg".Translate(letter.faction != null ? letter.faction.Name : "Brotherhood"), MessageTypeDefOf.PositiveEvent);
-                }
-                letter.CompleteAndRemove();
+                if (!letter.TryResolvePayment(() => FactionEventHelper.TryTakeSingleThingFromMap(letter.map, letter.targetThing))) return;
+                FactionEventHelper.AdjustGoodwill(letter.faction, 15, letter.map);
+                Messages.Message("TMM.Event.BosTechDemand.AcceptMsg".Translate(letter.faction != null ? letter.faction.Name : "Brotherhood"), MessageTypeDefOf.PositiveEvent);
             };
             surrender.resolveTree = true;
             options.Add(surrender);
@@ -939,13 +1035,13 @@ namespace TurboMegaMod
             }
             trade.action = delegate
             {
-                if (FactionEventHelper.TryTakeSingleThingFromMap(letter.map, letter.targetThing))
-                {
-                    FactionEventHelper.DropItemsNearCenter(letter.map, ThingDefOf.MedicineIndustrial, letter.rewardAmount > 0 ? letter.rewardAmount : 10);
-                    FactionEventHelper.AdjustGoodwill(letter.faction, 10, letter.map);
-                    Messages.Message("TMM.Event.OutcastsTechForMeds.AcceptMsg".Translate(), MessageTypeDefOf.PositiveEvent);
-                }
-                letter.CompleteAndRemove();
+                int count = letter.rewardAmount > 0 ? letter.rewardAmount : 10;
+                if (!letter.TryResolvePayment(() => FactionEventHelper.TryTakeSingleThingFromMap(letter.map, letter.targetThing,
+                    () => FactionEventHelper.DeliverPaidSupplies(letter.map, new ResourceRequirement(ThingDefOf.MedicineIndustrial, count)))))
+                    return;
+
+                FactionEventHelper.AdjustGoodwill(letter.faction, 10, letter.map);
+                Messages.Message("TMM.Event.OutcastsTechForMeds.AcceptMsg".Translate(), MessageTypeDefOf.PositiveEvent);
             };
             trade.resolveTree = true;
             options.Add(trade);
@@ -1007,12 +1103,9 @@ namespace TurboMegaMod
             }
             pay.action = delegate
             {
-                if (FactionEventHelper.TryTakeSilverFromCaravan(letter.caravan, letter.silverCost))
-                {
-                    FactionEventHelper.AdjustGoodwill(letter.faction, 5, null);
-                    Messages.Message("TMM.Event.OutcastsCaravanAmbush.PaidMsg".Translate(letter.silverCost), letter.caravan, MessageTypeDefOf.NeutralEvent);
-                }
-                letter.CompleteAndRemove();
+                if (!letter.TryResolvePayment(() => FactionEventHelper.TryTakeSilverFromCaravan(letter.caravan, letter.silverCost))) return;
+                FactionEventHelper.AdjustGoodwill(letter.faction, 5, null);
+                Messages.Message("TMM.Event.OutcastsCaravanAmbush.PaidMsg".Translate(letter.silverCost), letter.caravan, MessageTypeDefOf.NeutralEvent);
             };
             pay.resolveTree = true;
             options.Add(pay);
@@ -1457,12 +1550,9 @@ namespace TurboMegaMod
             }
             pay.action = delegate
             {
-                if (FactionEventHelper.TryTakeSilverFromMap(letter.map, letter.silverCost))
-                {
-                    FactionEventHelper.AdjustGoodwill(letter.faction, 8, letter.map);
-                    Messages.Message("TMM.Event.GunnersExtortion.PaidMsg".Translate(letter.silverCost), MessageTypeDefOf.NeutralEvent);
-                }
-                letter.CompleteAndRemove();
+                if (!letter.TryResolvePayment(() => FactionEventHelper.TryTakeSilverFromMap(letter.map, letter.silverCost))) return;
+                FactionEventHelper.AdjustGoodwill(letter.faction, 8, letter.map);
+                Messages.Message("TMM.Event.GunnersExtortion.PaidMsg".Translate(letter.silverCost), MessageTypeDefOf.NeutralEvent);
             };
             pay.resolveTree = true;
             options.Add(pay);
@@ -1527,35 +1617,13 @@ namespace TurboMegaMod
             }
             hire.action = delegate
             {
-                if (letter.map != null && FactionEventHelper.TryTakeSilverFromMap(letter.map, letter.silverCost))
-                {
-                    List<Pawn> hired = new List<Pawn>();
-                    IntVec3 entry = FactionEventHelper.FindSafeEdgeCell(letter.map);
-                    for (int i = 0; i < 2; i++)
-                    {
-                        Pawn merc = FactionEventHelper.GenerateFactionPawn(Faction.OfPlayer, letter.map, null, PawnKindDefOf.SpaceRefugee);
-                        if (merc != null)
-                        {
-                            GenSpawn.Spawn(merc, entry, letter.map);
-                            hired.Add(merc);
-                        }
-                    }
-                    TMM_FactionEventsManager mgr = TMM_FactionEventsManager.Instance;
-                    if (mgr != null && hired.Count > 0)
-                    {
-                        mgr.Schedule(new DelayedFactionTask
-                        {
-                            kind = DelayedFactionTaskKind.MercenariesLeave,
-                            triggerTick = Find.TickManager.TicksGame + 60000 * 15, // 1 quadrum / season
-                            map = letter.map,
-                            faction = letter.faction,
-                            pawns = hired
-                        });
-                    }
-                    FactionEventHelper.AdjustGoodwill(letter.faction, 10, letter.map);
-                    Messages.Message("TMM.Event.GunnersMercContract.HiredMsg".Translate(hired.Count), MessageTypeDefOf.PositiveEvent);
-                }
-                letter.CompleteAndRemove();
+                List<Pawn> hired = null;
+                if (!letter.TryResolvePayment(() => FactionEventHelper.TryTakeSilverFromMap(letter.map, letter.silverCost,
+                    () => hired = FactionEventHelper.DeliverPaidMercenaries(letter.map, letter.faction))))
+                    return;
+
+                FactionEventHelper.AdjustGoodwill(letter.faction, 10, letter.map);
+                Messages.Message("TMM.Event.GunnersMercContract.HiredMsg".Translate(hired.Count), MessageTypeDefOf.PositiveEvent);
             };
             hire.resolveTree = true;
             options.Add(hire);
@@ -1700,15 +1768,15 @@ namespace TurboMegaMod
             }
             buy.action = delegate
             {
-                if (letter.map != null && FactionEventHelper.TryTakeSilverFromMap(letter.map, letter.silverCost))
-                {
-                    FactionEventHelper.DropItemsNearCenter(letter.map, ThingDefOf.MealSurvivalPack, 16);
-                    FactionEventHelper.DropItemsNearCenter(letter.map, ThingDefOf.MedicineIndustrial, 8);
-                    FactionEventHelper.DropItemsNearCenter(letter.map, ThingDefOf.ComponentIndustrial, 6);
-                    FactionEventHelper.AdjustGoodwill(letter.faction, 8, letter.map);
-                    Messages.Message("TMM.Event.VaultTecSupplyCaravan.BoughtMsg".Translate(), MessageTypeDefOf.PositiveEvent);
-                }
-                letter.CompleteAndRemove();
+                if (!letter.TryResolvePayment(() => FactionEventHelper.TryTakeSilverFromMap(letter.map, letter.silverCost,
+                    () => FactionEventHelper.DeliverPaidSupplies(letter.map,
+                        new ResourceRequirement(ThingDefOf.MealSurvivalPack, 16),
+                        new ResourceRequirement(ThingDefOf.MedicineIndustrial, 8),
+                        new ResourceRequirement(ThingDefOf.ComponentIndustrial, 6)))))
+                    return;
+
+                FactionEventHelper.AdjustGoodwill(letter.faction, 8, letter.map);
+                Messages.Message("TMM.Event.VaultTecSupplyCaravan.BoughtMsg".Translate(), MessageTypeDefOf.PositiveEvent);
             };
             buy.resolveTree = true;
             options.Add(buy);

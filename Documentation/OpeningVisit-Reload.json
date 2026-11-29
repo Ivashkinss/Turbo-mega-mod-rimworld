@@ -1,21 +1,23 @@
-{
-  "openingVisitReload": {
-    "passed": true,
-    "checks": 7,
-    "errors": []
-  },
-  "mapActivity": {
-    "mapLoaded": true,
-    "observedActiveSeconds": 30,
-    "framesAdvanced": 4184,
-    "ticksAdvanced": 1763,
-    "newsWindowsDismissedInTest": 0
-  },
-  "runtimeErrors": 0,
-  "unresolvedReferences": 0,
-  "gpuLost": false,
-  "isolatedFixtureSave": true,
-  "userSaveTested": false,
-  "productionAssemblySha256": "c21bdb3ba33a3af93c21af87878a39b97c7d8f08d9ebf7f36325b24e974b773b",
-  "passed": true
+﻿{
+    "openingVisitReload":  {
+                               "passed":  true,
+                               "checks":  7,
+                               "errors":  [
+
+                                          ]
+                           },
+    "mapActivity":  {
+                        "mapLoaded":  true,
+                        "observedActiveSeconds":  30,
+                        "framesAdvanced":  4167,
+                        "ticksAdvanced":  1766,
+                        "newsWindowsDismissedInTest":  0
+                    },
+    "runtimeErrors":  0,
+    "unresolvedReferences":  0,
+    "gpuLost":  false,
+    "isolatedFixtureSave":  true,
+    "userSaveTested":  false,
+    "productionAssemblySha256":  "1f5e295e6d6fd0ce774e7bc3a0be90e4e31cbd40dfe15517679038a0c1854b06",
+    "passed":  true
 }

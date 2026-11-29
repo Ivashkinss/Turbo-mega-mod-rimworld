@@ -16,6 +16,8 @@ namespace TurboMegaMod
     public static class InGameWorldTrafficInteractionProbe
     {
         private const string ProbeFlag = "-tmm-traffic-interaction-probe";
+        private const string ReloadFlag = "-tmm-traffic-interaction-reload";
+        private static bool reload;
         private const string ReportDirArgPrefix = "-tmm-probe-dir=";
         private const string MainReportFileName = "WorldTrafficInteractionProbe.json";
         private const string UiReportFileName = "WorldTrafficInteractionUiProbe.json";
@@ -42,6 +44,12 @@ namespace TurboMegaMod
                     if (string.Equals(arg, ProbeFlag, StringComparison.OrdinalIgnoreCase))
                     {
                         Enabled = true;
+                    }
+                    else if (string.Equals(arg, ReloadFlag, StringComparison.OrdinalIgnoreCase))
+                    {
+                        Enabled = true;
+                        reload = true;
+                        LongEventHandler.ExecuteWhenFinished(() => GameDataSaveLoader.LoadGame("TMM-TrafficInteraction"));
                     }
                     else if (arg.StartsWith(ReportDirArgPrefix, StringComparison.OrdinalIgnoreCase))
                     {
@@ -72,10 +80,33 @@ namespace TurboMegaMod
             if (LongEventHandler.AnyEventNowOrWaiting) return;
 
             readyFrames++;
-            if (readyFrames < 30) return;
+            if (readyFrames < (reload ? 1 : 30)) return;
 
             started = true;
+            if (reload) { RunReload(); return; }
             RunProbe();
+        }
+
+        private static void RunReload()
+        {
+            List<string> wrong = new List<string>();
+            string[] rows = File.ReadAllLines(Path.Combine(GenFilePaths.SaveDataFolderPath, "TrafficHoldings.txt"));
+            foreach (string row in rows)
+            {
+                string id = row.Substring(0, row.IndexOf(';')), held = row.Substring(row.IndexOf(';') + 1);
+                Pawn p = Find.Maps.SelectMany(m => m.mapPawns.AllPawns).FirstOrDefault(x => x.ThingID == id);
+                if (p == null || Holdings(p) != held) wrong.Add(id + ": " + held + " -> " + (p == null ? "no pawn" : Holdings(p)));
+            }
+            WorldTrafficCustody custody = WorldTrafficCustody.Instance;
+            Thing steel = custody == null || custody.HeldCount != 1 ? null : custody.GetDirectlyHeldThings()[0];
+            bool kept = steel != null && steel.def == ThingDefOf.Steel && steel.stackCount == 7;
+            if (custody != null) custody.RetryNow();
+            bool delivered = kept && custody.HeldCount == 0 && (steel.Destroyed || steel.Spawned || steel.holdingOwner != null);
+            if (!kept || !delivered) wrong.Add("custody kept=" + kept + " delivered=" + delivered);
+            bool ok = rows.Length > 0 && wrong.Count == 0;
+            completed = true;
+            File.WriteAllText(Path.Combine(GenFilePaths.SaveDataFolderPath, "WorldTrafficInteractionReloadProbe.json"), "{\"passed\":" + (ok ? "true" : "false") + ",\"checks\":[{\"name\":\"EnemyGoodsAfterLoad\",\"passed\":" + (ok ? "true" : "false") +
+                ",\"actual\":\"pawns=" + rows.Length + " " + string.Join(" | ", wrong.ToArray()).Replace("\\", "").Replace("\"", "'") + "\"}],\"errors\":[]}");
         }
 
         private static void OnLogMessageReceived(string condition, string stackTrace, LogType type)
@@ -394,6 +425,23 @@ namespace TurboMegaMod
                     + " silver(" + playerSilverBefore + "+" + trafficSilverBefore + " -> " + playerSilverAfter + "+" + trafficSilverAfter + ")");
             }
 
+            TradeFaults(report, traffic, playerCaravan, trafficCaravan, traderLeader, buyDef, sellDef);
+            playerCaravan = AttackFaults(report, traffic, route, playerCaravan, ref trafficCaravan, expectedAttackLabel);
+            // Combat drugs, whose fate on entering the battle is followed below pawn by pawn.
+            for (int i = 0; i < trafficCaravan.PawnsListForReading.Count && i < 3; i++)
+            {
+                Pawn user = trafficCaravan.PawnsListForReading[i];
+                if (user.inventory == null || !user.RaceProps.Humanlike) continue;
+                foreach (string drug in new[] { "GoJuice", "Yayo" })
+                {
+                    Thing dose = ThingMaker.MakeThing(ThingDef.Named(drug));
+                    dose.stackCount = 2;
+                    user.inventory.innerContainer.TryAdd(dose, true);
+                }
+            }
+            Dictionary<Pawn, string> holdingsBefore = new Dictionary<Pawn, string>();
+            foreach (Pawn holder in trafficCaravan.PawnsListForReading) holdingsBefore[holder] = Holdings(holder);
+
             // 6. Test Attack confirmation dialog and battle map execution.
             List<Pawn> expectedEnemyPawns = new List<Pawn>();
             HashSet<int> expectedEnemyIds = new HashSet<int>();
@@ -569,6 +617,20 @@ namespace TurboMegaMod
                 }
             }
 
+            // Strict: every enemy holds exactly what it held before the battle, in its inventory and hands together.
+            List<string> changedHoldings = new List<string>();
+            foreach (KeyValuePair<Pawn, string> kv in holdingsBefore)
+                if (Holdings(kv.Key) != kv.Value) changedHoldings.Add(kv.Key.LabelShort + ": " + kv.Value + " -> " + Holdings(kv.Key));
+            Extra(report, "EveryEnemyKeepsExactGoods", changedHoldings.Count == 0 && holdingsBefore.Values.Any(x => x.Contains("GoJuice=2") && x.Contains("Yayo=2")), string.Join(" | ", changedHoldings.ToArray()));
+            File.WriteAllLines(Path.Combine(GenFilePaths.SaveDataFolderPath, "TrafficHoldings.txt"), holdingsBefore.Keys.Where(p => p.Spawned).Select(p => p.ThingID + ";" + Holdings(p)).ToArray());
+            // Something waits in custody while the game is saved.
+            Thing waiting = ThingMaker.MakeThing(ThingDefOf.Steel);
+            waiting.stackCount = 7;
+            WorldTrafficCustody.Keep(waiting, null, true);
+            GameDataSaveLoader.SaveGame("TMM-TrafficInteraction");
+            WorldTrafficCustody.Instance.RetryNow();
+            Extra(report, "CustodyDelivers", WorldTrafficCustody.Instance.HeldCount == 0 && !waiting.Destroyed && (waiting.Spawned || waiting.holdingOwner != null), "held=" + WorldTrafficCustody.Instance.HeldCount);
+
             report.expectedEnemyCount = expectedEnemyIds.Count;
             report.matchedEnemyCount = matchedEnemies;
             report.sameEnemiesOnBattleMap = expectedEnemyIds.Count > 0 && matchedEnemies == expectedEnemyIds.Count;
@@ -594,6 +656,181 @@ namespace TurboMegaMod
 
             report.reattackBlockedNoDuplicates = (retryMap == null) && (spawnedCountAfterRetry == spawnedCountBeforeRetry);
             uiReport.gizmosClearedAfterAttack = !WorldTrafficInteraction.GetInteractableTrafficCaravans(playerCaravan).Contains(trafficCaravan);
+        }
+
+        // ---- Faults in the middle of a deal or an attack: nothing may be lost, doubled or left without an owner.
+
+        private static void Extra(ProbeReport report, string name, bool passed, string detail)
+        {
+            report.extra.Add(name + ": " + (passed ? "ok" : "FAIL") + (string.IsNullOrEmpty(detail) ? "" : " " + detail));
+        }
+
+        private static string Holdings(Pawn p)
+        {
+            SortedDictionary<string, int> sum = new SortedDictionary<string, int>(StringComparer.Ordinal);
+            List<Thing> all = new List<Thing>();
+            if (p.inventory != null) all.AddRange(p.inventory.innerContainer.InnerListForReading);
+            if (p.carryTracker != null && p.carryTracker.CarriedThing != null) all.Add(p.carryTracker.CarriedThing);
+            foreach (Thing t in all) { int n; sum.TryGetValue(t.def.defName, out n); sum[t.def.defName] = n + t.stackCount; }
+            return string.Join(",", sum.Select(kv => kv.Key + "=" + kv.Value).ToArray());
+        }
+
+        private static string State(Caravan c)
+        {
+            if (c == null || c.Destroyed || !c.Spawned) return "gone";
+            return c.Tile + "{" + string.Join(" ", c.PawnsListForReading.OrderBy(p => p.thingIDNumber).Select(p => p.ThingID + "/" + (p.Faction == null ? "-" : p.Faction.loadID.ToString()) + "[" + Holdings(p) + "]").ToArray()) + "}";
+        }
+
+        private static string Relations(Faction f)
+        {
+            FactionRelation a = f.RelationWith(Faction.OfPlayer, true), b = Faction.OfPlayer.RelationWith(f, true);
+            return a.baseGoodwill + "/" + a.kind + "/" + b.baseGoodwill + "/" + b.kind;
+        }
+
+        private static bool Deal(Caravan player, Caravan npc, ThingDef buyDef, int buy, ThingDef sellDef, int sell, Action<TradeDeal> beforeExecute, out string note)
+        {
+            note = "";
+            if (!WorldTrafficInteraction.SetupTradeSession(player, npc)) { note = "no session"; return false; }
+            List<Tradeable> all = TradeSession.deal.AllTradeables;
+            Tradeable b = FindTradeable(all, buyDef, Transactor.Trader, buy), s = FindTradeable(all, sellDef, Transactor.Colony, sell);
+            bool ready = b != null && s != null && TryAdjustTradeable(b, buy, TradeAction.PlayerBuys) && TryAdjustTradeable(s, sell, TradeAction.PlayerSells);
+            TradeSession.deal.UpdateCurrencyCount();
+            if (!ready) { note = "not adjusted"; TradeSession.Close(); return false; }
+            if (beforeExecute != null) beforeExecute(TradeSession.deal);
+            bool traded;
+            bool executed = TradeSession.deal.TryExecute(out traded);
+            note = "executed=" + executed + " traded=" + traded;
+            TradeSession.Close();
+            return executed || traded;
+        }
+
+        private static void TradeFaults(ProbeReport report, WorldTraffic traffic, Caravan player, Caravan npc, Pawn trader, ThingDef buyDef, ThingDef sellDef)
+        {
+            WorldTrafficCustody custody = WorldTrafficCustody.Instance;
+            if (CountItemInCaravan(player, sellDef) < 6) AddRealItemToCaravan(player, sellDef, 6);
+            if (CountItemInCaravan(npc, buyDef) < 4) AddRealItemToCaravan(npc, buyDef, 6);
+            Func<string> state = () => State(player) + State(npc) + Relations(npc.Faction) + " custody=" + custody.HeldCount;
+            string before = state(), note;
+            bool went;
+            Action<string, Func<Thing, Pawn, bool>> refused = delegate(string name, Func<Thing, Pawn, bool> refuse)
+            {
+                WorldTrafficInteraction.TestRefuseReceive = refuse;
+                try { went = Deal(player, npc, buyDef, 2, sellDef, 2, null, out note); } finally { WorldTrafficInteraction.TestRefuseReceive = null; }
+                string after = state();
+                Extra(report, name, !went && note.StartsWith("executed") && after == before, note + (after == before ? "" : " before " + before + " after " + after));
+            };
+            // Whichever way the silver goes, somewhere in this deal money has to change hands; each side is refused in turn.
+            refused("CurrencyRefused", (t, p) => t.def == ThingDefOf.Silver);
+            refused("SoldGoodsRefused", (t, p) => t.def == sellDef);
+            refused("BoughtGoodsRefused", (t, p) => t.def == buyDef);
+
+            // Refused both ways: the whole sold stack can neither stay with the buyer nor go back; it waits in custody and is saved there.
+            int whole = CountItemInCaravan(player, sellDef), npcHad = CountItemInCaravan(npc, sellDef);
+            WorldTrafficInteraction.TestRefuseReceive = (t, p) => t.def == ThingDefOf.Silver || t.def == buyDef;
+            WorldTrafficInteraction.TestRefuseReturn = (t, p) => true;
+            try { went = Deal(player, npc, buyDef, 2, sellDef, whole, null, out note); }
+            finally { WorldTrafficInteraction.TestRefuseReceive = null; WorldTrafficInteraction.TestRefuseReturn = null; }
+            int held = custody.GetDirectlyHeldThings().Where(t => t.def == sellDef).Sum(t => t.stackCount);
+            bool conserved = CountItemInCaravan(player, sellDef) + CountItemInCaravan(npc, sellDef) + held == whole + npcHad;
+            Extra(report, "RefusedTwiceKeptInCustody", !went && held > 0 && conserved, note + " held=" + held + " whole=" + whole + " player=" + CountItemInCaravan(player, sellDef) + " npc=" + CountItemInCaravan(npc, sellDef));
+            custody.RetryNow();
+            string returned = state();
+            Extra(report, "CustodyReturnsToOwner", returned == before, returned == before ? "" : "before " + before + " after " + returned);
+
+            WorldTrafficInteraction.TestRefuseReceive = (t, p) => t.def == ThingDefOf.Silver || t.def == buyDef;
+            WorldTrafficInteraction.TestRefuseReturn = (t, p) => true;
+            try { went = Deal(player, npc, buyDef, 2, sellDef, whole - 1, null, out note); }
+            finally { WorldTrafficInteraction.TestRefuseReceive = null; WorldTrafficInteraction.TestRefuseReturn = null; }
+            int heldPartial = custody.GetDirectlyHeldThings().Where(t => t.def == sellDef).Sum(t => t.stackCount);
+            int keptByPlayer = CountItemInCaravan(player, sellDef);
+            Extra(report, "PartialSplitRefusalConservesExactGoods", !went && keptByPlayer >= 1 && heldPartial > 0 &&
+                keptByPlayer + heldPartial + CountItemInCaravan(npc, sellDef) == whole + npcHad,
+                note + " left=" + keptByPlayer + " held=" + heldPartial);
+            custody.RetryNow();
+            Extra(report, "PartialSplitReturnsToOwner", state() == before, state());
+
+            // Stale sessions: the route or the trader is gone between opening and confirming.
+            WorldTrafficRoute route = traffic.Route(npc);
+            went = Deal(player, npc, buyDef, 2, sellDef, 2, d => traffic.routes.Remove(route), out note);
+            traffic.routes.Add(route);
+            Extra(report, "RouteGoneCancels", !went && note.StartsWith("executed") && state() == before, note);
+            went = Deal(player, npc, buyDef, 2, sellDef, 2, d => npc.RemovePawn(trader), out note);
+            if (!npc.ContainsPawn(trader)) npc.AddPawn(trader, true);
+            Extra(report, "TraderGoneCancels", !went && note.StartsWith("executed") && state() == before, note + (state() == before ? "" : " after " + state()));
+
+            // A traded animal that the other side does not accept stays, with its faction.
+            Pawn animal = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Muffalo, Faction.OfPlayer, forceGenerateNewPawn: true));
+            player.AddPawn(animal, true);
+            string withAnimal = state();
+            Pawn negotiator = WorldTrafficInteraction.FindBestNegotiator(player);
+            WorldTrafficInteraction.SetupTradeSession(player, npc);
+            WorldTrafficInteraction.TestRefuseReceive = (t, p) => t == animal;
+            try { trader.trader.GiveSoldThingToTrader(animal, 1, negotiator); } finally { WorldTrafficInteraction.TestRefuseReceive = null; }
+            Extra(report, "RefusedAnimalStays", state() == withAnimal, state() == withAnimal ? "" : state());
+            trader.trader.GiveSoldThingToTrader(animal, 1, negotiator);
+            Extra(report, "SoldAnimalMoves", npc.ContainsPawn(animal) && !player.ContainsPawn(animal) && animal.Faction != Faction.OfPlayer, "faction=" + animal.Faction);
+            TradeSession.Close();
+            if (npc.ContainsPawn(animal)) npc.RemovePawn(animal);
+            if (!animal.Destroyed) animal.Destroy(DestroyMode.Vanish);
+
+            // And the same deal without faults still goes through, once.
+            int silver = CountItemInCaravan(player, ThingDefOf.Silver) + CountItemInCaravan(npc, ThingDefOf.Silver), sold = CountItemInCaravan(player, sellDef), bought = CountItemInCaravan(player, buyDef);
+            went = Deal(player, npc, buyDef, 2, sellDef, 2, null, out note);
+            Extra(report, "CleanDealAfterFaults", went && CountItemInCaravan(player, sellDef) == sold - 2 && CountItemInCaravan(player, buyDef) == bought + 2 &&
+                CountItemInCaravan(player, ThingDefOf.Silver) + CountItemInCaravan(npc, ThingDefOf.Silver) == silver && custody.HeldCount == 0 && !HasSharedThingIds(player, npc), note);
+        }
+
+
+        private static Caravan AttackFaults(ProbeReport report, WorldTraffic traffic, WorldTrafficRoute route, Caravan player, ref Caravan npc, string attackLabel)
+        {
+            Pawn leader = player.PawnsListForReading[0];
+            int enemies = npc.PawnsListForReading.Count(p => !p.Dead);
+            Faction faction = npc.Faction;
+            foreach (string step in new[] { "map", "enemy0", "enemy" + (enemies - 1), "diplomacy", "player" })
+            {
+                string before = State(player) + State(npc) + Relations(faction) + " maps=" + Find.Maps.Count + " objects=" + Find.WorldObjects.AllWorldObjects.Count(o => o.Tile == player.Tile) + " routes=" + traffic.routes.Count;
+                WorldTrafficInteraction.TestFailAttackStep = step;
+                Map map;
+                try { map = WorldTrafficInteraction.ExecuteAttack(player, npc, false); } finally { WorldTrafficInteraction.TestFailAttackStep = null; }
+                player = leader.GetCaravan();
+                npc = route.caravan;
+                string after = State(player) + State(npc) + Relations(faction) + " maps=" + Find.Maps.Count + " objects=" + (player == null ? -1 : Find.WorldObjects.AllWorldObjects.Count(o => o.Tile == player.Tile)) + " routes=" + traffic.routes.Count;
+                Extra(report, "AttackFailsAt_" + step, map == null && before == after && traffic.routes.Contains(route) && WorldTrafficInteraction.IsValidTrafficCaravan(npc), before == after ? "" : "before " + before + " after " + after);
+                if (player == null) throw new InvalidOperationException("player caravan lost after a failed attack at " + step);
+            }
+
+            // A story truce blocks the attack with its reason on the button.
+            System.Collections.IList backups = (System.Collections.IList)AccessTools.Field(typeof(StoryRelationRestorer), "backups").GetValue(StoryRelationRestorer.Instance);
+            StoryFactionBackup truce = new StoryFactionBackup { factionId = faction.loadID };
+            backups.Add(truce);
+            Blocked(report, "TruceBlocks", player, npc, attackLabel, "TMM_TrafficAttackBlockedTruce".Translate(faction.Name));
+            backups.Remove(truce);
+
+            // No free tile: the shared tile and all its neighbours are taken.
+            List<WorldObject> fill = new List<WorldObject>();
+            List<PlanetTile> tiles = new List<PlanetTile>();
+            Find.WorldGrid.GetTileNeighbors(player.Tile, tiles);
+            tiles.Add(player.Tile);
+            foreach (PlanetTile t in tiles)
+                if (Find.WorldObjects.MapParentAt(t) == null)
+                {
+                    WorldObject o = WorldObjectMaker.MakeWorldObject(WorldObjectDefOf.Ambush);
+                    o.Tile = t;
+                    Find.WorldObjects.Add(o);
+                    fill.Add(o);
+                }
+            Blocked(report, "NoFreeTileBlocks", player, npc, attackLabel, "TMM_TrafficAttackBlockedNoTile".Translate());
+            foreach (WorldObject o in fill) o.Destroy();
+            return player;
+        }
+
+        private static void Blocked(ProbeReport report, string name, Caravan player, Caravan npc, string attackLabel, string reason)
+        {
+            string before = State(player) + State(npc) + Relations(npc.Faction) + Find.Maps.Count;
+            Command_Action attack = FindCommandByLabel(player.GetGizmos().ToList(), attackLabel);
+            Map map = WorldTrafficInteraction.ExecuteAttack(player, npc, false);
+            string after = State(player) + State(npc) + Relations(npc.Faction) + Find.Maps.Count;
+            Extra(report, name, attack != null && attack.Disabled && attack.disabledReason == reason && map == null && before == after, attack == null ? "no button" : attack.Disabled + " " + attack.disabledReason);
         }
 
         private static WorldTrafficRoute AcquireOrCreateTrafficRoute(WorldTraffic traffic, out string mode)
@@ -1080,6 +1317,7 @@ namespace TurboMegaMod
         {
             return string.IsNullOrEmpty(r.fatalException)
                 && r.errorCount == 0
+                && r.extra.Count >= 18 && !r.extra.Any(x => x.Contains(": FAIL"))
                 && r.playerCaravanCreated
                 && r.sameTileVerified
                 && r.gizmosAppeared
@@ -1200,6 +1438,7 @@ namespace TurboMegaMod
             AppendJsonBool(sb, "failedAttackRolledBack", r.failedAttackRolledBack, true);
             AppendJsonInt(sb, "errorCount", r.errorCount, true);
             AppendJsonString(sb, "fatalException", r.fatalException, true);
+            AppendJsonStringList(sb, "extra", r.extra, true);
             AppendJsonStringList(sb, "notes", r.notes, true);
             AppendJsonStringList(sb, "errors", r.errors, false);
             sb.AppendLine("}");
@@ -1303,6 +1542,7 @@ namespace TurboMegaMod
         private sealed class ProbeReport
         {
             public bool passed;
+            public readonly List<string> extra = new List<string>();
             public string trafficStartMode = string.Empty;
             public string factionName = string.Empty;
             public int trafficCaravanId;

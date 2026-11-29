@@ -131,7 +131,7 @@ public sealed class DemonXenotypeProbe : MapComponent
 
         // Portraits without apparel so horns, eyes and tail are visible; saved for human review.
         int saved = 0;
-        foreach (Rot4 rot in new[] { Rot4.South, Rot4.East, Rot4.North })
+        foreach (Rot4 rot in new[] { Rot4.South, Rot4.East, Rot4.North, Rot4.West })
         {
             RenderTexture rt = PortraitsCache.Get(demon, new Vector2(256f, 256f), rot, default(Vector3), 1f / TurboMegaMod.GiantDrawScale.FactorFor(demon), true, true, false, false);
             if (rt == null) continue;
@@ -139,7 +139,7 @@ public sealed class DemonXenotypeProbe : MapComponent
             SaveBmp(rt, path);
             if (File.Exists(path)) saved++;
         }
-        C("PortraitsSaved", saved == 3, 3, saved);
+        C("PortraitsSaved", saved == 4, 4, saved);
     }
 
     private static void SaveBmp(RenderTexture rt, string path)

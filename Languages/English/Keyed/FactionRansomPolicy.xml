@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <TMM.Ransom.Quote>{0}% of market value · {1} silver · {2}% chance of acceptance</TMM.Ransom.Quote>
+  <TMM.Ransom.QuoteStatus.InvalidMarketValue>Market value is unavailable.</TMM.Ransom.QuoteStatus.InvalidMarketValue>
+  <TMM.Ransom.QuoteStatus.RequestedPercentOutOfRange>Choose a percentage within the allowed range.</TMM.Ransom.QuoteStatus.RequestedPercentOutOfRange>
+  <TMM.Ransom.QuoteStatus.ForbiddenFaction>This faction does not accept ransom offers.</TMM.Ransom.QuoteStatus.ForbiddenFaction>
+  <TMM.Ransom.QuoteStatus.PriceBelowMinimum>The offer must be worth at least one silver.</TMM.Ransom.QuoteStatus.PriceBelowMinimum>
+  <TMM.Ransom.QuoteStatus.PriceExceedsMaximum>The offer exceeds the limit of {0} silver.</TMM.Ransom.QuoteStatus.PriceExceedsMaximum>
   <TMM.Ransom.OfferWithChance>Offer ransom to original faction ({0} silver, {1}% chance)</TMM.Ransom.OfferWithChance>
   <TMM.Ransom.OfferTipDynamic>One-time offer to slave's original faction for ransom ({0}% acceptance chance). If accepted, faction delivers silver to colony. Terms and decision are permanent.</TMM.Ransom.OfferTipDynamic>
   <TMM.RansomPolicy.Title>Faction Ransom Policies</TMM.RansomPolicy.Title>

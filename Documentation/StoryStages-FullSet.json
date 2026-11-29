@@ -4,8 +4,8 @@
     "fullUserModSet":  true,
     "gameVersion":  "1.7.5000 rev1275",
     "localization":  {
-                         "keyed":  3636,
-                         "scalarFields":  4282,
+                         "keyed":  3652,
+                         "scalarFields":  4292,
                          "grammarLines":  94,
                          "displayPatches":  12,
                          "passed":  true,
@@ -16,13 +16,13 @@
     "mapActivity":  {
                         "mapLoaded":  true,
                         "observedActiveSeconds":  30,
-                        "framesAdvanced":  1096,
+                        "framesAdvanced":  1598,
                         "ticksAdvanced":  59139,
                         "newsWindowsDismissedInTest":  0
                     },
     "settingsUi":  {
                        "passed":  true,
-                       "checksCount":  16,
+                       "checksCount":  19,
                        "errorsCount":  0,
                        "visualLayoutInspected":  false
                    },
@@ -43,11 +43,11 @@
     "gpuLost":  false,
     "visualUiVerified":  false,
     "stoppedByTest":  true,
-    "productionAssemblySha256":  "2ae6cd2a37abce55ab12fcdcf78541a00b3f18339195fad6706cddad14efc2a5",
+    "productionAssemblySha256":  "0f9f82d1f2d6e15e2aa0f917767efb5e9a22e6735f65cc9c693231062b604176",
     "storyStages":  {
                         "passed":  true,
                         "testModeEnabled":  true,
-                        "checksCount":  16,
+                        "checksCount":  19,
                         "checks":  [
                                        {
                                            "name":  "SparkStory_Exists",
@@ -80,6 +80,18 @@
                                            "actual":  "transferred=False, pending=True, retry=True, inWorld=True"
                                        },
                                        {
+                                           "name":  "Rollback_SingleHandleOneOwnerEveryStep",
+                                           "passed":  true,
+                                           "expected":  "custody, custody, world",
+                                           "actual":  "held=True, stillHeld=True, back=True, owners=1, pending=0-\u003e0"
+                                       },
+                                       {
+                                           "name":  "Rollback_NeighbourHandlesSurvive",
+                                           "passed":  true,
+                                           "expected":  "b first, then a and c",
+                                           "actual":  "onlyB=True, all=True, pending=0"
+                                       },
+                                       {
                                            "name":  "P1_RetrieveDestroyed_ThrottledAndFailedNoSubstitution",
                                            "passed":  true,
                                            "expected":  "throttled=true, outcome=failed",
@@ -101,13 +113,13 @@
                                            "name":  "P1_NeutralRaid_TwoHomesAndSymmetricRestore",
                                            "passed":  true,
                                            "expected":  "hostile-\u003esuccess-\u003eSymmetric Neutral(~-50)",
-                                           "actual":  "hostile=True, active2=True, killed=3, succ=True, symNonH=True, gw=-52/-52, retry=True"
+                                           "actual":  "hostile=True, active2=True, killed=2, succ=True, symNonH=True, gw=-50/-50, retry=True"
                                        },
                                        {
                                            "name":  "R2_OrphanCleanup_RealStageRemovalRollback",
                                            "passed":  true,
                                            "expected":  "hostile-\u003eSparkStory Disable(stage missing)-\u003eSymmetric Neutral(~-40)",
-                                           "actual":  "hostile=True, disabled=True, symNonH=True, gw=-37"
+                                           "actual":  "hostile=True, disabled=True, symNonH=True, gw=-38"
                                        },
                                        {
                                            "name":  "R2_RaidZeroRaiders_TimeoutAndRollback",
@@ -144,6 +156,12 @@
                                            "passed":  true,
                                            "expected":  "afterEntry=0, after2h=5000, active",
                                            "actual":  "entry=0, after2h=5000, status=Active"
+                                       },
+                                       {
+                                           "name":  "Rollback_PendingPawnInCustodyAtSave",
+                                           "passed":  true,
+                                           "expected":  "custody",
+                                           "actual":  "owners=1"
                                        }
                                    ],
                         "errors":  [

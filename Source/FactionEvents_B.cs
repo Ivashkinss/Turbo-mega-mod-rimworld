@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using ResourceRequirement = TurboMegaMod.StoryPayment.ResourceRequirement;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -80,25 +81,16 @@ namespace TurboMegaMod
                     : "TMM.Event.MolBuyRecords.SellNotes".Translate(letter.rewardAmount));
             sell.action = delegate
             {
-                if (letter.map != null)
+                int amount = letter.rewardAmount > 0 ? letter.rewardAmount : (hasArchive ? 1100 : 380);
+                Action deliver = () => FactionEventHelper.DeliverPaidSupplies(letter.map, new ResourceRequirement(ThingDefOf.Silver, amount));
+                if (hasArchive)
                 {
-                    if (hasArchive)
-                    {
-                        if (FactionEventHelper.TryTakeSingleThingFromMap(letter.map, letter.targetThing))
-                        {
-                            FactionEventHelper.DropItemsNearCenter(letter.map, ThingDefOf.Silver, letter.rewardAmount > 0 ? letter.rewardAmount : 1100);
-                            FactionEventHelper.AdjustGoodwill(letter.faction, 18, letter.map);
-                            Messages.Message("TMM.Event.MolBuyRecords.SoldMsg".Translate(letter.rewardAmount), MessageTypeDefOf.PositiveEvent);
-                        }
-                    }
-                    else
-                    {
-                        FactionEventHelper.DropItemsNearCenter(letter.map, ThingDefOf.Silver, letter.rewardAmount > 0 ? letter.rewardAmount : 380);
-                        FactionEventHelper.AdjustGoodwill(letter.faction, 8, letter.map);
-                        Messages.Message("TMM.Event.MolBuyRecords.SoldMsg".Translate(letter.rewardAmount), MessageTypeDefOf.PositiveEvent);
-                    }
+                    if (!letter.TryResolvePayment(() => FactionEventHelper.TryTakeSingleThingFromMap(letter.map, letter.targetThing, deliver))) return;
                 }
-                letter.CompleteAndRemove();
+                else if (!letter.TryResolvePayment(() => FactionEventHelper.TryDeliverReward(deliver))) return;
+
+                FactionEventHelper.AdjustGoodwill(letter.faction, hasArchive ? 18 : 8, letter.map);
+                Messages.Message("TMM.Event.MolBuyRecords.SoldMsg".Translate(amount), MessageTypeDefOf.PositiveEvent);
             };
             sell.resolveTree = true;
             options.Add(sell);
@@ -503,15 +495,11 @@ namespace TurboMegaMod
             }
             exorcise.action = delegate
             {
-                if (FactionEventHelper.TryTakeSilverFromMap(letter.map, letter.silverCost))
-                {
-                    FactionEventHelper.AdjustGoodwill(letter.faction, -10, letter.map);
-                    Messages.Message("TMM.Event.HellDemonicPossession.ExorcisedMsg".Translate(
-                        letter.subjectPawn != null ? letter.subjectPawn.LabelShort : "TMM.Event.Common.Colonist".Translate().ToString()),
-                        letter.subjectPawn,
-                        MessageTypeDefOf.PositiveEvent);
-                }
-                letter.CompleteAndRemove();
+                if (!letter.TryResolvePayment(() => FactionEventHelper.TryTakeSilverFromMap(letter.map, letter.silverCost))) return;
+                FactionEventHelper.AdjustGoodwill(letter.faction, -10, letter.map);
+                Messages.Message("TMM.Event.HellDemonicPossession.ExorcisedMsg".Translate(
+                    letter.subjectPawn != null ? letter.subjectPawn.LabelShort : "TMM.Event.Common.Colonist".Translate().ToString()),
+                    letter.subjectPawn, MessageTypeDefOf.PositiveEvent);
             };
             exorcise.resolveTree = true;
             options.Add(exorcise);
@@ -664,14 +652,14 @@ namespace TurboMegaMod
             }
             buy.action = delegate
             {
-                if (letter.map != null && FactionEventHelper.TryTakeSilverFromMap(letter.map, letter.silverCost))
-                {
-                    FactionEventHelper.DropItemsNearCenter(letter.map, ThingDefOf.Uranium, 45);
-                    FactionEventHelper.DropItemsNearCenter(letter.map, ThingDefOf.Chemfuel, 120);
-                    FactionEventHelper.AdjustGoodwill(letter.faction, 10, letter.map);
-                    Messages.Message("TMM.Event.GhoulsRadTrade.BoughtMsg".Translate(), MessageTypeDefOf.PositiveEvent);
-                }
-                letter.CompleteAndRemove();
+                if (!letter.TryResolvePayment(() => FactionEventHelper.TryTakeSilverFromMap(letter.map, letter.silverCost,
+                    () => FactionEventHelper.DeliverPaidSupplies(letter.map,
+                        new ResourceRequirement(ThingDefOf.Uranium, 45),
+                        new ResourceRequirement(ThingDefOf.Chemfuel, 120)))))
+                    return;
+
+                FactionEventHelper.AdjustGoodwill(letter.faction, 10, letter.map);
+                Messages.Message("TMM.Event.GhoulsRadTrade.BoughtMsg".Translate(), MessageTypeDefOf.PositiveEvent);
             };
             buy.resolveTree = true;
             options.Add(buy);

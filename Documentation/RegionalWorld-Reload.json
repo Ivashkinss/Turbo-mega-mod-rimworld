@@ -1,17 +1,174 @@
 ﻿{
     "regionalWorldReload":  {
                                 "passed":  true,
-                                "checks":  22,
-                                "relocated":  69,
-                                "retained":  2,
-                                "distanceBefore":  121.2462,
-                                "distanceAfter":  32.51458,
-                                "lowBuildings":  454,
-                                "highBuildings":  2030,
-                                "lowBeds":  23,
-                                "highBeds":  85,
+                                "checks":  24,
+                                "relocated":  74,
+                                "retained":  0,
+                                "distanceBefore":  121.5556,
+                                "distanceAfter":  32.62024,
+                                "lowBuildings":  514,
+                                "highBuildings":  2302,
+                                "lowBeds":  18,
+                                "highBeds":  91,
                                 "lowPawns":  7,
-                                "highPawns":  58,
+                                "highPawns":  57,
+                                "seed":  "",
+                                "coverage":  0,
+                                "pageDefaults":  [
+
+                                                 ],
+                                "factions":  [
+                                                 {
+                                                     "def":  "TMM_BrotherhoodFaction",
+                                                     "configurable":  1,
+                                                     "inPageDefaults":  null,
+                                                     "excluded":  false,
+                                                     "settlementsAtGeneration":  -2,
+                                                     "inRegistry":  1,
+                                                     "settlementsOnMap":  2,
+                                                     "settlementsInTab":  2
+                                                 },
+                                                 {
+                                                     "def":  "TMM_EnclaveFaction",
+                                                     "configurable":  1,
+                                                     "inPageDefaults":  null,
+                                                     "excluded":  false,
+                                                     "settlementsAtGeneration":  -2,
+                                                     "inRegistry":  1,
+                                                     "settlementsOnMap":  6,
+                                                     "settlementsInTab":  6
+                                                 },
+                                                 {
+                                                     "def":  "TMM_FriendlyMutantsFaction",
+                                                     "configurable":  1,
+                                                     "inPageDefaults":  null,
+                                                     "excluded":  false,
+                                                     "settlementsAtGeneration":  -2,
+                                                     "inRegistry":  1,
+                                                     "settlementsOnMap":  3,
+                                                     "settlementsInTab":  3
+                                                 },
+                                                 {
+                                                     "def":  "TMM_GhoulsFaction",
+                                                     "configurable":  1,
+                                                     "inPageDefaults":  null,
+                                                     "excluded":  false,
+                                                     "settlementsAtGeneration":  -2,
+                                                     "inRegistry":  1,
+                                                     "settlementsOnMap":  2,
+                                                     "settlementsInTab":  2
+                                                 },
+                                                 {
+                                                     "def":  "TMM_GunnersFaction",
+                                                     "configurable":  1,
+                                                     "inPageDefaults":  null,
+                                                     "excluded":  false,
+                                                     "settlementsAtGeneration":  -2,
+                                                     "inRegistry":  1,
+                                                     "settlementsOnMap":  4,
+                                                     "settlementsInTab":  4
+                                                 },
+                                                 {
+                                                     "def":  "TMM_HeavenFaction",
+                                                     "configurable":  1,
+                                                     "inPageDefaults":  null,
+                                                     "excluded":  false,
+                                                     "settlementsAtGeneration":  -2,
+                                                     "inRegistry":  1,
+                                                     "settlementsOnMap":  4,
+                                                     "settlementsInTab":  4
+                                                 },
+                                                 {
+                                                     "def":  "TMM_HellFaction",
+                                                     "configurable":  1,
+                                                     "inPageDefaults":  null,
+                                                     "excluded":  false,
+                                                     "settlementsAtGeneration":  -2,
+                                                     "inRegistry":  1,
+                                                     "settlementsOnMap":  3,
+                                                     "settlementsInTab":  3
+                                                 },
+                                                 {
+                                                     "def":  "TMM_InstituteFaction",
+                                                     "configurable":  1,
+                                                     "inPageDefaults":  null,
+                                                     "excluded":  false,
+                                                     "settlementsAtGeneration":  -2,
+                                                     "inRegistry":  1,
+                                                     "settlementsOnMap":  4,
+                                                     "settlementsInTab":  4
+                                                 },
+                                                 {
+                                                     "def":  "TMM_MenOfLettersFaction",
+                                                     "configurable":  1,
+                                                     "inPageDefaults":  null,
+                                                     "excluded":  false,
+                                                     "settlementsAtGeneration":  -2,
+                                                     "inRegistry":  1,
+                                                     "settlementsOnMap":  3,
+                                                     "settlementsInTab":  3
+                                                 },
+                                                 {
+                                                     "def":  "TMM_MinutemenHuntersFaction",
+                                                     "configurable":  1,
+                                                     "inPageDefaults":  null,
+                                                     "excluded":  false,
+                                                     "settlementsAtGeneration":  -2,
+                                                     "inRegistry":  1,
+                                                     "settlementsOnMap":  4,
+                                                     "settlementsInTab":  4
+                                                 },
+                                                 {
+                                                     "def":  "TMM_MonsterClansFaction",
+                                                     "configurable":  1,
+                                                     "inPageDefaults":  null,
+                                                     "excluded":  false,
+                                                     "settlementsAtGeneration":  -2,
+                                                     "inRegistry":  1,
+                                                     "settlementsOnMap":  2,
+                                                     "settlementsInTab":  2
+                                                 },
+                                                 {
+                                                     "def":  "TMM_OutcastsFaction",
+                                                     "configurable":  1,
+                                                     "inPageDefaults":  null,
+                                                     "excluded":  false,
+                                                     "settlementsAtGeneration":  -2,
+                                                     "inRegistry":  1,
+                                                     "settlementsOnMap":  2,
+                                                     "settlementsInTab":  2
+                                                 },
+                                                 {
+                                                     "def":  "TMM_RailroadFaction",
+                                                     "configurable":  1,
+                                                     "inPageDefaults":  null,
+                                                     "excluded":  false,
+                                                     "settlementsAtGeneration":  -2,
+                                                     "inRegistry":  1,
+                                                     "settlementsOnMap":  2,
+                                                     "settlementsInTab":  2
+                                                 },
+                                                 {
+                                                     "def":  "TMM_VaultTecFaction",
+                                                     "configurable":  1,
+                                                     "inPageDefaults":  null,
+                                                     "excluded":  false,
+                                                     "settlementsAtGeneration":  -2,
+                                                     "inRegistry":  1,
+                                                     "settlementsOnMap":  3,
+                                                     "settlementsInTab":  3
+                                                 },
+                                                 {
+                                                     "def":  "TMM_WildMutantsFaction",
+                                                     "configurable":  1,
+                                                     "inPageDefaults":  null,
+                                                     "excluded":  false,
+                                                     "settlementsAtGeneration":  -2,
+                                                     "inRegistry":  1,
+                                                     "settlementsOnMap":  2,
+                                                     "settlementsInTab":  2
+                                                 }
+                                             ],
                                 "errors":  [
 
                                            ]
@@ -19,8 +176,8 @@
     "mapActivity":  {
                         "mapLoaded":  true,
                         "observedActiveSeconds":  30,
-                        "framesAdvanced":  4213,
-                        "ticksAdvanced":  1766,
+                        "framesAdvanced":  4170,
+                        "ticksAdvanced":  1765,
                         "newsWindowsDismissedInTest":  0
                     },
     "runtimeErrors":  0,
@@ -28,6 +185,6 @@
     "gpuLost":  false,
     "isolatedFixtureSave":  true,
     "userSaveTested":  false,
-    "productionAssemblySha256":  "2ae6cd2a37abce55ab12fcdcf78541a00b3f18339195fad6706cddad14efc2a5",
+    "productionAssemblySha256":  "7196a7a90b346a18d71cf284051a4536fc424cf31d2668e6984663b407094ac1",
     "passed":  true
 }

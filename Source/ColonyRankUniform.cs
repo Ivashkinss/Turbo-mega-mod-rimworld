@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
+using HarmonyLib;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -128,9 +130,10 @@ namespace TurboMegaMod
                 policy = db.MakeNewOutfit(); // CHECK API
                 if (policy == null) return null;
                 policy.label = targetLabel;
+                // Only a new policy gets the uniform list: what the player allows or forbids later is theirs, also after loading.
+                ConfigurePolicyFilter(policy, rank.uniform);
             }
 
-            ConfigurePolicyFilter(policy, rank.uniform);
             return policy;
         }
 
@@ -162,6 +165,15 @@ namespace TurboMegaMod
         /// </summary>
         public static bool IsManagedRankPolicy(ApparelPolicy policy)
         {
+            ColonyRoleDef role;
+            ColonyRank rank;
+            return TryGetManagedRank(policy, out role, out rank);
+        }
+
+        internal static bool TryGetManagedRank(ApparelPolicy policy, out ColonyRoleDef managedRole, out ColonyRank managedRank)
+        {
+            managedRole = null;
+            managedRank = null;
             if (policy == null || string.IsNullOrEmpty(policy.label)) return false;
             List<ColonyRoleDef> allRoles = DefDatabase<ColonyRoleDef>.AllDefsListForReading;
             for (int i = 0; i < allRoles.Count; i++)
@@ -174,6 +186,8 @@ namespace TurboMegaMod
                     if (rank == null || rank.uniform == null || !rank.uniform.HasApparel) continue;
                     if (string.Equals(policy.label, PolicyLabel(role, rank), StringComparison.OrdinalIgnoreCase))
                     {
+                        managedRole = role;
+                        managedRank = rank;
                         return true;
                     }
                 }
@@ -205,8 +219,10 @@ namespace TurboMegaMod
             ApparelPolicy current = pawn.outfits.CurrentApparelPolicy; // CHECK API
             ApparelPolicy defaultPolicy = db.DefaultOutfit(); // CHECK API
 
+            // After a rank with a uniform the default policy can only be the player's own choice: keep it.
+            bool hadUniform = previousRank != null && previousRank.uniform != null && previousRank.uniform.HasApparel;
             bool canReplace = current == null
-                || current == defaultPolicy
+                || (current == defaultPolicy && !hadUniform)
                 || IsPolicyForRank(current, role, previousRank)
                 || IsManagedRankPolicy(current);
 
@@ -214,6 +230,41 @@ namespace TurboMegaMod
 
             pawn.outfits.CurrentApparelPolicy = targetPolicy; // CHECK API
             return true;
+        }
+
+        /// A colonist under a rank policy never takes off unique apparel by itself, and takes off other apparel that is not part
+        /// of the uniform only when a uniform piece for that place lies ready in storage. Without this the policy, which the
+        /// mod switches on by itself, undressed the colonist at once and others picked the clothes up.
+        public static bool KeepsOn(Pawn pawn, Apparel worn)
+        {
+            if (pawn == null || worn == null || pawn.outfits == null) return false;
+            ApparelPolicy policy = pawn.outfits.CurrentApparelPolicy;
+            if (!IsManagedRankPolicy(policy)) return false;
+            if (IsUnique(worn.def)) return true;
+            return !policy.filter.Allows(worn) && !UniformPieceReady(pawn, worn, policy);
+        }
+
+        private static bool IsUnique(ThingDef def)
+        {
+            if (def.HasModExtension<SignatureGearExtension>() || def.GetCompProperties<CompProperties_LegendaryItem>() != null) return true;
+            return def.apparel != null && def.apparel.tags != null && def.apparel.tags.Contains("TMM_SignatureGear");
+        }
+
+        private static bool UniformPieceReady(Pawn pawn, Apparel worn, ApparelPolicy policy)
+        {
+            if (!pawn.Spawned) return false;
+            List<Thing> all = pawn.Map.listerThings.ThingsInGroup(ThingRequestGroup.Apparel);
+            for (int i = 0; i < all.Count; i++)
+            {
+                Apparel piece = all[i] as Apparel;
+                if (piece == null || !policy.filter.Allows(piece) || ApparelUtility.CanWearTogether(worn.def, piece.def, pawn.RaceProps.body)) continue;
+                if (!piece.IsInAnyStorage() || piece.IsForbidden(pawn) || piece.IsBurning()) continue;
+                if (CompBiocodable.IsBiocoded(piece) && !CompBiocodable.IsBiocodedFor(piece, pawn)) continue;
+                if (!ApparelUtility.HasPartsToWear(pawn, piece.def) || !piece.PawnCanWear(pawn, true)) continue;
+                if (JobGiver_OptimizeApparel.ApparelScoreRaw(pawn, piece) < 0.05f) continue;
+                if (pawn.CanReserveAndReach(piece, PathEndMode.OnCell, pawn.NormalMaxDanger())) return true;
+            }
+            return false;
         }
 
         private static ApparelPolicy FindPolicyByLabel(OutfitDatabase db, string label)
@@ -348,6 +399,23 @@ namespace TurboMegaMod
         }
     }
 
+    /// Vanilla asks this only when a colonist optimizes apparel by itself; orders of the player do not pass here.
+    [StaticConstructorOnStartup]
+    public static class ColonyRankUniformHarmony
+    {
+        static ColonyRankUniformHarmony()
+        {
+            MethodInfo drop = AccessTools.Method(typeof(OutfitForcedHandler), "AllowedToAutomaticallyDrop");
+            if (drop == null) { Log.Warning("[TMM] Rank uniforms: AllowedToAutomaticallyDrop not found; rank policies may undress colonists."); return; }
+            new Harmony("colonyproject.integrated.rankuniforms").Patch(drop, postfix: new HarmonyMethod(typeof(ColonyRankUniformHarmony), "Postfix_AllowedToAutomaticallyDrop"));
+        }
+
+        public static void Postfix_AllowedToAutomaticallyDrop(Apparel __0, ref bool __result)
+        {
+            if (__result && __0 != null && ColonyRankUniforms.KeepsOn(__0.Wearer, __0)) __result = false;
+        }
+    }
+
     /// <summary>
     /// Low-priority WorkGiver allowing colonists with a rank weapon uniform to self-equip
     /// a matching weapon stored in colony storage (armory) if they do not already carry a better one.
@@ -433,7 +501,62 @@ namespace TurboMegaMod
             if (roles == null || pawn == null) return null;
             ColonyRoleAssignment assignment = roles.For(pawn);
             if (assignment == null || assignment.Rank == null) return null;
-            return assignment.Rank.uniform;
+            return RankWeaponPreferences.Get(assignment.role, assignment.Rank);
+        }
+    }
+
+    public sealed class RankWeaponPreferences : GameComponent
+    {
+        private List<Preference> overrides = new List<Preference>();
+
+        public RankWeaponPreferences(Game game) { }
+
+        internal static ColonyRankUniform Get(ColonyRoleDef role, ColonyRank rank)
+        {
+            RankWeaponPreferences storage = Current.Game.GetComponent<RankWeaponPreferences>();
+            Preference preference = storage.Find(role, rank);
+            return preference == null ? rank.uniform : preference.Uniform;
+        }
+
+        internal static void Save(ColonyRoleDef role, ColonyRank rank, List<ThingDef> weapons)
+        {
+            RankWeaponPreferences storage = Current.Game.GetComponent<RankWeaponPreferences>();
+            Preference preference = storage.Find(role, rank);
+            if (preference == null)
+            {
+                preference = new Preference { Role = role, Rank = role.ranks.IndexOf(rank) };
+                storage.overrides.Add(preference);
+            }
+            preference.Uniform.weapons = new List<ThingDef>(weapons);
+        }
+
+        private Preference Find(ColonyRoleDef role, ColonyRank rank)
+        {
+            int index = role.ranks.IndexOf(rank);
+            return overrides.Find(preference => preference.Role == role && preference.Rank == index);
+        }
+
+        public override void ExposeData()
+        {
+            Scribe_Collections.Look(ref overrides, "TMM_rankWeaponPreferences", LookMode.Deep);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && overrides == null) overrides = new List<Preference>();
+        }
+
+        private sealed class Preference : IExposable
+        {
+            public ColonyRoleDef Role;
+            public int Rank;
+            public readonly ColonyRankUniform Uniform = new ColonyRankUniform();
+
+            public Preference() { }
+
+            public void ExposeData()
+            {
+                Scribe_Defs.Look(ref Role, "role");
+                Scribe_Values.Look(ref Rank, "rank");
+                Scribe_Collections.Look(ref Uniform.weapons, "weapons", LookMode.Def);
+                if (Scribe.mode == LoadSaveMode.PostLoadInit && Uniform.weapons == null) Uniform.weapons = new List<ThingDef>();
+            }
         }
     }
 }

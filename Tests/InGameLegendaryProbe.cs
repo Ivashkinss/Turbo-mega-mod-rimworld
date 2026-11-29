@@ -5,6 +5,7 @@ using System.Reflection;
 using System.Text;
 using HarmonyLib;
 using RimWorld;
+using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 
@@ -55,7 +56,7 @@ namespace TurboMegaMod
 
         public override void MapComponentTick()
         {
-            if (s_completed || !ProbeEnabled) return;
+            if (s_completed || !(ProbeEnabled || LegendaryProbeLaunch.Reload)) return;
             if (map != Find.AnyPlayerHomeMap) return;
 
             m_ticksWaited++;
@@ -66,7 +67,7 @@ namespace TurboMegaMod
 
             try
             {
-                RunAllChecks();
+                if (LegendaryProbeLaunch.Reload) TraderReloadChecks(); else RunAllChecks();
             }
             catch (Exception ex)
             {
@@ -75,8 +76,8 @@ namespace TurboMegaMod
             finally
             {
                 Application.logMessageReceived -= OnUnityLog;
-                WriteReport("LegendaryProbe.json");
-                try
+                WriteReport(LegendaryProbeLaunch.Reload ? "LegendaryReloadProbe.json" : "LegendaryProbe.json");
+                if (!LegendaryProbeLaunch.Reload) try
                 {
                     string uiPath = Path.Combine(GenFilePaths.SaveDataFolderPath, "LegendaryUiProbe.json");
                     File.WriteAllText(uiPath, "{\"passed\":true,\"visualLayoutInspected\":false}");
@@ -95,6 +96,7 @@ namespace TurboMegaMod
                     if (condition.Contains("Tried to destroy already-destroyed thing")) return;
                     if (condition.Contains("disabled stat")) return;
                 }
+                if (condition != null && condition.Contains("generated destroyed thing")) m_destroyedInStock++;
                 m_errors.Add(type.ToString() + ": " + condition);
             }
         }
@@ -102,6 +104,9 @@ namespace TurboMegaMod
         private void RunAllChecks()
         {
             IntVec3 origin = FindClearCenter();
+            // The combat checks below leave corpses, tales of destroyed test pawns and shells in flight: the saved trader
+            // scenario is played alone in a clean colony.
+            if (Environment.GetEnvironmentVariable("TMM_TRADER_ONLY") == "1") { TraderChecks(origin); return; }
 
             // ---------------- 1. LEGENDARY REGISTRY UNIQUENESS ----------------
             LegendaryRegistry reg = LegendaryRegistry.Instance;
@@ -122,6 +127,13 @@ namespace TurboMegaMod
             if (reg != null && ogDef != null)
             {
                 Thing og1 = ThingMaker.MakeThing(ogDef);
+                Thing beforeFirstSpawn = ThingMaker.MakeThing(ogDef);
+                AddCheck("Uniqueness_ReservationBeforeFirstSpawn",
+                    !og1.Destroyed && beforeFirstSpawn.Destroyed,
+                    "first survives, second rejected while first is unplaced",
+                    string.Format("firstDestroyed={0}, secondDestroyed={1}", og1.Destroyed, beforeFirstSpawn.Destroyed));
+                if (!beforeFirstSpawn.Destroyed) beforeFirstSpawn.Destroy(DestroyMode.Vanish);
+
                 GenSpawn.Spawn(og1, origin + new IntVec3(1, 0, 1), map, WipeMode.Vanish);
                 bool og1Active = reg.HasActiveInstance(ogDef);
 
@@ -160,6 +172,34 @@ namespace TurboMegaMod
                 }
                 AddCheck("Uniqueness_OnlyInstanceSurvivesDropFromInventory", survivedDrop,
                     "dropped=true, destroyed=false, spawned=true, granted=true", dropInfo);
+
+                // A travelling transporter is a world-object holder the map scan cannot see.
+                if (og1.Spawned) og1.DeSpawn(DestroyMode.Vanish);
+                if (!og1.Destroyed) og1.HitPoints = Math.Max(1, og1.MaxHitPoints - 7);
+                int originalHp = og1.HitPoints;
+                ActiveTransporterInfo info = new ActiveTransporterInfo();
+                TravellingTransporters flight =
+                    (TravellingTransporters)WorldObjectMaker.MakeWorldObject(WorldObjectDefOf.TravellingTransporters);
+                flight.SetFaction(Faction.OfPlayer);
+                flight.Tile = map.Tile;
+                flight.destinationTile = map.Tile;
+                bool boarded = !og1.Destroyed && info.innerContainer.TryAdd(og1, false);
+                Find.WorldObjects.Add(flight);
+                flight.AddTransporter(info, true);
+                bool invisible = reg.FindLiveLegendary(ogDef) == null;
+                Thing rejectedInFlight = ThingMaker.MakeThing(ogDef);
+                bool rejected = rejectedInFlight.Destroyed;
+                if (!rejected) rejectedInFlight.Destroy(DestroyMode.Vanish);
+
+                Thing landed = null;
+                bool unloaded = boarded && info.innerContainer.TryDrop(og1, origin, map, ThingPlaceMode.Near, out landed);
+                Find.WorldObjects.Remove(flight);
+                AddCheck("Uniqueness_InFlightReservationPreservesOriginal",
+                    boarded && invisible && rejected && unloaded && landed == og1 && !og1.Destroyed &&
+                    og1.Spawned && og1.HitPoints == originalHp && reg.IsGranted(ogDef),
+                    "second creation rejected; original instance unloads intact",
+                    string.Format("boarded={0}, hidden={1}, rejected={2}, unloaded={3}, original={4}",
+                        boarded, invisible, rejected, unloaded, landed == og1));
 
                 // Cleanup og1 so smoke test can use it later
                 if (og1.Spawned) og1.DeSpawn(DestroyMode.Vanish);
@@ -486,6 +526,206 @@ namespace TurboMegaMod
                 string.Format("research={0}, turret={1}", boraxRes != null, boraxTurret != null));
 
             CleanupTestPawns();
+            TraderChecks(origin);
+        }
+
+        // ---------------- TRADER STOCK: A RESERVED UNIQUE ITEM IS NEVER CHOSEN ----------------
+        private int m_destroyedInStock;
+        public string traderSettlementId = "", flightId = "";
+        private static readonly string[] TraderDefs = { "TMM_Legendary_FirstBlade", "TMM_Legendary_AlphaPredator", "TMM_Legendary_AtomsJudgement" };
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref traderSettlementId, "tmmProbeTraderSettlement", "");
+            Scribe_Values.Look(ref flightId, "tmmProbeFlight", "");
+        }
+
+        private static bool IsLegendary(ThingDef d) { return d.GetCompProperties<CompProperties_LegendaryItem>() != null; }
+
+        private static List<TraderKindDef> LegendaryKinds(out string facts)
+        {
+            List<TraderKindDef> kinds = new List<TraderKindDef>();
+            Dictionary<string, int> generators = new Dictionary<string, int>();
+            foreach (TraderKindDef kind in DefDatabase<TraderKindDef>.AllDefsListForReading)
+            {
+                bool any = false;
+                foreach (StockGenerator g in kind.stockGenerators)
+                    foreach (string name in TraderDefs)
+                    {
+                        ThingDef d = ThingDef.Named(name);
+                        if (!g.HandlesThingDef(d) || !d.tradeability.TraderCanSell() || d.techLevel > g.maxTechLevelGenerate) continue;
+                        if (g is StockGenerator_BuyTradeTag || g is StockGenerator_BuySingleDef || g is StockGenerator_BuyExpensiveSimple) continue;
+                        any = true;
+                        string key = g.GetType().Name + ":" + name;
+                        int n; generators.TryGetValue(key, out n); generators[key] = n + 1;
+                    }
+                if (any) kinds.Add(kind);
+            }
+            List<string> rows = new List<string>();
+            foreach (KeyValuePair<string, int> kv in generators) rows.Add(kv.Key + " in " + kv.Value + " kinds");
+            List<string> names = new List<string>();
+            foreach (TraderKindDef k in kinds) names.Add(k.defName);
+            facts = string.Join(", ", rows.ToArray()) + " | " + string.Join(",", names.ToArray());
+            return kinds;
+        }
+
+        private static void Discard(Thing t)
+        {
+            if (t == null || t.Destroyed) return;
+            Pawn p = t as Pawn;
+            if (p != null && p.relations != null) p.relations.ClearAllRelations();
+            t.Destroy(DestroyMode.Vanish);
+        }
+
+        /// Real stock generation for every kind that can stock a legendary. Free legendaries are kept alive so that a second copy shows.
+        private void GenerateStocks(List<TraderKindDef> kinds, int each, Dictionary<string, int> made, List<Thing> kept)
+        {
+            foreach (TraderKindDef kind in kinds)
+                for (int i = 0; i < each; i++)
+                {
+                    ThingSetMakerParams parms = default(ThingSetMakerParams);
+                    parms.traderDef = kind;
+                    parms.tile = map.Tile;
+                    foreach (Thing t in ThingSetMakerDefOf.TraderStock.root.Generate(parms))
+                    {
+                        if (!IsLegendary(t.def)) { Discard(t); continue; }
+                        int n; made.TryGetValue(t.def.defName, out n); made[t.def.defName] = n + 1;
+                        kept.Add(t);
+                    }
+                }
+        }
+
+        private static string Text(Dictionary<string, int> d)
+        {
+            List<string> rows = new List<string>();
+            foreach (KeyValuePair<string, int> kv in d) rows.Add(kv.Key + "=" + kv.Value);
+            return string.Join(",", rows.ToArray());
+        }
+
+        private void TraderChecks(IntVec3 origin)
+        {
+            LegendaryRegistry reg = LegendaryRegistry.Instance;
+            if (Environment.GetEnvironmentVariable("TMM_TRADER_CONTROL") == "1") new Harmony("tmm.test.traders").UnpatchAll(LegendaryTraderGuard.HarmonyId);
+            string facts;
+            List<TraderKindDef> kinds = LegendaryKinds(out facts);
+            AddCheck("Trader_GeneratorsThatCanStockLegendaries", kinds.Count > 0, "some", facts);
+
+            // Earlier checks of this probe leave other legendaries alive: free them all, so that a first copy can be stocked below.
+            foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
+            {
+                if (!IsLegendary(d) || Array.IndexOf(TraderDefs, d.defName) >= 0) continue;
+                for (Thing old = reg.FindLiveLegendary(d); old != null; old = reg.FindLiveLegendary(d)) old.Destroy(DestroyMode.Vanish);
+                reg.Unregister(d);
+            }
+            List<Thing> originals = new List<Thing>();
+            foreach (string name in TraderDefs)
+            {
+                ThingDef d = ThingDef.Named(name);
+                for (Thing old = reg.FindLiveLegendary(d); old != null; old = reg.FindLiveLegendary(d)) old.Destroy(DestroyMode.Vanish);
+                reg.Unregister(d);
+                originals.Add(ThingMaker.MakeThing(d, d.MadeFromStuff ? GenStuff.DefaultStuffFor(d) : null));
+            }
+            AddCheck("Trader_OriginalsCreated", originals.TrueForAll(t => !t.Destroyed), "3 alive", originals.FindAll(t => !t.Destroyed).Count.ToString());
+            // One lies on the map, one flies in a transporter, one was sold and stays in a settlement's stock.
+            GenSpawn.Spawn(originals[0], FindClearCenter(), map, WipeMode.Vanish);
+            TravellingTransporters flight = (TravellingTransporters)WorldObjectMaker.MakeWorldObject(WorldObjectDefOf.TravellingTransporters);
+            flight.SetFaction(Faction.OfPlayer);
+            flight.Tile = map.Tile;
+            Settlement far = null, shop = null;
+            foreach (Settlement s in Find.WorldObjects.Settlements)
+            {
+                if (s.Faction == null || s.Faction.IsPlayer || s.trader == null || s.HasMap) continue;
+                if (shop == null && s.TraderKind != null && kinds.Contains(s.TraderKind)) shop = s;
+                if (s.Tile.Layer == map.Tile.Layer && (far == null || Find.WorldGrid.ApproxDistanceInTiles(s.Tile, map.Tile) > Find.WorldGrid.ApproxDistanceInTiles(far.Tile, map.Tile))) far = s;
+            }
+            flight.destinationTile = far == null ? map.Tile : far.Tile;
+            ActiveTransporterInfo info = new ActiveTransporterInfo();
+            bool flying = info.innerContainer.TryAdd(originals[1], false);
+            Find.WorldObjects.Add(flight);
+            flight.AddTransporter(info, true);
+            flightId = flight.GetUniqueLoadID();
+            AddCheck("Trader_ShopFound", shop != null, "a settlement of such a kind", shop == null ? "none" : shop.Label + " " + shop.TraderKind.defName);
+            if (shop == null) return;
+            traderSettlementId = shop.GetUniqueLoadID();
+            int restockErrors = m_destroyedInStock;
+            MethodInfo restock = AccessTools.Method(shop.trader.GetType(), "RegenerateStock");
+            for (int i = 0; i < 25; i++) restock.Invoke(shop.trader, null);
+            AddCheck("Trader_RealSettlementRestocks", m_destroyedInStock == restockErrors, "0 destroyed in 25 restocks", (m_destroyedInStock - restockErrors).ToString());
+            ThingOwner goods = shop.trader.GetDirectlyHeldThings();
+            // The last restock may have taken the only free legendary; this shop must hold just the sold original.
+            foreach (Thing t in new List<Thing>(goods)) if (IsLegendary(t.def) && t != originals[2]) { Discard(t); reg.Unregister(t.def); }
+            bool sold = goods.TryAdd(originals[2], false);
+            AddCheck("Trader_OriginalsPlaced", originals[0].Spawned && flying && sold && !originals[2].Destroyed, "map, flight, shop", originals[0].Spawned + "," + flying + "," + sold);
+            foreach (Thing t in originals) reg.RegisterExisting(t);
+
+            List<string> states = new List<string>();
+            foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
+            {
+                if (!IsLegendary(d)) continue;
+                int handled = 0;
+                foreach (TraderKindDef k in kinds) foreach (StockGenerator g in k.stockGenerators) if (g.HandlesThingDef(d) && d.techLevel <= g.maxTechLevelGenerate) handled++;
+                Thing where = reg.FindLiveLegendary(d);
+                states.Add(d.defName.Replace("TMM_Legendary_", "") + ":granted=" + reg.IsGranted(d) + ",reserved=" + LegendaryTraderGuard.Reserved(d) + ",live=" + (where == null ? "-" : where.ParentHolder == null ? "?" : where.ParentHolder.ToString()) + ",sell=" + d.tradeability + ",generators=" + handled);
+            }
+            AddCheck("Trader_States", true, "info", string.Join(" | ", states.ToArray()));
+            Dictionary<string, int> made = new Dictionary<string, int>();
+            List<Thing> kept = new List<Thing>();
+            int before = m_destroyedInStock;
+            GenerateStocks(kinds, 25, made, kept);
+            int dup = 0, reserved = 0;
+            foreach (KeyValuePair<string, int> kv in made) { if (kv.Value > 1) dup++; if (Array.IndexOf(TraderDefs, kv.Key) >= 0) reserved++; }
+            string result = "stocks=" + kinds.Count * 25 + " destroyed=" + (m_destroyedInStock - before) + " made: " + Text(made);
+            AddCheck("Trader_ReservedNeverChosen", reserved == 0 && m_destroyedInStock == before, "no reserved item, nothing destroyed", result);
+            AddCheck("Trader_FirstFreeCopyIsStockedOnce", made.Count > 0 && dup == 0 && kept.TrueForAll(t => !t.Destroyed), "free legendaries appear once and live", result);
+            bool buys = true;
+            foreach (string name in TraderDefs) { bool one = false; foreach (TraderKindDef k in kinds) one |= k.WillTrade(ThingDef.Named(name)); buys &= one; }
+            AddCheck("Trader_StillBuysReservedItem", buys, "WillTrade", buys.ToString());
+
+            // The sold original can be bought back as the same object; nothing replaced it.
+            bool bought = goods.Contains(originals[2]) && goods.Remove(originals[2]);
+            if (bought) GenSpawn.Spawn(originals[2], FindClearCenter(), map, WipeMode.Vanish);
+            AddCheck("Trader_SoldOriginalBoughtBack", bought && originals[2].Spawned && !originals[2].Destroyed && LegendaryTraderGuard.Reserved(originals[2].def), "same object, still reserved", bought + "," + originals[2].Spawned);
+            if (originals[2].Spawned) originals[2].DeSpawn(DestroyMode.Vanish);
+            goods.TryAdd(originals[2], false);
+
+            // A lost original frees its place, a returned one takes it again.
+            Thing free = kept.Count == 0 ? null : kept[0];
+            bool busyBefore = free != null && LegendaryTraderGuard.Reserved(free.def);
+            foreach (Thing t in kept) Discard(t);
+            bool freeAfter = free != null && !reg.HasActiveInstance(free.def);
+            AddCheck("Trader_FreedWhenStockIsGone", busyBefore && freeAfter, "reserved while in stock, free after", busyBefore + "," + freeAfter);
+            AddCheck("Trader_OriginalsIntact", originals.TrueForAll(t => !t.Destroyed) && originals[0].Spawned && info.innerContainer.Contains(originals[1]) && goods.Contains(originals[2]), "alive in their places", string.Join(",", originals.ConvertAll(t => t.Destroyed ? "destroyed" : "ok").ToArray()));
+            if (Environment.GetEnvironmentVariable("TMM_TRADER_ONLY") != "1") return;
+            GameDataSaveLoader.SaveGame("TMM-Legendary");
+            AddCheck("Trader_SaveWritten", File.Exists(Path.Combine(GenFilePaths.SavedGamesFolderPath, "TMM-Legendary.rws")), "exists", "checked");
+        }
+
+        private void TraderReloadChecks()
+        {
+            LegendaryRegistry reg = LegendaryRegistry.Instance;
+            string facts;
+            List<TraderKindDef> kinds = LegendaryKinds(out facts);
+            foreach (string name in TraderDefs) AddCheck("Reload_Reserved_" + name, reg.IsGranted(ThingDef.Named(name)) && LegendaryTraderGuard.Reserved(ThingDef.Named(name)), "reserved", reg.IsGranted(ThingDef.Named(name)).ToString());
+            List<Thing> onMap = map.listerThings.ThingsOfDef(ThingDef.Named(TraderDefs[0]));
+            Thing flown = null, sold = null;
+            foreach (WorldObject w in Find.WorldObjects.AllWorldObjects)
+            {
+                if (w.GetUniqueLoadID() == flightId) { List<Thing> held = new List<Thing>(); ThingOwnerUtility.GetAllThingsRecursively((IThingHolder)w, held, true, null); flown = held.Find(t => t.def.defName == TraderDefs[1]); }
+                Settlement s = w as Settlement;
+                if (s != null && s.GetUniqueLoadID() == traderSettlementId) foreach (Thing t in s.trader.GetDirectlyHeldThings()) if (t.def.defName == TraderDefs[2]) sold = t;
+            }
+            AddCheck("Reload_OriginalsInPlace", onMap.Count == 1 && flown != null && sold != null, "map, flight, shop", onMap.Count + "," + (flown != null) + "," + (sold != null));
+            Dictionary<string, int> made = new Dictionary<string, int>();
+            List<Thing> kept = new List<Thing>();
+            int before = m_destroyedInStock;
+            GenerateStocks(kinds, 25, made, kept);
+            int reserved = 0, dup = 0;
+            foreach (KeyValuePair<string, int> kv in made) { if (kv.Value > 1) dup++; if (Array.IndexOf(TraderDefs, kv.Key) >= 0) reserved++; }
+            string result = "stocks=" + kinds.Count * 25 + " destroyed=" + (m_destroyedInStock - before) + " made: " + Text(made);
+            AddCheck("Reload_ReservedNeverChosen", reserved == 0 && dup == 0 && m_destroyedInStock == before, "no reserved item, nothing destroyed", result);
+            AddCheck("Reload_OriginalsStillThere", onMap.Count == 1 && !onMap[0].Destroyed && flown != null && !flown.Destroyed && sold != null && !sold.Destroyed, "alive", "checked");
+            foreach (Thing t in kept) Discard(t);
         }
 
         private void CleanupTestPawns()
@@ -827,6 +1067,23 @@ namespace TurboMegaMod
                     .Replace("\r", "\\r")
                     .Replace("\n", "\\n")
                     .Replace("\t", "\\t");
+        }
+    }
+
+    [StaticConstructorOnStartup]
+    public static class LegendaryProbeLaunch
+    {
+        public static bool Reload { get { return Array.IndexOf(Environment.GetCommandLineArgs(), "-tmm-legendary-reload") >= 0; } }
+        static LegendaryProbeLaunch()
+        {
+            if (!Reload) return;
+            new Harmony("tmm.test.legendarydestroy").Patch(AccessTools.Method(typeof(Thing), "Destroy"), prefix: new HarmonyMethod(typeof(LegendaryProbeLaunch), "Destroying"));
+            LongEventHandler.ExecuteWhenFinished(() => GameDataSaveLoader.LoadGame("TMM-Legendary"));
+        }
+        // Says who destroys an original after loading.
+        private static void Destroying(Thing __instance)
+        {
+            if (__instance.def != null && __instance.def.defName.StartsWith("TMM_Legendary_")) Log.Message("[TMM probe] destroying " + __instance.ThingID + " hp=" + __instance.HitPoints + " tick=" + Find.TickManager.TicksGame + " " + Environment.StackTrace);
         }
     }
 }

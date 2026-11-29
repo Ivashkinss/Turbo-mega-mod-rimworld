@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using HarmonyLib;
@@ -280,6 +281,20 @@ namespace TurboMegaMod
                 int retreatsAfter = mgr != null ? mgr.totalRetreatsTeleported : 0;
                 report.retreatTeleported = !leadRaider.Spawned && retreatsAfter > retreatsBefore;
 
+                // A broken raid: the lord's own panic toil, not a replaced lord.
+                Pawn fleeing = raiders.FirstOrDefault(r => r != null && r != leadRaider && r.Spawned && !r.Downed && r.GetLord() != null && r.GetLord().Graph.lordToils.Any(t => t is LordToil_PanicFlee));
+                if (fleeing != null)
+                {
+                    Lord broken = fleeing.GetLord();
+                    int retreatsBeforePanic = mgr.totalRetreatsTeleported;
+                    broken.GotoToil(broken.Graph.lordToils.First(t => t is LordToil_PanicFlee));
+                    int panicStart = Find.TickManager.TicksGame, panicFrames = 0;
+                    while (fleeing.Spawned && Find.TickManager.TicksGame - panicStart < 350 && panicFrames++ < 1500) { EnsureUnpausedFast(); yield return null; }
+                    Extra(report, "PanicFleeTeleports", !fleeing.Spawned && mgr.totalRetreatsTeleported > retreatsBeforePanic && panicFrames > 0, "retreats " + retreatsBeforePanic + " -> " + mgr.totalRetreatsTeleported);
+                }
+                else Extra(report, "PanicFleeTeleports", false, "no second raider with a panic toil");
+                KidnapChecks(report, map, leadRaider.Faction);
+
                 // Clean up any remaining raiders so pad checks run cleanly.
                 for (int i = 0; i < raiders.Count; i++)
                 {
@@ -318,7 +333,8 @@ namespace TurboMegaMod
             }
 
             // Let power grid tick for a few real ticks so PowerOn becomes true.
-            int powerWaitUntil = Find.TickManager.TicksGame + 30;
+            // The power net switches a lone consumer on only once in 200 ticks: a shorter wait failed by chance.
+            int powerWaitUntil = Find.TickManager.TicksGame + 300;
             int powerFrames = 0;
             while ((!padA.PowerOn || !padB.PowerOn) && Find.TickManager.TicksGame < powerWaitUntil + 120 && powerFrames < 8000) // hidden window: few ticks per frame
             {
@@ -328,6 +344,8 @@ namespace TurboMegaMod
             }
 
             report.padsPowered = padA.PowerOn && padB.PowerOn;
+            if (!report.padsPowered) report.notes.Add(PowerDetails("A", padA, map) + " | " + PowerDetails("B", padB, map) + " ticks=" + (Find.TickManager.TicksGame - powerWaitUntil + 300) + " frames=" + powerFrames
+                + " conditions=" + string.Join(",", map.gameConditionManager.ActiveConditions.Select(c => c.def.defName).ToArray()));
 
             // Place a colonist onto Pad A.
             Pawn jumper = map.mapPawns.FreeColonistsSpawned[0];
@@ -401,6 +419,25 @@ namespace TurboMegaMod
                 padSteel.stackCount = 25;
                 GenPlace.TryPlaceThing(padSteel, padA.Position, map, ThingPlaceMode.Direct);
 
+                IntVec3 pawnCell = worldJumper.Position;
+                IntVec3 steelCell = padSteel.Position;
+                int originalComponentCount = padA.CountAvailableSpacerComponents();
+                int caravansBefore = Find.WorldObjects.Caravans.Count;
+                foreach (string injected in new[] { "pawn", "caravan", "cargo" })
+                {
+                    Building_TMMRelayPad.TestWorldJumpFailure = injected;
+                    Caravan rejected;
+                    try { rejected = padA.TryWorldJump(validDestTile, out failReason); }
+                    finally { Building_TMMRelayPad.TestWorldJumpFailure = null; }
+                    bool reverted = rejected == null && !failReason.NullOrEmpty() && padA.WorldCooldownRemaining == 0 &&
+                        worldJumper.Spawned && worldJumper.Map == map && worldJumper.Position == pawnCell &&
+                        !padSteel.Destroyed && padSteel.Spawned && padSteel.Position == steelCell && padSteel.stackCount == 25 &&
+                        padA.CountAvailableSpacerComponents() == originalComponentCount &&
+                        Find.WorldObjects.Caravans.Count == caravansBefore;
+                    report.failedJumpNoResourceDeducted &= reverted;
+                    report.notes.Add("World relay rollback " + injected + ": " + reverted);
+                }
+
                 int spacerBeforeJump = padA.CountAvailableSpacerComponents();
                 string worldFail;
                 Caravan createdCaravan = padA.TryWorldJump(validDestTile, out worldFail);
@@ -409,7 +446,10 @@ namespace TurboMegaMod
                 report.worldJumpCaravanCreated = createdCaravan != null
                     && createdCaravan.Spawned
                     && createdCaravan.Tile == validDestTile
-                    && createdCaravan.PawnsListForReading.Contains(worldJumper);
+                    && createdCaravan.PawnsListForReading.Contains(worldJumper)
+                    && padSteel.ParentHolder is Pawn_InventoryTracker
+                    && createdCaravan.ContainsPawn(((Pawn_InventoryTracker)padSteel.ParentHolder).pawn)
+                    && padSteel.stackCount == 25;
                 report.worldJumpCostDeductedOnce = (spacerBeforeJump - spacerAfterJump) == Building_TMMRelayPad.WorldJumpSpacerComponentCost;
                 report.worldJumpCooldownSet = padA.WorldCooldownRemaining > 0;
 
@@ -429,6 +469,25 @@ namespace TurboMegaMod
             // =====================================================================
             // 7. Save & Reload mid-cooldown — cooldowns & unlock state must persist
             // =====================================================================
+            // An Institute caravan charging its jump is saved in the middle of it.
+            WorldTraffic traffic = Find.World.GetComponent<WorldTraffic>();
+            Faction jumpFaction = Find.FactionManager.AllFactionsListForReading.FirstOrDefault(f => f.def.defName == "TMM_InstituteFaction");
+            WorldTrafficRoute jumping = null;
+            List<Settlement> bases = Find.WorldObjects.Settlements.Where(s => s.Faction == jumpFaction && !s.HasMap && s.Tile.Layer == Find.WorldGrid.Surface).ToList();
+            foreach (Settlement from in bases)
+            {
+                foreach (Settlement to in Find.WorldObjects.Settlements.Where(s => s != from && s.Faction != null && !s.Faction.IsPlayer && !s.HasMap && s.Tile.Layer == from.Tile.Layer && !s.Faction.HostileTo(jumpFaction)))
+                    if (jumping == null && Find.World.reachability.CanReach(from.Tile, to.Tile)) jumping = traffic.TryStart(from, to, false);
+                if (jumping != null) break;
+            }
+            int jumpFrames = 0;
+            while (jumping != null && jumping.relayJumpAt <= 0 && jumping.caravan != null && jumping.caravan.Spawned && jumpFrames++ < 3000) { EnsureUnpausedFast(); yield return null; }
+            bool charging = jumping != null && jumping.relayJumpAt > 0;
+            int jumpCaravanId = charging ? jumping.caravan.ID : -1, jumpAt = charging ? jumping.relayJumpAt : 0;
+            string jumpCargo = charging ? Cargo(jumping.caravan) : "";
+            Extra(report, "InstituteCaravanCharges", charging, jumping == null ? "no route" : "relayJumpAt=" + jumping.relayJumpAt + " cargo=" + jumpCargo.Length);
+            string victimId = kidnappedVictim == null ? "" : kidnappedVictim.ThingID;
+
             int savedPadId = padA.thingIDNumber;
             int savedLocalCd = padA.localCooldownUntilTick;
             int savedWorldCd = padA.worldCooldownUntilTick;
@@ -479,8 +538,77 @@ namespace TurboMegaMod
                         && reloadedPad.localCooldownUntilTick == savedLocalCd
                         && reloadedPad.worldCooldownUntilTick == savedWorldCd
                         && reloadedPad.WorldCooldownRemaining > 0;
+
+                    Faction instituteAfter = Find.FactionManager.AllFactionsListForReading.FirstOrDefault(f => f.def.defName == "TMM_InstituteFaction");
+                    Extra(report, "KidnappedAfterLoad", victimId.Length > 0 && instituteAfter.kidnapped.KidnappedPawnsListForReading.Count(p => p.ThingID == victimId) == 1, "victim=" + victimId);
+                    WorldTrafficRoute again = Find.World.GetComponent<WorldTraffic>().routes.FirstOrDefault(r => r.caravan != null && r.caravan.ID == jumpCaravanId);
+                    bool sameState = again != null && Cargo(again.caravan) == jumpCargo && (again.relayJumpAt == jumpAt || Find.TickManager.TicksGame >= jumpAt);
+                    Extra(report, "JumpStateAfterLoad", sameState, again == null ? "route gone" : "relayJumpAt " + jumpAt + " -> " + again.relayJumpAt + " tick=" + Find.TickManager.TicksGame);
+                    PlanetTile wanted = again == null || again.destination == null ? PlanetTile.Invalid : again.destination.Tile;
+                    Caravan relayCaravan = again == null ? null : again.caravan;
+                    bool landed = false;
+                    string landedCargo = "";
+                    int landFrames = 0;
+                    while (relayCaravan != null && !landed && relayCaravan.Spawned && landFrames++ < 4000)
+                    {
+                        if (relayCaravan.Tile == wanted) { landed = true; landedCargo = Cargo(relayCaravan); break; }
+                        EnsureUnpausedFast();
+                        yield return null;
+                    }
+                    Extra(report, "SameCaravanLandsWithCargo", landed && relayCaravan.ID == jumpCaravanId && landedCargo == jumpCargo, "landed=" + landed + (landedCargo == jumpCargo ? "" : " cargo " + jumpCargo + " -> " + landedCargo));
                 }
             }
+        }
+
+        private static Pawn kidnappedVictim;
+
+        private static void Extra(ProbeReport report, string name, bool passed, string detail)
+        {
+            report.extra.Add(name + ": " + (passed ? "ok" : "FAIL") + " " + detail);
+        }
+
+        private static string Cargo(Caravan caravan)
+        {
+            return string.Join(";", caravan.PawnsListForReading.OrderBy(p => p.thingIDNumber).Select(p => p.ThingID + "[" + string.Join(",", p.inventory.innerContainer.InnerListForReading.OrderBy(t => t.thingIDNumber).Select(t => t.ThingID + "x" + t.stackCount).ToArray()) + "]").ToArray());
+        }
+
+        /// A real captor carrying a real colonist: refused separation, refused departure, then a completed abduction.
+        private static void KidnapChecks(ProbeReport report, Map map, Faction institute)
+        {
+            Pawn captor = FactionEventHelper.GenerateFactionPawn(institute, map, null, institute.RandomPawnKind());
+            Pawn victim = FactionEventHelper.GenerateFactionPawn(Faction.OfPlayer, map, null, PawnKindDefOf.Colonist);
+            IntVec3 cell = CellFinder.RandomClosewalkCellNear(map.Center, map, 10);
+            GenSpawn.Spawn(captor, cell, map);
+            GenSpawn.Spawn(victim, CellFinder.RandomClosewalkCellNear(cell, map, 3), map);
+            victim.health.AddHediff(HediffDefOf.Anesthetic);
+            Lord lord = LordMaker.MakeNewLord(institute, new LordJob_AssaultColony(institute), map, new List<Pawn> { captor });
+            Func<bool> listed = () => institute.kidnapped.KidnappedPawnsListForReading.Contains(victim);
+
+            bool carried = captor.carryTracker.TryStartCarry(victim, 1, false) == 1; // the count overload takes the pawn off the map first, as the kidnap job does
+            InstituteRelayFx.TestNpcTeleportFailure = "drop";
+            bool went = InstituteRelayFx.TeleportNpcOffMap(captor, institute);
+            InstituteRelayFx.TestNpcTeleportFailure = null;
+            Extra(report, "RefusedSeparationKeepsVictim", carried && !went && captor.Spawned && captor.carryTracker.CarriedThing == victim && !listed() && captor.GetLord() == lord, "carried=" + carried + " went=" + went);
+
+            InstituteRelayFx.TestNpcTeleportFailure = "leave";
+            went = InstituteRelayFx.TeleportNpcOffMap(captor, institute);
+            InstituteRelayFx.TestNpcTeleportFailure = null;
+            Extra(report, "RefusedDepartureLeavesBothOnMap", !went && captor.Spawned && captor.Map == map && victim.Spawned && victim.Map == map && !listed() && !Find.WorldPawns.Contains(victim) && !Find.WorldPawns.Contains(captor) && captor.GetLord() == lord,
+                "went=" + went + " captor=" + captor.Spawned + " victim=" + victim.Spawned + " lord=" + (captor.GetLord() == lord));
+
+            carried = captor.carryTracker.CarriedThing == victim || captor.carryTracker.TryStartCarry(victim, 1, false) == 1;
+            went = InstituteRelayFx.TeleportNpcOffMap(captor, institute);
+            Extra(report, "AbductionCompletes", carried && went && !captor.Spawned && !victim.Spawned && !victim.Destroyed && listed() && Find.WorldPawns.Contains(victim), "carried=" + carried + " went=" + went + " listed=" + listed());
+            kidnappedVictim = listed() ? victim : null;
+        }
+
+        private static string PowerDetails(string name, Building_TMMRelayPad pad, Map map)
+        {
+            CompPowerTrader power = pad.GetComp<CompPowerTrader>();
+            string text = name + ": on=" + pad.PowerOn + " spawned=" + pad.Spawned + " net=" + (power != null && power.PowerNet != null ? power.PowerNet.CurrentEnergyGainRate().ToString("F3") + " of " + power.PowerNet.powerComps.Count : "none")
+                + " flick=" + FlickUtility.WantsToBeOn(pad) + " broken=" + pad.IsBrokenDown() + " cell=" + pad.Position + " terrain=" + pad.Position.GetTerrain(map).defName;
+            foreach (IntVec3 c in pad.OccupiedRect().ExpandedBy(2)) if (c.InBounds(map)) { Building b = c.GetEdifice(map); if (b != null && b != pad && text.IndexOf(b.ThingID, StringComparison.Ordinal) < 0) { CompPowerTrader o = b.GetComp<CompPowerTrader>(); text += " " + b.ThingID + (o != null ? " on=" + o.PowerOn + " out=" + o.PowerOutput : ""); } }
+            return text;
         }
 
         private static Building_TMMRelayPad SpawnPoweredRelayPad(ThingDef padDef, IntVec3 center, Map map)
@@ -645,6 +773,7 @@ namespace TurboMegaMod
         {
             return string.IsNullOrEmpty(r.fatalException)
                 && r.errorCount == 0
+                && r.extra.Count >= 8 && !r.extra.Any(x => x.Contains(": FAIL"))
                 && r.researchDefFound
                 && r.researchLockedInitially
                 && r.researchUnlockedFlagSet
@@ -725,6 +854,7 @@ namespace TurboMegaMod
             AppendBool(sb, "reloadCooldownPersisted", r.reloadCooldownPersisted, true);
             AppendInt(sb, "errorCount", r.errorCount, true);
             AppendString(sb, "fatalException", r.fatalException, true);
+            AppendList(sb, "extra", r.extra, true);
             AppendList(sb, "notes", r.notes, true);
             AppendList(sb, "errors", r.errors, false);
             sb.AppendLine("}");
@@ -813,6 +943,7 @@ namespace TurboMegaMod
 
         private sealed class ProbeReport
         {
+            public readonly List<string> extra = new List<string>();
             public bool passed;
             public bool researchDefFound;
             public bool researchLockedInitially;

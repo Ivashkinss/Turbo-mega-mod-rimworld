@@ -75,8 +75,16 @@ namespace TurboMegaMod
         }
         private static Pawn MakePawn(PawnKindDef kind, Faction faction)
         {
-            return PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, faction, forceGenerateNewPawn: true, allowDead: false, allowDowned: false,
-                canGeneratePawnRelations: false, allowAddictions: false, allowPregnant: false, developmentalStages: DevelopmentalStage.Adult));
+            TrafficBackstorySelection.Enter();
+            try
+            {
+                return PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, faction, forceGenerateNewPawn: true, allowDead: false, allowDowned: false,
+                    canGeneratePawnRelations: false, allowAddictions: false, allowPregnant: false, developmentalStages: DevelopmentalStage.Adult));
+            }
+            finally
+            {
+                TrafficBackstorySelection.Leave();
+            }
         }
         private static bool AddStack(Pawn pawn, ThingDef def, int count)
         {
@@ -207,9 +215,14 @@ namespace TurboMegaMod
             foreach (var pawn in caravan.PawnsListForReading.ToArray())
             {
                 if (pawn.inventory == null) continue;
-                foreach (var item in pawn.inventory.innerContainer.InnerListForReading.ToArray())
-                    if (pawn.inventory.innerContainer.TryTransferToContainer(item, stock, item.stackCount, true) <= 0) return false;
-                if (pawn.inventory.innerContainer.Count > 0) return false;
+                var inventory = pawn.inventory.innerContainer;
+                foreach (var item in inventory.InnerListForReading.ToArray())
+                {
+                    inventory.TryTransferToContainer(item, stock, item.stackCount, true);
+                    // A complete merge consumes the original stack and can report zero moved.
+                    if (!item.Destroyed && item.holdingOwner != stock) return false;
+                }
+                if (inventory.Count > 0) return false;
             }
             foreach (var pawn in caravan.PawnsListForReading.ToArray()) caravan.RemovePawn(pawn);
             routes.Remove(route); // An intentional empty arrival, not a forced-removal salvage event.

@@ -79,22 +79,37 @@ namespace TurboMegaMod
             }
         }
 
+        /// Melee Animation asks for a pawn's melee weapon from its worker threads too (friendly duels, automatic throws).
+        /// Pawn_MeleeVerbs.GetUpdatedAvailableVerbsList rebuilds the pawn's shared verb lists and must stay on the main thread:
+        /// called from a worker it broke the lists the game was reading ("Collection was modified", hundreds of errors per
+        /// minute with many pawns). Off the main thread the answer last worked out on the main thread for this pawn and weapon is
+        /// used; without one, a weapon with melee tools counts as usable, as it would without this check.
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<long, bool> usableCache = new System.Collections.Concurrent.ConcurrentDictionary<long, bool>();
+
         public static bool HasUsableWeaponVerb(Pawn pawn, ThingWithComps weapon)
         {
             if (pawn == null || weapon == null) return false;
             if (weapon.def == null || weapon.def.tools.NullOrEmpty()) return false;
             if (pawn.meleeVerbs == null) return false;
-            List<VerbEntry> list = pawn.meleeVerbs.GetUpdatedAvailableVerbsList(false);
-            if (list == null) return false;
-            for (int i = 0; i < list.Count; i++)
+            long key = ((long)pawn.thingIDNumber << 32) | (uint)weapon.thingIDNumber;
+            if (!UnityData.IsInMainThread)
             {
-                Verb v = list[i].verb;
-                if (v != null && v.EquipmentSource == weapon && list[i].GetSelectionWeight(null) > 0f)
+                bool known;
+                return usableCache.TryGetValue(key, out known) ? known : true;
+            }
+            bool usable = false;
+            List<VerbEntry> list = pawn.meleeVerbs.GetUpdatedAvailableVerbsList(false);
+            if (list != null)
+            {
+                for (int i = 0; i < list.Count; i++)
                 {
-                    return true;
+                    Verb v = list[i].verb;
+                    if (v != null && v.EquipmentSource == weapon && list[i].GetSelectionWeight(null) > 0f) { usable = true; break; }
                 }
             }
-            return false;
+            if (usableCache.Count > 4096) usableCache.Clear();
+            usableCache[key] = usable;
+            return usable;
         }
 
         public static void GetFirstMeleeWeapon_Postfix(Pawn pawn, ref ThingWithComps __result)

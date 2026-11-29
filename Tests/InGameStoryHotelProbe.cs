@@ -538,13 +538,20 @@ namespace TurboMegaMod
             Pawn firstPrisGuest = FindGuestOnMap(map, prisGuests);
             if (firstPrisGuest != null && firstPrisGuest.guest != null)
             {
-                firstPrisGuest.guest.SetGuestStatus(Faction.OfPlayer, GuestStatus.Prisoner); // CHECK API
+                // A registered Hospitality guest of a peaceful faction cannot be turned into a prisoner by a bare status change
+                // (Hospitality rewrites it back to Guest). Capture the way the game does it.
+                firstPrisGuest.guest.SetGuestStatus(Faction.OfPlayer, GuestStatus.Prisoner);
+                AddCheck("P1_BareStatusChangeDoesNotImprisonGuest", !firstPrisGuest.IsPrisonerOfColony && !HasOutcome(prisRun, "failed"), "still a guest", firstPrisGuest.GuestStatus.ToString());
+                firstPrisGuest.guest.CapturedBy(Faction.OfPlayer, map.mapPawns.FreeColonistsSpawned[0]);
             }
+            Faction prisFaction = firstPrisGuest != null ? firstPrisGuest.Faction : null;
+            string prisState = firstPrisGuest == null ? "null" : "prisoner=" + firstPrisGuest.IsPrisonerOfColony + " hostile=" + (prisFaction != null && prisFaction.HostileTo(Faction.OfPlayer));
             story.DirectorTick();
             AddCheck("P1_GuestImprisoned_NotSuccess",
                 prisRun != null && HasOutcome(prisRun, "failed") && !HasOutcome(prisRun, "success"),
-                "failed", prisRun != null ? string.Join(",", prisRun.history.ToArray()) : "null");
+                "failed", (prisRun != null ? string.Join(",", prisRun.history.ToArray()) : "null") + " " + GetVar(prisRun, "failReason") + " " + prisState);
             CleanupPawnsByIds(map, prisGuests);
+            if (prisFaction != null && prisFaction.HasGoodwill && prisFaction.HostileTo(Faction.OfPlayer)) ForceNeutralWithGoodwill(prisFaction, 10); // later checks expect the peaceful faction
 
             // 7C. Vanished without Pawn.ExitMap -> MUST fail (guest_missing), NEVER success
             story.SetFlag("probe.e3.hostVanished", "true");
@@ -1107,11 +1114,11 @@ namespace TurboMegaMod
             int steelAfterTick = StoryPayment.CountInColonyStockpiles(map, ThingDefOf.Steel);
 
             bool completedOnceNoRededuct = paidRun != null && CountOutcome(paidRun, "success") == 1 &&
-                                           steelBeforeTick == 50 && steelAfterTick == 50;
+                                           steelBeforeTick == steelAfterTick && steelBeforeTick + SteelInHands(map) == 50;
             AddCheck("Reload_PaidDeliverNoDoubleDeduction", completedOnceNoRededuct,
                 "successCount=1, steel=50->50",
-                string.Format("count={0}, steel={1}->{2}",
-                    CountOutcome(paidRun, "success"), steelBeforeTick, steelAfterTick));
+                string.Format("count={0}, steel={1}->{2}, in hands={3}",
+                    CountOutcome(paidRun, "success"), steelBeforeTick, steelAfterTick, SteelInHands(map)));
         }
 
         // =====================================================================
@@ -1523,6 +1530,15 @@ namespace TurboMegaMod
         private static bool HasOutcome(StoryQuestRun run, string outcome)
         {
             return CountOutcome(run, outcome) > 0;
+        }
+
+        /// Steel a colonist or a hauling animal is carrying: between the load and the check it may be on its way to the stockpile.
+        private static int SteelInHands(Map map)
+        {
+            int n = 0;
+            foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
+                if (p.Faction == Faction.OfPlayer && p.carryTracker != null && p.carryTracker.CarriedThing != null && p.carryTracker.CarriedThing.def == ThingDefOf.Steel) n += p.carryTracker.CarriedThing.stackCount;
+            return n;
         }
 
         private static int CountOutcome(StoryQuestRun run, string outcome)

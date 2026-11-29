@@ -11,6 +11,9 @@
     <fixedName>Enclave</fixedName>
     <techLevel>Spacer</techLevel>
     <requiredCountAtGameStart>1</requiredCountAtGameStart>
+    <startingCountAtWorldCreation>1</startingCountAtWorldCreation>
+    <maxConfigurableAtWorldCreation>1</maxConfigurableAtWorldCreation>
+    <configurationListOrderPriority>101</configurationListOrderPriority>
     <settlementGenerationWeight>0.4</settlementGenerationWeight>
     <listOrderPriority>17</listOrderPriority>
     <colorSpectrum Inherit="False">

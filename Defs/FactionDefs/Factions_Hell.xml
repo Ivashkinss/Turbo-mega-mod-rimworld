@@ -12,6 +12,9 @@
     <leaderTitle>King of Hell</leaderTitle>
     <fixedName>Demons of Hell</fixedName>
     <requiredCountAtGameStart>1</requiredCountAtGameStart>
+    <startingCountAtWorldCreation>1</startingCountAtWorldCreation>
+    <maxConfigurableAtWorldCreation>1</maxConfigurableAtWorldCreation>
+    <configurationListOrderPriority>106</configurationListOrderPriority>
     <settlementGenerationWeight>0.3</settlementGenerationWeight>
     <listOrderPriority>11</listOrderPriority>
     <colorSpectrum Inherit="False">

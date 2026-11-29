@@ -79,7 +79,7 @@ namespace TurboMegaMod
     public sealed class Dialog_WorkBuyout : Window
     {
         private readonly Pawn pawn;
-        private int target=10000;
+        private int ransomPercent = 100;
         private Vector2 scroll;
         public Dialog_WorkBuyout(Pawn pawn){this.pawn=pawn;forcePause=true;doCloseX=true;doCloseButton=true;absorbInputAroundWindow=true;}
         public override Vector2 InitialSize {get{return new Vector2(700,650);}}
@@ -99,18 +99,7 @@ namespace TurboMegaMod
             // Only after faction refusal is the ordinary labour contract offer displayed.
             if(pawn.IsSlaveOfColony&&(entry==null||!entry.freeContract)){
                 if(rEntry==null||!rEntry.offered){
-                    int offerAmount=entry!=null?entry.target:target;
-                    if(entry==null){
-                        Widgets.Label(new Rect(0,y,300,32),"TMM.Buyout.Target".Translate(target));
-                        if(Widgets.ButtonText(new Rect(320,y,90,32),"−1000"))target=Math.Max(1000,target-1000);
-                        if(Widgets.ButtonText(new Rect(420,y,90,32),"+1000"))target=Math.Min(1000000,target+1000);y+=45;
-                    }
-                    int currentChance=FactionRansoms.AcceptanceChanceFor(pawn);
-                    float btnW=rect.width-150;
-                    if(Widgets.ButtonText(new Rect(0,y,btnW,36),"TMM.Ransom.OfferWithChance".Translate(offerAmount,currentChance))){FactionRansoms.Offer(pawn,offerAmount);}
-                    TooltipHandler.TipRegion(new Rect(0,y,btnW,36),"TMM.Ransom.OfferTipDynamic".Translate(currentChance));
-                    if(Widgets.ButtonText(new Rect(btnW+10,y,140,36),"TMM.RansomPolicy.SettingsButton".Translate()))Find.WindowStack.Add(new Dialog_FactionRansomPolicy());
-                    y+=45;
+                    y = DrawRansomOffer(rect.width, y, entry);
                 }else if(!rEntry.agreed&&!rEntry.released){
                     // Faction refused: labour contract now available, target permanently locked from refused offer
                     if(Widgets.ButtonText(new Rect(0,y,rect.width,36),"TMM.Contract.Offer".Translate())){WorkContracts.Offer(pawn,rEntry.targetAmount);}
@@ -140,12 +129,50 @@ namespace TurboMegaMod
             }
             }finally{Widgets.EndScrollView();}
         }
+        private float DrawRansomOffer(float width, float y, WorkBuyoutEntry entry)
+        {
+            var config = Ransom.FactionRansomPricing.DefaultConfig;
+            var home = pawn.HomeFaction;
+            if (home == null || home.IsPlayer || home.defeated)
+            {
+                Widgets.Label(new Rect(0, y, width, 36), "TMM.Ransom.NoValidFaction".Translate(pawn.LabelShortCap));
+                return y + 45;
+            }
+
+            ransomPercent = Mathf.RoundToInt(Widgets.HorizontalSlider(new Rect(0, y, width, 32), ransomPercent,
+                config.MinRequestedPercent, config.MaxRequestedPercent, true, null, "50%", "1000%", 1));
+            y += 36;
+            var quote = FactionRansoms.Quote(pawn, ransomPercent);
+            string chance = (quote.AcceptanceChance * 100).ToString("0.##");
+            Widgets.Label(new Rect(0, y, width, 32),
+                "TMM.Ransom.Quote".Translate(ransomPercent, quote.PriceSilver, chance));
+            y += 34;
+            if (quote.IsAllowed)
+            {
+                var button = new Rect(0, y, width, 36);
+                if (Widgets.ButtonText(button, "TMM.Ransom.OfferWithChance".Translate(quote.PriceSilver, chance)))
+                    FactionRansoms.Offer(pawn, ransomPercent);
+                TooltipHandler.TipRegion(button, "TMM.Ransom.OfferTipDynamic".Translate(chance));
+            }
+            else
+            {
+                Widgets.Label(new Rect(0, y, width, 36),
+                    ("TMM.Ransom.QuoteStatus." + quote.Status).Translate(config.MaxPriceSilver));
+                if (quote.Status == Ransom.RansomQuoteStatus.ForbiddenFaction && quote.BaselinePriceSilver > 0)
+                {
+                    y += 40;
+                    if (Widgets.ButtonText(new Rect(0, y, width, 36), "TMM.Contract.Offer".Translate()))
+                        WorkContracts.Offer(pawn, entry == null ? quote.BaselinePriceSilver : entry.target);
+                }
+            }
+            return y + 45;
+        }
+
         public static void Show(Building_ComplexDesk desk)
         {
             var book=Current.Game.GetComponent<WorkBuyouts>();
             var pawns=desk.Map.mapPawns.AllPawnsSpawned.Where(p=>p.IsSlaveOfColony).Concat(book.entries.Where(e=>e.active&&e.pawn!=null&&e.pawn.MapHeld==desk.Map).Select(e=>e.pawn)).Distinct().ToArray();
             var options=pawns.Select(p=>new FloatMenuOption(p.LabelShortCap+": "+book.Status(p),()=>Find.WindowStack.Add(new Dialog_WorkBuyout(p)))).ToList();
-            options.Add(new FloatMenuOption("TMM.RansomPolicy.Title".Translate(),()=>Find.WindowStack.Add(new Dialog_FactionRansomPolicy())));
             Find.WindowStack.Add(new FloatMenu(options));
         }
     }

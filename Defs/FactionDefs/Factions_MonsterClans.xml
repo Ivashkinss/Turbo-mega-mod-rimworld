@@ -11,6 +11,9 @@
     <leaderTitle>alpha</leaderTitle>
     <fixedName>Monster Clans</fixedName>
     <requiredCountAtGameStart>1</requiredCountAtGameStart>
+    <startingCountAtWorldCreation>1</startingCountAtWorldCreation>
+    <maxConfigurableAtWorldCreation>1</maxConfigurableAtWorldCreation>
+    <configurationListOrderPriority>110</configurationListOrderPriority>
     <settlementGenerationWeight>0.3</settlementGenerationWeight>
     <listOrderPriority>23</listOrderPriority>
     <colorSpectrum Inherit="False">

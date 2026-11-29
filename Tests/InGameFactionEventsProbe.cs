@@ -3,6 +3,8 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Linq;
+using System.Reflection;
 using System.Text;
 using HarmonyLib;
 using RimWorld;
@@ -87,6 +89,12 @@ namespace TurboMegaMod
                     {
                         Enabled = true;
                     }
+                    else if (string.Equals(arg, ReloadFlag, StringComparison.OrdinalIgnoreCase))
+                    {
+                        Enabled = true;
+                        reload = true;
+                        LongEventHandler.ExecuteWhenFinished(() => GameDataSaveLoader.LoadGame(SaveName));
+                    }
                     else if (arg.StartsWith(ReportDirArgPrefix, StringComparison.OrdinalIgnoreCase))
                     {
                         CustomReportDir = arg.Substring(ReportDirArgPrefix.Length).Trim('"');
@@ -120,6 +128,7 @@ namespace TurboMegaMod
                 readyFrames++;
                 if (readyFrames < 30) return;
                 started = true;
+                if (reload) { RunReload(); return; }
                 probeRoutine = RunProbeCoroutine();
             }
 
@@ -198,7 +207,7 @@ namespace TurboMegaMod
             }
 
             report.errorCount = report.errors.Count;
-            report.totalSpecs = Specs.Length;
+            report.totalSpecs = Specs.Length + 3 + GateChecks;
             report.passedSpecs = 0;
             for (int i = 0; i < report.results.Count; i++)
             {
@@ -206,7 +215,7 @@ namespace TurboMegaMod
             }
             report.passed = string.IsNullOrEmpty(report.fatalException)
                 && report.errorCount == 0
-                && report.passedSpecs == Specs.Length;
+                && report.passedSpecs == report.totalSpecs;
 
             WriteReport(report);
             Log.Message("[TMM] FactionEventsProbe finished. passed=" + report.passed
@@ -239,6 +248,8 @@ namespace TurboMegaMod
 
             EnsureColonistCount(map, 4);
             EnsureSilverOnMap(map, 6000);
+
+            ProbePayments(map, report);
 
             for (int i = 0; i < Specs.Length; i++)
             {
@@ -328,6 +339,7 @@ namespace TurboMegaMod
                     continue;
                 }
 
+                if (!res.executed) res.note = RefusalDetails(def, fac, map);
                 Letter latest = FindLatestNewLetter(lettersBefore);
                 res.letterCreated = latest != null;
 
@@ -473,6 +485,116 @@ namespace TurboMegaMod
             {
                 TMM_FactionEventsManager.Instance.tasks.Clear();
             }
+            Gates(map, report);
+            OpenLetterForSave(map, report);
+        }
+
+        /// Why a raid event refused: relations, colonists, and a dry run of the raid itself (it spawns nothing with debugTest).
+        private static string RefusalDetails(IncidentDef def, Faction f, Map map)
+        {
+            FactionRelation ours = f.RelationWith(Faction.OfPlayer), theirs = Faction.OfPlayer.RelationWith(f);
+            string text = "hostile=" + f.HostileTo(Faction.OfPlayer) + " kind=" + ours.kind + "/" + theirs.kind + " goodwill=" + f.PlayerGoodwill + " base=" + ours.baseGoodwill + " defeated=" + f.defeated
+                + " deactivated=" + f.deactivated + " colonists=" + map.mapPawns.FreeColonistsSpawnedCount + " needColonists=" + IncidentDefOf.RaidEnemy.requireColonistsPresent;
+            try
+            {
+                IncidentParms parms = new IncidentParms { target = map, faction = f, points = Math.Max(700f, f.def.MinPointsToGeneratePawnGroup(PawnGroupKindDefOf.Combat)), raidArrivalMode = PawnsArrivalModeDefOf.EdgeDrop, raidStrategy = RaidStrategyDefOf.ImmediateAttack, forced = true };
+                object[] args = { parms, null, true };
+                bool ok = (bool)AccessTools.Method(typeof(IncidentWorker_Raid), "TryGenerateRaidInfo").Invoke(IncidentDefOf.RaidEnemy.Worker, args);
+                List<Pawn> pawns = args[1] as List<Pawn>;
+                text += " dryRun=" + ok + " pawns=" + (pawns != null ? pawns.Count : -1) + " points=" + parms.points + " faction=" + (parms.faction != null ? parms.faction.def.defName : "null") + " age=" + (parms.raidAgeRestriction != null ? parms.raidAgeRestriction.defName : "none");
+                if (pawns != null) foreach (Pawn p in pawns) if (!p.Destroyed) p.Destroy(DestroyMode.Vanish);
+            }
+            catch (Exception ex) { text += " dryRun: " + (ex.InnerException ?? ex); }
+            foreach (Type t in new[] { typeof(IncidentWorker), typeof(IncidentWorker_Raid), typeof(IncidentWorker_RaidEnemy) })
+                foreach (string name in new[] { "TryExecute", "TryExecuteWorker", "TryGenerateRaidInfo" })
+                {
+                    MethodInfo m = t.GetMethod(name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly);
+                    Patches patches = m != null ? Harmony.GetPatchInfo(m) : null;
+                    if (patches != null) text += " " + t.Name + "." + name + ":" + string.Join(",", patches.Owners.ToArray());
+                }
+            return text;
+        }
+
+        // ---- The storyteller's own gates (forced=false): first day, refire interval, relations.
+        private const int GateChecks = 9;
+
+        private static void Relation(Faction f, FactionRelationKind kind, int goodwill)
+        {
+            foreach (FactionRelation r in new[] { f.RelationWith(Faction.OfPlayer), Faction.OfPlayer.RelationWith(f) }) { r.kind = kind; r.baseGoodwill = goodwill; }
+        }
+
+        private static void Gates(Map map, ProbeReport report)
+        {
+            IncidentDef supply = DefDatabase<IncidentDef>.GetNamed("TMM_Event_VaultTecSupplyCaravan"), drop = DefDatabase<IncidentDef>.GetNamed("TMM_Event_EnclavePunitiveDrop");
+            Faction vault = FactionEventHelper.FindActiveFaction("TMM_VaultTecFaction"), enclave = FactionEventHelper.FindActiveFaction("TMM_EnclaveFaction");
+            FactionRelationKind vaultKind = vault.RelationKindWith(Faction.OfPlayer), enclaveKind = enclave.RelationKindWith(Faction.OfPlayer);
+            int vaultWill = vault.RelationWith(Faction.OfPlayer).baseGoodwill, enclaveWill = enclave.RelationWith(Faction.OfPlayer).baseGoodwill;
+            Relation(vault, FactionRelationKind.Neutral, 10);
+            Relation(enclave, FactionRelationKind.Hostile, -100);
+            map.StoryState.lastFireTicks.Remove(supply);
+            map.StoryState.lastFireTicks.Remove(drop);
+            // CanFireNow remembers its answer for the rest of the tick; without clearing it every later check would read the first one.
+            FieldInfo checkedAt = AccessTools.Field(typeof(IncidentWorker), "lastCheckCanRunTick");
+            Func<IncidentDef, bool> can = d => { checkedAt.SetValue(d.Worker, -1); return d.Worker.CanFireNow(BuildParms(map, 2000f, false)); };
+            RecordPaymentCheck(report, "GateEarlyDay", GenDate.DaysPassed < supply.earliestDay && !can(supply) && !can(drop), "day=" + GenDate.DaysPassed + " earliest=" + supply.earliestDay + "/" + drop.earliestDay);
+            int ticks = Find.TickManager.TicksGame;
+            Find.TickManager.DebugSetTicksGame(Math.Max(ticks, (Math.Max(supply.earliestDay, drop.earliestDay) + 40) * 60000));
+            RecordPaymentCheck(report, "GateOpenLater", can(supply) && can(drop), "day=" + GenDate.DaysPassed + " supply=" + can(supply) + " drop=" + can(drop));
+            int now = Find.TickManager.TicksGame;
+            map.StoryState.lastFireTicks[supply] = now - 60000;
+            RecordPaymentCheck(report, "GateRefireClosed", !can(supply), "1 of " + supply.minRefireDays + " days");
+            map.StoryState.lastFireTicks[supply] = now - (int)((supply.minRefireDays + 1f) * 60000f);
+            RecordPaymentCheck(report, "GateRefireOpen", can(supply), "after " + (supply.minRefireDays + 1) + " days");
+            Relation(vault, FactionRelationKind.Hostile, -100);
+            RecordPaymentCheck(report, "GateFriendlyEventNeedsPeace", !can(supply), "hostile Vault-Tec");
+            Relation(vault, FactionRelationKind.Ally, 90);
+            RecordPaymentCheck(report, "GateFriendlyEventWithAlly", can(supply), "allied Vault-Tec");
+            Relation(enclave, FactionRelationKind.Neutral, 0);
+            RecordPaymentCheck(report, "GateRaidNeedsHostility", !can(drop), "neutral Enclave");
+            Relation(enclave, FactionRelationKind.Hostile, -100);
+            RecordPaymentCheck(report, "GateRaidWithHostility", can(drop), "hostile Enclave");
+            Relation(vault, vaultKind, vaultWill);
+            Relation(enclave, enclaveKind, enclaveWill);
+            map.StoryState.lastFireTicks.Remove(supply);
+            Find.TickManager.DebugSetTicksGame(ticks);
+        }
+
+        // ---- An unanswered paid letter is saved; after loading it is paid once.
+        private const string SaveName = "TMM-FactionEvents";
+        private const string ReloadFlag = "-tmm-faction-events-reload";
+        private static bool reload;
+
+        private static void OpenLetterForSave(Map map, ProbeReport report)
+        {
+            foreach (Letter old in Find.LetterStack.LettersListForReading.ToList()) if (old is ChoiceLetter_TMMFactionEvent) Find.LetterStack.RemoveLetter(old);
+            EnsureSilverOnMap(map, 500);
+            ChoiceLetter_TMMFactionEvent letter = PaymentLetter(FactionEventChoiceKind.VaultTecSupplyCaravan, map, null, 70);
+            File.WriteAllText(Path.Combine(GenFilePaths.SaveDataFolderPath, "FactionEventsSilver.txt"), FactionEventHelper.CountSilverOnMap(map).ToString());
+            GameDataSaveLoader.SaveGame(SaveName);
+            RecordPaymentCheck(report, "OpenLetterSaved", Find.LetterStack.LettersListForReading.Contains(letter) && File.Exists(Path.Combine(GenFilePaths.SavedGamesFolderPath, SaveName + ".rws")), "silver=" + FactionEventHelper.CountSilverOnMap(map));
+            RemoveLetterIfPresent(letter);
+        }
+
+        private static void RunReload()
+        {
+            string note;
+            bool ok = false;
+            try
+            {
+                Map map = Find.AnyPlayerHomeMap;
+                int before = int.Parse(File.ReadAllText(Path.Combine(GenFilePaths.SaveDataFolderPath, "FactionEventsSilver.txt")));
+                List<ChoiceLetter_TMMFactionEvent> letters = Find.LetterStack.LettersListForReading.OfType<ChoiceLetter_TMMFactionEvent>().ToList();
+                int loaded = FactionEventHelper.CountSilverOnMap(map), pods = CountActiveDropPods(map);
+                DiaOption option = letters.Count == 1 ? letters[0].BuildOptions()[0] : null;
+                if (option != null) { option.action(); option.action(); }
+                int after = FactionEventHelper.CountSilverOnMap(map), podsAfter = CountActiveDropPods(map);
+                ok = letters.Count == 1 && letters[0].resolved && loaded == before && after == before - 70 && podsAfter == pods + 1 && !Find.LetterStack.LettersListForReading.Contains(letters[0]);
+                note = "letters=" + letters.Count + " silver " + before + "/" + loaded + "/" + after + " pods " + pods + "/" + podsAfter;
+            }
+            catch (Exception ex) { note = ex.ToString(); }
+            completed = true;
+            File.WriteAllText(Path.Combine(GenFilePaths.SaveDataFolderPath, "FactionEventsReloadProbe.json"), "{\"passed\":" + (ok ? "true" : "false") + ",\"checks\":[{\"name\":\"LetterPaidOnceAfterLoad\",\"passed\":" + (ok ? "true" : "false") +
+                ",\"actual\":\"" + note.Replace("\\", "\\\\").Replace("\"", "'").Replace("\r", "").Replace("\n", " ") + "\"}],\"errors\":[]}");
         }
 
         private static IncidentParms BuildParms(IIncidentTarget target, float points, bool forced)
@@ -558,6 +680,110 @@ namespace TurboMegaMod
                 s.stackCount = Math.Min(need, ThingDefOf.Silver.stackLimit);
                 GenPlace.TryPlaceThing(s, map.Center, map, ThingPlaceMode.Near);
                 need -= s.stackCount;
+            }
+        }
+
+        private static void RecordPaymentCheck(ProbeReport report, string name, bool passed, string details)
+        {
+            report.results.Add(new EventCheckResult { incidentDefName = name, passed = passed, note = details });
+        }
+
+        private static ChoiceLetter_TMMFactionEvent PaymentLetter(FactionEventChoiceKind kind, Map map, Caravan caravan, int cost)
+        {
+            return FactionEventHelper.SendChoiceLetter("Payment probe", "Payment probe", LetterDefOf.NeutralEvent,
+                LookTargets.Invalid, null, kind, map, caravan, null, null, cost, 0, 0);
+        }
+
+        private static Thing AddPaymentSilver(ThingOwner<Thing> inventory, int count)
+        {
+            Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
+            silver.stackCount = count;
+            if (!inventory.TryAdd(silver, false)) throw new InvalidOperationException("Cannot prepare silver probe.");
+            return silver;
+        }
+
+        private static void ProbePayments(Map map, ProbeReport report)
+        {
+            Caravan caravan = CreateProbeCaravan(map.Tile, 0);
+            if (caravan == null || caravan.PawnsListForReading.Count < 2)
+                throw new InvalidOperationException("Two caravan members are required for the payment probe.");
+            ThingOwner<Thing> first = caravan.PawnsListForReading[0].inventory.innerContainer;
+            ThingOwner<Thing> second = caravan.PawnsListForReading[1].inventory.innerContainer;
+            AddPaymentSilver(first, 60);
+            AddPaymentSilver(second, 40);
+            Thing reserved = AddPaymentSilver(first, 125);
+            OutpostCaravanManager.RegisterTransientSilverProtection(reserved.ThingID, "faction-payment-probe");
+            ChoiceLetter_TMMFactionEvent toll = PaymentLetter(FactionEventChoiceKind.OutcastsCaravanAmbush, null, caravan, 90);
+            try
+            {
+                int spendable = FactionEventHelper.CountSilverInCaravan(caravan);
+                DiaOption option = toll.BuildOptions()[0];
+                int steps = 0;
+                StoryPayment.TestSplitOffOverride = (t, n, i) => { steps++; return i == 1 ? null : t.SplitOff(n); };
+                try { option.action(); }
+                finally { StoryPayment.TestSplitOffOverride = null; }
+                bool rejected = !toll.resolved && Find.LetterStack.LettersListForReading.Contains(toll) &&
+                    FactionEventHelper.CountSilverInCaravan(caravan) == 100 && reserved.stackCount == 125 && reserved.holdingOwner == first;
+
+                DiaOption retry = toll.BuildOptions()[0];
+                retry.action();
+                int after = FactionEventHelper.CountSilverInCaravan(caravan);
+                retry.action();
+                RecordPaymentCheck(report, "CaravanTollExcludesMissionSilverAndRetries",
+                    !option.disabled && spendable == 100 && steps == 2 && rejected && toll.resolved &&
+                    !Find.LetterStack.LettersListForReading.Contains(toll) && after == 10 &&
+                    FactionEventHelper.CountSilverInCaravan(caravan) == 10 && reserved.stackCount == 125 && reserved.holdingOwner == first,
+                    "spendable=" + spendable + " stagedSteps=" + steps + " rollback=" + rejected + " remaining=" + after);
+            }
+            finally
+            {
+                OutpostCaravanManager.UnregisterTransientSilverProtection(reserved.ThingID);
+                RemoveLetterIfPresent(toll);
+                CleanupProbeCaravan(caravan);
+            }
+
+            ProbeMapReward(map, report, FactionEventChoiceKind.GunnersMercContract, "mercenary1", true);
+            ProbeMapReward(map, report, FactionEventChoiceKind.VaultTecSupplyCaravan, "podSpawned", false);
+        }
+
+        private static void ProbeMapReward(Map map, ProbeReport report, FactionEventChoiceKind kind, string failAt, bool mercenaries)
+        {
+            const int price = 70;
+            ChoiceLetter_TMMFactionEvent letter = PaymentLetter(kind, map, null, price);
+            FieldInfo hook = typeof(FactionEventHelper).GetField("TestBeforePaidRewardStep", BindingFlags.Static | BindingFlags.NonPublic);
+            int startingSilver = FactionEventHelper.CountSilverOnMap(map);
+            int before = mercenaries ? map.mapPawns.FreeColonistsSpawnedCount : CountActiveDropPods(map);
+            int expected = mercenaries ? 2 : 1;
+            bool reached = false;
+            try
+            {
+                DiaOption option = letter.BuildOptions()[0];
+                hook.SetValue(null, (Action<string>)(step =>
+                {
+                    if (step != failAt) return;
+                    reached = true;
+                    throw new InvalidOperationException("Injected reward failure");
+                }));
+                try { option.action(); }
+                finally { hook.SetValue(null, null); }
+                int afterFailure = mercenaries ? map.mapPawns.FreeColonistsSpawnedCount : CountActiveDropPods(map);
+                bool rollback = !letter.resolved && Find.LetterStack.LettersListForReading.Contains(letter) &&
+                    FactionEventHelper.CountSilverOnMap(map) == startingSilver && afterFailure == before;
+
+                DiaOption retry = letter.BuildOptions()[0];
+                retry.action();
+                retry.action();
+                int finalCount = mercenaries ? map.mapPawns.FreeColonistsSpawnedCount : CountActiveDropPods(map);
+                RecordPaymentCheck(report, kind + "PaymentRollbackAndRetry",
+                    !option.disabled && reached && rollback && letter.resolved && finalCount == before + expected &&
+                    !Find.LetterStack.LettersListForReading.Contains(letter) &&
+                    FactionEventHelper.CountSilverOnMap(map) == startingSilver - price,
+                    "reached=" + reached + " rollback=" + rollback + " rewardDelta=" + (finalCount - before));
+            }
+            finally
+            {
+                hook.SetValue(null, null);
+                RemoveLetterIfPresent(letter);
             }
         }
 

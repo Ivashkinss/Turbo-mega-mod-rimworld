@@ -3,6 +3,8 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Linq;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text;
 using HarmonyLib;
@@ -227,6 +229,12 @@ namespace TurboMegaMod
             raidParms.forced = true;
             raidParms.sendLetter = true;
 
+            raidParms.points = 100f;
+            VehicleMission insufficient = IncidentWorker_TMMVehicleRaid.ExecuteVehicleRaid(raidParms);
+            report.insufficientBudgetRejected = insufficient == null;
+            if (insufficient != null) CleanupMissionForNextPhase(insufficient);
+            raidParms.points = requestedPoints;
+
             VehicleMission raidMission = IncidentWorker_TMMVehicleRaid.ExecuteVehicleRaid(raidParms);
             if (raidMission == null || raidMission.PrimaryVehicle == null)
             {
@@ -245,7 +253,7 @@ namespace TurboMegaMod
                 aboardAtSpawn += VfBridge.GetAllPawnsAboard(raidMission.vehicles[i]).Count;
             }
             report.raidCrewAboardAtSpawn = aboardAtSpawn;
-            report.raidHasCrewAtSpawn = aboardAtSpawn > 0;
+            report.raidHasCrewAtSpawn = raidMission.vehicles.All(v => VfBridge.GetAllPawnsAboard(v).Count >= 2);
 
             // Compute total effective raid points = vehicle points spent + crew combatPower.
             float pawnCombatPowerSum = 0f;
@@ -261,8 +269,8 @@ namespace TurboMegaMod
             report.raidVehiclePointsSpent = raidMission.vehiclePointsSpent;
             report.raidPawnCombatPowerSum = pawnCombatPowerSum;
             report.raidTotalEffectivePoints = raidMission.vehiclePointsSpent + pawnCombatPowerSum;
-            report.raidPointsBudgetReasonable = report.raidTotalEffectivePoints >= requestedPoints * 0.55f
-                && report.raidTotalEffectivePoints <= requestedPoints * 1.65f;
+            report.raidPointsBudgetReasonable = report.raidVehiclePointsSpent <= requestedPoints * 0.45f &&
+                report.raidTotalEffectivePoints <= requestedPoints;
 
             float initialDistToColony = raidVehicle.Position.DistanceTo(colonyCenter);
             float minDistToColony = initialDistToColony;
@@ -432,6 +440,10 @@ namespace TurboMegaMod
             // =====================================================================
             // PART 3: Minutemen Peaceful Trade Visit on Cargo Hauler
             // =====================================================================
+            // The raid above is still on the map after its own checks; its survivors used to shoot the visitors and the colonists,
+            // so the visit part depended on that fight. The visit is checked on a quiet map.
+            foreach (Pawn raider in map.mapPawns.AllPawnsSpawned.Where(p => p.Faction != null && p.Faction.def == gunners.def).ToList()) raider.Destroy(DestroyMode.Vanish);
+            EnsureColonyHasColonists(map, map.mapPawns.FreeColonistsSpawnedCount + 1);
             Faction minutemen = FindFactionByDefName("TMM_MinutemenHuntersFaction");
             if (minutemen == null)
             {
@@ -514,6 +526,8 @@ namespace TurboMegaMod
                 && truck.Spawned
                 && truck.Position.DistanceTo(colonyCenter) < visitStartDist - 2f;
 
+            if (!report.visitTruckArrived) report.notes.Add("Truck did not arrive: phase=" + visitMission.phase + " at " + truck.Position + " from distance " + visitStartDist.ToString("0.0") + " now " + truck.Position.DistanceTo(colonyCenter).ToString("0.0")
+                + " staging=" + visitMission.stagingCell + " ticks=" + (Find.TickManager.TicksGame - visitArriveStartTick) + " frames=" + visitArriveFrames + " stagnant=" + visitMission.stagnantTicks + " repath=" + visitMission.repathRetried + " pending=" + VfBridge.PathPending(truck));
             Pawn trader = visitMission.trader;
             report.visitTraderAvailable = trader != null
                 && trader.Spawned
@@ -549,13 +563,33 @@ namespace TurboMegaMod
                 report.visitTrunkGoodsExposed = matchedTrunkGoods > 0;
 
                 Pawn negotiator = FindBestColonyNegotiator(map);
+                if (negotiator == null) report.notes.Add("No colonist able to negotiate: " + string.Join("; ", map.mapPawns.FreeColonists.Select(p => p.LabelShort + " spawned=" + p.Spawned + " downed=" + p.Downed + " dead=" + p.Dead + " social=" + !p.WorkTagIsDisabled(WorkTags.Social)).ToArray()));
                 if (negotiator != null && report.visitTraderAvailable)
                 {
                     TradeSession.SetupWith(trader, negotiator, false);
                     report.visitTradeSessionOpened = TradeSession.Active && TradeSession.trader == trader;
-                    if (TradeSession.Active) TradeSession.Close();
+                    Thing sold = ThingMaker.MakeThing(ThingDefOf.Gold);
+                    sold.stackCount = 1;
+                    FieldInfo hook = typeof(VehicleRaidPatches).GetField("TestAcceptSoldCargo", BindingFlags.Static | BindingFlags.NonPublic);
+                    int refusals = 0;
+                    ThingOwner custody = WorldTrafficCustody.Instance.GetDirectlyHeldThings();
+                    hook.SetValue(null, (Func<ThingOwner, Thing, bool>)((owner, item) => { refusals++; return false; }));
+                    try { trader.trader.GiveSoldThingToTrader(sold, 1, negotiator); }
+                    finally
+                    {
+                        hook.SetValue(null, null);
+                        if (TradeSession.Active) TradeSession.Close();
+                    }
+                    report.cargoSecuredAfterBothRefused = refusals == 2 && !sold.Destroyed && sold.holdingOwner == custody;
+                    WorldTrafficCustody.Instance.RetryNow();
+                    report.cargoReturnedToBuyer = !sold.Destroyed && sold.holdingOwner == trader.inventory.innerContainer;
                 }
             }
+
+            Pawn captive = FactionEventHelper.GenerateFactionPawn(minutemen, map, null, PawnKindDefOf.Villager);
+            GenSpawn.Spawn(captive, CellFinder.RandomClosewalkCellNear(truck.Position, map, 3), map);
+            captive.guest.SetGuestStatus(Faction.OfPlayer, GuestStatus.Prisoner);
+            visitMission.crew.Add(captive);
 
             // Trigger departure and wait over real ticks for crew to board and truck to leave the map.
             TMM_VehicleMissionManager activeMgr = TMM_VehicleMissionManager.Instance;
@@ -583,10 +617,15 @@ namespace TurboMegaMod
             report.visitTruckDeparted = visitMission.phase == VehicleMissionPhase.Completed
                 && (!truck.Spawned || truck.Destroyed);
 
+            report.captiveRemained = captive.IsPrisonerOfColony && captive.Spawned && captive.Map == map &&
+                !Find.WorldPawns.Contains(captive);
+            report.visitorDeparted = trader != null && !trader.Spawned && Find.WorldPawns.Contains(trader);
             if (!report.visitTruckDeparted)
             {
                 report.notes.Add("Visit truck did not finish departing: phase=" + visitMission.phase
-                    + ", spawned=" + truck.Spawned);
+                    + ", spawned=" + truck.Spawned + ", hostile=" + minutemen.HostileTo(Faction.OfPlayer) + ", goodwill=" + minutemen.PlayerGoodwill + ", ticks=" + (Find.TickManager.TicksGame - departStartTick)
+                    + ", aboard=" + VfBridge.GetAllPawnsAboard(truck).Count + ", crew: " + string.Join("; ", visitMission.crew.Select(p => p.LabelShort + " dead=" + p.Dead + " downed=" + p.Downed + " spawned=" + p.Spawned + " prisoner=" + p.IsPrisonerOfColony + " dist=" + (p.Spawned ? p.Position.DistanceTo(truck.Position) : -1f)).ToArray())
+                    + ", hostiles on map=" + map.mapPawns.AllPawnsSpawned.Count(p => p.HostileTo(Faction.OfPlayer)) + " in fight with visitors=" + map.mapPawns.AllPawnsSpawned.Count(p => p.HostileTo(minutemen)));
             }
         }
 
@@ -720,7 +759,12 @@ namespace TurboMegaMod
                 && r.visitTraderAvailable
                 && r.visitTrunkGoodsExposed
                 && r.visitTradeSessionOpened
-                && r.visitTruckDeparted;
+                && r.visitTruckDeparted
+                && r.insufficientBudgetRejected
+                && r.captiveRemained
+                && r.visitorDeparted
+                && r.cargoSecuredAfterBothRefused
+                && r.cargoReturnedToBuyer;
         }
 
         private static string ResolveReportDirectory()
@@ -784,6 +828,11 @@ namespace TurboMegaMod
             AppendJsonBool(sb, "visitTrunkGoodsExposed", r.visitTrunkGoodsExposed, true);
             AppendJsonBool(sb, "visitTradeSessionOpened", r.visitTradeSessionOpened, true);
             AppendJsonBool(sb, "visitTruckDeparted", r.visitTruckDeparted, true);
+            AppendJsonBool(sb, "insufficientBudgetRejected", r.insufficientBudgetRejected, true);
+            AppendJsonBool(sb, "captiveRemained", r.captiveRemained, true);
+            AppendJsonBool(sb, "visitorDeparted", r.visitorDeparted, true);
+            AppendJsonBool(sb, "cargoSecuredAfterBothRefused", r.cargoSecuredAfterBothRefused, true);
+            AppendJsonBool(sb, "cargoReturnedToBuyer", r.cargoReturnedToBuyer, true);
             AppendJsonInt(sb, "errorCount", r.errorCount, true);
             AppendJsonString(sb, "fatalException", r.fatalException, true);
             AppendJsonStringList(sb, "notes", r.notes, true);
@@ -892,6 +941,11 @@ namespace TurboMegaMod
             public bool visitTrunkGoodsExposed;
             public bool visitTradeSessionOpened;
             public bool visitTruckDeparted;
+            public bool insufficientBudgetRejected;
+            public bool captiveRemained;
+            public bool visitorDeparted;
+            public bool cargoSecuredAfterBothRefused;
+            public bool cargoReturnedToBuyer;
             public int errorCount;
             public string fatalException = string.Empty;
             public List<string> notes = new List<string>();

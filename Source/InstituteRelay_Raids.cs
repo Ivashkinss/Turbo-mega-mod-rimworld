@@ -304,58 +304,93 @@ namespace TurboMegaMod
         /// Cleanly teleports an eligible NPC pawn off the map with a blue flash, handing any kidnapped pawn to the faction.
         /// Never touches dead, downed, destroyed, unspawned, or imprisoned pawns.
         /// </summary>
+        public static string TestNpcTeleportFailure;
+
         public static bool TeleportNpcOffMap(Pawn pawn, Faction faction)
         {
             if (pawn == null || pawn.Destroyed || pawn.Dead || pawn.Downed || pawn.IsPrisoner) return false;
-            if (!pawn.Spawned || pawn.Map == null) return false;
+            if (!pawn.Spawned || pawn.Map == null || Find.WorldPawns == null) return false;
 
             Map map = pawn.Map;
             IntVec3 pos = pawn.Position;
             Faction f = faction != null ? faction : pawn.Faction;
 
-            // Check if carrying a kidnapped victim
-            Pawn carriedVictim = null;
-            if (pawn.carryTracker != null && pawn.carryTracker.CarriedThing != null)
+            Pawn carriedVictim = pawn.carryTracker == null ? null : pawn.carryTracker.CarriedThing as Pawn;
+            bool kidnapping = carriedVictim != null && carriedVictim.Faction == Faction.OfPlayer;
+            if (kidnapping && (f == null || f == Faction.OfPlayer || f.kidnapped == null || carriedVictim.Dead ||
+                carriedVictim.Destroyed || f.kidnapped.KidnappedPawnsListForReading.Contains(carriedVictim))) return false;
+            if (carriedVictim != null)
             {
-                carriedVictim = pawn.carryTracker.CarriedThing as Pawn;
-                if (carriedVictim != null)
-                {
-                    Thing dropped;
-                    pawn.carryTracker.TryDropCarriedThing(pos, ThingPlaceMode.Near, out dropped);
-                }
+                if (TestMode.Enabled && TestNpcTeleportFailure == "drop") return false;
+                Thing dropped;
+                if (!pawn.carryTracker.TryDropCarriedThing(pos, ThingPlaceMode.Near, out dropped) ||
+                    dropped != carriedVictim || !carriedVictim.Spawned || carriedVictim.Map != map ||
+                    pawn.carryTracker.CarriedThing == carriedVictim) return false;
             }
-
-            SpawnRelayFlash(pos, map, f, 1.8f);
 
             Lord lord = pawn.GetLord();
-            if (lord != null)
+            Rot4 rotation = pawn.Rotation;
+            IntVec3 victimCell = carriedVictim == null ? IntVec3.Invalid : carriedVictim.Position;
+            Rot4 victimRotation = carriedVictim == null ? Rot4.South : carriedVictim.Rotation;
+            bool wasPinned = Find.WorldPawns.ForcefullyKeptPawns.Contains(pawn);
+            try
             {
-                lord.RemovePawn(pawn);
-            }
+                if (TestMode.Enabled && TestNpcTeleportFailure == "leave")
+                    throw new InvalidOperationException("Simulated relay extraction failure.");
+                if (lord != null) lord.RemovePawn(pawn);
+                pawn.DeSpawn(DestroyMode.Vanish);
+                if (!Find.WorldPawns.Contains(pawn))
+                    Find.WorldPawns.PassToWorld(pawn, kidnapping ? PawnDiscardDecideMode.KeepForever : PawnDiscardDecideMode.Decide);
 
-            pawn.DeSpawn(DestroyMode.Vanish);
-            if (Find.WorldPawns != null && !Find.WorldPawns.Contains(pawn))
-            {
-                Find.WorldPawns.PassToWorld(pawn, PawnDiscardDecideMode.Decide);
-            }
-
-            if (carriedVictim != null && !carriedVictim.Destroyed && carriedVictim.Faction == Faction.OfPlayer)
-            {
-                if (carriedVictim.Spawned)
+                if (kidnapping)
                 {
-                    carriedVictim.DeSpawn(DestroyMode.Vanish);
-                }
-                if (f != null && f.kidnapped != null)
-                {
-                    f.kidnapped.Kidnap(carriedVictim, pawn); // CHECK API
-                }
-                else if (Find.WorldPawns != null && !Find.WorldPawns.Contains(carriedVictim))
-                {
-                    Find.WorldPawns.PassToWorld(carriedVictim, PawnDiscardDecideMode.KeepForever);
+                    if (pawn.Spawned || !Find.WorldPawns.Contains(pawn)) throw new InvalidOperationException("Captor did not leave the map.");
+                    f.kidnapped.Kidnap(carriedVictim, pawn);
+                    if (!KidnapConfirmed(f, carriedVictim)) throw new InvalidOperationException("Kidnapping was not confirmed.");
                 }
             }
+            catch (Exception ex)
+            {
+                TestMode.ReportException("[TMM] Relay extraction: ", ex);
+                if (!kidnapping || !KidnapConfirmed(f, carriedVictim))
+                {
+                    if (kidnapping)
+                    {
+                        if (f.kidnapped.KidnappedPawnsListForReading.Contains(carriedVictim))
+                            f.kidnapped.RemoveKidnappedPawn(carriedVictim);
+                        RestoreRelayPawn(carriedVictim, map, victimCell, victimRotation);
+                    }
+                    RestoreRelayPawn(pawn, map, pos, rotation);
+                    if (lord != null && pawn.Spawned && !lord.ownedPawns.Contains(pawn)) lord.AddPawn(pawn);
+                    return false;
+                }
+            }
 
-            return true;
+            if (kidnapping && !wasPinned) Find.WorldPawns.ForcefullyKeptPawns.Remove(pawn);
+            SpawnRelayFlash(pos, map, f, 1.8f);
+            return !pawn.Spawned;
+        }
+
+        private static bool KidnapConfirmed(Faction faction, Pawn victim)
+        {
+            return !victim.Spawned && !victim.Destroyed && Find.WorldPawns.Contains(victim) &&
+                faction.kidnapped.KidnappedPawnsListForReading.Contains(victim);
+        }
+
+        private static void RestoreRelayPawn(Pawn pawn, Map map, IntVec3 cell, Rot4 rotation)
+        {
+            if (pawn.Spawned || pawn.Destroyed || pawn.holdingOwner != null) return;
+            try
+            {
+                if (Find.WorldPawns.Contains(pawn)) Find.WorldPawns.RemovePawn(pawn);
+                GenSpawn.Spawn(pawn, cell, map, rotation);
+            }
+            catch (Exception ex)
+            {
+                Log.Warning("[TMM] Relay extraction could not restore a pawn to its cell: " + ex.Message);
+                if (!pawn.Spawned && pawn.holdingOwner == null && !Find.WorldPawns.Contains(pawn))
+                    Find.WorldPawns.PassToWorld(pawn, PawnDiscardDecideMode.KeepForever);
+            }
         }
     }
 
@@ -717,7 +752,12 @@ namespace TurboMegaMod
                     else if (now >= ab.extractionTick)
                     {
                         // Relay-extract captor (with kidnapped victim) and all surviving squad members!
-                        InstituteRelayFx.TeleportNpcOffMap(activeCaptor, ab.faction);
+                        if (!InstituteRelayFx.TeleportNpcOffMap(activeCaptor, ab.faction))
+                        {
+                            ab.captor = null;
+                            ab.extractionTick = -1;
+                            continue;
+                        }
                         for (int s = 0; s < ab.squad.Count; s++)
                         {
                             Pawn mate = ab.squad[s];

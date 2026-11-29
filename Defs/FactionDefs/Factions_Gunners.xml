@@ -10,6 +10,9 @@
     <leaderTitle>commander</leaderTitle>
     <fixedName>Gunners</fixedName>
     <requiredCountAtGameStart>1</requiredCountAtGameStart>
+    <startingCountAtWorldCreation>1</startingCountAtWorldCreation>
+    <maxConfigurableAtWorldCreation>1</maxConfigurableAtWorldCreation>
+    <configurationListOrderPriority>104</configurationListOrderPriority>
     <settlementGenerationWeight>0.4</settlementGenerationWeight>
     <listOrderPriority>16</listOrderPriority>
     <colorSpectrum Inherit="False">

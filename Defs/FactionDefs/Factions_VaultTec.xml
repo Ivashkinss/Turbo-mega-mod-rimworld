@@ -10,6 +10,9 @@
     <leaderTitle>overseer</leaderTitle>
     <fixedName>Vault-Tec</fixedName>
     <requiredCountAtGameStart>1</requiredCountAtGameStart>
+    <startingCountAtWorldCreation>1</startingCountAtWorldCreation>
+    <maxConfigurableAtWorldCreation>1</maxConfigurableAtWorldCreation>
+    <configurationListOrderPriority>113</configurationListOrderPriority>
     <settlementGenerationWeight>0.4</settlementGenerationWeight>
     <listOrderPriority>20</listOrderPriority>
     <colorSpectrum Inherit="False">

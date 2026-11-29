@@ -4,8 +4,8 @@
     "fullUserModSet":  true,
     "gameVersion":  "1.7.5000 rev1275",
     "localization":  {
-                         "keyed":  3435,
-                         "scalarFields":  4046,
+                         "keyed":  3636,
+                         "scalarFields":  4282,
                          "grammarLines":  94,
                          "displayPatches":  12,
                          "passed":  true,
@@ -16,8 +16,8 @@
     "mapActivity":  {
                         "mapLoaded":  true,
                         "observedActiveSeconds":  30,
-                        "framesAdvanced":  1650,
-                        "ticksAdvanced":  1773,
+                        "framesAdvanced":  4138,
+                        "ticksAdvanced":  1765,
                         "newsWindowsDismissedInTest":  0
                     },
     "settingsUi":  {
@@ -40,7 +40,7 @@
     "gpuLost":  false,
     "visualUiVerified":  false,
     "stoppedByTest":  true,
-    "productionAssemblySha256":  "75a834568d5dfb4ac3e0cdb518bb5e54eec95107887d1040e53c6a228944b670",
+    "productionAssemblySha256":  "6520f3c0c19726db9bcd5e64f991da55c4f7c49d0fc08817890c883aa7aa3c41",
     "factionApparel":  {
                            "passed":  true,
                            "checksCount":  21,

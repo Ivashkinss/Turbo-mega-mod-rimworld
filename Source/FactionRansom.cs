@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using RimWorld;
+using TurboMegaMod.Ransom;
 using UnityEngine;
 using Verse;
 using Verse.AI;
@@ -114,8 +115,6 @@ namespace TurboMegaMod
     {
         public List<FactionRansomEntry> entries = new List<FactionRansomEntry>();
         public int totalRansomIncome;
-        public int defaultChance = 50;
-        public List<FactionRansomOverride> overrides = new List<FactionRansomOverride>();
 
         public FactionRansoms(Game game) { }
 
@@ -124,60 +123,19 @@ namespace TurboMegaMod
             base.ExposeData();
             Scribe_Values.Look(ref totalRansomIncome, "TMM_totalRansomIncome", 0);
             Scribe_Collections.Look(ref entries, "TMM_factionRansoms", LookMode.Deep);
-            Scribe_Values.Look(ref defaultChance, "TMM_defaultRansomChance", 50);
-            Scribe_Collections.Look(ref overrides, "TMM_ransomOverrides", LookMode.Deep);
 
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (entries == null) entries = new List<FactionRansomEntry>();
                 entries.RemoveAll(e => e == null);
-                defaultChance = Mathf.Clamp(defaultChance, 0, 100);
-                if (overrides == null) overrides = new List<FactionRansomOverride>();
-                overrides.RemoveAll(o => o == null || o.faction == null);
-                var seen = new HashSet<Faction>();
-                overrides.RemoveAll(o => !seen.Add(o.faction));
-                foreach (var o in overrides) o.chance = Mathf.Clamp(o.chance, 0, 100);
             }
         }
 
-        public int GetChance(Faction faction)
+        public static RansomQuote Quote(Pawn pawn, int percent)
         {
-            if (faction == null || overrides == null) return Mathf.Clamp(defaultChance,0,100);
-            var ov = overrides.FirstOrDefault(o => o != null && o.faction == faction);
-            return Mathf.Clamp(ov != null ? ov.chance : defaultChance,0,100);
-        }
-
-        public void SetOverride(Faction faction, int chance)
-        {
-            if (faction == null || faction.IsPlayer) return;
-            if (overrides == null) overrides = new List<FactionRansomOverride>();
-            chance = Mathf.Clamp(chance, 0, 100);
-            var ov = overrides.FirstOrDefault(o => o != null && o.faction == faction);
-            if (ov != null) ov.chance = chance;
-            else overrides.Add(new FactionRansomOverride(faction, chance));
-        }
-
-        public void RemoveOverride(Faction faction)
-        {
-            if (faction == null || overrides == null) return;
-            overrides.RemoveAll(o => o != null && o.faction == faction);
-        }
-
-        public void SetDefaultChance(int chance)
-        {
-            defaultChance = Mathf.Clamp(chance, 0, 100);
-        }
-
-        public static int AcceptanceChanceFor(Faction faction)
-        {
-            if (Current.Game == null) return 50;
-            var comp = Current.Game.GetComponent<FactionRansoms>();
-            return comp != null ? comp.GetChance(faction) : 50;
-        }
-
-        public static int AcceptanceChanceFor(Pawn pawn)
-        {
-            return pawn != null ? AcceptanceChanceFor(pawn.HomeFaction) : 50;
+            var faction = pawn == null ? null : pawn.HomeFaction;
+            return FactionRansomPricing.CalculateQuote(pawn == null ? 0 : pawn.MarketValue,
+                faction == null ? null : faction.def.defName, percent);
         }
 
         public void RecordIncome(int amount)
@@ -225,18 +183,22 @@ namespace TurboMegaMod
             return "TMM.Ransom.StatusPaidPending".Translate(entry.targetAmount);
         }
 
-        public static bool WillFactionAccept(Pawn pawn)
+        public static bool WillFactionAccept(Pawn pawn, int percent = 100)
+        {
+            return RollAcceptance(pawn, Quote(pawn, percent).AcceptanceChance);
+        }
+
+        private static bool RollAcceptance(Pawn pawn, double chance)
         {
             if (pawn == null || Find.World == null || Find.World.info == null) return false;
-            int chanceInt = AcceptanceChanceFor(pawn);
-            if (chanceInt <= 0) return false;
-            if (chanceInt >= 100) return true;
+            if (chance <= 0) return false;
+            if (chance >= 1) return true;
 
             int seed = GenText.StableStringHash("TMM:faction-ransom:" + Find.World.info.seedString + ":" + pawn.GetUniqueLoadID());
             Rand.PushState(seed);
             try
             {
-                return Rand.Chance(chanceInt / 100f);
+                return Rand.Value < chance;
             }
             finally
             {
@@ -252,7 +214,7 @@ namespace TurboMegaMod
             return entry != null && entry.agreed;
         }
 
-        public static FactionRansomEntry Offer(Pawn pawn, int target)
+        public static FactionRansomEntry Offer(Pawn pawn, int percent)
         {
             if (pawn == null) return null;
             var ransoms = Current.Game.GetComponent<FactionRansoms>();
@@ -262,7 +224,7 @@ namespace TurboMegaMod
             if (rEntry != null && rEntry.offered) return rEntry;
 
             // Strict context validation: must be spawned colony slave on map with active desk
-            if (!pawn.Spawned || pawn.Map == null || !pawn.IsSlaveOfColony || target < 1 || target > 1000000) return null;
+            if (ransoms == null || !pawn.Spawned || pawn.Map == null || !pawn.IsSlaveOfColony) return null;
             if (pawn.Dead || pawn.Downed || pawn.InMentalState) return null;
             if (pawn.BillStack != null && pawn.BillStack.Bills.Any())
             {
@@ -293,7 +255,9 @@ namespace TurboMegaMod
                 return null;
             }
 
-            if (bEntry != null) target = bEntry.target; // Preserve the already agreed legacy obligation.
+            var quote = Quote(pawn, percent);
+            if (!quote.IsAllowed) return null;
+            int target = quote.PriceSilver;
             Map m = pawn.Map;
             if (rEntry == null)
             {
@@ -308,8 +272,9 @@ namespace TurboMegaMod
                 ransoms.entries.Add(rEntry);
             }
 
+            rEntry.targetAmount = target;
             rEntry.offered = true;
-            rEntry.agreed = WillFactionAccept(pawn);
+            rEntry.agreed = RollAcceptance(pawn, quote.AcceptanceChance);
 
             if (rEntry.agreed)
             {

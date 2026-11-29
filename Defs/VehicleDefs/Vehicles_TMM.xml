@@ -564,10 +564,20 @@
           <launchProperties>
             <maxTicks>240</maxTicks>
             <forcedRotation>East</forcedRotation>
+            <renderShadow>true</renderShadow><lockShadowZ>true</lockShadowZ>
+            <zPositionCurve><points><li>(0, 0)</li><li>(0.25, 0.25)</li><li>(0.6, 1.6)</li><li>(1, 3.5)</li></points></zPositionCurve>
+            <shadowAlphaCurve><points><li>(0, 1)</li><li>(0.6, 0.75)</li><li>(1, 0.4)</li></points></shadowAlphaCurve>
+            <shadowSizeXCurve><points><li>(0, 4.5)</li><li>(1, 3)</li></points></shadowSizeXCurve>
+            <shadowSizeZCurve><points><li>(0, 2.5)</li><li>(1, 1.7)</li></points></shadowSizeZCurve>
           </launchProperties>
           <landingProperties>
             <maxTicks>240</maxTicks>
             <forcedRotation>East</forcedRotation>
+            <renderShadow>true</renderShadow><lockShadowZ>true</lockShadowZ>
+            <zPositionCurve><points><li>(0, 3.5)</li><li>(0.4, 1.6)</li><li>(0.75, 0.25)</li><li>(1, 0)</li></points></zPositionCurve>
+            <shadowAlphaCurve><points><li>(0, 0.4)</li><li>(0.4, 0.75)</li><li>(1, 1)</li></points></shadowAlphaCurve>
+            <shadowSizeXCurve><points><li>(0, 3)</li><li>(1, 4.5)</li></points></shadowSizeXCurve>
+            <shadowSizeZCurve><points><li>(0, 1.7)</li><li>(1, 2.5)</li></points></shadowSizeZCurve>
           </landingProperties>
         </launchProtocol>
         <fixedLaunchDistanceMax>200</fixedLaunchDistanceMax>
@@ -705,10 +715,20 @@
           <launchProperties>
             <maxTicks>220</maxTicks>
             <forcedRotation>East</forcedRotation>
+            <renderShadow>true</renderShadow><lockShadowZ>true</lockShadowZ>
+            <zPositionCurve><points><li>(0, 0)</li><li>(0.25, 0.25)</li><li>(0.6, 1.6)</li><li>(1, 3.5)</li></points></zPositionCurve>
+            <shadowAlphaCurve><points><li>(0, 1)</li><li>(0.6, 0.75)</li><li>(1, 0.4)</li></points></shadowAlphaCurve>
+            <shadowSizeXCurve><points><li>(0, 4.5)</li><li>(1, 3)</li></points></shadowSizeXCurve>
+            <shadowSizeZCurve><points><li>(0, 2.5)</li><li>(1, 1.7)</li></points></shadowSizeZCurve>
           </launchProperties>
           <landingProperties>
             <maxTicks>220</maxTicks>
             <forcedRotation>East</forcedRotation>
+            <renderShadow>true</renderShadow><lockShadowZ>true</lockShadowZ>
+            <zPositionCurve><points><li>(0, 3.5)</li><li>(0.4, 1.6)</li><li>(0.75, 0.25)</li><li>(1, 0)</li></points></zPositionCurve>
+            <shadowAlphaCurve><points><li>(0, 0.4)</li><li>(0.4, 0.75)</li><li>(1, 1)</li></points></shadowAlphaCurve>
+            <shadowSizeXCurve><points><li>(0, 3)</li><li>(1, 4.5)</li></points></shadowSizeXCurve>
+            <shadowSizeZCurve><points><li>(0, 1.7)</li><li>(1, 2.5)</li></points></shadowSizeZCurve>
           </landingProperties>
         </launchProtocol>
         <fixedLaunchDistanceMax>200</fixedLaunchDistanceMax>

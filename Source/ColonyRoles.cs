@@ -207,7 +207,16 @@ namespace TurboMegaMod
                     {
                         ColonyRoleDef role = r;
                         string tag = (role.Military ? "TMM.Roles.Military" : "TMM.Roles.Civil").Translate().ToString();
-                        opts.Add(new FloatMenuOption(tag + ": " + role.LabelCap, () => { if (ColonyRoles.Instance != null) ColonyRoles.Instance.Assign(p, role); }));
+                        opts.Add(new FloatMenuOption(tag + ": " + role.LabelCap, () =>
+                        {
+                            ColonyRoles currentRoles = ColonyRoles.Instance;
+                            if (currentRoles == null) return;
+                            ColonyRoleAssignment existing = currentRoles.For(p);
+                            ColonyRank rank = existing != null && existing.role == role ? existing.Rank : role.ranks.FirstOrDefault();
+                            ApparelPolicy policy = ColonyRankUniforms.EnsurePolicyFor(role, rank);
+                            if (policy == null) currentRoles.Assign(p, role);
+                            else Find.WindowStack.Add(new Dialog_UniformLoadout(role, rank, policy, p));
+                        }));
                     }
                     opts.Add(new FloatMenuOption("TMM.Roles.Clear".Translate(), () => { if (ColonyRoles.Instance != null) ColonyRoles.Instance.Assign(p, null); }));
                     Find.WindowStack.Add(new FloatMenu(opts));
