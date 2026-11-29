@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TMM_RoomBP_Title>Проекты комнат</TMM_RoomBP_Title>
+  <TMM_RoomBP_Desc>Размещает проекты комнат (Кухня 7x6, Мастерская 7x7, Жилая 5x5, Общежитие 7x9, Медблок 7x7) с выбором комплектации, материалов, режима без стен и поворотом (Q/E).</TMM_RoomBP_Desc>
+  <TMM_RoomBP_ConfigTitle>Проекты комнат</TMM_RoomBP_ConfigTitle>
+  <TMM_RoomBP_RoomLabel>Комната:</TMM_RoomBP_RoomLabel>
+  <TMM_RoomBP_RoomKitchen>Кухня 7x6</TMM_RoomBP_RoomKitchen>
+  <TMM_RoomBP_RoomWorkshop>Мастерская 7x7</TMM_RoomBP_RoomWorkshop>
+  <TMM_RoomBP_RoomBedroom>Жилая 5x5</TMM_RoomBP_RoomBedroom>
+  <TMM_RoomBP_RoomDormitory>Общежитие 7x9</TMM_RoomBP_RoomDormitory>
+  <TMM_RoomBP_RoomMedbay>Медблок 7x7</TMM_RoomBP_RoomMedbay>
+  <TMM_RoomBP_KitLabel>Комплектация:</TMM_RoomBP_KitLabel>
+  <TMM_RoomBP_KitSimple>Простая</TMM_RoomBP_KitSimple>
+  <TMM_RoomBP_KitStandard>Стандартная</TMM_RoomBP_KitStandard>
+  <TMM_RoomBP_KitQualityHint>Комплектация меняет набор построек. Качество вещей определяет навык строителя.</TMM_RoomBP_KitQualityHint>
+  <TMM_RoomBP_KitSimpleShort>Простая</TMM_RoomBP_KitSimpleShort>
+  <TMM_RoomBP_KitStandardShort>Стандартная</TMM_RoomBP_KitStandardShort>
+  <TMM_RoomBP_WallStuff>Стены и дверь:</TMM_RoomBP_WallStuff>
+  <TMM_RoomBP_FurnStuff>Мебель:</TMM_RoomBP_FurnStuff>
+  <TMM_RoomBP_MetalStuff>Медкровати / металл:</TMM_RoomBP_MetalStuff>
+  <TMM_RoomBP_BuildWalls>Без стен (периметр и дверь пропущены)</TMM_RoomBP_BuildWalls>
+  <TMM_RoomBP_NoWallsNote>Без стен: стены и дверь пропущены; порода внутри помечается на добычу.</TMM_RoomBP_NoWallsNote>
+  <TMM_RoomBP_MedbaySimpleNote>После постройки вручную: пол, статус «Медицинская» у кроватей, фильтр стеллажа.</TMM_RoomBP_MedbaySimpleNote>
+  <TMM_RoomBP_MedbayStdNote>После постройки вручную: стерильный пол, фильтр медикаментов на стеллаже.</TMM_RoomBP_MedbayStdNote>
+  <TMM_RoomBP_CostHeader>Расход ресурсов (на складах карты):</TMM_RoomBP_CostHeader>
+  <TMM_RoomBP_CostEmpty>нет чертежей</TMM_RoomBP_CostEmpty>
+  <TMM_RoomBP_ConfigureBtn>Настройки</TMM_RoomBP_ConfigureBtn>
+  <TMM_RoomBP_PlaceBtn>Разместить</TMM_RoomBP_PlaceBtn>
+  <TMM_RoomBP_UndoBtn>Отменить ({0})</TMM_RoomBP_UndoBtn>
+  <TMM_RoomBP_UndoLastBtn>Отменить последнее ({0})</TMM_RoomBP_UndoLastBtn>
+  <TMM_RoomBP_RotHint>Поворот: {0} [Q/E]</TMM_RoomBP_RotHint>
+  <TMM_RoomBP_RotNorth>Север</TMM_RoomBP_RotNorth>
+  <TMM_RoomBP_RotEast>Восток</TMM_RoomBP_RotEast>
+  <TMM_RoomBP_RotSouth>Юг</TMM_RoomBP_RotSouth>
+  <TMM_RoomBP_RotWest>Запад</TMM_RoomBP_RotWest>
+  <TMM_RoomBP_HudHeader>{0} · {1}</TMM_RoomBP_HudHeader>
+  <TMM_RoomBP_HudNoWallsSuffix> · Без стен (без двери)</TMM_RoomBP_HudNoWallsSuffix>
+  <TMM_RoomBP_StatusReady>[OK] Готово к размещению (черт.: {0})</TMM_RoomBP_StatusReady>
+  <TMM_RoomBP_StatusRock>[!] Порода: {0} кл. в добычу; сразу {1} черт., после добычи {2} предм.</TMM_RoomBP_StatusRock>
+  <TMM_RoomBP_StatusOnlyRock>[!] Вся область в породе: {0} кл. в добычу; мебель ({1}) после добычи</TMM_RoomBP_StatusOnlyRock>
+  <TMM_RoomBP_PlacedRockMsg>Поставлено чертежей: {0}, в добычу: {1} кл. После добычи поставьте ещё {2} предм. (автопродолжения нет).</TMM_RoomBP_PlacedRockMsg>
+  <TMM_RoomBP_UndoneMsg>Отменено: {0} черт. и отметок добычи.</TMM_RoomBP_UndoneMsg>
+  <TMM_RoomBP_ErrOutOfBounds>[X] Выходит за край карты</TMM_RoomBP_ErrOutOfBounds>
+  <TMM_RoomBP_ErrOverlap>[X] Пересечение внутри шаблона</TMM_RoomBP_ErrOverlap>
+  <TMM_RoomBP_ErrResearch>[X] Не изучено: {0}</TMM_RoomBP_ErrResearch>
+  <TMM_RoomBP_ErrBlocked>[X] Мешает постройка: {0}</TMM_RoomBP_ErrBlocked>
+  <TMM_RoomBP_PlaceBlocked>Размещение отменено: {0}</TMM_RoomBP_PlaceBlocked>
+</LanguageData>

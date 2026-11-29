@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BasicBedBase">
+    <defName>TMM_BunkBed</defName>
+    <label>bunk bed</label>
+    <description>A two-tier bunk bed occupying a 1x2 footprint with independent lower and upper sleeping slots for two unrelated colonists.</description>
+    <thingClass>TurboMegaMod.Building_BunkBed</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Furniture/TMM/TMM_BunkBed</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(2.3,2.3)</drawSize>
+      <damageData>
+        <rect>(0,0.05,1,1.95)</rect>
+      </damageData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <Beauty>0</Beauty>
+      <WorkToBuild>1200</WorkToBuild>
+      <Mass>45</Mass>
+      <BedRestEffectiveness>0.95</BedRestEffectiveness>
+    </statBases>
+    <size>(1,2)</size>
+    <costStuffCount>75</costStuffCount>
+    <uiOrder>2015</uiOrder>
+    <building>
+      <paintable>true</paintable>
+      <bed_humanlike>true</bed_humanlike>
+      <bed_canBeMedical>false</bed_canBeMedical>
+      <bed_countsForBedroomOrBarracks>true</bed_countsForBedroomOrBarracks>
+      <bed_emptyCountsForBarracks>true</bed_emptyCountsForBarracks>
+    </building>
+  </ThingDef>
+</Defs>

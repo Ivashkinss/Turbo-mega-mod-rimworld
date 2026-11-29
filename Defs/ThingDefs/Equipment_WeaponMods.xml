@@ -20,13 +20,13 @@
   </ThingDef>
 
   <!-- ===================================================================== -->
-  <!-- 1. HOLY WATER TANK (WEAPON MOD, 30 CHARGES, TMM_HolyWater)            -->
+  <!-- 1. PERMANENT HOLY WATER WEAPON MODULE                                -->
   <!-- ===================================================================== -->
 
   <ThingDef ParentName="TMM_EquipmentModBase">
     <defName>TMM_Mod_HolyWaterTank</defName>
-    <label>holy water tank</label>
-    <description>A pressurized weapon attachment filled with consecrated water. Coats projectiles or blades for 30 attacks, adding extra holy water burn damage that devastates demons.</description>
+    <label>holy water weapon module</label>
+    <description>A consecrated weapon attachment that permanently adds holy water damage, especially effective against demons.</description>
     <graphicData>
       <texPath>Things/Item/Equipment/TMM/TMM_Mod_HolyWaterTank</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -55,19 +55,19 @@
         <extraDamageDef>TMM_HolyWater</extraDamageDef>
         <extraDamageAmount>6</extraDamageAmount>
         <extraArmorPenetration>0.50</extraArmorPenetration>
-        <maxCharges>30</maxCharges>
+        <maxCharges>0</maxCharges>
       </li>
     </comps>
   </ThingDef>
 
   <!-- ===================================================================== -->
-  <!-- 2. BORAX TANK (WEAPON MOD, 30 CHARGES, TMM_BoraxBurn)                 -->
+  <!-- 2. PERMANENT BORAX MODULE (RANGED WEAPON MOD, TMM_BoraxBurn)          -->
   <!-- ===================================================================== -->
 
   <ThingDef ParentName="TMM_EquipmentModBase">
     <defName>TMM_Mod_BoraxTank</defName>
     <label>borax canister mod</label>
-    <description>A compact under-barrel sodium borate reservoir. Coats shots or strikes for 30 attacks with caustic borax, triggering Leviathan weakness and stripping Dick Roman's invulnerability.</description>
+    <description>A permanent under-barrel sodium borate attachment for ranged weapons. Coats shots with caustic borax, triggering Leviathan weakness and stripping Dick Roman's invulnerability without affecting ordinary targets.</description>
     <graphicData>
       <texPath>Things/Item/TMM/TMM_Mod_BoraxTank</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -94,22 +94,23 @@
     <comps>
       <li Class="TurboMegaMod.CompProperties_EquipmentMod">
         <modKind>Weapon</modKind>
+        <rangedOnly>true</rangedOnly>
         <extraDamageDef>TMM_BoraxBurn</extraDamageDef>
         <extraDamageAmount>6</extraDamageAmount>
         <extraArmorPenetration>0.85</extraArmorPenetration>
-        <maxCharges>30</maxCharges>
+        <maxCharges>0</maxCharges>
       </li>
     </comps>
   </ThingDef>
 
   <!-- ===================================================================== -->
-  <!-- 3. ROCK SALT CHARGE (WEAPON MOD, 30 CHARGES, TMM_RockSalt)            -->
+  <!-- 3. PERMANENT ROCK SALT WEAPON MODULE                                 -->
   <!-- ===================================================================== -->
 
   <ThingDef ParentName="TMM_EquipmentModBase">
     <defName>TMM_Mod_RockSaltPack</defName>
-    <label>rock salt charge pack</label>
-    <description>A hunter's auxiliary magazine loaded with coarse rock salt crystals. Adds rock salt damage to 30 attacks, severely punishing demons and spirits.</description>
+    <label>rock salt weapon module</label>
+    <description>A hunter's weapon attachment that permanently adds rock salt damage, especially effective against demons and spirits.</description>
     <graphicData>
       <texPath>Things/Item/TMM/TMM_Mod_RockSaltPack</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -138,7 +139,7 @@
         <extraDamageDef>TMM_RockSalt</extraDamageDef>
         <extraDamageAmount>5</extraDamageAmount>
         <extraArmorPenetration>0.35</extraArmorPenetration>
-        <maxCharges>30</maxCharges>
+        <maxCharges>0</maxCharges>
       </li>
     </comps>
   </ThingDef>
@@ -180,6 +181,48 @@
         <extraDamageDef>TMM_Enochian</extraDamageDef>
         <extraDamageAmount>5</extraDamageAmount>
         <extraArmorPenetration>0.65</extraArmorPenetration>
+        <maxCharges>0</maxCharges>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ===================================================================== -->
+  <!-- 4B. PERMANENT EMP WEAPON MODULE (EMP)                                 -->
+  <!-- ===================================================================== -->
+
+  <ThingDef ParentName="TMM_EquipmentModBase">
+    <defName>TMM_Mod_EmpModule</defName>
+    <label>EMP weapon module</label>
+    <description>A compact under-barrel electromagnetic pulse capacitor with a copper induction coil. Permanently adds an EMP discharge on weapon hits, stunning mechanoids and disrupting energy shields while leaving unshielded biological targets unharmed by the pulse.</description>
+    <graphicData>
+      <texPath>Things/Item/TMM/TMM_Mod_EmpModule</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <WorkToMake>4200</WorkToMake>
+      <Mass>0.6</Mass>
+    </statBases>
+    <costList>
+      <Steel>25</Steel>
+      <Plasteel>10</Plasteel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>MicroelectronicsBasics</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+    </recipeMaker>
+    <comps>
+      <li Class="TurboMegaMod.CompProperties_EquipmentMod">
+        <modKind>Weapon</modKind>
+        <extraDamageDef>EMP</extraDamageDef>
+        <extraDamageAmount>14</extraDamageAmount>
+        <extraArmorPenetration>0</extraArmorPenetration>
         <maxCharges>0</maxCharges>
       </li>
     </comps>
@@ -349,10 +392,6 @@
     <workAmount>1200</workAmount>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <workSkill>Crafting</workSkill>
-    <recipeUsers>
-      <li>DrugLab</li>
-      <li>TableMachining</li>
-    </recipeUsers>
     <ingredients>
       <li>
         <filter>
@@ -385,10 +424,6 @@
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <workSkill>Crafting</workSkill>
     <researchPrerequisite>TMM_BoraxResearch</researchPrerequisite>
-    <recipeUsers>
-      <li>DrugLab</li>
-      <li>TableMachining</li>
-    </recipeUsers>
     <ingredients>
       <li>
         <filter>
@@ -420,11 +455,6 @@
     <workAmount>1000</workAmount>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <workSkill>Crafting</workSkill>
-    <recipeUsers>
-      <li>TableMachining</li>
-      <li>ElectricSmithy</li>
-      <li>FueledSmithy</li>
-    </recipeUsers>
     <ingredients>
       <li>
         <filter>

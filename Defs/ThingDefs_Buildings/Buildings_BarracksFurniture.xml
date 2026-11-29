@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <ThingDef ParentName="FurnitureBase">
+    <defName>TMM_BarracksFootlocker</defName>
+    <label>barracks footlocker</label>
+    <description>A compact military footlocker placed at the foot of a bunk. Improves barracks beauty and order.</description>
+    <graphicData>
+      <texPath>Things/Building/Furniture/TMM/TMM_BarracksFootlocker</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(1.5,1.5)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToBuild>450</WorkToBuild>
+      <Mass>12</Mass>
+      <Flammability>0.5</Flammability>
+      <Beauty>3</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <stuffCategories>
+      <li>Metallic</li>
+      <li>Woody</li>
+    </stuffCategories>
+    <costStuffCount>25</costStuffCount>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.4</fillPercent>
+    <designationCategory>Furniture</designationCategory>
+    <uiOrder>2020</uiOrder>
+  </ThingDef>
+
+  <ThingDef ParentName="FurnitureBase">
+    <defName>TMM_BarracksBench</defName>
+    <label>barracks bench</label>
+    <description>A sturdy wooden or metal bench for soldiers resting between shifts. Provides comfort and beauty.</description>
+    <graphicData>
+      <texPath>Things/Building/Furniture/TMM/TMM_BarracksBench</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(1.55,1.55)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToBuild>600</WorkToBuild>
+      <Mass>15</Mass>
+      <Flammability>0.6</Flammability>
+      <Beauty>2</Beauty>
+      <Comfort>0.65</Comfort>
+    </statBases>
+    <building>
+      <isSittable>true</isSittable>
+    </building>
+    <size>(1,1)</size>
+    <stuffCategories>
+      <li>Woody</li>
+      <li>Metallic</li>
+    </stuffCategories>
+    <costStuffCount>30</costStuffCount>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.35</fillPercent>
+    <designationCategory>Furniture</designationCategory>
+    <uiOrder>2021</uiOrder>
+  </ThingDef>
+
+  <ThingDef ParentName="FurnitureBase">
+    <defName>TMM_BarracksWeaponRack</defName>
+    <label>barracks weapon rack</label>
+    <description>A disciplined wall-side rack for rifles and gear, improving barracks beauty.</description>
+    <graphicData>
+      <texPath>Things/Building/Furniture/TMM/TMM_BarracksWeaponRack</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(1.55,1.55)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>110</MaxHitPoints>
+      <WorkToBuild>550</WorkToBuild>
+      <Mass>14</Mass>
+      <Flammability>0.4</Flammability>
+      <Beauty>4</Beauty>
+    </statBases>
+    <size>(1,1)</size>
+    <stuffCategories>
+      <li>Metallic</li>
+      <li>Woody</li>
+    </stuffCategories>
+    <costStuffCount>20</costStuffCount>
+    <costList>
+      <Steel>15</Steel>
+    </costList>
+    <pathCost>30</pathCost>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.4</fillPercent>
+    <designationCategory>Furniture</designationCategory>
+    <uiOrder>2022</uiOrder>
+  </ThingDef>
+</Defs>

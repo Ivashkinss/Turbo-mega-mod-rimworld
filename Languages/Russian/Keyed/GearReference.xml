@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TMM_GearRef_TabWeapons>Оружие</TMM_GearRef_TabWeapons>
+  <TMM_GearRef_TabApparel>Одежда</TMM_GearRef_TabApparel>
+  <TMM_GearRef_Count>Показано: {0} из {1}</TMM_GearRef_Count>
+  <TMM_GearRef_SearchHint>Поиск по названию или defName...</TMM_GearRef_SearchHint>
+  <TMM_GearRef_SrcAll>Все источники</TMM_GearRef_SrcAll>
+  <TMM_GearRef_SrcCore>База и DLC</TMM_GearRef_SrcCore>
+  <TMM_GearRef_SrcMod>Turbo mega mod</TMM_GearRef_SrcMod>
+  <TMM_GearRef_SrcOther>Другие моды</TMM_GearRef_SrcOther>
+  <TMM_GearRef_ColIcon>Иконка</TMM_GearRef_ColIcon>
+  <TMM_GearRef_ColName>Предмет</TMM_GearRef_ColName>
+  <TMM_GearRef_ColSource>Источник</TMM_GearRef_ColSource>
+  <TMM_GearRef_Empty>Нет предметов, подходящих под фильтр.</TMM_GearRef_Empty>
+  <TMM_GearRef_RangedDamage>Урон за выстрел</TMM_GearRef_RangedDamage>
+  <TMM_GearRef_RangedRange>Дальность (кл.)</TMM_GearRef_RangedRange>
+  <TMM_GearRef_RangedWarmup>Прицеливание (с)</TMM_GearRef_RangedWarmup>
+  <TMM_GearRef_RangedBurst>Выстрелов в очереди</TMM_GearRef_RangedBurst>
+  <TMM_GearRef_RangedDps>Урон в секунду (лучший режим)</TMM_GearRef_RangedDps>
+  <TMM_GearRef_FilterWeaponAll>Тип: Все</TMM_GearRef_FilterWeaponAll>
+  <TMM_GearRef_FilterWeaponRanged>Тип: Дальний бой</TMM_GearRef_FilterWeaponRanged>
+  <TMM_GearRef_FilterWeaponMelee>Тип: Ближний бой</TMM_GearRef_FilterWeaponMelee>
+  <TMM_GearRef_FilterLayerAll>Слой: Все</TMM_GearRef_FilterLayerAll>
+  <TMM_GearRef_FilterLayerLabel>Слой: {0}</TMM_GearRef_FilterLayerLabel>
+  <TMM_GearRef_FilterPartAll>Часть тела: Все</TMM_GearRef_FilterPartAll>
+  <TMM_GearRef_FilterPartLabel>Часть: {0}</TMM_GearRef_FilterPartLabel>
+  <TMM_GearRef_FilterTechAll>Уровень: Любой</TMM_GearRef_FilterTechAll>
+  <TMM_GearRef_FilterTechLabel>Уровень: {0}</TMM_GearRef_FilterTechLabel>
+  <TMM_GearRef_FilterCraftAll>Получение: Любое</TMM_GearRef_FilterCraftAll>
+  <TMM_GearRef_FilterCraftable>Можно создать</TMM_GearRef_FilterCraftable>
+  <TMM_GearRef_FilterNonCraftable>Без рецепта</TMM_GearRef_FilterNonCraftable>
+  <TMM_GearRef_FilterStatAll>Параметр: Любой</TMM_GearRef_FilterStatAll>
+  <TMM_GearRef_FilterStatLabel>Есть: {0}</TMM_GearRef_FilterStatLabel>
+  <TMM_GearRef_ResetFilters>Сброс</TMM_GearRef_ResetFilters>
+  <TMM_GearRef_ColumnsBtn>Столбцы ({0}/{1})</TMM_GearRef_ColumnsBtn>
+  <TMM_GearRef_ColumnsTitle>Видимость столбцов</TMM_GearRef_ColumnsTitle>
+  <TMM_GearRef_ShowAllCols>Показать все</TMM_GearRef_ShowAllCols>
+  <TMM_GearRef_HideEmptyCols>Скрыть пустые</TMM_GearRef_HideEmptyCols>
+  <TMM_GearRef_BasicCols>Основные</TMM_GearRef_BasicCols>
+  <TMM_GearRef_HideColumn>Скрыть столбец «{0}»</TMM_GearRef_HideColumn>
+  <TMM_GearRef_OpenColumns>Настроить столбцы...</TMM_GearRef_OpenColumns>
+</LanguageData>

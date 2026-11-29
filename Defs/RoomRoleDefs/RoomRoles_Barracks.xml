@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <RoomRoleDef>
+    <defName>TMM_MilitaryBarracks</defName>
+    <label>military barracks</label>
+    <workerClass>TurboMegaMod.RoomRoleWorker_MilitaryBarracks</workerClass>
+    <avoidViewingArtIfUnowned>true</avoidViewingArtIfUnowned>
+    <relatedStats>
+      <li>Beauty</li>
+      <li>Cleanliness</li>
+      <li>Wealth</li>
+      <li>Space</li>
+      <li>Impressiveness</li>
+    </relatedStats>
+  </RoomRoleDef>
+
+  <RoomRoleDef>
+    <defName>TMM_OfficerQuarters</defName>
+    <label>officer quarters</label>
+    <workerClass>TurboMegaMod.RoomRoleWorker_OfficerQuarters</workerClass>
+    <avoidViewingArtIfUnowned>true</avoidViewingArtIfUnowned>
+    <relatedStats>
+      <li>Beauty</li>
+      <li>Cleanliness</li>
+      <li>Wealth</li>
+      <li>Space</li>
+      <li>Impressiveness</li>
+    </relatedStats>
+  </RoomRoleDef>
+
+</Defs>

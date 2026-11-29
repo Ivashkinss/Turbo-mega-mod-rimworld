@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TMM_RoomBP_Title>Room blueprints</TMM_RoomBP_Title>
+  <TMM_RoomBP_Desc>Places room blueprints (Kitchen 7x6, Workshop 7x7, Bedroom 5x5, Dormitory 7x9, Medbay 7x7) with kit selection, grouped materials, wall-less mode, and Q/E rotation.</TMM_RoomBP_Desc>
+  <TMM_RoomBP_ConfigTitle>Room blueprints</TMM_RoomBP_ConfigTitle>
+  <TMM_RoomBP_RoomLabel>Room:</TMM_RoomBP_RoomLabel>
+  <TMM_RoomBP_RoomKitchen>Kitchen 7x6</TMM_RoomBP_RoomKitchen>
+  <TMM_RoomBP_RoomWorkshop>Workshop 7x7</TMM_RoomBP_RoomWorkshop>
+  <TMM_RoomBP_RoomBedroom>Bedroom 5x5</TMM_RoomBP_RoomBedroom>
+  <TMM_RoomBP_RoomDormitory>Dormitory 7x9</TMM_RoomBP_RoomDormitory>
+  <TMM_RoomBP_RoomMedbay>Medbay 7x7</TMM_RoomBP_RoomMedbay>
+  <TMM_RoomBP_KitLabel>Kit:</TMM_RoomBP_KitLabel>
+  <TMM_RoomBP_KitSimple>Simple</TMM_RoomBP_KitSimple>
+  <TMM_RoomBP_KitStandard>Standard</TMM_RoomBP_KitStandard>
+  <TMM_RoomBP_KitQualityHint>Kit changes the building set. Item quality depends on the builder skill.</TMM_RoomBP_KitQualityHint>
+  <TMM_RoomBP_KitSimpleShort>Simple</TMM_RoomBP_KitSimpleShort>
+  <TMM_RoomBP_KitStandardShort>Standard</TMM_RoomBP_KitStandardShort>
+  <TMM_RoomBP_WallStuff>Walls &amp; door:</TMM_RoomBP_WallStuff>
+  <TMM_RoomBP_FurnStuff>Furniture:</TMM_RoomBP_FurnStuff>
+  <TMM_RoomBP_MetalStuff>Medical beds / metal:</TMM_RoomBP_MetalStuff>
+  <TMM_RoomBP_BuildWalls>No walls (perimeter and door skipped)</TMM_RoomBP_BuildWalls>
+  <TMM_RoomBP_NoWallsNote>Without walls: perimeter and door are skipped; rock inside is marked for mining.</TMM_RoomBP_NoWallsNote>
+  <TMM_RoomBP_MedbaySimpleNote>Set manually after build: floor, medical bed toggle, shelf filter.</TMM_RoomBP_MedbaySimpleNote>
+  <TMM_RoomBP_MedbayStdNote>Set manually after build: sterile floor, medicine filter on shelf.</TMM_RoomBP_MedbayStdNote>
+  <TMM_RoomBP_CostHeader>Resource cost (on map):</TMM_RoomBP_CostHeader>
+  <TMM_RoomBP_CostEmpty>no blueprints</TMM_RoomBP_CostEmpty>
+  <TMM_RoomBP_ConfigureBtn>Settings</TMM_RoomBP_ConfigureBtn>
+  <TMM_RoomBP_PlaceBtn>Place</TMM_RoomBP_PlaceBtn>
+  <TMM_RoomBP_UndoBtn>Undo ({0})</TMM_RoomBP_UndoBtn>
+  <TMM_RoomBP_UndoLastBtn>Undo last ({0})</TMM_RoomBP_UndoLastBtn>
+  <TMM_RoomBP_RotHint>Facing: {0} [Q/E]</TMM_RoomBP_RotHint>
+  <TMM_RoomBP_RotNorth>North</TMM_RoomBP_RotNorth>
+  <TMM_RoomBP_RotEast>East</TMM_RoomBP_RotEast>
+  <TMM_RoomBP_RotSouth>South</TMM_RoomBP_RotSouth>
+  <TMM_RoomBP_RotWest>West</TMM_RoomBP_RotWest>
+  <TMM_RoomBP_HudHeader>{0} · {1}</TMM_RoomBP_HudHeader>
+  <TMM_RoomBP_HudNoWallsSuffix> · No walls (no door)</TMM_RoomBP_HudNoWallsSuffix>
+  <TMM_RoomBP_StatusReady>[OK] Ready to place (blueprints: {0})</TMM_RoomBP_StatusReady>
+  <TMM_RoomBP_StatusRock>[!] Rock: {0} to mine; {1} blueprints now, {2} after mining</TMM_RoomBP_StatusRock>
+  <TMM_RoomBP_StatusOnlyRock>[!] All rock: {0} to mine; {1} furniture items after mining</TMM_RoomBP_StatusOnlyRock>
+  <TMM_RoomBP_PlacedRockMsg>Placed blueprints: {0}, mining: {1} cells. Place {2} more items after mining (no auto-resume).</TMM_RoomBP_PlacedRockMsg>
+  <TMM_RoomBP_UndoneMsg>Undone: {0} blueprints and mining orders.</TMM_RoomBP_UndoneMsg>
+  <TMM_RoomBP_ErrOutOfBounds>[X] Out of map bounds</TMM_RoomBP_ErrOutOfBounds>
+  <TMM_RoomBP_ErrOverlap>[X] Template internal overlap</TMM_RoomBP_ErrOverlap>
+  <TMM_RoomBP_ErrResearch>[X] Research missing: {0}</TMM_RoomBP_ErrResearch>
+  <TMM_RoomBP_ErrBlocked>[X] Blocked by: {0}</TMM_RoomBP_ErrBlocked>
+  <TMM_RoomBP_PlaceBlocked>Placement cancelled: {0}</TMM_RoomBP_PlaceBlocked>
+</LanguageData>

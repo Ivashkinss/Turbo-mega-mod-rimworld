@@ -191,194 +191,174 @@
     <value><headType>Leathery_Female</headType></value>
   </Operation>
 
-  <!-- ==================== Ideology: Face & Body Tattoos ==================== -->
-
-  <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Ideology">
-    <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_arthur_maxson"]/appearance</xpath>
-    <value>
-      <faceTattoo>TMM_Tattoo_BattleScar</faceTattoo>
-      <bodyTattoo>Body_Scar</bodyTattoo>
-    </value>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TattooDef[defName="Body_Scar"]</xpath>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <!-- ==================== Ideology: Face & Body Tattoos ==================== -->
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_arthur_maxson"]/appearance</xpath>
+          <value>
+            <faceTattoo>TMM_Tattoo_BattleScar</faceTattoo>
+            <bodyTattoo>Body_Scar</bodyTattoo>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_kellogg"]/appearance</xpath>
+          <value>
+            <faceTattoo>TMM_Tattoo_BattleScar</faceTattoo>
+            <bodyTattoo>Body_Scar</bodyTattoo>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_dean_winchester"]/appearance</xpath>
+          <value>
+            <bodyTattoo>Body_Sun</bodyTattoo>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_sam_winchester"]/appearance</xpath>
+          <value>
+            <bodyTattoo>Body_Sun</bodyTattoo>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_michael"]/appearance</xpath>
+          <value>
+            <bodyTattoo>Body_Wings</bodyTattoo>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_castiel"]/appearance</xpath>
+          <value>
+            <bodyTattoo>Body_Wings</bodyTattoo>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_lucifer"]/appearance</xpath>
+          <value>
+            <bodyTattoo>Body_Wings</bodyTattoo>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_cain"]/appearance</xpath>
+          <value>
+            <bodyTattoo>Body_Scar</bodyTattoo>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_crowley"]/appearance</xpath>
+          <value>
+            <bodyTattoo>Body_Royal</bodyTattoo>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_lilith"]/appearance</xpath>
+          <value>
+            <faceTattoo>Face_Eclipse</faceTattoo>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_abaddon"]/appearance</xpath>
+          <value>
+            <faceTattoo>Face_Line</faceTattoo>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_captain_wes"]/appearance</xpath>
+          <value>
+            <bodyTattoo>Body_Skull</bodyTattoo>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_tessa"]/appearance</xpath>
+          <value>
+            <faceTattoo>Face_Warpaint</faceTattoo>
+            <bodyTattoo>Body_Skull</bodyTattoo>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_clint"]/appearance</xpath>
+          <value>
+            <bodyTattoo>Body_Skull</bodyTattoo>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_baker"]/appearance</xpath>
+          <value>
+            <bodyTattoo>Body_Skull</bodyTattoo>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_captain_bridget"]/appearance</xpath>
+          <value>
+            <bodyTattoo>Body_Skull</bodyTattoo>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_paladin_danse"]/appearance</xpath>
+          <value>
+            <bodyTattoo>Body_Power</bodyTattoo>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_henry_casdin"]/appearance</xpath>
+          <value>
+            <bodyTattoo>Body_Power</bodyTattoo>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_glory"]/appearance</xpath>
+          <value>
+            <bodyTattoo>Body_Rings</bodyTattoo>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_alpha_vampire"]/appearance</xpath>
+          <value>
+            <bodyTattoo>Body_Moon</bodyTattoo>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_benny_lafitte"]/appearance</xpath>
+          <value>
+            <bodyTattoo>Body_Cross</bodyTattoo>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_swan"]/appearance</xpath>
+          <value>
+            <bodyTattoo>Body_Spike</bodyTattoo>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_fist"]/appearance</xpath>
+          <value>
+            <faceTattoo>Face_Warpaint</faceTattoo>
+            <bodyTattoo>Body_Skull</bodyTattoo>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_dead_eye"]/appearance</xpath>
+          <value>
+            <faceTattoo>Face_Headshot</faceTattoo>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_mad_racer"]/appearance</xpath>
+          <value>
+            <faceTattoo>Face_Warpaint</faceTattoo>
+            <bodyTattoo>Body_Spike</bodyTattoo>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_master_butcher"]/appearance</xpath>
+          <value>
+            <faceTattoo>Face_Warpaint</faceTattoo>
+            <bodyTattoo>Body_Skeleton</bodyTattoo>
+          </value>
+        </li>
+      </operations>
+    </match>
   </Operation>
-
-  <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Ideology">
-    <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_kellogg"]/appearance</xpath>
-    <value>
-      <faceTattoo>TMM_Tattoo_BattleScar</faceTattoo>
-      <bodyTattoo>Body_Scar</bodyTattoo>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Ideology">
-    <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_dean_winchester"]/appearance</xpath>
-    <value>
-      <bodyTattoo>Body_Sun</bodyTattoo>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Ideology">
-    <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_sam_winchester"]/appearance</xpath>
-    <value>
-      <bodyTattoo>Body_Sun</bodyTattoo>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Ideology">
-    <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_michael"]/appearance</xpath>
-    <value>
-      <bodyTattoo>Body_Wings</bodyTattoo>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Ideology">
-    <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_castiel"]/appearance</xpath>
-    <value>
-      <bodyTattoo>Body_Wings</bodyTattoo>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Ideology">
-    <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_lucifer"]/appearance</xpath>
-    <value>
-      <bodyTattoo>Body_Wings</bodyTattoo>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Ideology">
-    <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_cain"]/appearance</xpath>
-    <value>
-      <bodyTattoo>Body_Scar</bodyTattoo>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Ideology">
-    <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_crowley"]/appearance</xpath>
-    <value>
-      <bodyTattoo>Body_Royal</bodyTattoo>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Ideology">
-    <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_lilith"]/appearance</xpath>
-    <value>
-      <faceTattoo>Face_Eclipse</faceTattoo>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Ideology">
-    <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_abaddon"]/appearance</xpath>
-    <value>
-      <faceTattoo>Face_Line</faceTattoo>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Ideology">
-    <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_captain_wes"]/appearance</xpath>
-    <value>
-      <bodyTattoo>Body_Skull</bodyTattoo>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Ideology">
-    <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_tessa"]/appearance</xpath>
-    <value>
-      <faceTattoo>Face_Warpaint</faceTattoo>
-      <bodyTattoo>Body_Skull</bodyTattoo>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Ideology">
-    <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_clint"]/appearance</xpath>
-    <value>
-      <bodyTattoo>Body_Skull</bodyTattoo>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Ideology">
-    <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_baker"]/appearance</xpath>
-    <value>
-      <bodyTattoo>Body_Skull</bodyTattoo>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Ideology">
-    <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_captain_bridget"]/appearance</xpath>
-    <value>
-      <bodyTattoo>Body_Skull</bodyTattoo>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Ideology">
-    <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_paladin_danse"]/appearance</xpath>
-    <value>
-      <bodyTattoo>Body_Power</bodyTattoo>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Ideology">
-    <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_henry_casdin"]/appearance</xpath>
-    <value>
-      <bodyTattoo>Body_Power</bodyTattoo>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Ideology">
-    <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_glory"]/appearance</xpath>
-    <value>
-      <bodyTattoo>Body_Rings</bodyTattoo>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Ideology">
-    <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_alpha_vampire"]/appearance</xpath>
-    <value>
-      <bodyTattoo>Body_Moon</bodyTattoo>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Ideology">
-    <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_benny_lafitte"]/appearance</xpath>
-    <value>
-      <bodyTattoo>Body_Cross</bodyTattoo>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Ideology">
-    <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_swan"]/appearance</xpath>
-    <value>
-      <bodyTattoo>Body_Spike</bodyTattoo>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Ideology">
-    <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_fist"]/appearance</xpath>
-    <value>
-      <faceTattoo>Face_Warpaint</faceTattoo>
-      <bodyTattoo>Body_Skull</bodyTattoo>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Ideology">
-    <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_dead_eye"]/appearance</xpath>
-    <value>
-      <faceTattoo>Face_Headshot</faceTattoo>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Ideology">
-    <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_mad_racer"]/appearance</xpath>
-    <value>
-      <faceTattoo>Face_Warpaint</faceTattoo>
-      <bodyTattoo>Body_Spike</bodyTattoo>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Ideology">
-    <xpath>Defs/TurboMegaMod.HeroDef[defName="TMM_Hero_master_butcher"]/appearance</xpath>
-    <value>
-      <faceTattoo>Face_Warpaint</faceTattoo>
-      <bodyTattoo>Body_Skeleton</bodyTattoo>
-    </value>
-  </Operation>
-
 </Patch>

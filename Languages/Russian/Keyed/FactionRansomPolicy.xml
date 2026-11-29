@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <TMM.Ransom.Quote>{0}% от рыночной оценки · {1} сер. · шанс согласия {2}%</TMM.Ransom.Quote>
+  <TMM.Ransom.QuoteStatus.InvalidMarketValue>Рыночная оценка недоступна.</TMM.Ransom.QuoteStatus.InvalidMarketValue>
+  <TMM.Ransom.QuoteStatus.RequestedPercentOutOfRange>Выбери процент в допустимом диапазоне.</TMM.Ransom.QuoteStatus.RequestedPercentOutOfRange>
+  <TMM.Ransom.QuoteStatus.ForbiddenFaction>Эта фракция не принимает предложения о выкупе.</TMM.Ransom.QuoteStatus.ForbiddenFaction>
+  <TMM.Ransom.QuoteStatus.PriceBelowMinimum>Предложение должно стоить хотя бы одну единицу серебра.</TMM.Ransom.QuoteStatus.PriceBelowMinimum>
+  <TMM.Ransom.QuoteStatus.PriceExceedsMaximum>Сумма превышает предел в {0} серебра.</TMM.Ransom.QuoteStatus.PriceExceedsMaximum>
   <TMM.Ransom.OfferWithChance>Предложить выкуп исходной фракции ({0} сер., шанс {1}%)</TMM.Ransom.OfferWithChance>
   <TMM.Ransom.OfferTipDynamic>Разовая попытка предложить выкуп исходной фракции раба (вероятность согласия {0}%). При согласии фракция переводит серебро колонии. Сумма и решение фиксируются навсегда.</TMM.Ransom.OfferTipDynamic>
   <TMM.RansomPolicy.Title>Политика выкупа фракциями</TMM.RansomPolicy.Title>

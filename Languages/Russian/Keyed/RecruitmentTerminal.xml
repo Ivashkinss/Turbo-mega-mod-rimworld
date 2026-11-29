@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TMM_Recruit_OpenBtn>Открыть терминал</TMM_Recruit_OpenBtn>
+  <TMM_Recruit_OpenDesc>Настроить фильтры, найти пару кандидатов или нанять поселенца за серебро.</TMM_Recruit_OpenDesc>
+  <TMM_Recruit_NeedPower>Терминалу требуется электричество.</TMM_Recruit_NeedPower>
+  <TMM_Recruit_Title>Терминал найма</TMM_Recruit_Title>
+  <TMM_Recruit_ColonySilver>Серебро на складах колонии: {0}</TMM_Recruit_ColonySilver>
+  <TMM_Recruit_Gender>Пол:</TMM_Recruit_Gender>
+  <TMM_Recruit_GenderAny>Любой</TMM_Recruit_GenderAny>
+  <TMM_Recruit_Age>Возраст:</TMM_Recruit_Age>
+  <TMM_Recruit_AgeAny>Любой</TMM_Recruit_AgeAny>
+  <TMM_Recruit_Health>Здоровье:</TMM_Recruit_Health>
+  <TMM_Recruit_HealthAny>Любое</TMM_Recruit_HealthAny>
+  <TMM_Recruit_HealthNoChronic>Без тяжёлых/хронических</TMM_Recruit_HealthNoChronic>
+  <TMM_Recruit_HealthFull>Полностью здоров</TMM_Recruit_HealthFull>
+  <TMM_Recruit_Xenotype>Ксенотип:</TMM_Recruit_Xenotype>
+  <TMM_Recruit_XenotypeAny>Любой</TMM_Recruit_XenotypeAny>
+  <TMM_Recruit_Implants>Импланты:</TMM_Recruit_Implants>
+  <TMM_Recruit_ImplantsAny>Любые</TMM_Recruit_ImplantsAny>
+  <TMM_Recruit_ImplantsNone>Без имплантов</TMM_Recruit_ImplantsNone>
+  <TMM_Recruit_ImplantsSimple>Простые протезы</TMM_Recruit_ImplantsSimple>
+  <TMM_Recruit_ImplantsBionics>Бионика</TMM_Recruit_ImplantsBionics>
+  <TMM_Recruit_SkillSlot>Навык {0}:</TMM_Recruit_SkillSlot>
+  <TMM_Recruit_SkillNone>Не задан</TMM_Recruit_SkillNone>
+  <TMM_Recruit_Quote>Расчёт: Поиск {0} серебра | Найм {1} серебра</TMM_Recruit_Quote>
+  <TMM_Recruit_SearchBtn>Найти пару ({0} сер.)</TMM_Recruit_SearchBtn>
+  <TMM_Recruit_HireBtn>Нанять ({0} сер.)</TMM_Recruit_HireBtn>
+  <TMM_Recruit_NoSilver>Недостаточно серебра на складах колонии (нужно {0}, есть {1}).</TMM_Recruit_NoSilver>
+  <TMM_Recruit_SearchFailed>Не удалось подобрать двух разных кандидатов. Прежняя пара и серебро сохранены.</TMM_Recruit_SearchFailed>
+  <TMM_Recruit_CurrentPair>Текущие кандидаты (зафиксированная цена найма: {0} сер.)</TMM_Recruit_CurrentPair>
+  <TMM_Recruit_NoPair>Активной пары нет. Настройте фильтры и оплатите поиск.</TMM_Recruit_NoPair>
+  <TMM_Recruit_PendingCount>Ожидают прибытия: {0}</TMM_Recruit_PendingCount>
+  <TMM_Recruit_V1Note>Доставка: челнок при наличии DLC и места посадки, иначе пешком.</TMM_Recruit_V1Note>
+  <TMM_Recruit_ArrivedTitle>Рекрут прибыл</TMM_Recruit_ArrivedTitle>
+  <TMM_Recruit_ArrivedText>{0} прибыл(а) в колонию пешком по контракту терминала найма.</TMM_Recruit_ArrivedText>
+  <TMM_Recruit_ArrivedShuttleText>К колонии направляется челнок с рекрутом {0} по контракту терминала найма.</TMM_Recruit_ArrivedShuttleText>
+</LanguageData>

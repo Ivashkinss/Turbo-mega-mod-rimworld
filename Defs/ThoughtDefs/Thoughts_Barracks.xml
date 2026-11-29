@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <ThoughtDef>
+    <defName>TMM_Barracks_CivilianAssigned</defName>
+    <workerClass>TurboMegaMod.ThoughtWorker_CivilianInBarracks</workerClass>
+    <validWhileDespawned>false</validWhileDespawned>
+    <stages>
+      <li>
+        <label>assigned to military barracks</label>
+        <description>I am a civilian, yet my bed is inside a military barracks.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>TMM_Barracks_ServiceRest</defName>
+    <durationDays>1.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stackedEffectMultiplier>1.0</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>rested in military barracks</label>
+        <description>Sleeping among fellow soldiers in proper barracks keeps morale high.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>TMM_Barracks_OfficerRest</defName>
+    <durationDays>1.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stackedEffectMultiplier>1.0</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>rested in officer quarters</label>
+        <description>Private officer quarters give proper rest befitting my rank.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>TMM_Barracks_Comfort</defName>
+    <workerClass>TurboMegaMod.ThoughtWorker_BarracksComfort</workerClass>
+    <validWhileDespawned>false</validWhileDespawned>
+    <stages>
+      <li>
+        <label>mediocre military barracks</label>
+        <description>The barracks are simple, but functional for a soldier.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>decent military barracks</label>
+        <description>These barracks are clean and well-kept.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>impressive military barracks</label>
+        <description>These barracks are surprisingly comfortable.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>grand military barracks</label>
+        <description>An inspiring, well-equipped military barracks.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

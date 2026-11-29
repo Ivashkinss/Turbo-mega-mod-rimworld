@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TMM_Recruit_OpenBtn>Open terminal</TMM_Recruit_OpenBtn>
+  <TMM_Recruit_OpenDesc>Search for recruits or hire from the current candidate pair.</TMM_Recruit_OpenDesc>
+  <TMM_Recruit_NeedPower>Terminal requires power.</TMM_Recruit_NeedPower>
+  <TMM_Recruit_Title>Recruitment Terminal</TMM_Recruit_Title>
+  <TMM_Recruit_ColonySilver>Colony stockpile silver: {0}</TMM_Recruit_ColonySilver>
+  <TMM_Recruit_Gender>Gender:</TMM_Recruit_Gender>
+  <TMM_Recruit_GenderAny>Any</TMM_Recruit_GenderAny>
+  <TMM_Recruit_Age>Age:</TMM_Recruit_Age>
+  <TMM_Recruit_AgeAny>Any</TMM_Recruit_AgeAny>
+  <TMM_Recruit_Health>Health:</TMM_Recruit_Health>
+  <TMM_Recruit_HealthAny>Any</TMM_Recruit_HealthAny>
+  <TMM_Recruit_HealthNoChronic>No chronic or severe</TMM_Recruit_HealthNoChronic>
+  <TMM_Recruit_HealthFull>Fully healthy</TMM_Recruit_HealthFull>
+  <TMM_Recruit_Xenotype>Xenotype:</TMM_Recruit_Xenotype>
+  <TMM_Recruit_XenotypeAny>Any</TMM_Recruit_XenotypeAny>
+  <TMM_Recruit_Implants>Implants:</TMM_Recruit_Implants>
+  <TMM_Recruit_ImplantsAny>Any</TMM_Recruit_ImplantsAny>
+  <TMM_Recruit_ImplantsNone>None</TMM_Recruit_ImplantsNone>
+  <TMM_Recruit_ImplantsSimple>Simple prosthetics</TMM_Recruit_ImplantsSimple>
+  <TMM_Recruit_ImplantsBionics>Bionics</TMM_Recruit_ImplantsBionics>
+  <TMM_Recruit_SkillSlot>Skill {0}:</TMM_Recruit_SkillSlot>
+  <TMM_Recruit_SkillNone>None</TMM_Recruit_SkillNone>
+  <TMM_Recruit_Quote>Quote: Search {0} silver | Hire {1} silver</TMM_Recruit_Quote>
+  <TMM_Recruit_SearchBtn>Search pair ({0} silver)</TMM_Recruit_SearchBtn>
+  <TMM_Recruit_HireBtn>Hire ({0} silver)</TMM_Recruit_HireBtn>
+  <TMM_Recruit_NoSilver>Not enough silver in colony stockpiles (need {0}, have {1}).</TMM_Recruit_NoSilver>
+  <TMM_Recruit_SearchFailed>Could not find two distinct matching candidates. Previous pair and silver preserved.</TMM_Recruit_SearchFailed>
+  <TMM_Recruit_CurrentPair>Current candidates (locked hire fee: {0} silver)</TMM_Recruit_CurrentPair>
+  <TMM_Recruit_NoPair>No active candidate pair. Configure filters and run a paid search.</TMM_Recruit_NoPair>
+  <TMM_Recruit_PendingCount>Pending arrivals: {0}</TMM_Recruit_PendingCount>
+  <TMM_Recruit_V1Note>Delivery: shuttle when available and landing spot exists; otherwise on foot.</TMM_Recruit_V1Note>
+  <TMM_Recruit_ArrivedTitle>Recruit arrived</TMM_Recruit_ArrivedTitle>
+  <TMM_Recruit_ArrivedText>{0} has arrived at the colony on foot per your recruitment contract.</TMM_Recruit_ArrivedText>
+  <TMM_Recruit_ArrivedShuttleText>A shuttle carrying {0} is landing at the colony per your recruitment contract.</TMM_Recruit_ArrivedShuttleText>
+</LanguageData>

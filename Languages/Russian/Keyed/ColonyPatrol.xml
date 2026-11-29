@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TMM.Patrol.Route>Маршрут патруля</TMM.Patrol.Route>
+  <TMM.Patrol.RouteDesc>Отметьте точки выбранного маршрута в порядке обхода. Повторный клик по отмеченной клетке удаляет её. Добавьте от двух до {0} точек, назначьте поселенцев в «Управлении патрулями» и включите патруль во вкладке «Работа».</TMM.Patrol.RouteDesc>
+  <TMM.Patrol.InvalidCell>Выберите видимую проходимую клетку.</TMM.Patrol.InvalidCell>
+  <TMM.Patrol.FullRoute>В маршруте уже {0} точек.</TMM.Patrol.FullRoute>
+  <TMM.Patrol.NoRouteSelected>Сначала создайте или выберите маршрут в «Управлении патрулями».</TMM.Patrol.NoRouteSelected>
+  <TMM.Patrol.ManageRoutes>Управление патрулями</TMM.Patrol.ManageRoutes>
+  <TMM.Patrol.ManageRoutesDesc>Создание, переименование, выбор и удаление маршрутов патруля, а также назначение поселенцев.</TMM.Patrol.ManageRoutesDesc>
+  <TMM.Patrol.WindowTitle>Маршруты патруля и назначения</TMM.Patrol.WindowTitle>
+  <TMM.Patrol.RoutesHeader>Маршруты на карте</TMM.Patrol.RoutesHeader>
+  <TMM.Patrol.PawnsHeader>Подходящие поселенцы</TMM.Patrol.PawnsHeader>
+  <TMM.Patrol.CreateRoute>+ Новый маршрут</TMM.Patrol.CreateRoute>
+  <TMM.Patrol.DefaultRouteName>Маршрут {0}</TMM.Patrol.DefaultRouteName>
+  <TMM.Patrol.EmptyRoutes>Маршрутов пока нет. Создайте маршрут и разметьте точки инструментом «Маршрут патруля».</TMM.Patrol.EmptyRoutes>
+  <TMM.Patrol.SelectRoute>Выбрать</TMM.Patrol.SelectRoute>
+  <TMM.Patrol.Editing>Выбран</TMM.Patrol.Editing>
+  <TMM.Patrol.Delete>Удалить</TMM.Patrol.Delete>
+  <TMM.Patrol.DeleteConfirm>Удалить маршрут патруля «{0}»? Все связанные назначения поселенцев будут сняты.</TMM.Patrol.DeleteConfirm>
+  <TMM.Patrol.PointCount>{0}/{1} точек</TMM.Patrol.PointCount>
+  <TMM.Patrol.TooFewPoints>нужно минимум 2 точки</TMM.Patrol.TooFewPoints>
+  <TMM.Patrol.MarkPoints>Разметить</TMM.Patrol.MarkPoints>
+  <TMM.Patrol.NoEligiblePawns>На этой карте нет подходящих поселенцев.</TMM.Patrol.NoEligiblePawns>
+  <TMM.Patrol.Unassigned>Не назначен</TMM.Patrol.Unassigned>
+  <TMM.Patrol.WorkOffHint>Работа выкл.</TMM.Patrol.WorkOffHint>
+</LanguageData>

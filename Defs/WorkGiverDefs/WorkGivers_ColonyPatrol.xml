@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <WorkTypeDef>
+    <defName>TMM_Patrol</defName>
+    <labelShort>patrol</labelShort>
+    <pawnLabel>Patroller</pawnLabel>
+    <gerundLabel>patrolling</gerundLabel>
+    <description>Walk a route marked in Architect → Security. Set the assignment and its priority in the Work tab.</description>
+    <verb>Patrol</verb>
+    <naturalPriority>50</naturalPriority>
+    <alwaysStartActive>false</alwaysStartActive>
+    <disabledForSlaves>true</disabledForSlaves>
+    <workTags>
+      <li>Violent</li>
+      <li>AllWork</li>
+    </workTags>
+  </WorkTypeDef>
+  <WorkGiverDef>
+    <defName>TMM_ColonyPatrol</defName>
+    <label>patrol the colony</label>
+    <giverClass>TurboMegaMod.WorkGiver_ColonyPatrol</giverClass>
+    <workType>TMM_Patrol</workType>
+    <priorityInType>100</priorityInType>
+    <verb>patrol</verb>
+    <gerund>patrolling</gerund>
+  </WorkGiverDef>
+  <JobDef>
+    <defName>TMM_PatrolRoute</defName>
+    <driverClass>TurboMegaMod.JobDriver_ColonyPatrol</driverClass>
+    <reportString>Patrolling the colony.</reportString>
+  </JobDef>
+</Defs>

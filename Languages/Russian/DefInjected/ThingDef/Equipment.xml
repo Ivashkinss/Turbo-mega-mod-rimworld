@@ -12,17 +12,20 @@
   <TMM_Backpack_Power.description>Довоенный разгрузочный ранец из пластали с микросервоприводами. Огромная прибавка к переносимому весу при минимальном штрафе к скорости.</TMM_Backpack_Power.description>
 
   <!-- Модули оружия -->
-  <TMM_Mod_HolyWaterTank.label>баллон святой воды</TMM_Mod_HolyWaterTank.label>
-  <TMM_Mod_HolyWaterTank.description>Подствольный баллон под давлением с освящённой водой. Наносит дополнительный урон святой водой в течение 30 атак, сжигая демонов.</TMM_Mod_HolyWaterTank.description>
+  <TMM_Mod_HolyWaterTank.label>модуль святой воды</TMM_Mod_HolyWaterTank.label>
+  <TMM_Mod_HolyWaterTank.description>Освящённый модуль для оружия. Постоянно добавляет урон святой водой, особенно эффективный против демонов.</TMM_Mod_HolyWaterTank.description>
 
-  <TMM_Mod_BoraxTank.label>баллон буры</TMM_Mod_BoraxTank.label>
-  <TMM_Mod_BoraxTank.description>Компактный резервуар с раствором тетрабората натрия. На 30 атак добавляет урон бурой, пробивая уязвимость левиафанов и снимая неуязвимость Дика Романа.</TMM_Mod_BoraxTank.description>
+  <TMM_Mod_BoraxTank.label>модуль буры</TMM_Mod_BoraxTank.label>
+  <TMM_Mod_BoraxTank.description>Подствольный модуль с раствором буры для стрелкового оружия. Постоянно добавляет эффект буры против левиафанов и снимает неуязвимость Дика Романа, не меняя урон по обычным целям.</TMM_Mod_BoraxTank.description>
 
-  <TMM_Mod_RockSaltPack.label>соляной заряд</TMM_Mod_RockSaltPack.label>
-  <TMM_Mod_RockSaltPack.description>Дополнительный магазин охотника с кристаллами каменной соли. Добавляет урон каменной солью на 30 атак против демонов и духов.</TMM_Mod_RockSaltPack.description>
+  <TMM_Mod_RockSaltPack.label>модуль каменной соли</TMM_Mod_RockSaltPack.label>
+  <TMM_Mod_RockSaltPack.description>Оружейный модуль охотников. Постоянно добавляет урон каменной солью, особенно эффективный против демонов и духов.</TMM_Mod_RockSaltPack.description>
 
   <TMM_Mod_SilverEngraving.label>серебрёная гравировка</TMM_Mod_SilverEngraving.label>
   <TMM_Mod_SilverEngraving.description>Тонкая вязка енохианских рун из серебра и небесной бронзы для нанесения на любое оружие. Навсегда добавляет енохианский урон без расхода зарядов, поражая уязвимость ангелов.</TMM_Mod_SilverEngraving.description>
+
+  <TMM_Mod_EmpModule.label>ЭМИ-модуль оружия</TMM_Mod_EmpModule.label>
+  <TMM_Mod_EmpModule.description>Компактный подствольный ЭМИ-конденсатор с медной индукционной катушкой. Навсегда добавляет импульсный ЭМИ-разряд при попадании, оглушая механоидов и выводя из строя щиты, не нанося лишнего вреда обычным биологическим целям.</TMM_Mod_EmpModule.description>
 
   <!-- Модуль одежды и патроны Кольта -->
   <TMM_Mod_RailroadBallisticWeave.label>баллистическое волокно Подземки</TMM_Mod_RailroadBallisticWeave.label>

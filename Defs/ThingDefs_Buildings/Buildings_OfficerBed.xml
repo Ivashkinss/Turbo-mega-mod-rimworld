@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BasicBedBase">
+    <defName>TMM_OfficerBed</defName>
+    <label>officer bed</label>
+    <description>A private single bed for a squad leader or commander. Marks a dedicated room as officer quarters when no other beds are present.</description>
+    <thingClass>TurboMegaMod.Building_OfficerBed</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Furniture/TMM/TMM_OfficerBed</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(2,2)</drawSize>
+      <damageData>
+        <rect>(0,0.05,1,1.95)</rect>
+      </damageData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>160</MaxHitPoints>
+      <Beauty>4</Beauty>
+      <WorkToBuild>1100</WorkToBuild>
+      <Mass>35</Mass>
+      <BedRestEffectiveness>1.05</BedRestEffectiveness>
+      <Comfort>0.82</Comfort>
+    </statBases>
+    <size>(1,2)</size>
+    <costStuffCount>60</costStuffCount>
+    <uiOrder>2016</uiOrder>
+    <building>
+      <paintable>true</paintable>
+      <bed_humanlike>true</bed_humanlike>
+      <bed_canBeMedical>true</bed_canBeMedical>
+      <bed_countsForBedroomOrBarracks>true</bed_countsForBedroomOrBarracks>
+      <bed_emptyCountsForBarracks>true</bed_emptyCountsForBarracks>
+    </building>
+  </ThingDef>
+</Defs>
