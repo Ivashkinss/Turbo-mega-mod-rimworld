@@ -23,4 +23,27 @@
   <TMM.Patrol.NoEligiblePawns>No eligible colonists on this map.</TMM.Patrol.NoEligiblePawns>
   <TMM.Patrol.Unassigned>Unassigned</TMM.Patrol.Unassigned>
   <TMM.Patrol.WorkOffHint>Work off</TMM.Patrol.WorkOffHint>
+  <TMM.Patrol.ShiftBadgeAllDay>24h</TMM.Patrol.ShiftBadgeAllDay>
+  <TMM.Patrol.ShiftBadgeWorkOnly>Work</TMM.Patrol.ShiftBadgeWorkOnly>
+  <TMM.Patrol.ShiftBadgeWorkMark>W</TMM.Patrol.ShiftBadgeWorkMark>
+  <TMM.Patrol.ShiftPresetAllDay>Always (except sleep/recreation)</TMM.Patrol.ShiftPresetAllDay>
+  <TMM.Patrol.ShiftPresetDay>Day shift (06:00-18:00)</TMM.Patrol.ShiftPresetDay>
+  <TMM.Patrol.ShiftPresetNight>Night shift (18:00-06:00)</TMM.Patrol.ShiftPresetNight>
+  <TMM.Patrol.ShiftPresetMorning>Morning shift (06:00-14:00)</TMM.Patrol.ShiftPresetMorning>
+  <TMM.Patrol.ShiftPresetEvening>Evening shift (14:00-22:00)</TMM.Patrol.ShiftPresetEvening>
+  <TMM.Patrol.ShiftSetWorkOnly>Only during Work hours</TMM.Patrol.ShiftSetWorkOnly>
+  <TMM.Patrol.ShiftSetAllowAnything>Allow during Anything and Work</TMM.Patrol.ShiftSetAllowAnything>
+  <TMM.Patrol.ShiftTooltip>Patrol shift: {0}
+Schedule mode: {1}</TMM.Patrol.ShiftTooltip>
+  <TMM.Patrol.ShiftModeAnything>Anything and Work</TMM.Patrol.ShiftModeAnything>
+  <TMM.Patrol.ShiftModeWorkOnly>Work only</TMM.Patrol.ShiftModeWorkOnly>
+  <TMM.Patrol.ShiftSleepConflict>Warning: {0} h of this shift are set to Sleep in the timetable.</TMM.Patrol.ShiftSleepConflict>
+  <TMM.Patrol.ThreatSpotted>Patroller {0} spotted a threat: {1}.</TMM.Patrol.ThreatSpotted>
+  <TMM.Patrol.ThreatTooltipLine>Threat response: {0}</TMM.Patrol.ThreatTooltipLine>
+  <TMM.Patrol.ThreatEngage>Engage</TMM.Patrol.ThreatEngage>
+  <TMM.Patrol.ThreatRetreat>Alert &amp; retreat</TMM.Patrol.ThreatRetreat>
+  <TMM.Patrol.ThreatNative>Vanilla behavior</TMM.Patrol.ThreatNative>
+  <TMM.Patrol.ThreatOptionEngage>Threats: Engage</TMM.Patrol.ThreatOptionEngage>
+  <TMM.Patrol.ThreatOptionRetreat>Threats: Alert &amp; retreat</TMM.Patrol.ThreatOptionRetreat>
+  <TMM.Patrol.ThreatOptionNative>Threats: Vanilla</TMM.Patrol.ThreatOptionNative>
 </LanguageData>

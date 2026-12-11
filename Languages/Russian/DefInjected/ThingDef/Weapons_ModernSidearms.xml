@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Боеприпасы (только label) -->
+  <TMM_Bullet_9x18mm.label>пуля 9×18 мм ПМ</TMM_Bullet_9x18mm.label>
+  <TMM_Bullet_45ACP.label>пуля .45 ACP</TMM_Bullet_45ACP.label>
+  <TMM_Bullet_50AE.label>пуля .50 AE</TMM_Bullet_50AE.label>
+
+  <!-- Пистолет Макарова -->
+  <TMM_Gun_MakarovPistol.label>пистолет Макарова (ПМ)</TMM_Gun_MakarovPistol.label>
+  <TMM_Gun_MakarovPistol.description>Компактный цельностальной офицерский пистолет под патрон 9×18 мм. Дёшев в производстве и отличается сверхбыстрой наводкой, оставаясь безотказным оружием ближнего боя при умеренном уроне.</TMM_Gun_MakarovPistol.description>
+  <TMM_Gun_MakarovPistol.tools.grip.label>рукоять</TMM_Gun_MakarovPistol.tools.grip.label>
+  <TMM_Gun_MakarovPistol.tools.barrel.label>ствол</TMM_Gun_MakarovPistol.tools.barrel.label>
+
+  <!-- Glock 19 -->
+  <TMM_Gun_GlockNineteen.label>пистолет Glock 19</TMM_Gun_GlockNineteen.label>
+  <TMM_Gun_GlockNineteen.description>Современный армейский и полицейский пистолет с полимерной рамкой под патрон 9×19 мм. Отличается короткой перезарядкой, удобным хватом и высокой точностью в упор и на короткой дистанции.</TMM_Gun_GlockNineteen.description>
+  <TMM_Gun_GlockNineteen.tools.grip.label>рукоять</TMM_Gun_GlockNineteen.tools.grip.label>
+  <TMM_Gun_GlockNineteen.tools.barrel.label>ствол</TMM_Gun_GlockNineteen.tools.barrel.label>
+
+  <!-- Colt M1911A1 -->
+  <TMM_Gun_ColtM1911_Pistol.label>пистолет Colt M1911A1</TMM_Gun_ColtM1911_Pistol.label>
+  <TMM_Gun_ColtM1911_Pistol.description>Легендарный армейский пистолет калибра .45 ACP в классическом воронёном исполнении со щёчками из орехового дерева. Обладает внушительным останавливающим действием при чуть более размеренном темпе стрельбы.</TMM_Gun_ColtM1911_Pistol.description>
+  <TMM_Gun_ColtM1911_Pistol.tools.grip.label>рукоять</TMM_Gun_ColtM1911_Pistol.tools.grip.label>
+  <TMM_Gun_ColtM1911_Pistol.tools.barrel.label>ствол</TMM_Gun_ColtM1911_Pistol.tools.barrel.label>
+
+  <!-- Desert Eagle .50 AE -->
+  <TMM_Gun_DesertEagle.label>пистолет Desert Eagle .50 AE</TMM_Gun_DesertEagle.label>
+  <TMM_Gun_DesertEagle.description>Тяжёлый крупнокалиберный пистолет с газоотводной автоматикой под мощный патрон .50 AE. Сильная отдача замедляет темп стрельбы, но каждый выстрел наносит сокрушительный урон и уверенно пробивает лёгкую броню на большой для пистолета дистанции.</TMM_Gun_DesertEagle.description>
+  <TMM_Gun_DesertEagle.tools.grip.label>рукоять</TMM_Gun_DesertEagle.tools.grip.label>
+  <TMM_Gun_DesertEagle.tools.barrel.label>ствол</TMM_Gun_DesertEagle.tools.barrel.label>
+
+</LanguageData>

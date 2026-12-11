@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- Боеприпасы -->
+  <TMM_Bullet_762x54mmR.label>пуля 7,62×54 мм R</TMM_Bullet_762x54mmR.label>
+
+  <TMM_Bullet_9x19mm.label>пуля 9×19 мм</TMM_Bullet_9x19mm.label>
+
+  <TMM_Bullet_12Gauge.label>картечь 12-го калибра</TMM_Bullet_12Gauge.label>
+
+  <!-- СВД Драгунова -->
+  <TMM_Gun_SVD_Dragunov.label>СВД Драгунова</TMM_Gun_SVD_Dragunov.label>
+  <TMM_Gun_SVD_Dragunov.description>Самозарядная снайперская винтовка калибра 7,62×54 мм R с оптическим прицелом ПСО-1. Создана для точного бронебойного огня на больших дистанциях и обеспечивает более высокий темп стрельбы по сравнению с винтовками с продольно-скользящим затвором.</TMM_Gun_SVD_Dragunov.description>
+  <TMM_Gun_SVD_Dragunov.tools.stock.label>приклад</TMM_Gun_SVD_Dragunov.tools.stock.label>
+  <TMM_Gun_SVD_Dragunov.tools.barrel.label>ствол</TMM_Gun_SVD_Dragunov.tools.barrel.label>
+
+  <!-- Пулемёт ПКМ -->
+  <TMM_Gun_PKM_MachineGun.label>пулемёт ПКМ</TMM_Gun_PKM_MachineGun.label>
+  <TMM_Gun_PKM_MachineGun.description>Надёжный единый пулемёт с ленточным питанием под патрон 7,62×54 мм R, оснащённый коробчатым магазином на 100 патронов и складными сошками. Тяжёлый и требующий времени на наведение, он обрушивает на врага длинные очереди с высоким пробитием брони.</TMM_Gun_PKM_MachineGun.description>
+  <TMM_Gun_PKM_MachineGun.tools.stock.label>приклад</TMM_Gun_PKM_MachineGun.tools.stock.label>
+  <TMM_Gun_PKM_MachineGun.tools.barrel.label>ствол</TMM_Gun_PKM_MachineGun.tools.barrel.label>
+
+  <!-- Пистолет-пулемёт MP5 -->
+  <TMM_Gun_MP5_SubmachineGun.label>пистолет-пулемёт MP5</TMM_Gun_MP5_SubmachineGun.label>
+  <TMM_Gun_MP5_SubmachineGun.description>Компактный пистолет-пулемёт калибра 9×19 мм с полусвободным затвором. Отличается мягкой отдачей, мгновенным вскидыванием и высокой кучностью коротких очередей в тесных помещениях и на ближне-средних дистанциях.</TMM_Gun_MP5_SubmachineGun.description>
+  <TMM_Gun_MP5_SubmachineGun.tools.stock.label>приклад</TMM_Gun_MP5_SubmachineGun.tools.stock.label>
+  <TMM_Gun_MP5_SubmachineGun.tools.barrel.label>ствол</TMM_Gun_MP5_SubmachineGun.tools.barrel.label>
+
+  <!-- Тактический дробовик Benelli M4 -->
+  <TMM_Gun_BenelliMFour.label>тактический дробовик Benelli M4</TMM_Gun_BenelliMFour.label>
+  <TMM_Gun_BenelliMFour.description>Самозарядный газоотводный боевой дробовик 12-го калибра с пистолетной рукоятью, телескопическим прикладом и планкой Пикатинни. Обладает сокрушительным останавливающим действием на короткой дистанции и значительно превосходит помповые ружья по скорострельности.</TMM_Gun_BenelliMFour.description>
+  <TMM_Gun_BenelliMFour.tools.stock.label>приклад</TMM_Gun_BenelliMFour.tools.stock.label>
+  <TMM_Gun_BenelliMFour.tools.barrel.label>ствол</TMM_Gun_BenelliMFour.tools.barrel.label>
+
+</LanguageData>

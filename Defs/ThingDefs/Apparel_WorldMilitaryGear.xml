@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ==================== 1. Офицерская фуражка ==================== -->
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>TMM_Apparel_OfficerPeakedCap</defName>
+    <tradeTags><li>TMM_ModernApparel</li></tradeTags>
+    <label>officer peaked cap</label>
+    <description>A structured dress and command peaked cap featuring a stiffened crown, lacquered black visor, crimson trim, and a braided gold chin cord. Projects unmistakable military authority during negotiations and leadership duties.</description>
+    <techLevel>Industrial</techLevel>
+    <recipeMaker>
+      <researchPrerequisite>TMM_WastelandMilitaryGear</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+      <recipeUsers Inherit="False">
+        <li>ElectricTailoringBench</li>
+        <li>HandTailoringBench</li>
+      </recipeUsers>
+    </recipeMaker>
+    <graphicData>
+      <texPath>Things/Item/TMM/Apparel/TMM_Apparel_OfficerPeakedCap</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <statBases>
+      <WorkToMake>3600</WorkToMake>
+      <MaxHitPoints>110</MaxHitPoints>
+      <Mass>0.35</Mass>
+      <Flammability>0.8</Flammability>
+      <ArmorRating_Sharp>0.08</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+      <Insulation_Cold>4</Insulation_Cold>
+      <Insulation_Heat>3</Insulation_Heat>
+      <EquipDelay>0.8</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <SocialImpact>0.12</SocialImpact>
+      <NegotiationAbility>0.08</NegotiationAbility>
+    </equippedStatOffsets>
+    <thingCategories>
+      <li>Headgear</li>
+    </thingCategories>
+    <costList>
+      <Cloth>30</Cloth>
+      <Leather_Plain>10</Leather_Plain>
+      <Steel>5</Steel>
+    </costList>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <bodyPartGroups>
+        <li>UpperHead</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/TMM/TMM_Apparel_OfficerPeakedCap/TMM_Apparel_OfficerPeakedCap</wornGraphicPath>
+      <layers>
+        <li>Overhead</li>
+      </layers>
+      <tags>
+        <li>TMM_ModernFieldwear</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+    </apparel>
+  </ThingDef>
+
+  <!-- ==================== 2. Армейская зимняя шапка-ушанка ==================== -->
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>TMM_Apparel_SovietUshanka</defName>
+    <tradeTags><li>TMM_ModernApparel</li></tradeTags>
+    <label>military fur ushanka</label>
+    <description>A thick winter military fur hat fitted with insulating ear flaps, quilted crown lining, and a stamped front cockade. Built to keep sentries warm through subzero blizzards while cushioning minor impacts.</description>
+    <techLevel>Industrial</techLevel>
+    <recipeMaker>
+      <researchPrerequisite>TMM_WastelandMilitaryGear</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>4</Crafting>
+      </skillRequirements>
+      <recipeUsers Inherit="False">
+        <li>ElectricTailoringBench</li>
+        <li>HandTailoringBench</li>
+      </recipeUsers>
+    </recipeMaker>
+    <graphicData>
+      <texPath>Things/Item/TMM/Apparel/TMM_Apparel_SovietUshanka</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <statBases>
+      <WorkToMake>3200</WorkToMake>
+      <MaxHitPoints>125</MaxHitPoints>
+      <Mass>0.45</Mass>
+      <Flammability>0.9</Flammability>
+      <ArmorRating_Sharp>0.12</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.18</ArmorRating_Blunt>
+      <Insulation_Cold>32</Insulation_Cold>
+      <Insulation_Heat>-2</Insulation_Heat>
+      <EquipDelay>0.8</EquipDelay>
+    </statBases>
+    <thingCategories>
+      <li>Headgear</li>
+    </thingCategories>
+    <costList>
+      <Cloth>25</Cloth>
+      <Leather_Plain>30</Leather_Plain>
+      <Steel>5</Steel>
+    </costList>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <bodyPartGroups>
+        <li>UpperHead</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/TMM/TMM_Apparel_SovietUshanka/TMM_Apparel_SovietUshanka</wornGraphicPath>
+      <layers>
+        <li>Overhead</li>
+      </layers>
+      <tags>
+        <li>TMM_ModernFieldwear</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+        <li>Worker</li>
+      </defaultOutfitTags>
+    </apparel>
+  </ThingDef>
+
+  <!-- ==================== 3. Берет спецназа ==================== -->
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>TMM_Apparel_SpecialForcesBeret</defName>
+    <tradeTags><li>TMM_ModernApparel</li></tradeTags>
+    <label>special forces beret</label>
+    <description>An elite maroon wool field beret trimmed with a dark leather band and an embroidered unit flash. Worn with fierce pride by hardened reconnaissance and assault specialists, steadying aim and morale under pressure.</description>
+    <techLevel>Industrial</techLevel>
+    <recipeMaker>
+      <researchPrerequisite>TMM_WastelandMilitaryGear</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+      <recipeUsers Inherit="False">
+        <li>ElectricTailoringBench</li>
+      </recipeUsers>
+    </recipeMaker>
+    <graphicData>
+      <texPath>Things/Item/TMM/Apparel/TMM_Apparel_SpecialForcesBeret</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <statBases>
+      <WorkToMake>3800</WorkToMake>
+      <MaxHitPoints>115</MaxHitPoints>
+      <Mass>0.2</Mass>
+      <Flammability>0.8</Flammability>
+      <ArmorRating_Sharp>0.08</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+      <Insulation_Cold>6</Insulation_Cold>
+      <Insulation_Heat>2</Insulation_Heat>
+      <EquipDelay>0.7</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <AimingDelayFactor>-0.05</AimingDelayFactor>
+      <MentalBreakThreshold>-0.04</MentalBreakThreshold>
+    </equippedStatOffsets>
+    <thingCategories>
+      <li>Headgear</li>
+    </thingCategories>
+    <costList>
+      <Cloth>35</Cloth>
+      <Synthread>10</Synthread>
+      <Steel>5</Steel>
+    </costList>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <bodyPartGroups>
+        <li>UpperHead</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/TMM/TMM_Apparel_SpecialForcesBeret/TMM_Apparel_SpecialForcesBeret</wornGraphicPath>
+      <layers>
+        <li>Overhead</li>
+      </layers>
+      <tags>
+        <li>TMM_ModernCombatWear</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+    </apparel>
+  </ThingDef>
+
+  <!-- ==================== 4. Титановый штурмовой шлем «Алтын» ==================== -->
+
+  <ThingDef ParentName="ArmorMachineableBase">
+    <defName>TMM_Apparel_AltynAssaultHelmet</defName>
+    <tradeTags><li>TMM_ModernApparel</li></tradeTags>
+    <label>Altyn titanium assault helmet</label>
+    <description>A heavy breach-and-assault helmet forged with a thick titanium-alloy dome, integrated side comms unit, and a bolted armored face shield with a narrow ballistic glass viewport. Delivers comprehensive full-head protection at the cost of a slightly narrowed sight picture.</description>
+    <techLevel>Industrial</techLevel>
+    <recipeMaker>
+      <unfinishedThingDef>UnfinishedTechArmor</unfinishedThingDef>
+      <researchPrerequisite>TMM_WastelandMilitaryGear</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+      <recipeUsers Inherit="False">
+        <li>TableMachining</li>
+      </recipeUsers>
+    </recipeMaker>
+    <graphicData>
+      <texPath>Things/Item/TMM/Apparel/TMM_Apparel_AltynAssaultHelmet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.95</drawSize>
+    </graphicData>
+    <statBases>
+      <WorkToMake>14500</WorkToMake>
+      <MaxHitPoints>220</MaxHitPoints>
+      <Mass>3.5</Mass>
+      <Flammability>0.15</Flammability>
+      <ArmorRating_Sharp>1.04</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.52</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.36</ArmorRating_Heat>
+      <Insulation_Cold>6</Insulation_Cold>
+      <Insulation_Heat>2</Insulation_Heat>
+      <EquipDelay>2.4</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <AimingDelayFactor>0.04</AimingDelayFactor>
+    </equippedStatOffsets>
+    <thingCategories>
+      <li>ArmorHeadgear</li>
+    </thingCategories>
+    <costList>
+      <Steel>40</Steel>
+      <Plasteel>30</Plasteel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <bodyPartGroups>
+        <li>FullHead</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/TMM/TMM_Apparel_AltynAssaultHelmet/TMM_Apparel_AltynAssaultHelmet</wornGraphicPath>
+      <layers>
+        <li>Overhead</li>
+      </layers>
+      <tags>
+        <li>TMM_ModernCombatWear</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+    </apparel>
+  </ThingDef>
+
+  <!-- ==================== 5. Полевые брюки BDU «лесной камуфляж» ==================== -->
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>TMM_Apparel_BduWoodlandPants</defName>
+    <tradeTags><li>TMM_ModernApparel</li></tradeTags>
+    <label>woodland BDU trousers</label>
+    <description>Durable four-color woodland camouflage battle dress trousers tailored with reinforced knees and roomy thigh cargo pockets. Favored by scouts for blending into wooded terrain while carrying extra field gear.</description>
+    <techLevel>Industrial</techLevel>
+    <recipeMaker>
+      <researchPrerequisite>TMM_WastelandMilitaryGear</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+      <recipeUsers Inherit="False">
+        <li>ElectricTailoringBench</li>
+        <li>HandTailoringBench</li>
+      </recipeUsers>
+    </recipeMaker>
+    <graphicData>
+      <texPath>Things/Item/TMM/Apparel/TMM_Apparel_BduWoodlandPants</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.95</drawSize>
+    </graphicData>
+    <statBases>
+      <WorkToMake>4200</WorkToMake>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Mass>0.75</Mass>
+      <Flammability>0.7</Flammability>
+      <ArmorRating_Sharp>0.22</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.10</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.12</ArmorRating_Heat>
+      <Insulation_Cold>6</Insulation_Cold>
+      <Insulation_Heat>4</Insulation_Heat>
+      <EquipDelay>2.0</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <HuntingStealth>0.06</HuntingStealth>
+      <CarryingCapacity>6</CarryingCapacity>
+    </equippedStatOffsets>
+    <thingCategories>
+      <li>ApparelMisc</li>
+    </thingCategories>
+    <costList>
+      <Cloth>45</Cloth>
+      <Synthread>15</Synthread>
+    </costList>
+    <apparel>
+      <bodyPartGroups>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <layers>
+        <li>OnSkin</li>
+      </layers>
+      <tags>
+        <li>TMM_ModernFieldwear</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+        <li>Worker</li>
+      </defaultOutfitTags>
+    </apparel>
+  </ThingDef>
+
+  <!-- ==================== 6. Горные штурмовые штаны «Горка» ==================== -->
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>TMM_Apparel_GorkaMountainPants</defName>
+    <tradeTags><li>TMM_ModernApparel</li></tradeTags>
+    <label>Gorka mountain-assault trousers</label>
+    <description>Heavy-duty windproof mountain-assault trousers sewn from dense tent canvas with olive ripstop reinforcement panels over the knees, seat, and cuffs. Built to withstand jagged rock, cold mountain gusts, and rough combat movement without slowing the wearer.</description>
+    <techLevel>Industrial</techLevel>
+    <recipeMaker>
+      <researchPrerequisite>TMM_WastelandMilitaryGear</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <recipeUsers Inherit="False">
+        <li>ElectricTailoringBench</li>
+      </recipeUsers>
+    </recipeMaker>
+    <graphicData>
+      <texPath>Things/Item/TMM/Apparel/TMM_Apparel_GorkaMountainPants</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.95</drawSize>
+    </graphicData>
+    <statBases>
+      <WorkToMake>5400</WorkToMake>
+      <MaxHitPoints>195</MaxHitPoints>
+      <Mass>1.05</Mass>
+      <Flammability>0.55</Flammability>
+      <ArmorRating_Sharp>0.24</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.16</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.16</ArmorRating_Heat>
+      <Insulation_Cold>14</Insulation_Cold>
+      <Insulation_Heat>2</Insulation_Heat>
+      <EquipDelay>2.2</EquipDelay>
+    </statBases>
+    <thingCategories>
+      <li>ApparelMisc</li>
+    </thingCategories>
+    <costList>
+      <Cloth>40</Cloth>
+      <Leather_Plain>20</Leather_Plain>
+      <Synthread>20</Synthread>
+    </costList>
+    <apparel>
+      <bodyPartGroups>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <layers>
+        <li>OnSkin</li>
+      </layers>
+      <tags>
+        <li>TMM_ModernCombatWear</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+    </apparel>
+  </ThingDef>
+
+</Defs>

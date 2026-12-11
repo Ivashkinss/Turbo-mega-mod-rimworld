@@ -23,4 +23,27 @@
   <TMM.Patrol.NoEligiblePawns>На этой карте нет подходящих поселенцев.</TMM.Patrol.NoEligiblePawns>
   <TMM.Patrol.Unassigned>Не назначен</TMM.Patrol.Unassigned>
   <TMM.Patrol.WorkOffHint>Работа выкл.</TMM.Patrol.WorkOffHint>
+  <TMM.Patrol.ShiftBadgeAllDay>24ч</TMM.Patrol.ShiftBadgeAllDay>
+  <TMM.Patrol.ShiftBadgeWorkOnly>Работа</TMM.Patrol.ShiftBadgeWorkOnly>
+  <TMM.Patrol.ShiftBadgeWorkMark>Р</TMM.Patrol.ShiftBadgeWorkMark>
+  <TMM.Patrol.ShiftPresetAllDay>Всегда (кроме сна и отдыха)</TMM.Patrol.ShiftPresetAllDay>
+  <TMM.Patrol.ShiftPresetDay>Дневная смена (06:00–18:00)</TMM.Patrol.ShiftPresetDay>
+  <TMM.Patrol.ShiftPresetNight>Ночная смена (18:00–06:00)</TMM.Patrol.ShiftPresetNight>
+  <TMM.Patrol.ShiftPresetMorning>Утренняя смена (06:00–14:00)</TMM.Patrol.ShiftPresetMorning>
+  <TMM.Patrol.ShiftPresetEvening>Вечерняя смена (14:00–22:00)</TMM.Patrol.ShiftPresetEvening>
+  <TMM.Patrol.ShiftSetWorkOnly>Только в часы «Работа»</TMM.Patrol.ShiftSetWorkOnly>
+  <TMM.Patrol.ShiftSetAllowAnything>Разрешить в часы «Всё» и «Работа»</TMM.Patrol.ShiftSetAllowAnything>
+  <TMM.Patrol.ShiftTooltip>Смена патруля: {0}
+Режим расписания: {1}</TMM.Patrol.ShiftTooltip>
+  <TMM.Patrol.ShiftModeAnything>«Всё» и «Работа»</TMM.Patrol.ShiftModeAnything>
+  <TMM.Patrol.ShiftModeWorkOnly>только «Работа»</TMM.Patrol.ShiftModeWorkOnly>
+  <TMM.Patrol.ShiftSleepConflict>Внимание: {0} ч. этой смены отмечены как «Сон» в расписании.</TMM.Patrol.ShiftSleepConflict>
+  <TMM.Patrol.ThreatSpotted>Патрульный {0} заметил угрозу: {1}.</TMM.Patrol.ThreatSpotted>
+  <TMM.Patrol.ThreatTooltipLine>Реакция на угрозу: {0}</TMM.Patrol.ThreatTooltipLine>
+  <TMM.Patrol.ThreatEngage>Перехват</TMM.Patrol.ThreatEngage>
+  <TMM.Patrol.ThreatRetreat>Тревога и отход</TMM.Patrol.ThreatRetreat>
+  <TMM.Patrol.ThreatNative>Штатно (как обычно)</TMM.Patrol.ThreatNative>
+  <TMM.Patrol.ThreatOptionEngage>Угрозы: Перехват</TMM.Patrol.ThreatOptionEngage>
+  <TMM.Patrol.ThreatOptionRetreat>Угрозы: Тревога и отход</TMM.Patrol.ThreatOptionRetreat>
+  <TMM.Patrol.ThreatOptionNative>Угрозы: Штатно</TMM.Patrol.ThreatOptionNative>
 </LanguageData>

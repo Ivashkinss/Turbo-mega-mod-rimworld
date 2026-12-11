@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ==================== 1. Тактический плитоносец ==================== -->
+
+  <ThingDef ParentName="ArmorMachineableBase">
+    <defName>TMM_Apparel_PlateCarrier</defName>
+    <tradeTags><li>TMM_ModernApparel</li></tradeTags>
+    <label>tactical plate carrier</label>
+    <description>A modern modular ballistic vest constructed from layered synthetic fabric, steel backing, and lightweight plasteel trauma plates. Equipped with chest magazine pouches and a quick-release cummerbund, offering strong ballistic protection without excessive bulk.</description>
+    <techLevel>Industrial</techLevel>
+    <recipeMaker>
+      <unfinishedThingDef>UnfinishedTechArmor</unfinishedThingDef>
+      <researchPrerequisite>TMM_WastelandMilitaryGear</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <recipeUsers Inherit="False">
+        <li>TableMachining</li>
+      </recipeUsers>
+    </recipeMaker>
+    <graphicData>
+      <texPath>Things/Item/TMM/Apparel/TMM_Apparel_PlateCarrier</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.95</drawSize>
+    </graphicData>
+    <statBases>
+      <WorkToMake>14000</WorkToMake>
+      <MaxHitPoints>260</MaxHitPoints>
+      <Mass>3.8</Mass>
+      <Flammability>0.4</Flammability>
+      <ArmorRating_Sharp>1.08</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.48</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.32</ArmorRating_Heat>
+      <Insulation_Cold>4</Insulation_Cold>
+      <Insulation_Heat>1</Insulation_Heat>
+      <EquipDelay>4</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>-0.08</MoveSpeed>
+    </equippedStatOffsets>
+    <thingCategories>
+      <li>ApparelArmor</li>
+    </thingCategories>
+    <costList>
+      <Steel>45</Steel>
+      <Plasteel>20</Plasteel>
+      <Synthread>35</Synthread>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Shoulders</li>
+        <li>Neck</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/TMM/TMM_Apparel_PlateCarrier/TMM_Apparel_PlateCarrier</wornGraphicPath>
+      <layers>
+        <li>Middle</li>
+      </layers>
+      <tags>
+        <li>TMM_ModernCombatWear</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+    </apparel>
+  </ThingDef>
+
+  <!-- ==================== 2. Тактический шлем FAST ==================== -->
+
+  <ThingDef ParentName="ArmorMachineableBase">
+    <defName>TMM_Apparel_TacticalFastHelmet</defName>
+    <tradeTags><li>TMM_ModernApparel</li></tradeTags>
+    <label>tactical FAST helmet</label>
+    <description>A lightweight high-cut composite ballistic helmet fitted with side accessory rails and a frontal night-vision mount. Provides reliable cranial protection against rifle fire and shrapnel while keeping peripheral hearing and target acquisition unimpeded.</description>
+    <techLevel>Industrial</techLevel>
+    <recipeMaker>
+      <unfinishedThingDef>UnfinishedTechArmor</unfinishedThingDef>
+      <researchPrerequisite>TMM_WastelandMilitaryGear</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <recipeUsers Inherit="False">
+        <li>TableMachining</li>
+      </recipeUsers>
+    </recipeMaker>
+    <graphicData>
+      <texPath>Things/Item/TMM/Apparel/TMM_Apparel_TacticalFastHelmet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <statBases>
+      <WorkToMake>9500</WorkToMake>
+      <MaxHitPoints>160</MaxHitPoints>
+      <Mass>1.1</Mass>
+      <Flammability>0.35</Flammability>
+      <ArmorRating_Sharp>0.92</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.42</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.35</ArmorRating_Heat>
+      <Insulation_Cold>2</Insulation_Cold>
+      <Insulation_Heat>1</Insulation_Heat>
+      <EquipDelay>1.5</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <AimingDelayFactor>-0.05</AimingDelayFactor>
+    </equippedStatOffsets>
+    <thingCategories>
+      <li>ArmorHeadgear</li>
+    </thingCategories>
+    <costList>
+      <Steel>25</Steel>
+      <Plasteel>15</Plasteel>
+      <Synthread>15</Synthread>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <bodyPartGroups>
+        <li>UpperHead</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/TMM/TMM_Apparel_TacticalFastHelmet/TMM_Apparel_TacticalFastHelmet</wornGraphicPath>
+      <layers>
+        <li>Overhead</li>
+      </layers>
+      <tags>
+        <li>TMM_ModernCombatWear</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+    </apparel>
+  </ThingDef>
+
+</Defs>

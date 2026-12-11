@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ==================== 1. Невзрывная турель укрепления ==================== -->
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>TMM_Turret_SafeAutogun</defName>
+    <label>fortified safe autogun</label>
+    <description>An industrial heavy-duty automated turret built without volatile propellant canisters or reactive capacitor banks. It will not explode when destroyed, making it safe to deploy directly beside barricades, walls, and friendly defenders.</description>
+    <thingClass>Building_TurretGun</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Things/Building/Security/TMM_Turret_SafeAutogun_Base</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.35, 1.35)</drawSize>
+      <damageData>
+        <rect>(0.15, 0.15, 0.7, 0.7)</rect>
+      </damageData>
+      <shadowData>
+        <volume>(0.55, 0.45, 0.55)</volume>
+        <offset>(0, 0, -0.05)</offset>
+      </shadowData>
+    </graphicData>
+    <uiIconPath>Things/Building/Security/TMM_Turret_SafeAutogun_Top</uiIconPath>
+    <uiIconScale>0.95</uiIconScale>
+    <altitudeLayer>Building</altitudeLayer>
+    <stealable>false</stealable>
+    <rotatable>false</rotatable>
+    <statBases>
+      <MaxHitPoints>280</MaxHitPoints>
+      <Flammability>0.15</Flammability>
+      <WorkToBuild>2400</WorkToBuild>
+      <Mass>18</Mass>
+      <Beauty>-15</Beauty>
+      <ShootingAccuracyTurret>0.96</ShootingAccuracyTurret>
+    </statBases>
+    <tickerType>Normal</tickerType>
+    <comps>
+      <!-- Намеренно без CompProperties_Explosive -->
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>110</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Refuelable">
+        <fuelLabel>Shots until barrel change</fuelLabel>
+        <fuelGizmoLabel>Barrel durability</fuelGizmoLabel>
+        <outOfFuelMessage>Needs new barrel</outOfFuelMessage>
+        <fuelFilter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </fuelFilter>
+        <fuelCapacity>90</fuelCapacity>
+        <fuelMultiplier>0.75</fuelMultiplier>
+        <initialFuelPercent>1</initialFuelPercent>
+        <autoRefuelPercent>0.5</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo>
+        <minimumFueledThreshold>1</minimumFueledThreshold>
+        <factorByDifficulty>true</factorByDifficulty>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <fuelIconPath>UI/Overlays/Barrel</fuelIconPath>
+      </li>
+      <li Class="TurboMegaMod.CompProperties_WeaponMods">
+        <maxSlots>2</maxSlots>
+      </li>
+      <li Class="TurboMegaMod.CompProperties_TurretModGizmo" />
+    </comps>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.45</fillPercent>
+    <hasTooltip>true</hasTooltip>
+    <costList>
+      <Steel>135</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>Security</designationCategory>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <building>
+      <combatPower>65</combatPower>
+      <ai_combatDangerous>true</ai_combatDangerous>
+      <turretGunDef>TMM_Gun_SafeAutogun</turretGunDef>
+      <turretBurstCooldownTime>4.0</turretBurstCooldownTime>
+      <turretTopDrawSize>1.35</turretTopDrawSize>
+      <turretTopOffset>(0, 0.04)</turretTopOffset>
+    </building>
+    <placeWorkers>
+      <li>PlaceWorker_TurretTop</li>
+      <li>PlaceWorker_ShowTurretRadius</li>
+    </placeWorkers>
+    <specialDisplayRadius>29.9</specialDisplayRadius>
+    <researchPrerequisites>
+      <li>TMM_DefenseFortifications</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>TMM_Bullet_SafeAutogun</defName>
+    <label>safe autogun slug</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>20</damageAmountBase>
+      <armorPenetrationBase>0.24</armorPenetrationBase>
+      <stoppingPower>1.2</stoppingPower>
+      <speed>76</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>TMM_Gun_SafeAutogun</defName>
+    <label>fortified safe autogun</label>
+    <description>A twin-shrouded automated rifle assembly designed for sustained fortified perimeter defense without volatile ammunition feeds.</description>
+    <graphicData>
+      <texPath>Things/Building/Security/TMM_Turret_SafeAutogun_Top</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <AccuracyTouch>0.78</AccuracyTouch>
+      <AccuracyShort>0.72</AccuracyShort>
+      <AccuracyMedium>0.56</AccuracyMedium>
+      <AccuracyLong>0.34</AccuracyLong>
+      <RangedWeapon_Cooldown>4.0</RangedWeapon_Cooldown>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>6</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <defaultProjectile>TMM_Bullet_SafeAutogun</defaultProjectile>
+        <warmupTime>0</warmupTime>
+        <range>29.9</range>
+        <ticksBetweenBurstShots>8</ticksBetweenBurstShots>
+        <burstShotCount>3</burstShotCount>
+        <soundCast>GunShotA</soundCast>
+        <soundCastTail>GunTail_Light</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+        <consumeFuelPerShot>1</consumeFuelPerShot>
+      </li>
+    </verbs>
+  </ThingDef>
+
+  <!-- ==================== 2. Настенная турель ==================== -->
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>TMM_Turret_WallMount</defName>
+    <label>wall-mount defense turret</label>
+    <description>A compact low-power automated turret mounted on a reinforced steel bracket for tight perimeter and corridor layouts. Built with solid-state controls and no explosive components, allowing dense placement under 3 tiles apart without chain detonations or mutual blocking.</description>
+    <thingClass>Building_TurretGun</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Things/Building/Security/TMM_Turret_WallMount_Base</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.05, 1.05)</drawSize>
+      <damageData>
+        <rect>(0.15, 0.15, 0.7, 0.7)</rect>
+      </damageData>
+      <shadowData>
+        <volume>(0.4, 0.35, 0.4)</volume>
+      </shadowData>
+    </graphicData>
+    <uiIconPath>Things/Building/Security/TMM_Turret_WallMount_Icon</uiIconPath>
+    <uiIconScale>0.95</uiIconScale>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <stealable>false</stealable>
+    <rotatable>true</rotatable>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <Flammability>0.1</Flammability>
+      <WorkToBuild>1700</WorkToBuild>
+      <Mass>10</Mass>
+      <Beauty>-10</Beauty>
+      <ShootingAccuracyTurret>0.95</ShootingAccuracyTurret>
+    </statBases>
+    <tickerType>Normal</tickerType>
+    <comps>
+      <!-- Намеренно без CompProperties_Explosive -->
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>50</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Refuelable">
+        <fuelLabel>Shots until barrel change</fuelLabel>
+        <fuelGizmoLabel>Barrel durability</fuelGizmoLabel>
+        <outOfFuelMessage>Needs new barrel</outOfFuelMessage>
+        <fuelFilter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </fuelFilter>
+        <fuelCapacity>60</fuelCapacity>
+        <fuelMultiplier>0.75</fuelMultiplier>
+        <initialFuelPercent>1</initialFuelPercent>
+        <autoRefuelPercent>0.5</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo>
+        <minimumFueledThreshold>1</minimumFueledThreshold>
+        <factorByDifficulty>true</factorByDifficulty>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <fuelIconPath>UI/Overlays/Barrel</fuelIconPath>
+      </li>
+      <li Class="TurboMegaMod.CompProperties_WeaponMods">
+        <maxSlots>2</maxSlots>
+      </li>
+      <li Class="TurboMegaMod.CompProperties_TurretModGizmo" />
+    </comps>
+    <passability>Standable</passability>
+    <pathCost>0</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <hasTooltip>true</hasTooltip>
+    <costList>
+      <Steel>85</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <terrainAffordanceNeeded IsNull="True" />
+    <designationCategory>Security</designationCategory>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <building>
+      <isEdifice>false</isEdifice>
+      <isAttachment>true</isAttachment>
+      <combatPower>45</combatPower>
+      <ai_combatDangerous>true</ai_combatDangerous>
+      <turretGunDef>TMM_Gun_WallMount</turretGunDef>
+      <turretBurstCooldownTime>2.6</turretBurstCooldownTime>
+      <turretTopDrawSize>1.05</turretTopDrawSize>
+      <turretTopOffset>(0, 0.02)</turretTopOffset>
+    </building>
+    <placeWorkers>
+      <li>Placeworker_AttachedToWall</li>
+      <li>PlaceWorker_TurretTop</li>
+      <li>PlaceWorker_ShowTurretRadius</li>
+    </placeWorkers>
+    <specialDisplayRadius>21.9</specialDisplayRadius>
+    <researchPrerequisites>
+      <li>TMM_DefenseFortifications</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>TMM_Bullet_WallMount</defName>
+    <label>wall-mount turret bullet</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>13</damageAmountBase>
+      <armorPenetrationBase>0.18</armorPenetrationBase>
+      <stoppingPower>0.8</stoppingPower>
+      <speed>74</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>TMM_Gun_WallMount</defName>
+    <label>wall-mount twin carbine</label>
+    <description>A fast-tracking twin-barrel defensive gun tuned for rapid two-round bursts at close and medium range.</description>
+    <graphicData>
+      <texPath>Things/Building/Security/TMM_Turret_WallMount_Top</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <AccuracyTouch>0.84</AccuracyTouch>
+      <AccuracyShort>0.76</AccuracyShort>
+      <AccuracyMedium>0.54</AccuracyMedium>
+      <AccuracyLong>0.28</AccuracyLong>
+      <RangedWeapon_Cooldown>2.6</RangedWeapon_Cooldown>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>4</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <defaultProjectile>TMM_Bullet_WallMount</defaultProjectile>
+        <warmupTime>0</warmupTime>
+        <range>21.9</range>
+        <ticksBetweenBurstShots>6</ticksBetweenBurstShots>
+        <burstShotCount>2</burstShotCount>
+        <soundCast>GunShotA</soundCast>
+        <soundCastTail>GunTail_Light</soundCastTail>
+        <muzzleFlashScale>7</muzzleFlashScale>
+        <consumeFuelPerShot>1</consumeFuelPerShot>
+      </li>
+    </verbs>
+  </ThingDef>
+
+  <!-- ==================== 3. Сторожевые вышки 2 и 3 ярусов ==================== -->
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>TMM_Watchtower_2Story</defName>
+    <label>two-story watchtower</label>
+    <description>An elevated two-story guard tower built on reinforced concrete-and-steel piers with a timber-metal deck, armored firing parapet, access ladder, and searchlight bar. Provides a commanding vantage point for perimeter sentries.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Security/TMM_Watchtower_2Story</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.35, 2.35)</drawSize>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <size>(2, 2)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Standable</passability>
+    <pathCost>45</pathCost>
+    <fillPercent>0.65</fillPercent>
+    <blockWind>true</blockWind>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>0.85</staticSunShadowHeight>
+    <canOverlapZones>false</canOverlapZones>
+    <rotatable>false</rotatable>
+    <stealable>false</stealable>
+    <hasTooltip>true</hasTooltip>
+    <statBases>
+      <MaxHitPoints>460</MaxHitPoints>
+      <WorkToBuild>3600</WorkToBuild>
+      <Flammability>0.25</Flammability>
+      <Beauty>-5</Beauty>
+    </statBases>
+    <costList>
+      <Steel>120</Steel>
+      <WoodLog>60</WoodLog>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>Security</designationCategory>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <tickerType>Normal</tickerType>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="TurboMegaMod.CompProperties_Watchtower">
+        <stories>2</stories>
+        <maxOccupants>2</maxOccupants>
+        <rangeBonus>4</rangeBonus>
+        <coverBonus>0.20</coverBonus>
+        <maxOverlookedWalls>2</maxOverlookedWalls>
+        <elevationHediffDefName>TMM_WatchtowerElevation_2Story</elevationHediffDefName>
+      </li>
+    </comps>
+    <researchPrerequisites>
+      <li>TMM_DefenseFortifications</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>TMM_Watchtower_3Story</defName>
+    <label>three-story watchtower</label>
+    <description>A tall three-story fortified watchtower resting on a heavy steel lattice truss frame with a cantilevered observation catwalk, an enclosed armored guardhouse with blast brow visors, and a roof-mounted communications antenna.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Security/TMM_Watchtower_3Story</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.55, 2.75)</drawSize>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <size>(2, 2)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Standable</passability>
+    <pathCost>45</pathCost>
+    <fillPercent>0.65</fillPercent>
+    <blockWind>true</blockWind>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>1.0</staticSunShadowHeight>
+    <canOverlapZones>false</canOverlapZones>
+    <rotatable>false</rotatable>
+    <stealable>false</stealable>
+    <hasTooltip>true</hasTooltip>
+    <statBases>
+      <MaxHitPoints>720</MaxHitPoints>
+      <WorkToBuild>5800</WorkToBuild>
+      <Flammability>0.1</Flammability>
+      <Beauty>-6</Beauty>
+    </statBases>
+    <costList>
+      <Steel>220</Steel>
+      <Plasteel>30</Plasteel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>Security</designationCategory>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <tickerType>Normal</tickerType>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="TurboMegaMod.CompProperties_Watchtower">
+        <stories>3</stories>
+        <maxOccupants>3</maxOccupants>
+        <rangeBonus>7</rangeBonus>
+        <coverBonus>0.32</coverBonus>
+        <maxOverlookedWalls>3</maxOverlookedWalls>
+        <elevationHediffDefName>TMM_WatchtowerElevation_3Story</elevationHediffDefName>
+      </li>
+    </comps>
+    <researchPrerequisites>
+      <li>TMM_DefenseFortifications</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+</Defs>

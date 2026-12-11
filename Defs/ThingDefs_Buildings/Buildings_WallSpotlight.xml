@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>TMM_WallSpotlight</defName>
+    <label>wall spotlight</label>
+    <description>A reinforced electric spotlight that mounts to a wall and lights the ground in front of it. It makes targets easier to see at night and leaves the floor clear for passage.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Security/TMM_WallSpotlight</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.05,1.05)</drawSize>
+      <drawOffsetNorth>(0,0,0.65)</drawOffsetNorth>
+      <drawOffsetEast>(0.65,0,0)</drawOffsetEast>
+      <drawOffsetSouth>(0,0,-0.65)</drawOffsetSouth>
+      <drawOffsetWest>(-0.65,0,0)</drawOffsetWest>
+      <damageData><enabled>false</enabled></damageData>
+    </graphicData>
+    <uiIconPath>Things/Building/Security/TMM_WallSpotlight_Icon</uiIconPath>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <rotatable>true</rotatable>
+    <tickerType>Normal</tickerType>
+    <passability>Standable</passability>
+    <pathCost>0</pathCost>
+    <terrainAffordanceNeeded IsNull="True" />
+    <designationCategory>Security</designationCategory>
+    <statBases>
+      <MaxHitPoints>90</MaxHitPoints>
+      <WorkToBuild>650</WorkToBuild>
+      <Flammability>0.15</Flammability>
+      <Beauty>-3</Beauty>
+      <Mass>5</Mass>
+    </statBases>
+    <costList><Steel>30</Steel><ComponentIndustrial>1</ComponentIndustrial></costList>
+    <researchPrerequisites><li>TMM_DefenseFortifications</li></researchPrerequisites>
+    <building>
+      <isEdifice>false</isEdifice>
+      <isAttachment>true</isAttachment>
+    </building>
+    <placeWorkers><li>Placeworker_AttachedToWall</li></placeWorkers>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>110</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="TurboMegaMod.CompProperties_WallSpotlight">
+        <glowRadius>11</glowRadius>
+        <glowColor>(250,229,178,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

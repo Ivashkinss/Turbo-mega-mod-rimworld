@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_CombatSupplier" or defName="Orbital_CombatSupplier"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>TMM_ModernWeapons</tradeTag>
+        <thingDefCountRange>2~3</thingDefCountRange>
+        <countRange>1~1</countRange>
+      </li>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>TMM_ModernApparel</tradeTag>
+        <thingDefCountRange>2~3</thingDefCountRange>
+        <countRange>1~1</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/PawnKindDef[@Name="MercenaryGunnerBase" or @Name="MercenaryEliteTierBase" or defName="Town_Guard" or defName="TMM_HuntersHunter"]/weaponTags</xpath>
+    <value><li>TMM_ModernInfantry</li></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/PawnKindDef[defName="TMM_HuntersMilitiaman" or defName="TMM_HuntersMedic" or defName="Town_Guard" or @Name="MercenaryEliteTierBase"]/weaponTags</xpath>
+    <value><li>TMM_ModernSidearm</li></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/PawnKindDef[@Name="MercenarySniperBase" or defName="TMM_HuntersHunter"]/weaponTags</xpath>
+    <value><li>TMM_ModernSniper</li></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/PawnKindDef[defName="Mercenary_Heavy" or defName="TMM_HuntersHunter"]/weaponTags</xpath>
+    <value><li>TMM_ModernHeavy</li></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/PawnKindDef[@Name="MercenaryGunnerBase" or @Name="MercenarySniperBase" or @Name="MercenaryEliteTierBase" or defName="Town_Guard" or defName="TMM_HuntersMilitiaman" or defName="TMM_HuntersHunter" or defName="TMM_HuntersMedic"]/apparelTags</xpath>
+    <value><li>TMM_ModernFieldwear</li></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/PawnKindDef[@Name="MercenaryGunnerBase" or @Name="MercenarySniperBase" or @Name="MercenaryEliteTierBase" or defName="TMM_HuntersHunter"]/apparelTags</xpath>
+    <value><li>TMM_ModernCombatWear</li></value>
+  </Operation>
+</Patch>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Невзрывная турель укрепления -->
+  <TMM_Turret_SafeAutogun.label>невзрывная турель укрепления</TMM_Turret_SafeAutogun.label>
+  <TMM_Turret_SafeAutogun.description>Усиленная промышленная автоматическая турель без взрывоопасных баков и ненадёжных конденсаторов. При разрушении она не детонирует, что позволяет безопасно ставить её вплотную к баррикадам, стенам и позициям союзных стрелков. Питается от электросети и обладает повышенной прочностью.</TMM_Turret_SafeAutogun.description>
+
+  <TMM_Bullet_SafeAutogun.label>пуля турели укрепления</TMM_Bullet_SafeAutogun.label>
+
+  <TMM_Gun_SafeAutogun.label>автоматическая пушка укрепления</TMM_Gun_SafeAutogun.label>
+  <TMM_Gun_SafeAutogun.description>Сдвоенный блок стволов в защитном кожухе, рассчитанный на устойчивую стрельбу очередями по три выстрела при обороне периметра.</TMM_Gun_SafeAutogun.description>
+
+  <!-- Настенная турель -->
+  <TMM_Turret_WallMount.label>настенная турель</TMM_Turret_WallMount.label>
+  <TMM_Turret_WallMount.description>Компактная поворотная турель на усиленной монтажной плите для установки на стены и в плотной застройке периметра. Потребляет всего 50 Вт, не взрывается при уничтожении и допускает плотное размещение на дистанции менее 3 клеток без взаимного блокирования.</TMM_Turret_WallMount.description>
+
+  <TMM_Bullet_WallMount.label>пуля настенной турели</TMM_Bullet_WallMount.label>
+
+  <TMM_Gun_WallMount.label>спаренный настенный карабин</TMM_Gun_WallMount.label>
+  <TMM_Gun_WallMount.description>Компактная спаренная автоматическая установка с быстрой наводкой и короткими очередями по два выстрела для прикрытия коридоров и подступов к стенам.</TMM_Gun_WallMount.description>
+
+  <!-- Сторожевые вышки -->
+  <TMM_Watchtower_2Story.label>сторожевая вышка (2 яруса)</TMM_Watchtower_2Story.label>
+  <TMM_Watchtower_2Story.description>Двухуровневая сторожевая вышка на бетонно-стальных опорах с деревянно-металлическим настилом, бронированным парапетом с бойницами, приставной лестницей и прожекторной перекладиной. Служит возвышенной огневой точкой для караульных и стрелков.</TMM_Watchtower_2Story.description>
+
+  <TMM_Watchtower_3Story.label>сторожевая вышка (3 яруса)</TMM_Watchtower_3Story.label>
+  <TMM_Watchtower_3Story.description>Высокая трёхуровневая укреплённая вышка на усиленном стальном ферменном каркасе с вынесенным наблюдательным мостиком, закрытой бронированной рубкой с бронекозырьком и антенной связи. Обеспечивает максимальный обзор и защиту стрелка на возвышенности.</TMM_Watchtower_3Story.description>
+
+</LanguageData>
