@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>TMM_Apparel_RipstopDesertPants</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags><li>TMM_ModernApparel</li></tradeTags>
+    <label>desert ripstop pants</label>
+    <description>Lightweight arid-climate tactical trousers sewn from breathable ripstop fabric with angled cargo pockets and reinforced knees. Designed to keep operators cool and agile during long marches across scorching deserts.</description>
+    <graphicData>
+      <texPath>Things/Item/TMM/Apparel/TMM_Apparel_RipstopDesertPants</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <recipeMaker>
+      <researchPrerequisite>TMM_WastelandMilitaryGear</researchPrerequisite>
+      <recipeUsers Inherit="False">
+        <li>ElectricTailoringBench</li>
+        <li>HandTailoringBench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>4</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <costList>
+      <Cloth>35</Cloth>
+      <Synthread>25</Synthread>
+    </costList>
+    <thingCategories>
+      <li>ApparelMisc</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>145</MaxHitPoints>
+      <WorkToMake>3600</WorkToMake>
+      <Mass>0.55</Mass>
+      <ArmorRating_Sharp>0.14</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.20</ArmorRating_Heat>
+      <Insulation_Heat>17</Insulation_Heat>
+      <Insulation_Cold>4</Insulation_Cold>
+      <EquipDelay>1.8</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>0.05</MoveSpeed>
+    </equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <layers>
+        <li>OnSkin</li>
+      </layers>
+      <tags>
+        <li>TMM_ModernFieldwear</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Worker</li>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+      <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>TMM_Apparel_TacticalSoftshell</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags><li>TMM_ModernApparel</li></tradeTags>
+    <label>tactical softshell jacket</label>
+    <description>An all-weather ranger-green softshell combat jacket featuring a high stand-up collar, waterproof zippers, reinforced shoulders, and sleeve hook-and-loop panels. Cut to fit cleanly over plate carriers and field tunics, offering windproof insulation and abrasion-resistant fragmentation protection without slowing the wearer down.</description>
+    <graphicData>
+      <texPath>Things/Item/TMM/Apparel/TMM_Apparel_TacticalSoftshell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <recipeMaker>
+      <researchPrerequisite>TMM_WastelandMilitaryGear</researchPrerequisite>
+      <recipeUsers Inherit="False">
+        <li>ElectricTailoringBench</li>
+        <li>HandTailoringBench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <costList>
+      <Cloth>40</Cloth>
+      <Synthread>45</Synthread>
+      <Steel>15</Steel>
+    </costList>
+    <thingCategories>
+      <li>ApparelMisc</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints>
+      <WorkToMake>8500</WorkToMake>
+      <Mass>1.6</Mass>
+      <ArmorRating_Sharp>0.36</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.22</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.18</ArmorRating_Heat>
+      <Insulation_Cold>16</Insulation_Cold>
+      <Insulation_Heat>6</Insulation_Heat>
+      <EquipDelay>2.2</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <AimingDelayFactor>-0.03</AimingDelayFactor>
+    </equippedStatOffsets>
+    <apparel>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/TMM/TMM_Apparel_TacticalSoftshell/TMM_Apparel_TacticalSoftshell</wornGraphicPath>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Shell</li>
+      </layers>
+      <tags>
+        <li>TMM_ModernFieldwear</li>
+        <li>TMM_ModernCombatWear</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+      <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+    </apparel>
+  </ThingDef>
+
+</Defs>

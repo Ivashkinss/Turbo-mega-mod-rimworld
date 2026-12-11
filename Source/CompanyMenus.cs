@@ -13,7 +13,7 @@ namespace TurboMegaMod
             yield return new Command_Toggle { defaultLabel = "TMM.Company.Open".Translate(), defaultDesc = "TMM.Company.Help".Translate(),
                 icon = ContentFinder<Texture2D>.Get("UI/Company/Company"), isActive = () => desk.companyOpen, toggleAction = () => desk.companyOpen = !desk.companyOpen };
             yield return new Command_Action { defaultLabel = "TMM.Company.Price".Translate(desk.companyPercent), defaultDesc = "TMM.Company.PriceHelp".Translate(), icon = ThingDefOf.Silver.uiIcon,
-                action = () => Find.WindowStack.Add(new FloatMenu(new[] {50, 75, 100, 125, 150, 200}.Select(p => new FloatMenuOption(p + "%", () => desk.companyPercent = p)).ToList())) };
+                action = () => Find.WindowStack.Add(new FloatMenu(new[] {50, 75, 100, 125, 150, 200, 300}.Select(p => new FloatMenuOption(p + "%", () => desk.companyPercent = p)).ToList())) };
             yield return new Command_Action { defaultLabel = "TMM.Company.Accounts".Translate(), defaultDesc = "TMM.Company.AccountsHelp".Translate(), icon = ThingDefOf.Silver.uiIcon,
                 action = delegate {
                     var accounts = Current.Game.GetComponent<CompanyAccounts>();

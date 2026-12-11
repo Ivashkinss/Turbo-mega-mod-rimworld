@@ -174,13 +174,19 @@ namespace TurboMegaMod
             var priorities = Priorities(pawn);
             if (priorities == null || (value && pawn.WorkTypeIsDisabled(CompanyRules.Work))) return false;
             var employee = Employee(pawn, true);
-            if (employee.company == value) return true;
-            if (value) { employee.originalCompanyPriority = priorities[CompanyRules.Work]; pawn.workSettings.SetPriority(CompanyRules.Work, 1); }
-            else {
-                if (priorities[CompanyRules.Work] == 1) pawn.workSettings.SetPriority(CompanyRules.Work, employee.originalCompanyPriority);
+            bool active = employee.company || priorities[CompanyRules.Work] > 0;
+            if (value)
+            {
+                if (!employee.company) employee.originalCompanyPriority = priorities[CompanyRules.Work];
+                if (priorities[CompanyRules.Work] == 0) pawn.workSettings.SetPriority(CompanyRules.Work, 1);
+            }
+            else
+            {
+                if (active) pawn.workSettings.SetPriority(CompanyRules.Work, 0);
                 if (pawn.Map != null) pawn.Map.GetComponent<CompanyService>().Cancel(pawn);
             }
-            employee.company = value; return true;
+            employee.company = value;
+            return true;
         }
         private static void RestorePriority(ComplexEmployee employee)
         {
@@ -322,8 +328,9 @@ namespace TurboMegaMod
                 if (Widgets.ButtonText(new Rect(485, y, 205, 38), (employee.resident ? "TMM.Complex.Resident" : "TMM.Complex.NotResident").Translate())) {
                     if (!desk.SetResidence(pawn, !employee.resident)) Messages.Message("TMM.Complex.NoBed".Translate(), MessageTypeDefOf.RejectInput, false);
                 }
-                if (Widgets.ButtonText(new Rect(695, y, 240, 38), (employee.company ? "TMM.Company.Enabled" : "TMM.Company.Disabled").Translate())) {
-                    if (!desk.SetCompany(pawn, !employee.company)) Messages.Message("TMM.Complex.Incapable".Translate(pawn.LabelShortCap), MessageTypeDefOf.RejectInput, false);
+                bool companyActive = employee.company || (pawn.workSettings != null && !pawn.WorkTypeIsDisabled(CompanyRules.Work) && pawn.workSettings.GetPriority(CompanyRules.Work) > 0);
+                if (Widgets.ButtonText(new Rect(695, y, 240, 38), (companyActive ? "TMM.Company.Enabled" : "TMM.Company.Disabled").Translate())) {
+                    if (!desk.SetCompany(pawn, !companyActive)) Messages.Message("TMM.Complex.Incapable".Translate(pawn.LabelShortCap), MessageTypeDefOf.RejectInput, false);
                 }
                 TooltipHandler.TipRegion(new Rect(695, y, 240, 38), "TMM.Company.ParticipationHelp".Translate());
             }

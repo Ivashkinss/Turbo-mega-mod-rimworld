@@ -27,6 +27,8 @@ public sealed class RecruitmentTerminalProbe : MapComponent
     private Building_RecruitmentTerminal terminal;
     private int expectedOrderedPawnId;
     private int expectedSilverAfterHire;
+    private int reloadLettersAfter;
+    private int waitArrivalTicks;
     private readonly List<string> checks = new List<string>();
     private readonly List<string> errors = new List<string>();
 
@@ -42,6 +44,13 @@ public sealed class RecruitmentTerminalProbe : MapComponent
 
     private static bool Fresh() { return Environment.GetCommandLineArgs().Contains("-tmm-recruit-term-fresh"); }
     private static bool Reload() { return Environment.GetCommandLineArgs().Contains("-tmm-recruit-term-reload"); }
+
+    private static int CountRecruitLetters()
+    {
+        if (Find.LetterStack == null) return 0;
+        string targetTitle = "TMM_Recruit_ArrivedTitle".Translate().ToString();
+        return Find.LetterStack.LettersListForReading.Count(l => l != null && l.Label.ToString() == targetTitle);
+    }
 
     private void Assert(bool cond, string name, string detail)
     {
@@ -163,26 +172,45 @@ public sealed class RecruitmentTerminalProbe : MapComponent
             // Demolish terminal before arrival
             if (terminal != null && !terminal.Destroyed) terminal.Destroy(DestroyMode.Deconstruct);
 
-            // Block map edge temporarily? Test no-available-cell deferral if we fog/wall? Instead verify normal arrival + no duplicate spawn/letter on repeat ticks!
-            int lettersBefore = Find.LetterStack.LettersListForReading.Count;
+            int recruitLettersBefore = CountRecruitLetters();
             int rem = Find.TickManager.TicksGame % 30;
             if (rem != 0) Find.TickManager.DebugSetTicksGame(Find.TickManager.TicksGame + (30 - rem));
             Find.TickManager.DebugSetTicksGame(Find.TickManager.TicksGame + 360);
             state.WorldComponentTick();
 
-            Pawn arrived = map.mapPawns.FreeColonistsSpawned.FirstOrDefault(p => p.thingIDNumber == expectedOrderedPawnId);
-            int lettersAfter = Find.LetterStack.LettersListForReading.Count;
-            Assert(arrived != null && arrived.Spawned && arrived.Faction == Faction.OfPlayer && state.PendingArrivalCount == 0 && lettersAfter == lettersBefore + 1,
-                "ReloadOrderArrivedOnFootOnce", "arrived=" + (arrived != null) + ",letters=" + (lettersAfter - lettersBefore));
+            reloadLettersAfter = CountRecruitLetters();
 
             // Calling WorldComponentTick again must NOT duplicate spawn or letter
             Find.TickManager.DebugSetTicksGame(Find.TickManager.TicksGame + 30);
             state.WorldComponentTick();
-            int lettersRepeat = Find.LetterStack.LettersListForReading.Count;
-            Assert(lettersRepeat == lettersAfter && state.PendingArrivalCount == 0,
-                "NoDuplicateSpawnOrLetter", "letters=" + lettersRepeat);
+            int recruitLettersRepeat = CountRecruitLetters();
+            Assert(recruitLettersRepeat == reloadLettersAfter && recruitLettersRepeat == recruitLettersBefore + 1 && state.PendingArrivalCount == 0,
+                "NoDuplicateSpawnOrLetter", "recruitLetters=" + (recruitLettersRepeat - recruitLettersBefore) + ",pending=" + state.PendingArrivalCount);
 
-            WriteReport("RecruitmentReloadProbe.json");
+            stage = 2;
+            waitArrivalTicks = 0;
+            Find.TickManager.CurTimeSpeed = TimeSpeed.Ultrafast;
+        }
+        else if (Reload() && stage == 2)
+        {
+            waitArrivalTicks++;
+            WorldComponent_RecruitmentTerminal state = WorldComponent_RecruitmentTerminal.Instance;
+            Pawn arrived = map.mapPawns.FreeColonistsSpawned.FirstOrDefault(p => p.thingIDNumber == expectedOrderedPawnId);
+            if (arrived != null && arrived.Spawned && arrived.Faction == Faction.OfPlayer)
+            {
+                int count = map.mapPawns.FreeColonistsSpawned.Count(p => p.thingIDNumber == expectedOrderedPawnId);
+                int recruitLettersNow = CountRecruitLetters();
+                Assert(count == 1 && (state == null || state.PendingArrivalCount == 0) && recruitLettersNow == reloadLettersAfter,
+                    "ReloadOrderArrivedOnce", "arrived=True,count=" + count + ",recruitLetters=" + recruitLettersNow + "/" + reloadLettersAfter + ",ticks=" + waitArrivalTicks);
+                WriteReport("RecruitmentReloadProbe.json");
+                stage = 3;
+            }
+            else if (waitArrivalTicks > 2500)
+            {
+                Assert(false, "ReloadOrderArrivedOnce", "arrived=False,timeoutTicks=" + waitArrivalTicks);
+                WriteReport("RecruitmentReloadProbe.json");
+                stage = 3;
+            }
         }
     }
 

@@ -13,7 +13,7 @@ namespace TurboMegaMod
     {
         public Pawn pawn;
         public int target = 10000, credited, halfRemainder;
-        public bool active, released;
+        public bool active, released, pendingFactionExit;
         public bool contractOffered,freeContract,joinRequested,joinedPermanently;
         public Faction originalFaction;
         public List<string> receipts = new List<string>();
@@ -23,6 +23,7 @@ namespace TurboMegaMod
             Scribe_References.Look(ref pawn,"pawn"); Scribe_Values.Look(ref target,"target",10000);
             Scribe_Values.Look(ref credited,"credited"); Scribe_Values.Look(ref halfRemainder,"halfRemainder");
             Scribe_Values.Look(ref active,"active"); Scribe_Values.Look(ref released,"released");
+            Scribe_Values.Look(ref pendingFactionExit,"pendingFactionExit",false);
             Scribe_Values.Look(ref contractOffered,"contractOffered");Scribe_Values.Look(ref freeContract,"freeContract");Scribe_Values.Look(ref joinRequested,"joinRequested");Scribe_Values.Look(ref joinedPermanently,"joinedPermanently");Scribe_References.Look(ref originalFaction,"originalFaction");
             Scribe_Collections.Look(ref receipts,"receipts",LookMode.Value);
             if(Scribe.mode==LoadSaveMode.PostLoadInit&&receipts==null)receipts=new List<string>();

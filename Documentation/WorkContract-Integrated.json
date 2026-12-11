@@ -1,0 +1,54 @@
+﻿{
+    "component":  "WorkContract",
+    "originalComponentActive":  false,
+    "fullUserModSet":  false,
+    "gameVersion":  "1.7.5000 rev1275",
+    "localization":  {
+                         "keyed":  3914,
+                         "scalarFields":  4508,
+                         "grammarLines":  94,
+                         "displayPatches":  12,
+                         "passed":  true,
+                         "errors":  [
+
+                                    ]
+                     },
+    "mapActivity":  {
+                        "mapLoaded":  true,
+                        "observedActiveSeconds":  30,
+                        "framesAdvanced":  3512,
+                        "ticksAdvanced":  1539,
+                        "newsWindowsDismissedInTest":  0
+                    },
+    "settingsUi":  {
+                       "passed":  true,
+                       "visualLayoutInspected":  false,
+                       "error":  null
+                   },
+    "odysseyGrammar":  {
+                           "passed":  true,
+                           "odysseyActive":  true,
+                           "checks":  252,
+                           "errors":  [
+
+                                      ]
+                       },
+    "runtimeErrors":  0,
+    "knownExternalRuntimeErrors":  0,
+    "unexpectedRuntimeErrors":  0,
+    "knownExternalMessages":  [
+
+                              ],
+    "gpuLost":  false,
+    "visualUiVerified":  false,
+    "stoppedByTest":  true,
+    "productionAssemblySha256":  "2bc0e093c0afc0153f9fa04708991c1cf73c477aedf33e7d0f1611a0fd1b8be9",
+    "workContract":  {
+                         "passed":  true,
+                         "checks":  19,
+                         "errors":  [
+
+                                    ]
+                     },
+    "passed":  true
+}

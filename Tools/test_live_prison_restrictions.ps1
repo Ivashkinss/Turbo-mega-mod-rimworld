@@ -50,9 +50,11 @@ function Run-Pass($testRoot, $extraArgs, $waitFile, $logPrefix) {
             if ([DateTime]::UtcNow -gt $deadline) { throw "Timed out waiting for $waitFile." }
         }
         Start-Sleep -Seconds 2
-        $runtimeErrors = @(Select-String -LiteralPath (Join-Path $testRoot ($logPrefix + '-stdout.log')) -Pattern '^\d+:\d+:\d+\s+(ERROR|CRIT)')
+        $stdoutPath = Join-Path $testRoot ($logPrefix + '-stdout.log')
+        $runtimeErrors = @(Select-String -LiteralPath $stdoutPath -Pattern '^\d+:\d+:\d+\s+(ERROR|CRIT)')
+        $unresolvedReferences = @(Select-String -LiteralPath $stdoutPath -Pattern 'Could not find think node with key|Could not resolve cross-reference|Could not resolve reference to object with loadID|Could not find class|missing reference|Failed to load reference|Could not load reference')
         $probe = Get-Content -LiteralPath $reportPath -Raw | ConvertFrom-Json
-        return [ordered]@{ probe = $probe; runtimeErrors = $runtimeErrors.Count; log = (Join-Path $testRoot ($logPrefix + '-stdout.log')) }
+        return [ordered]@{ probe = $probe; runtimeErrors = $runtimeErrors.Count; unresolvedReferences = $unresolvedReferences.Count; log = $stdoutPath }
     } finally {
         if ($proc -and !$proc.HasExited) { $proc.Kill(); $proc.WaitForExit() }
         if (Test-Path -LiteralPath $installedProbe) { Remove-Item -LiteralPath $installedProbe -Force }
@@ -68,11 +70,17 @@ $noDlcRoot = Join-Path $projectPath 'TestRuns\LivePrisonRestrict_NoDLC'
 Init-Profile $noDlcRoot $false
 $noDlc = Run-Pass $noDlcRoot @('-quicktest', '-tmm-prison-restrict-nodlc') 'PrisonRestrictNoDlcProbe.json' 'nodlc'
 
+$allPassed = $fresh.probe.passed -and $reload.probe.passed -and $noDlc.probe.passed `
+    -and $fresh.runtimeErrors -eq 0 -and $reload.runtimeErrors -eq 0 -and $noDlc.runtimeErrors -eq 0 `
+    -and $fresh.unresolvedReferences -eq 0 -and $reload.unresolvedReferences -eq 0 -and $noDlc.unresolvedReferences -eq 0
+
 $summary = [ordered]@{
     dllSha256 = $dllSha
+    passed = $allPassed
     fresh = $fresh
     reload = $reload
     noDlc = $noDlc
 }
 $summary | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $projectPath 'TestRuns\LivePrisonRestrictSummary.json') -Encoding utf8
 $summary | ConvertTo-Json -Depth 8
+if (-not $allPassed) { throw 'PrisonerRestrictions live probe failed.' }

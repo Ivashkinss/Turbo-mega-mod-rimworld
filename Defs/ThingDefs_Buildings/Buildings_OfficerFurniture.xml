@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ==================== 1. Офицерская прикроватная тумба ==================== -->
+
+  <ThingDef ParentName="FurnitureWithQualityBase">
+    <defName>TMM_OfficerNightstand</defName>
+    <label>officer bedside cabinet</label>
+    <description>A refined dark-walnut bedside cabinet fitted with brushed steel trim, brass drawer pulls, and a recessed top tray for personal effects. Placed beside the head of a bed, it improves sleep comfort and rest efficiency.</description>
+    <graphicData>
+      <texPath>Things/Building/Furniture/TMM/TMM_OfficerNightstand</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(1.2, 1.2)</drawSize>
+      <shadowData>
+        <volume>(0.65, 0.45, 0.65)</volume>
+        <offset>(0, 0, -0.05)</offset>
+      </shadowData>
+      <damageData>
+        <rectN>(0.1, 0.1, 0.8, 0.8)</rectN>
+        <rectS>(0.1, 0.1, 0.8, 0.8)</rectS>
+        <rectE>(0.1, 0.1, 0.8, 0.8)</rectE>
+        <rectW>(0.1, 0.1, 0.8, 0.8)</rectW>
+      </damageData>
+    </graphicData>
+    <size>(1, 1)</size>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>40</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <surfaceType>Item</surfaceType>
+    <designationCategory>Furniture</designationCategory>
+    <uiOrder>2025</uiOrder>
+    <statBases>
+      <MaxHitPoints>95</MaxHitPoints>
+      <WorkToBuild>1200</WorkToBuild>
+      <Mass>12</Mass>
+      <Flammability>0.8</Flammability>
+      <Beauty>5</Beauty>
+    </statBases>
+    <costList>
+      <WoodLog>35</WoodLog>
+      <Steel>10</Steel>
+    </costList>
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+    </placeWorkers>
+    <comps>
+      <li Class="CompProperties_Facility">
+        <statOffsets>
+          <Comfort>0.06</Comfort>
+          <BedRestEffectiveness>0.03</BedRestEffectiveness>
+        </statOffsets>
+        <maxSimultaneous>1</maxSimultaneous>
+        <mustBePlacedAdjacentCardinalToBedHead>true</mustBePlacedAdjacentCardinalToBedHead>
+      </li>
+    </comps>
+    <researchPrerequisites>
+      <li>ComplexFurniture</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- ==================== 2. Офицерский платяной шкаф ==================== -->
+
+  <ThingDef ParentName="FurnitureWithQualityBase">
+    <defName>TMM_OfficerWardrobe</defName>
+    <label>officer dress wardrobe</label>
+    <description>A tall double-door officer wardrobe crafted from polished walnut and dark steel corner braces with brass fittings and a felt-lined accessory drawer. Enhances the comfort of nearby beds.</description>
+    <graphicData>
+      <texPath>Things/Building/Furniture/TMM/TMM_OfficerWardrobe</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(2.15, 1.15)</drawSize>
+      <shadowData>
+        <volume>(1.8, 0.85, 0.75)</volume>
+        <offset>(0, 0, -0.05)</offset>
+      </shadowData>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <size>(2, 1)</size>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.65</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <designationCategory>Furniture</designationCategory>
+    <uiOrder>2026</uiOrder>
+    <statBases>
+      <MaxHitPoints>155</MaxHitPoints>
+      <WorkToBuild>2600</WorkToBuild>
+      <Mass>26</Mass>
+      <Flammability>0.8</Flammability>
+      <Beauty>9</Beauty>
+    </statBases>
+    <costList>
+      <WoodLog>70</WoodLog>
+      <Steel>15</Steel>
+      <Cloth>10</Cloth>
+    </costList>
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+    </placeWorkers>
+    <comps>
+      <li Class="CompProperties_Facility">
+        <statOffsets>
+          <Comfort>0.06</Comfort>
+        </statOffsets>
+        <maxSimultaneous>1</maxSimultaneous>
+        <maxDistance>6</maxDistance>
+      </li>
+    </comps>
+    <researchPrerequisites>
+      <li>ComplexFurniture</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- ==================== 3. Командирский письменный стол ==================== -->
+
+  <ThingDef ParentName="FurnitureWithQualityBase">
+    <defName>TMM_OfficerCommandDesk</defName>
+    <label>officer command desk</label>
+    <description>An executive military writing desk made of dark walnut and blued steel, inset with a green baize blotter, stacked dispatches, and a classic brass banker's lamp with an emerald glass shade.</description>
+    <graphicData>
+      <texPath>Things/Building/Furniture/TMM/TMM_OfficerCommandDesk</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(2.15, 1.15)</drawSize>
+      <shadowData>
+        <volume>(1.85, 0.5, 0.8)</volume>
+        <offset>(0, 0, -0.05)</offset>
+      </shadowData>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <size>(2, 1)</size>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>45</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <surfaceType>Item</surfaceType>
+    <designationCategory>Furniture</designationCategory>
+    <uiOrder>2027</uiOrder>
+    <statBases>
+      <MaxHitPoints>165</MaxHitPoints>
+      <WorkToBuild>3200</WorkToBuild>
+      <Mass>28</Mass>
+      <Flammability>0.65</Flammability>
+      <Beauty>11</Beauty>
+    </statBases>
+    <costList>
+      <WoodLog>65</WoodLog>
+      <Steel>25</Steel>
+      <Cloth>15</Cloth>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <researchPrerequisites>
+      <li>ComplexFurniture</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- ==================== 4. Командирское кожаное кресло ==================== -->
+
+  <ThingDef ParentName="FurnitureWithQualityBase">
+    <defName>TMM_OfficerLeatherChair</defName>
+    <label>commander leather armchair</label>
+    <description>A plush button-tufted dark leather armchair framed in carved walnut and braced with brass tacks. Provides superb seating comfort during long hours of briefing, study, or leisure.</description>
+    <graphicData>
+      <texPath>Things/Building/Furniture/TMM/TMM_OfficerLeatherChair</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(1.25, 1.25)</drawSize>
+      <shadowData>
+        <volume>(0.55, 0.45, 0.55)</volume>
+      </shadowData>
+      <damageData>
+        <rectN>(0.1, 0.1, 0.8, 0.8)</rectN>
+        <rectS>(0.1, 0.1, 0.8, 0.8)</rectS>
+        <rectE>(0.1, 0.1, 0.8, 0.8)</rectE>
+        <rectW>(0.1, 0.1, 0.8, 0.8)</rectW>
+      </damageData>
+    </graphicData>
+    <size>(1, 1)</size>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <designationCategory>Furniture</designationCategory>
+    <uiOrder>2028</uiOrder>
+    <statBases>
+      <MaxHitPoints>115</MaxHitPoints>
+      <WorkToBuild>2400</WorkToBuild>
+      <Mass>14</Mass>
+      <Flammability>0.75</Flammability>
+      <Beauty>7</Beauty>
+      <Comfort>0.85</Comfort>
+    </statBases>
+    <costList>
+      <WoodLog>25</WoodLog>
+      <Steel>10</Steel>
+      <Cloth>35</Cloth>
+    </costList>
+    <building>
+      <isSittable>true</isSittable>
+    </building>
+    <researchPrerequisites>
+      <li>ComplexFurniture</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- ==================== 5. Штабной стол с тактической картой ==================== -->
+
+  <ThingDef ParentName="FurnitureWithQualityBase">
+    <defName>TMM_TacticalMapTable</defName>
+    <label>tactical operations table</label>
+    <description>A broad oak-and-steel command room table spread with a detailed sector map, plotting pencils, brass compass, and red-and-blue unit markers. Serves as a dignified gathering centerpiece for officers and staff.</description>
+    <graphicData>
+      <texPath>Things/Building/Furniture/TMM/TMM_TacticalMapTable</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(2.2, 2.2)</drawSize>
+      <shadowData>
+        <volume>(1.85, 0.5, 1.85)</volume>
+        <offset>(0, 0, -0.05)</offset>
+      </shadowData>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <size>(2, 2)</size>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.55</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <surfaceType>Eat</surfaceType>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <designationCategory>Furniture</designationCategory>
+    <uiOrder>2029</uiOrder>
+    <statBases>
+      <MaxHitPoints>225</MaxHitPoints>
+      <WorkToBuild>4600</WorkToBuild>
+      <Mass>42</Mass>
+      <Flammability>0.55</Flammability>
+      <Beauty>14</Beauty>
+    </statBases>
+    <costList>
+      <WoodLog>95</WoodLog>
+      <Steel>40</Steel>
+      <Cloth>20</Cloth>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <building>
+      <isEdifice>true</isEdifice>
+    </building>
+    <comps>
+      <li>
+        <compClass>CompGatherSpot</compClass>
+      </li>
+    </comps>
+    <researchPrerequisites>
+      <li>ComplexFurniture</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+</Defs>

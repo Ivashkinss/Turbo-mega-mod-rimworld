@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using HarmonyLib;
 using RimWorld;
 using TurboMegaMod.Ransom;
@@ -30,6 +31,7 @@ namespace TurboMegaMod
         public bool deceived;
         public int deceptionTick;
         public bool released;
+        public bool pendingFactionExit;
         public int releaseTick;
         public IntVec3 dropCell = IntVec3.Invalid;
         public Map map;
@@ -99,6 +101,7 @@ namespace TurboMegaMod
             Scribe_Values.Look(ref deceived, "deceived");
             Scribe_Values.Look(ref deceptionTick, "deceptionTick");
             Scribe_Values.Look(ref released, "released");
+            Scribe_Values.Look(ref pendingFactionExit, "pendingFactionExit", false);
             Scribe_Values.Look(ref releaseTick, "releaseTick");
             Scribe_Values.Look(ref dropCell, "dropCell");
             Scribe_References.Look(ref map, "map");
@@ -339,6 +342,13 @@ namespace TurboMegaMod
             if (!pawn.Spawned || pawn.Dead || pawn.Downed || pawn.InMentalState || !pawn.IsSlaveOfColony) return false;
             if (pawn.BillStack != null && pawn.BillStack.Bills.Any()) return false;
 
+            FieldInfo slaveFactionField = null;
+            if (entry.originalFaction != null && pawn.SlaveFaction != entry.originalFaction)
+            {
+                slaveFactionField = AccessTools.Field(typeof(Pawn_GuestTracker), "slaveFactionInt");
+                if (pawn.guest == null || slaveFactionField == null) return false;
+            }
+
             IntVec3 exit;
             if (!RCellFinder.TryFindBestExitSpot(pawn, out exit, TraverseMode.ByPawn, false)) return false;
 
@@ -350,14 +360,14 @@ namespace TurboMegaMod
 
             Detach(pawn);
             pawn.jobs.StopAll();
-            pawn.guest.SetGuestStatus(null, GuestStatus.Guest);
-            if (entry.originalFaction != null && pawn.Faction != entry.originalFaction)
+            if (slaveFactionField != null && pawn.guest != null)
             {
-                pawn.SetFaction(entry.originalFaction);
+                slaveFactionField.SetValue(pawn.guest, entry.originalFaction);
             }
-            AccessTools.Method(typeof(GenGuest), "GuestRelease").Invoke(null, new object[] { pawn });
+            GenGuest.SlaveRelease(pawn);
 
             entry.released = true;
+            entry.pendingFactionExit = true;
             entry.releaseTick = Find.TickManager.TicksGame;
             return true;
         }
@@ -394,7 +404,150 @@ namespace TurboMegaMod
             if (Find.TickManager.TicksGame < nextCheck) return;
             nextCheck = Find.TickManager.TicksGame + 250;
             var ransoms = Current.Game.GetComponent<FactionRansoms>();
-            if (ransoms != null) ransoms.ProcessPendingEscrow(map);
+            if (ransoms != null)
+            {
+                ransoms.ProcessPendingEscrow(map);
+                for (int i = 0; i < ransoms.entries.Count; i++)
+                {
+                    var e = ransoms.entries[i];
+                    if (e != null && e.pendingFactionExit && !UpdatePendingExit(e.pawn, e.originalFaction))
+                    {
+                        e.pendingFactionExit = false;
+                    }
+                }
+            }
+            var buyouts = Current.Game.GetComponent<WorkBuyouts>();
+            if (buyouts != null)
+            {
+                for (int i = 0; i < buyouts.entries.Count; i++)
+                {
+                    var b = buyouts.entries[i];
+                    if (b != null && b.pendingFactionExit && !UpdatePendingExit(b.pawn, b.originalFaction))
+                    {
+                        b.pendingFactionExit = false;
+                    }
+                }
+            }
+        }
+
+        private bool UpdatePendingExit(Pawn pawn, Faction originalFaction)
+        {
+            if (pawn == null || pawn.Dead || pawn.Destroyed || pawn.IsPrisonerOfColony) return false;
+            if (!pawn.Spawned || pawn.Map != map) return true;
+            if (!FactionRansomExitHooks.IsPendingExitStillValid(pawn) || originalFaction == null || originalFaction.defeated) return false;
+            if (pawn.Drafted) return true;
+
+            if (!pawn.Downed && !pawn.InMentalState
+                && pawn.jobs != null && (pawn.CurJob == null || !pawn.CurJob.exitMapOnArrival))
+            {
+                IntVec3 exit;
+                if (RCellFinder.TryFindBestExitSpot(pawn, out exit, TraverseMode.ByPawn, false))
+                {
+                    var go = JobMaker.MakeJob(JobDefOf.Goto, exit);
+                    go.exitMapOnArrival = true;
+                    pawn.jobs.StartJob(go, JobCondition.InterruptForced);
+                }
+            }
+            return true;
+        }
+    }
+
+    [StaticConstructorOnStartup]
+    internal static class FactionRansomExitHooks
+    {
+        static FactionRansomExitHooks()
+        {
+            var harmony = new Harmony("turbomegamod.ransom.exit");
+            var exitMap = AccessTools.Method(typeof(Pawn), "ExitMap", new[] { typeof(bool), typeof(Rot4) });
+            if (exitMap != null)
+            {
+                harmony.Patch(
+                    exitMap,
+                    prefix: new HarmonyMethod(typeof(FactionRansomExitHooks), "Prefix"),
+                    postfix: new HarmonyMethod(typeof(FactionRansomExitHooks), "Postfix"));
+            }
+        }
+
+        private static bool TryGetPendingExit(Pawn pawn, out Faction targetFaction, out Action clearPending)
+        {
+            targetFaction = null;
+            clearPending = null;
+            if (pawn == null || Current.Game == null) return false;
+            var ransoms = Current.Game.GetComponent<FactionRansoms>();
+            var rEntry = ransoms == null ? null : ransoms.Entry(pawn);
+            if (rEntry != null && rEntry.pendingFactionExit)
+            {
+                targetFaction = rEntry.originalFaction;
+                clearPending = () => rEntry.pendingFactionExit = false;
+                return true;
+            }
+            var buyouts = Current.Game.GetComponent<WorkBuyouts>();
+            var bEntry = buyouts == null ? null : buyouts.Entry(pawn);
+            if (bEntry != null && bEntry.pendingFactionExit)
+            {
+                targetFaction = bEntry.originalFaction;
+                clearPending = () => bEntry.pendingFactionExit = false;
+                return true;
+            }
+            return false;
+        }
+
+        internal static bool IsPendingExitStillValid(Pawn pawn)
+        {
+            return pawn != null && !pawn.Dead && !pawn.Destroyed
+                && pawn.guest != null && pawn.guest.Released && !pawn.IsPrisonerOfColony;
+        }
+
+        internal static bool IsReleasedForExit(Pawn pawn)
+        {
+            return IsPendingExitStillValid(pawn) && !pawn.Drafted;
+        }
+
+        private sealed class ExitAttempt
+        {
+            public readonly Faction targetFaction;
+            public readonly Action clearPending;
+
+            public ExitAttempt(Faction targetFaction, Action clearPending)
+            {
+                this.targetFaction = targetFaction;
+                this.clearPending = clearPending;
+            }
+        }
+
+        private static void Prefix(Pawn __instance, ref bool allowedToJoinOrCreateCaravan, out ExitAttempt __state)
+        {
+            __state = null;
+            if (__instance == null || !__instance.Spawned || __instance.Dead) return;
+            Faction targetFaction;
+            Action clearPending;
+            if (!TryGetPendingExit(__instance, out targetFaction, out clearPending)) return;
+            if (!IsPendingExitStillValid(__instance) || targetFaction == null || targetFaction.defeated)
+            {
+                clearPending();
+                return;
+            }
+            allowedToJoinOrCreateCaravan = false;
+            __state = new ExitAttempt(targetFaction, clearPending);
+        }
+
+        private static void Postfix(Pawn __instance, ExitAttempt __state)
+        {
+            if (__state == null || __instance == null || __instance.Dead || __instance.Spawned ||
+                Find.WorldPawns == null || !Find.WorldPawns.Contains(__instance)) return;
+            __state.clearPending();
+            if (__instance.guest != null)
+            {
+                if (__instance.IsSlave || __instance.HostFaction != null)
+                {
+                    __instance.guest.SetGuestStatus(null, GuestStatus.Guest);
+                }
+                __instance.guest.Released = false;
+            }
+            if (!__state.targetFaction.defeated && __instance.Faction != __state.targetFaction)
+            {
+                __instance.SetFaction(__state.targetFaction);
+            }
         }
     }
 }

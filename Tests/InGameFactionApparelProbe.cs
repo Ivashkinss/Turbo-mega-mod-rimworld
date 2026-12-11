@@ -1,7 +1,11 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using System.Reflection;
 using System.Text;
+using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -91,6 +95,7 @@ namespace TurboMegaMod
         private void RunAllChecks()
         {
             IntVec3 origin = FindClearCenter();
+            VerifyModernGear();
 
             // ---------------- 1. ALL 10 RESEARCH PROJECTS LOADED ----------------
             string[] researchIds = new string[]
@@ -274,7 +279,408 @@ namespace TurboMegaMod
             AddCheck("Special_AngelRaimentReducesDemonDamage",
                 armoredAngel != null && raiment != null && armoredAngel.apparel.WornApparel.Contains(raiment) && Mathf.Abs(bareDmg - 20f) < 0.01f && Mathf.Abs(armoredDmg - 13f) < 0.05f,
                 "bare=20, armored=13 (-35%)",
-                string.Format("armored={0:0.0}, bare={1:0.0}", armoredDmg, bareDmg));        }
+                string.Format("armored={0:0.0}, bare={1:0.0}", armoredDmg, bareDmg));
+
+            CheckModernMilitaryGear(origin);
+        }
+
+        private void CheckModernMilitaryGear(IntVec3 origin)
+        {
+            string[] defNames = new string[]
+            {
+                "TMM_Bullet_545x39mm",
+                "TMM_Gun_AK74M",
+                "TMM_Bullet_556x45mm",
+                "TMM_Gun_M4A1_Carbine",
+                "TMM_Apparel_PlateCarrier",
+                "TMM_Apparel_TacticalFastHelmet"
+            };
+            int loadedCount = 0;
+            for (int i = 0; i < defNames.Length; i++)
+            {
+                if (DefDatabase<ThingDef>.GetNamedSilentFail(defNames[i]) != null) loadedCount++;
+            }
+            AddCheck("ModernMilitary_All6DefsLoaded", loadedCount == 6, "6", loadedCount.ToString());
+
+            CheckModernWeapon("ModernMilitary_Gun_AK74M", "TMM_Gun_AK74M", "TMM_Bullet_545x39mm");
+            CheckModernWeapon("ModernMilitary_Gun_M4A1", "TMM_Gun_M4A1_Carbine", "TMM_Bullet_556x45mm");
+
+            Apparel carrier = MakeApparel("TMM_Apparel_PlateCarrier");
+            Apparel helmet = MakeApparel("TMM_Apparel_TacticalFastHelmet");
+            BodyTypeDef[] bodies = new BodyTypeDef[]
+            {
+                BodyTypeDefOf.Male,
+                BodyTypeDefOf.Female,
+                BodyTypeDefOf.Thin,
+                BodyTypeDefOf.Hulk,
+                BodyTypeDefOf.Fat
+            };
+            Rot4[] rots = new Rot4[] { Rot4.South, Rot4.North, Rot4.East };
+
+            bool carrierIconOk = HasValidSingleTexture(carrier);
+            bool carrierWornOk = carrier != null;
+            if (carrierWornOk)
+            {
+                for (int b = 0; b < bodies.Length && carrierWornOk; b++)
+                {
+                    ApparelGraphicRecord rec;
+                    if (!ApparelGraphicRecordGetter.TryGetGraphicApparel(carrier, bodies[b], false, out rec) || rec.graphic == null)
+                    {
+                        carrierWornOk = false;
+                        break;
+                    }
+                    for (int r = 0; r < rots.Length; r++)
+                    {
+                        Material mat = rec.graphic.MatAt(rots[r]);
+                        if (mat == null || mat.mainTexture == null || mat.mainTexture == BaseContent.BadTex)
+                        {
+                            carrierWornOk = false;
+                            break;
+                        }
+                    }
+                }
+            }
+            AddCheck("ModernMilitary_PlateCarrierTextures", carrierIconOk && carrierWornOk,
+                "icon+5x3 worn textures", string.Format("icon={0}, worn5x3={1}", carrierIconOk, carrierWornOk));
+
+            bool helmetIconOk = HasValidSingleTexture(helmet);
+            bool helmetWornOk = helmet != null;
+            if (helmetWornOk)
+            {
+                ApparelGraphicRecord rec;
+                if (!ApparelGraphicRecordGetter.TryGetGraphicApparel(helmet, BodyTypeDefOf.Male, false, out rec) || rec.graphic == null)
+                {
+                    helmetWornOk = false;
+                }
+                else
+                {
+                    for (int r = 0; r < rots.Length; r++)
+                    {
+                        Material mat = rec.graphic.MatAt(rots[r]);
+                        if (mat == null || mat.mainTexture == null || mat.mainTexture == BaseContent.BadTex)
+                        {
+                            helmetWornOk = false;
+                            break;
+                        }
+                    }
+                }
+            }
+            AddCheck("ModernMilitary_FastHelmetTextures", helmetIconOk && helmetWornOk,
+                "icon+3 worn textures", string.Format("icon={0}, worn3={1}", helmetIconOk, helmetWornOk));
+
+            Pawn soldier = SpawnPawn(null, Faction.OfPlayer, origin + new IntVec3(1, 0, 1));
+            if (soldier != null && carrier != null) soldier.apparel.Wear(carrier, false);
+            if (soldier != null && helmet != null) soldier.apparel.Wear(helmet, false);
+            float carrierSharp = carrier != null ? carrier.GetStatValue(StatDefOf.ArmorRating_Sharp) : 0f;
+            float helmetSharp = helmet != null ? helmet.GetStatValue(StatDefOf.ArmorRating_Sharp) : 0f;
+            bool wornBoth = soldier != null && carrier != null && helmet != null
+                && soldier.apparel.WornApparel.Contains(carrier) && soldier.apparel.WornApparel.Contains(helmet);
+            AddCheck("ModernMilitary_EquipAndArmorStats",
+                wornBoth && carrierSharp >= 1.05f && helmetSharp >= 0.90f,
+                "wornBoth=true, carrier>=1.05, helmet>=0.90",
+                string.Format("wornBoth={0}, carrier={1:0.00}, helmet={2:0.00}", wornBoth, carrierSharp, helmetSharp));
+
+            // ---------------- Neon #81: Modern Arsenal Pack 2 ----------------
+            string[] pack2Defs = new string[]
+            {
+                "TMM_Bullet_762x54mmR",
+                "TMM_Bullet_9x19mm",
+                "TMM_Bullet_12Gauge",
+                "TMM_Gun_SVD_Dragunov",
+                "TMM_Gun_PKM_MachineGun",
+                "TMM_Gun_MP5_SubmachineGun",
+                "TMM_Gun_BenelliMFour",
+                "TMM_Apparel_RipstopDesertPants",
+                "TMM_Apparel_TacticalSoftshell"
+            };
+            int pack2LoadedCount = 0;
+            for (int i = 0; i < pack2Defs.Length; i++)
+            {
+                if (DefDatabase<ThingDef>.GetNamedSilentFail(pack2Defs[i]) != null) pack2LoadedCount++;
+            }
+            AddCheck("ModernArsenalTwo_All9DefsLoaded", pack2LoadedCount == 9, "9", pack2LoadedCount.ToString());
+
+            CheckModernWeapon("ModernArsenalTwo_Gun_SVD", "TMM_Gun_SVD_Dragunov", "TMM_Bullet_762x54mmR");
+            CheckModernWeapon("ModernArsenalTwo_Gun_PKM", "TMM_Gun_PKM_MachineGun", "TMM_Bullet_762x54mmR");
+            CheckModernWeapon("ModernArsenalTwo_Gun_MP5", "TMM_Gun_MP5_SubmachineGun", "TMM_Bullet_9x19mm");
+            CheckModernWeapon("ModernArsenalTwo_Gun_BenelliMFour", "TMM_Gun_BenelliMFour", "TMM_Bullet_12Gauge");
+
+            Apparel desertPants = MakeApparel("TMM_Apparel_RipstopDesertPants");
+            bool pantsTexOk = HasValidSingleTexture(desertPants);
+            float pantsHeatInsul = desertPants != null ? desertPants.GetStatValue(StatDefOf.Insulation_Heat) : 0f;
+            float pantsMoveDelta = desertPants != null ? StatWorker.StatOffsetFromGear(desertPants, StatDefOf.MoveSpeed) : 0f;
+            AddCheck("ModernArsenalTwo_RipstopPantsTextureAndStats",
+                desertPants != null && pantsTexOk && pantsHeatInsul >= 15f && pantsMoveDelta >= 0.04f,
+                "texOk, heatInsul>=15, move>=+0.04",
+                string.Format("texOk={0}, heat={1:0.0}, move={2:+0.00;-0.00}", pantsTexOk, pantsHeatInsul, pantsMoveDelta));
+
+            Apparel softshell = MakeApparel("TMM_Apparel_TacticalSoftshell");
+            bool softshellIconOk = HasValidSingleTexture(softshell);
+            bool softshellWornOk = softshell != null;
+            if (softshellWornOk)
+            {
+                for (int b = 0; b < bodies.Length && softshellWornOk; b++)
+                {
+                    ApparelGraphicRecord rec;
+                    if (!ApparelGraphicRecordGetter.TryGetGraphicApparel(softshell, bodies[b], false, out rec) || rec.graphic == null)
+                    {
+                        softshellWornOk = false;
+                        break;
+                    }
+                    for (int r = 0; r < rots.Length; r++)
+                    {
+                        Material mat = rec.graphic.MatAt(rots[r]);
+                        if (mat == null || mat.mainTexture == null || mat.mainTexture == BaseContent.BadTex)
+                        {
+                            softshellWornOk = false;
+                            break;
+                        }
+                    }
+                }
+            }
+            AddCheck("ModernArsenalTwo_SoftshellTextures", softshellIconOk && softshellWornOk,
+                "icon+5x3 worn textures", string.Format("icon={0}, worn5x3={1}", softshellIconOk, softshellWornOk));
+
+            if (soldier != null && desertPants != null) soldier.apparel.Wear(desertPants, false);
+            if (soldier != null && softshell != null) soldier.apparel.Wear(softshell, false);
+            bool fullLayered = soldier != null && desertPants != null && softshell != null && carrier != null && helmet != null
+                && soldier.apparel.WornApparel.Contains(desertPants)
+                && soldier.apparel.WornApparel.Contains(carrier)
+                && soldier.apparel.WornApparel.Contains(softshell)
+                && soldier.apparel.WornApparel.Contains(helmet);
+            AddCheck("ModernArsenalTwo_FullLayeredEquip", fullLayered,
+                "pants+carrier+softshell+helmet worn together",
+                string.Format("fullLayered={0}, count={1}", fullLayered, soldier != null ? soldier.apparel.WornApparel.Count : -1));
+
+            // ---------------- Neon #82: World Military Gear & Sidearms ----------------
+            string[] pack3Defs = new string[]
+            {
+                "TMM_Bullet_9x18mm",
+                "TMM_Bullet_45ACP",
+                "TMM_Bullet_50AE",
+                "TMM_Gun_MakarovPistol",
+                "TMM_Gun_GlockNineteen",
+                "TMM_Gun_ColtM1911_Pistol",
+                "TMM_Gun_DesertEagle",
+                "TMM_Apparel_OfficerPeakedCap",
+                "TMM_Apparel_SovietUshanka",
+                "TMM_Apparel_SpecialForcesBeret",
+                "TMM_Apparel_AltynAssaultHelmet",
+                "TMM_Apparel_BduWoodlandPants",
+                "TMM_Apparel_GorkaMountainPants"
+            };
+            int pack3LoadedCount = 0;
+            for (int i = 0; i < pack3Defs.Length; i++)
+            {
+                if (DefDatabase<ThingDef>.GetNamedSilentFail(pack3Defs[i]) != null) pack3LoadedCount++;
+            }
+            AddCheck("WorldMilitary82_All13DefsLoaded", pack3LoadedCount == 13, "13", pack3LoadedCount.ToString());
+
+            CheckModernWeapon("WorldMilitary82_Gun_Makarov", "TMM_Gun_MakarovPistol", "TMM_Bullet_9x18mm");
+            CheckModernWeapon("WorldMilitary82_Gun_Glock19", "TMM_Gun_GlockNineteen", "TMM_Bullet_9x19mm");
+            CheckModernWeapon("WorldMilitary82_Gun_ColtM1911", "TMM_Gun_ColtM1911_Pistol", "TMM_Bullet_45ACP");
+            CheckModernWeapon("WorldMilitary82_Gun_DesertEagle", "TMM_Gun_DesertEagle", "TMM_Bullet_50AE");
+
+            Apparel bduPants = MakeApparel("TMM_Apparel_BduWoodlandPants");
+            Apparel gorkaPants = MakeApparel("TMM_Apparel_GorkaMountainPants");
+            bool bduTexOk = HasValidSingleTexture(bduPants);
+            bool gorkaTexOk = HasValidSingleTexture(gorkaPants);
+            float bduStealth = bduPants != null ? StatWorker.StatOffsetFromGear(bduPants, StatDefOf.HuntingStealth) : 0f;
+            float bduCarry = bduPants != null ? StatWorker.StatOffsetFromGear(bduPants, StatDefOf.CarryingCapacity) : 0f;
+            float gorkaCold = gorkaPants != null ? gorkaPants.GetStatValue(StatDefOf.Insulation_Cold) : 0f;
+            float gorkaSharp = gorkaPants != null ? gorkaPants.GetStatValue(StatDefOf.ArmorRating_Sharp) : 0f;
+            AddCheck("WorldMilitary82_PantsTexturesAndStats",
+                bduPants != null && gorkaPants != null && bduTexOk && gorkaTexOk
+                && bduStealth >= 0.05f && bduCarry >= 5f && gorkaCold >= 12f && gorkaSharp >= 0.22f,
+                "bdu(tex,stealth>=0.05,carry>=5), gorka(tex,cold>=12,sharp>=0.22)",
+                string.Format("bdu({0},{1:0.00},{2:0}), gorka({3},{4:0.0},{5:0.00})",
+                    bduTexOk, bduStealth, bduCarry, gorkaTexOk, gorkaCold, gorkaSharp));
+
+            string[] headgear82 = new string[]
+            {
+                "TMM_Apparel_OfficerPeakedCap",
+                "TMM_Apparel_SovietUshanka",
+                "TMM_Apparel_SpecialForcesBeret",
+                "TMM_Apparel_AltynAssaultHelmet"
+            };
+            bool allHeadgearTexOk = true;
+            int headgearChecked = 0;
+            for (int h = 0; h < headgear82.Length; h++)
+            {
+                Apparel hg = MakeApparel(headgear82[h]);
+                if (!HasValidSingleTexture(hg))
+                {
+                    allHeadgearTexOk = false;
+                    break;
+                }
+                ApparelGraphicRecord rec;
+                if (!ApparelGraphicRecordGetter.TryGetGraphicApparel(hg, BodyTypeDefOf.Male, false, out rec) || rec.graphic == null)
+                {
+                    allHeadgearTexOk = false;
+                    break;
+                }
+                for (int r = 0; r < rots.Length; r++)
+                {
+                    Material mat = rec.graphic.MatAt(rots[r]);
+                    if (mat == null || mat.mainTexture == null || mat.mainTexture == BaseContent.BadTex)
+                    {
+                        allHeadgearTexOk = false;
+                        break;
+                    }
+                }
+                if (!allHeadgearTexOk) break;
+                headgearChecked++;
+            }
+            AddCheck("WorldMilitary82_HeadgearTextures", allHeadgearTexOk && headgearChecked == 4,
+                "4 icons + 4x3 worn textures", string.Format("ok={0}, checked={1}", allHeadgearTexOk, headgearChecked));
+
+            Apparel altyn = MakeApparel("TMM_Apparel_AltynAssaultHelmet");
+            Apparel peakedCap = MakeApparel("TMM_Apparel_OfficerPeakedCap");
+            Apparel ushanka = MakeApparel("TMM_Apparel_SovietUshanka");
+            Apparel beret = MakeApparel("TMM_Apparel_SpecialForcesBeret");
+            Pawn wearer82 = SpawnPawn(null, Faction.OfPlayer, origin + new IntVec3(2, 0, 1));
+            if (wearer82 != null && altyn != null) wearer82.apparel.Wear(altyn, false);
+            bool altynWorn = wearer82 != null && altyn != null && wearer82.apparel.WornApparel.Contains(altyn);
+            float altynSharp = altyn != null ? altyn.GetStatValue(StatDefOf.ArmorRating_Sharp) : 0f;
+            float capSocial = peakedCap != null ? StatWorker.StatOffsetFromGear(peakedCap, StatDefOf.SocialImpact) : 0f;
+            float ushankaCold = ushanka != null ? ushanka.GetStatValue(StatDefOf.Insulation_Cold) : 0f;
+            float beretAim = beret != null ? StatWorker.StatOffsetFromGear(beret, StatDefOf.AimingDelayFactor) : 0f;
+            if (wearer82 != null && peakedCap != null) wearer82.apparel.Wear(peakedCap, false);
+            bool capWorn = wearer82 != null && peakedCap != null && wearer82.apparel.WornApparel.Contains(peakedCap);
+            AddCheck("WorldMilitary82_EquipAndStats",
+                altynWorn && capWorn && altynSharp >= 1.00f && capSocial >= 0.10f && ushankaCold >= 30f && beretAim <= -0.04f,
+                "altyn>=1.00, capSocial>=0.10, ushankaCold>=30, beretAim<=-0.04",
+                string.Format("altyn={0:0.00}(worn={1}), capSocial={2:+0.00;-0.00}(worn={3}), ushankaCold={4:0.0}, beretAim={5:+0.00;-0.00}",
+                    altynSharp, altynWorn, capSocial, capWorn, ushankaCold, beretAim));
+
+            // ---------------- Neon #84: Combat Shirt, PASGT, & Specialist Backpacks ----------------
+            string[] pack4Defs = new string[]
+            {
+                "TMM_Apparel_CombatShirt",
+                "TMM_Apparel_PasgtKevlarHelmet",
+                "TMM_Backpack_MedicPack",
+                "TMM_Backpack_SapperPack"
+            };
+            int pack4Loaded = 0;
+            for (int i = 0; i < pack4Defs.Length; i++)
+            {
+                if (DefDatabase<ThingDef>.GetNamedSilentFail(pack4Defs[i]) != null) pack4Loaded++;
+            }
+            AddCheck("SpecialistMilitary84_All4DefsLoaded", pack4Loaded == 4, "4", pack4Loaded.ToString());
+
+            Apparel combatShirt = MakeApparel("TMM_Apparel_CombatShirt");
+            bool shirtIconOk = HasValidSingleTexture(combatShirt);
+            bool shirtWornOk = combatShirt != null;
+            if (shirtWornOk)
+            {
+                for (int b = 0; b < bodies.Length && shirtWornOk; b++)
+                {
+                    ApparelGraphicRecord rec;
+                    if (!ApparelGraphicRecordGetter.TryGetGraphicApparel(combatShirt, bodies[b], false, out rec) || rec.graphic == null)
+                    {
+                        shirtWornOk = false;
+                        break;
+                    }
+                    for (int r = 0; r < rots.Length; r++)
+                    {
+                        Material mat = rec.graphic.MatAt(rots[r]);
+                        if (mat == null || mat.mainTexture == null || mat.mainTexture == BaseContent.BadTex)
+                        {
+                            shirtWornOk = false;
+                            break;
+                        }
+                    }
+                }
+            }
+            AddCheck("SpecialistMilitary84_CombatShirtTextures", shirtIconOk && shirtWornOk,
+                "icon+5x3 worn textures", string.Format("icon={0}, worn5x3={1}", shirtIconOk, shirtWornOk));
+
+            Apparel pasgt = MakeApparel("TMM_Apparel_PasgtKevlarHelmet");
+            bool pasgtIconOk = HasValidSingleTexture(pasgt);
+            bool pasgtWornOk = pasgt != null;
+            if (pasgtWornOk)
+            {
+                ApparelGraphicRecord rec;
+                if (!ApparelGraphicRecordGetter.TryGetGraphicApparel(pasgt, BodyTypeDefOf.Male, false, out rec) || rec.graphic == null)
+                {
+                    pasgtWornOk = false;
+                }
+                else
+                {
+                    for (int r = 0; r < rots.Length; r++)
+                    {
+                        Material mat = rec.graphic.MatAt(rots[r]);
+                        if (mat == null || mat.mainTexture == null || mat.mainTexture == BaseContent.BadTex)
+                        {
+                            pasgtWornOk = false;
+                            break;
+                        }
+                    }
+                }
+            }
+            float pasgtSharp = pasgt != null ? pasgt.GetStatValue(StatDefOf.ArmorRating_Sharp) : 0f;
+            AddCheck("SpecialistMilitary84_PasgtTextures", pasgtIconOk && pasgtWornOk && pasgtSharp >= 0.75f,
+                "icon+3 worn textures, sharp>=0.75",
+                string.Format("icon={0}, worn3={1}, sharp={2:0.00}", pasgtIconOk, pasgtWornOk, pasgtSharp));
+
+            Apparel medicPack = MakeApparel("TMM_Backpack_MedicPack");
+            Apparel sapperPack = MakeApparel("TMM_Backpack_SapperPack");
+            bool packsTexOk = HasValidSingleTexture(medicPack) && HasValidSingleTexture(sapperPack);
+            float medCarry = medicPack != null ? StatWorker.StatOffsetFromGear(medicPack, StatDefOf.CarryingCapacity) : 0f;
+            float medQual = medicPack != null ? StatWorker.StatOffsetFromGear(medicPack, StatDefOf.MedicalTendQuality) : 0f;
+            float medSpeed = medicPack != null ? StatWorker.StatOffsetFromGear(medicPack, StatDefOf.MedicalTendSpeed) : 0f;
+            BackpackExtension medExt = medicPack != null ? medicPack.def.GetModExtension<BackpackExtension>() : null;
+            float sapCarry = sapperPack != null ? StatWorker.StatOffsetFromGear(sapperPack, StatDefOf.CarryingCapacity) : 0f;
+            float sapConstr = sapperPack != null ? StatWorker.StatOffsetFromGear(sapperPack, StatDefOf.ConstructionSpeed) : 0f;
+            float sapWork = sapperPack != null ? StatWorker.StatOffsetFromGear(sapperPack, StatDefOf.WorkSpeedGlobal) : 0f;
+            BackpackExtension sapExt = sapperPack != null ? sapperPack.def.GetModExtension<BackpackExtension>() : null;
+            AddCheck("SpecialistMilitary84_BackpacksAndStats",
+                packsTexOk && medCarry >= 25f && medQual >= 0.09f && medSpeed >= 0.14f && medExt != null && medExt.bonusCaravanKg >= 20f
+                && sapCarry >= 45f && sapConstr >= 0.11f && sapWork >= 0.04f && sapExt != null && sapExt.bonusCaravanKg >= 35f,
+                "medic(carry>=25,qual>=0.09,spd>=0.14,kg>=20) + sapper(carry>=45,constr>=0.11,work>=0.04,kg>=35)",
+                string.Format("tex={0}, med({1:0},{2:0.00},{3:0.00},kg={4:0}), sap({5:0},{6:0.00},{7:0.00},kg={8:0})",
+                    packsTexOk, medCarry, medQual, medSpeed, medExt != null ? medExt.bonusCaravanKg : -1f,
+                    sapCarry, sapConstr, sapWork, sapExt != null ? sapExt.bonusCaravanKg : -1f));
+
+            Pawn specWearer = SpawnPawn(null, Faction.OfPlayer, origin + new IntVec3(3, 0, 1));
+            Apparel specCarrier = MakeApparel("TMM_Apparel_PlateCarrier");
+            Apparel specSoftshell = MakeApparel("TMM_Apparel_TacticalSoftshell");
+            if (specWearer != null && combatShirt != null) specWearer.apparel.Wear(combatShirt, false);
+            if (specWearer != null && specCarrier != null) specWearer.apparel.Wear(specCarrier, false);
+            if (specWearer != null && specSoftshell != null) specWearer.apparel.Wear(specSoftshell, false);
+            if (specWearer != null && pasgt != null) specWearer.apparel.Wear(pasgt, false);
+            if (specWearer != null && medicPack != null) specWearer.apparel.Wear(medicPack, false);
+            bool fiveLayers = specWearer != null
+                && combatShirt != null && specWearer.apparel.WornApparel.Contains(combatShirt)
+                && specCarrier != null && specWearer.apparel.WornApparel.Contains(specCarrier)
+                && specSoftshell != null && specWearer.apparel.WornApparel.Contains(specSoftshell)
+                && pasgt != null && specWearer.apparel.WornApparel.Contains(pasgt)
+                && medicPack != null && specWearer.apparel.WornApparel.Contains(medicPack);
+            AddCheck("SpecialistMilitary84_FiveLayerStacking", fiveLayers,
+                "shirt+carrier+softshell+pasgt+medicPack all worn",
+                string.Format("fiveLayers={0}, wornCount={1}", fiveLayers, specWearer != null ? specWearer.apparel.WornApparel.Count : -1));
+        }
+
+        private void CheckModernWeapon(string checkName, string gunDefName, string bulletDefName)
+        {
+            ThingDef gunDef = DefDatabase<ThingDef>.GetNamedSilentFail(gunDefName);
+            ThingDef bulletDef = DefDatabase<ThingDef>.GetNamedSilentFail(bulletDefName);
+            Thing gun = gunDef != null ? ThingMaker.MakeThing(gunDef) : null;
+            bool texOk = HasValidSingleTexture(gun);
+            bool projOk = gunDef != null && bulletDef != null && gunDef.Verbs != null && gunDef.Verbs.Count > 0
+                && gunDef.Verbs[0].defaultProjectile == bulletDef;
+            bool labelOk = gunDef != null && !gunDef.label.NullOrEmpty();
+            AddCheck(checkName, gun != null && texOk && projOk && labelOk,
+                "spawned, texOk, proj=" + bulletDefName,
+                string.Format("texOk={0}, projOk={1}, label={2}", texOk, projOk, gunDef != null ? gunDef.label : "null"));
+        }
+
+        private static bool HasValidSingleTexture(Thing thing)
+        {
+            if (thing == null || thing.Graphic == null) return false;
+            Material mat = thing.Graphic.MatSingle;
+            return mat != null && mat.mainTexture != null && mat.mainTexture != BaseContent.BadTex;
+        }
 
         private void VerifyHumanApparelStat(string checkName, string defName, StatDef stat, float minDelta, float minSharpArmor, IntVec3 origin, bool lowerIsBetter = false)
         {
@@ -375,6 +781,161 @@ namespace TurboMegaMod
             }
             GenSpawn.Spawn(p, cell, map, WipeMode.Vanish);
             return p;
+        }
+
+        private void VerifyModernGear()
+        {
+            string[] weapons = { "AK74M", "M4A1_Carbine", "SVD_Dragunov", "PKM_MachineGun", "MP5_SubmachineGun",
+                "BenelliMFour", "MakarovPistol", "GlockNineteen", "ColtM1911_Pistol", "DesertEagle" };
+            string[] clothing = { "PlateCarrier", "TacticalFastHelmet", "RipstopDesertPants", "TacticalSoftshell",
+                "OfficerPeakedCap", "SovietUshanka", "SpecialForcesBeret", "AltynAssaultHelmet", "BduWoodlandPants", "GorkaMountainPants" };
+            ThingDef[] guns = weapons.Select(name => DefDatabase<ThingDef>.GetNamed("TMM_Gun_" + name)).ToArray();
+            ThingDef[] apparel = clothing.Select(name => DefDatabase<ThingDef>.GetNamed("TMM_Apparel_" + name)).ToArray();
+            ThingDef[] gear = guns.Concat(apparel).ToArray();
+            foreach (string traderName in new[] { "Caravan_Outlander_CombatSupplier", "Orbital_CombatSupplier" })
+            {
+                var trader = DefDatabase<TraderKindDef>.GetNamed(traderName);
+                var tradeTag = AccessTools.Field(typeof(StockGenerator_Tag), "tradeTag");
+                var generators = trader.stockGenerators.OfType<StockGenerator_Tag>()
+                    .Where(g => ((string)tradeTag.GetValue(g) ?? string.Empty).StartsWith("TMM_Modern", StringComparison.Ordinal))
+                    .ToArray();
+                var found = new HashSet<ThingDef>();
+                object tile = typeof(Map).GetProperty("Tile").GetValue(map, null);
+                Rand.PushState(737);
+                try
+                {
+                    for (int i = 0; i < 80 && found.Count < gear.Length; i++)
+                    {
+                        foreach (StockGenerator_Tag generator in generators)
+                        {
+                            foreach (Thing item in (IEnumerable)AccessTools.Method(generator.GetType(), "GenerateThings")
+                                .Invoke(generator, new[] { tile, null }))
+                            {
+                                if (gear.Contains(item.def)) found.Add(item.def);
+                                item.Destroy(DestroyMode.Vanish);
+                            }
+                        }
+                    }
+                }
+                finally { Rand.PopState(); }
+                AddCheck("ModernGear_Stock_" + traderName, gear.All(found.Contains), "all 20 generated",
+                    found.Count + " found, missing " + string.Join(",", gear.Where(d => !found.Contains(d)).Select(d => d.defName).ToArray()));
+            }
+
+            var allKinds = DefDatabase<PawnKindDef>.AllDefsListForReading;
+            var allowed = allKinds.Where(k => k.defaultFactionDef != null && k.defaultFactionDef.techLevel >= TechLevel.Industrial
+                && (k.defName.StartsWith("Mercenary_", StringComparison.Ordinal) ||
+                    k.defName.StartsWith("TMM_Hunters", StringComparison.Ordinal) || k.defName == "Town_Guard" || k.defName == "PirateBoss")).ToArray();
+            var lowTech = DefDatabase<FactionDef>.AllDefsListForReading
+                .Where(f => f.techLevel > TechLevel.Undefined && f.techLevel < TechLevel.Industrial && f.pawnGroupMakers != null)
+                .SelectMany(f => f.pawnGroupMakers)
+                .SelectMany(g => (g.options ?? new List<PawnGenOption>())
+                    .Concat(g.traders ?? new List<PawnGenOption>()).Concat(g.guards ?? new List<PawnGenOption>()))
+                .Select(o => o.kind).Where(k => k != null).Distinct().ToArray();
+            foreach (ThingDef def in gear)
+            {
+                var eligible = allowed.Where(kind => MatchesGearTags(def, kind) &&
+                    (def.IsWeapon ? kind.weaponMoney.max : kind.apparelMoney.max) >= def.BaseMarketValue).ToArray();
+                var leaks = lowTech.Where(kind => MatchesGearTags(def, kind)).ToArray();
+                AddCheck("ModernGear_PawnPool_" + def.defName, eligible.Length > 0 && leaks.Length == 0,
+                    "eligible industrial military kind only", "eligible=" + string.Join(",", eligible.Select(k => k.defName).ToArray()) +
+                    ", lowTech=" + string.Join(",", leaks.Select(k => k.defName).ToArray()));
+            }
+            VerifyReferenceTable("Weapons", guns);
+            VerifyReferenceTable("Apparel", apparel);
+        }
+
+        private static bool MatchesGearTags(ThingDef def, PawnKindDef kind)
+        {
+            List<string> itemTags = def.IsWeapon ? def.weaponTags : def.apparel.tags;
+            List<string> kindTags = def.IsWeapon ? kind.weaponTags : kind.apparelTags;
+            return itemTags != null && kindTags != null && itemTags.Any(kindTags.Contains);
+        }
+
+        private void VerifyReferenceTable(string category, ThingDef[] gear)
+        {
+            var tab = new MainTabWindow_GearReference();
+            Type type = tab.GetType();
+            FieldInfo currentCategory = AccessTools.Field(type, "activeCategory");
+            currentCategory.SetValue(tab, Enum.Parse(currentCategory.FieldType, category));
+            tab.PreOpen();
+            var rows = (IList)AccessTools.Field(type, "filteredRows").GetValue(tab);
+            var columns = (IList)AccessTools.Field(type, "columns").GetValue(tab);
+            Type rowType = rows[0].GetType();
+            FieldInfo rowDef = AccessTools.Field(rowType, "Def");
+            FieldInfo rowLabel = AccessTools.Field(rowType, "Label");
+            FieldInfo rowValues = AccessTools.Field(rowType, "Values");
+            var rowsByDef = rows.Cast<object>().ToDictionary(row => (ThingDef)rowDef.GetValue(row));
+            var missing = gear.Where(def => !rowsByDef.ContainsKey(def) ||
+                (string)rowLabel.GetValue(rowsByDef[def]) != def.LabelCap.ToString()).ToArray();
+            AddCheck("GearReference_" + category + "_LocalizedRows", missing.Length == 0,
+                gear.Length + " loaded labels", string.Join(",", missing.Select(d => d.defName).ToArray()));
+            object massColumn = columns.Cast<object>().Single(c =>
+                (string)AccessTools.Field(c.GetType(), "Key").GetValue(c) == "BASE:Mass");
+            ThingDef[] wrongMass = gear.Where(def =>
+            {
+                object row;
+                if (!rowsByDef.TryGetValue(def, out row)) return true;
+                float? value = ((IDictionary)rowValues.GetValue(row))[massColumn] as float?;
+                ThingDef stuff = (ThingDef)AccessTools.Field(rowType, "DefaultStuff").GetValue(row);
+                return !value.HasValue || Mathf.Abs(value.Value - def.GetStatValueAbstract(StatDefOf.Mass, stuff)) > 0.0001f;
+            }).ToArray();
+            AddCheck("GearReference_" + category + "_ReportedMass", wrongMass.Length == 0,
+                "all new rows use the game's mass stat", string.Join(",", wrongMass.Select(d => d.defName).ToArray()));
+
+            FieldInfo sortKind = AccessTools.Field(type, "sortKind");
+            FieldInfo sortColumn = AccessTools.Field(type, "sortStatColumn");
+            FieldInfo sortAscending = AccessTools.Field(type, "sortAscending");
+            MethodInfo rebuild = AccessTools.Method(type, "RebuildFilteredAndSorted");
+            foreach (string kind in new[] { "Label", "Source", "Stat" })
+            {
+                sortKind.SetValue(tab, Enum.Parse(sortKind.FieldType, kind));
+                object[] candidates = kind == "Stat" ? columns.Cast<object>().ToArray() : new object[] { null };
+                foreach (object column in candidates)
+                {
+                    sortColumn.SetValue(tab, column);
+                    object nullRow = rows[0], nanRow = rows[1], absentRow = rows[2];
+                    if (column != null)
+                    {
+                        ((IDictionary)rowValues.GetValue(nullRow))[column] = null;
+                        ((IDictionary)rowValues.GetValue(nanRow))[column] = float.NaN;
+                        ((IDictionary)rowValues.GetValue(absentRow)).Remove(column);
+                    }
+                    string key = column == null ? kind : (string)AccessTools.Field(column.GetType(), "Key").GetValue(column);
+                    FieldInfo textField = kind == "Label" ? rowLabel : AccessTools.Field(rowType, "SourceName");
+                    foreach (bool ascending in new[] { true, false })
+                    {
+                        sortAscending.SetValue(tab, ascending);
+                        rebuild.Invoke(tab, null);
+                        bool ordered = true;
+                        for (int i = 1; i < rows.Count && ordered; i++)
+                        {
+                            if (column == null)
+                            {
+                                int cmp = string.Compare((string)textField.GetValue(rows[i - 1]),
+                                    (string)textField.GetValue(rows[i]), StringComparison.CurrentCultureIgnoreCase);
+                                ordered = ascending ? cmp <= 0 : cmp >= 0;
+                                continue;
+                            }
+                            float? a = ((IDictionary)rowValues.GetValue(rows[i - 1]))[column] as float?;
+                            float? b = ((IDictionary)rowValues.GetValue(rows[i]))[column] as float?;
+                            bool hasA = a.HasValue && !float.IsNaN(a.Value);
+                            bool hasB = b.HasValue && !float.IsNaN(b.Value);
+                            ordered = !hasB || (hasA && (ascending ? a.Value <= b.Value : a.Value >= b.Value));
+                        }
+                        AddCheck("GearReference_" + category + "_" + key + "_" + ascending, ordered,
+                            "ordered with missing values last", rows.Count + " rows");
+                    }
+                }
+            }
+            object previous = sortColumn.GetValue(tab);
+            var filter = AccessTools.Field(type, "requiredStatFilter");
+            filter.SetValue(tab, previous);
+            tab.PreOpen();
+            object rebound = sortColumn.GetValue(tab);
+            AddCheck("GearReference_" + category + "_ReopenKeepsColumn",
+                rebound != null && rebound != previous && rebound == filter.GetValue(tab) && columns.Contains(rebound),
+                "current sort and filter columns rebound", rebound == null ? "missing" : "column retained");
         }
 
         private static Faction FindHostileFaction()

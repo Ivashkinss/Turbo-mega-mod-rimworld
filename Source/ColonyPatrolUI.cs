@@ -231,19 +231,32 @@ namespace TurboMegaMod
                 if (i % 2 == 1)
                     Widgets.DrawAltRect(row);
 
+                PatrolAssignment assignment = comp.GetAssignment(pawn);
+                PatrolRouteData assigned = assignment != null ? comp.GetRouteById(assignment.routeId) : null;
+
+                Rect shiftBtnRect = Rect.zero;
+                Rect assignBtnRect;
+                if (assigned != null)
+                {
+                    shiftBtnRect = new Rect(row.xMax - 88f, row.y + 2f, 84f, 28f);
+                    assignBtnRect = new Rect(shiftBtnRect.x - 4f - 134f, row.y + 2f, 134f, 28f);
+                }
+                else
+                {
+                    assignBtnRect = new Rect(row.xMax - 158f, row.y + 2f, 154f, 28f);
+                }
+
                 bool workEnabled = pawn.workSettings != null && pawn.workSettings.GetPriority(PatrolDefOf.TMM_Patrol) > 0;
                 string fullLabel = workEnabled
                     ? pawn.LabelShortCap.ToString()
                     : (pawn.LabelShortCap + " (" + "TMM.Patrol.WorkOffHint".Translate() + ")").ToString();
-                Rect labelRect = new Rect(row.x + 4f, row.y + 4f, row.width - 166f, 24f);
+                Rect labelRect = new Rect(row.x + 4f, row.y + 4f, assignBtnRect.x - row.x - 8f, 24f);
                 string shownLabel = fullLabel.Truncate(labelRect.width);
                 Widgets.Label(labelRect, shownLabel);
                 if (shownLabel != fullLabel)
                     TooltipHandler.TipRegion(labelRect, fullLabel);
 
-                PatrolRouteData assigned = comp.GetAssignedRoute(pawn);
                 string fullBtnLabel = assigned != null ? assigned.name : "TMM.Patrol.Unassigned".Translate().ToString();
-                Rect assignBtnRect = new Rect(row.xMax - 158f, row.y + 2f, 154f, 28f);
                 string shownBtnLabel = fullBtnLabel.Truncate(assignBtnRect.width - 12f);
                 if (shownBtnLabel != fullBtnLabel)
                     TooltipHandler.TipRegion(assignBtnRect, fullBtnLabel);
@@ -268,10 +281,123 @@ namespace TurboMegaMod
                     Find.WindowStack.Add(new FloatMenu(options));
                 }
 
+                if (assigned != null && assignment != null)
+                {
+                    DrawShiftBadgeButton(shiftBtnRect, comp, pawn, assignment);
+                }
+
                 y += rowHeight;
             }
 
             Widgets.EndScrollView();
+        }
+
+        private static string FormatShiftBadge(PatrolAssignment a)
+        {
+            string baseText = a.IsAllDay
+                ? "TMM.Patrol.ShiftBadgeAllDay".Translate().ToString()
+                : string.Format("{0:00}-{1:00}", a.shiftStartHour, a.shiftEndHour % 24);
+            if (!a.allowDuringAnything)
+            {
+                if (a.IsAllDay)
+                    return "TMM.Patrol.ShiftBadgeWorkOnly".Translate().ToString();
+                return baseText + " " + "TMM.Patrol.ShiftBadgeWorkMark".Translate().ToString();
+            }
+            return baseText;
+        }
+
+        private static string FormatThreatMode(PatrolThreatMode mode)
+        {
+            switch (mode)
+            {
+                case PatrolThreatMode.AlertAndRetreat:
+                    return "TMM.Patrol.ThreatRetreat".Translate().ToString();
+                case PatrolThreatMode.Native:
+                    return "TMM.Patrol.ThreatNative".Translate().ToString();
+                default:
+                    return "TMM.Patrol.ThreatEngage".Translate().ToString();
+            }
+        }
+
+        private static void DrawShiftBadgeButton(Rect rect, ColonyPatrolRoute comp, Pawn pawn, PatrolAssignment assignment)
+        {
+            string badge = FormatShiftBadge(assignment);
+            string windowLabel = assignment.IsAllDay
+                ? "TMM.Patrol.ShiftBadgeAllDay".Translate().ToString()
+                : string.Format("{0:00}:00–{1:00}:00", assignment.shiftStartHour, assignment.shiftEndHour % 24);
+            string modeLabel = assignment.allowDuringAnything
+                ? "TMM.Patrol.ShiftModeAnything".Translate().ToString()
+                : "TMM.Patrol.ShiftModeWorkOnly".Translate().ToString();
+            string tooltip = "TMM.Patrol.ShiftTooltip".Translate(windowLabel, modeLabel).ToString();
+            tooltip += "\n" + "TMM.Patrol.ThreatTooltipLine".Translate(FormatThreatMode(assignment.threatMode));
+
+            int sleepHours = assignment.CountSleepHoursInShift(pawn);
+            bool sleepConflict = (!assignment.IsAllDay && sleepHours > 0) || (assignment.IsAllDay && sleepHours == 24);
+            if (sleepConflict)
+                tooltip += "\n" + "TMM.Patrol.ShiftSleepConflict".Translate(sleepHours);
+
+            TooltipHandler.TipRegion(rect, tooltip);
+
+            Color prevColor = GUI.color;
+            if (sleepConflict)
+                GUI.color = new Color(1f, 0.82f, 0.45f);
+            bool clicked = Widgets.ButtonText(rect, badge);
+            GUI.color = prevColor;
+
+            if (clicked)
+            {
+                Pawn targetPawn = pawn;
+                bool currentAllowAnything = assignment.allowDuringAnything;
+                PatrolThreatMode currentThreat = assignment.threatMode;
+                var options = new List<FloatMenuOption>
+                {
+                    new FloatMenuOption("TMM.Patrol.ShiftPresetAllDay".Translate(), delegate
+                    {
+                        comp.SetPawnShift(targetPawn, 0, 24);
+                    }),
+                    new FloatMenuOption("TMM.Patrol.ShiftPresetDay".Translate(), delegate
+                    {
+                        comp.SetPawnShift(targetPawn, 6, 18);
+                    }),
+                    new FloatMenuOption("TMM.Patrol.ShiftPresetNight".Translate(), delegate
+                    {
+                        comp.SetPawnShift(targetPawn, 18, 6);
+                    }),
+                    new FloatMenuOption("TMM.Patrol.ShiftPresetMorning".Translate(), delegate
+                    {
+                        comp.SetPawnShift(targetPawn, 6, 14);
+                    }),
+                    new FloatMenuOption("TMM.Patrol.ShiftPresetEvening".Translate(), delegate
+                    {
+                        comp.SetPawnShift(targetPawn, 14, 22);
+                    }),
+                    new FloatMenuOption(
+                        (currentAllowAnything ? "TMM.Patrol.ShiftSetWorkOnly" : "TMM.Patrol.ShiftSetAllowAnything").Translate(),
+                        delegate
+                        {
+                            comp.SetPawnAllowDuringAnything(targetPawn, !currentAllowAnything);
+                        }),
+                    new FloatMenuOption(
+                        (currentThreat == PatrolThreatMode.Engage ? "• " : "") + "TMM.Patrol.ThreatOptionEngage".Translate(),
+                        delegate
+                        {
+                            comp.SetPawnThreatMode(targetPawn, PatrolThreatMode.Engage);
+                        }),
+                    new FloatMenuOption(
+                        (currentThreat == PatrolThreatMode.AlertAndRetreat ? "• " : "") + "TMM.Patrol.ThreatOptionRetreat".Translate(),
+                        delegate
+                        {
+                            comp.SetPawnThreatMode(targetPawn, PatrolThreatMode.AlertAndRetreat);
+                        }),
+                    new FloatMenuOption(
+                        (currentThreat == PatrolThreatMode.Native ? "• " : "") + "TMM.Patrol.ThreatOptionNative".Translate(),
+                        delegate
+                        {
+                            comp.SetPawnThreatMode(targetPawn, PatrolThreatMode.Native);
+                        })
+                };
+                Find.WindowStack.Add(new FloatMenu(options));
+            }
         }
     }
 }

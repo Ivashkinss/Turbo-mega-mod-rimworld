@@ -70,9 +70,22 @@ namespace TurboMegaMod
             if(!pawn.Spawned||pawn.Downed||pawn.InMentalState||PendingOperations(pawn))return false;
             IntVec3 exit;if(!RCellFinder.TryFindBestExitSpot(pawn,out exit,TraverseMode.ByPawn,false))return false;
             if(pawn.carryTracker!=null&&pawn.carryTracker.CarriedThing!=null){Thing dropped;if(!pawn.carryTracker.TryDropCarriedThing(pawn.Position,ThingPlaceMode.Near,out dropped))return false;}
-            Detach(pawn);pawn.jobs.StopAll();pawn.guest.SetGuestStatus(null,GuestStatus.Guest);
-            if(pawn.Faction!=e.originalFaction)pawn.SetFaction(e.originalFaction);
-            AccessTools.Method(typeof(GenGuest),"GuestRelease").Invoke(null,new object[]{pawn});
+            Detach(pawn);pawn.jobs.StopAll();
+            if(e.originalFaction!=null&&e.originalFaction.HostileTo(Faction.OfPlayer)){
+                if(pawn.ownership!=null)pawn.ownership.UnclaimAll();
+                if(pawn.Drafted&&pawn.drafter!=null)pawn.drafter.Drafted=false;
+                pawn.guest.Released=true;
+                pawn.guest.SetNoInteraction();
+                var go=JobMaker.MakeJob(JobDefOf.Goto,exit);go.exitMapOnArrival=true;
+                pawn.jobs.StartJob(go,JobCondition.InterruptForced);
+                pawn.Notify_Released();
+                e.pendingFactionExit=true;
+            }else{
+                pawn.guest.SetGuestStatus(null,GuestStatus.Guest);
+                if(pawn.Faction!=e.originalFaction)pawn.SetFaction(e.originalFaction);
+                AccessTools.Method(typeof(GenGuest),"GuestRelease").Invoke(null,new object[]{pawn});
+                e.pendingFactionExit=false;
+            }
             e.released=true;e.active=false;return true;
         }
     }

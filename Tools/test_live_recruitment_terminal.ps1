@@ -66,3 +66,6 @@ $summary = [ordered]@{
 }
 $summary | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $testRoot 'Summary.json') -Encoding utf8
 $summary | ConvertTo-Json -Depth 8
+if (!$fresh.probe.passed -or !$reload.probe.passed -or $fresh.runtimeErrors -ne 0 -or $reload.runtimeErrors -ne 0) {
+    throw 'LiveRecruitmentTerminal failed.'
+}

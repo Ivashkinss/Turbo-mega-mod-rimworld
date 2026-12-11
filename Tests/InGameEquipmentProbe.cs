@@ -30,6 +30,7 @@ namespace TurboMegaMod
         static EquipmentProbeBootstrap()
         {
             if (!FreshMode && !ReloadMode) return;
+            RegisterChargedModuleFixture();
             if (FreshMode) InGameEquipmentProbe.TraceLorenzoOrder();
 
             LongEventHandler.ExecuteWhenFinished(delegate
@@ -39,6 +40,39 @@ namespace TurboMegaMod
                     GameDataSaveLoader.LoadGame(SaveName); // CHECK API
                 }
             });
+        }
+
+        private static void RegisterChargedModuleFixture()
+        {
+            const string defName = "TMM_Test_ChargedWeaponMod";
+            if (DefDatabase<ThingDef>.GetNamedSilentFail(defName) != null) return;
+            ThingDef original = DefDatabase<ThingDef>.GetNamed("TMM_Mod_HolyWaterTank");
+            var fixture = new ThingDef
+            {
+                defName = defName,
+                label = "test charged weapon module",
+                thingClass = original.thingClass,
+                category = original.category,
+                altitudeLayer = original.altitudeLayer,
+                graphicData = original.graphicData,
+                techLevel = original.techLevel,
+                statBases = original.statBases,
+                useHitPoints = original.useHitPoints,
+                stackLimit = original.stackLimit,
+                tradeability = Tradeability.None,
+                comps = new List<CompProperties> { new CompProperties_EquipmentMod
+                {
+                    modKind = EquipmentModKind.Weapon,
+                    extraDamageDef = "TMM_HolyWater",
+                    extraDamageAmount = 4f,
+                    extraArmorPenetration = 0.2f,
+                    maxCharges = 30
+                } }
+            };
+            DefGenerator.AddImpliedDef(fixture, false);
+            fixture.ResolveReferences();
+            var taken = new HashSet<ushort>(DefDatabase<ThingDef>.AllDefsListForReading.Select(def => def.shortHash));
+            AccessTools.Method(typeof(ShortHashGiver), "GiveShortHash").Invoke(null, new object[] { fixture, typeof(ThingDef), taken });
         }
 
         private static bool HasArg(string flag)
@@ -236,7 +270,7 @@ namespace TurboMegaMod
                     if (!m_reloadChecked)
                     {
                         m_reloadChecked = true;
-                        try { RunReloadLogic(); CheckFitPawns("Reload"); CaptureScreen("EquipmentFitMapReload.png"); }
+                        try { RunReloadLogic(); CheckFitPawns("Reload"); CheckModernLoadout("Reload"); CaptureScreen("EquipmentFitMapReload.png"); }
                         catch (Exception ex) { m_errors.Add("Unhandled exception: " + ex.ToString()); }
                     }
                     if (Time.frameCount < m_reloadStartFrame + 60) return;
@@ -761,6 +795,7 @@ namespace TurboMegaMod
             // ---------------- 10. POWER ARMOR HELMETS (T-60 / X-01) AND SUITS (T-45 HAS NO HELMET) ----------------
             CheckPowerArmorRule();
             IntVec3 fitOrigin = FindStandableNear(map.Center);
+            PrepareModernLoadout(fitOrigin);
             Find.CameraDriver.SetRootPosAndSize(fitOrigin.ToVector3Shifted(), 10f);
             for (int i = 0; i < FitNicks.Length; i++)
             {
@@ -1270,6 +1305,99 @@ namespace TurboMegaMod
         }
 
         private const int ReloadCharges = 17;
+        private const string ModernFitNick = "EqModernFit";
+        private static readonly string[] ModernLoadout =
+        {
+            "TMM_Apparel_GorkaMountainPants", "TMM_Apparel_PlateCarrier", "TMM_Apparel_TacticalSoftshell",
+            "TMM_Apparel_TacticalFastHelmet", "TMM_Apparel_bos_t60_power_armor"
+        };
+        private static readonly string[] ModernSlots = { "legs", "middle", "shell", "head", "powerarmor" };
+        private static readonly MethodInfo ApparelSlotMethod = AccessTools.Method(typeof(ITab_TMM_Equipment), "ApparelSlot");
+
+        private static string ApparelSlot(ThingDef def)
+        {
+            return (string)ApparelSlotMethod.Invoke(null, new object[] { def });
+        }
+
+        private void PrepareModernLoadout(IntVec3 origin)
+        {
+            Pawn pawn = SpawnPawn(null, Faction.OfPlayer, origin);
+            pawn.Name = new NameTriple("Fit", ModernFitNick, "Tester");
+            pawn.story.bodyType = BodyTypeDefOf.Male;
+
+            var alternatives = new Dictionary<string, string[]>
+            {
+                { "legs", new[] { "RipstopDesertPants", "BduWoodlandPants", "GorkaMountainPants" } },
+                { "head", new[] { "OfficerPeakedCap", "SovietUshanka", "SpecialForcesBeret", "AltynAssaultHelmet", "TacticalFastHelmet" } }
+            };
+            foreach (var group in alternatives)
+            {
+                foreach (string name in group.Value)
+                {
+                    Apparel item = WearApparel(pawn, "TMM_Apparel_" + name);
+                    AddCheck("ModernApparel_" + name + "_Slot", item != null && pawn.apparel.WornApparel.Contains(item) &&
+                        ApparelSlot(item.def) == group.Key &&
+                        pawn.apparel.WornApparel.Count(a => ApparelSlot(a.def) == group.Key) == 1,
+                        "one " + group.Key + " item", item == null ? "missing" : ApparelSlot(item.def));
+                }
+            }
+            WearApparel(pawn, ModernLoadout[1]);
+            WearApparel(pawn, ModernLoadout[2]);
+            WearApparel(pawn, ModernLoadout[4]);
+
+            var role = DefDatabase<ColonyRoleDef>.GetNamed("TMM_Role_trooper");
+            var rank = role.ranks[0];
+            ApparelPolicy policy = ColonyRankUniforms.EnsurePolicyFor(role, rank);
+            pawn.outfits.CurrentApparelPolicy = Current.Game.outfitDatabase.DefaultOutfit();
+            Type editorType = typeof(ITab_TMM_Equipment).Assembly.GetType("TurboMegaMod.Dialog_UniformLoadout", true);
+            object editor = Activator.CreateInstance(editorType, BindingFlags.Instance | BindingFlags.NonPublic,
+                null, new object[] { role, rank, policy, pawn }, null);
+            MethodInfo change = AccessTools.Method(editorType, "ChangeApparel");
+            for (int i = 0; i < ModernLoadout.Length; i++)
+            {
+                string slot = ModernSlots[i];
+                Func<ThingDef, bool> matches = def => ApparelSlot(def) == slot;
+                change.Invoke(editor, new object[] { matches, DefDatabase<ThingDef>.GetNamed(ModernLoadout[i]) });
+            }
+            AccessTools.Method(editorType, "Save").Invoke(editor, null);
+            CheckModernLoadout("Fresh");
+
+            // A qualifying stored replacement should get a normal Wear job while the
+            // four other layers are already present and allowed by the same uniform.
+            Apparel head = pawn.apparel.WornApparel.First(a => a.def.defName == ModernLoadout[3]);
+            pawn.apparel.Remove(head);
+            var zone = new Zone_Stockpile(StorageSettingsPreset.DefaultStockpile, map.zoneManager);
+            map.zoneManager.RegisterZone(zone);
+            IntVec3 cell = GenRadial.RadialCellsAround(pawn.Position, 16f, true).First(c => c.InBounds(map) &&
+                c.Standable(map) && c.GetEdifice(map) == null && map.zoneManager.ZoneAt(c) == null &&
+                c.GetFirstItem(map) == null && pawn.CanReach(c, PathEndMode.OnCell, Danger.None));
+            zone.AddCell(cell);
+            GenSpawn.Spawn(head, cell, map);
+            head.SetForbidden(false, false);
+            pawn.mindState.nextApparelOptimizeTick = 0;
+            Job job = (Job)AccessTools.Method(typeof(JobGiver_OptimizeApparel), "TryGiveJob")
+                .Invoke(new JobGiver_OptimizeApparel(), new object[] { pawn });
+            AddCheck("ModernApparel_AutoWearWithLayeredArmor", job != null && job.def == JobDefOf.Wear && job.targetA.Thing == head,
+                "Wear stored headgear", job == null ? "no job" : job.def.defName + " " + job.targetA.Thing);
+            head.DeSpawn();
+            pawn.apparel.Wear(head, false);
+        }
+
+        private void CheckModernLoadout(string stage)
+        {
+            Pawn pawn = FindFitPawn(ModernFitNick);
+            var missing = new List<string>();
+            for (int i = 0; i < ModernLoadout.Length; i++)
+            {
+                ThingDef def = DefDatabase<ThingDef>.GetNamed(ModernLoadout[i]);
+                if (pawn == null || !pawn.apparel.WornApparel.Any(a => a.def == def) ||
+                    !pawn.outfits.CurrentApparelPolicy.filter.Allows(def) || ApparelSlot(def) != ModernSlots[i])
+                    missing.Add(def.defName);
+            }
+            AddCheck("ModernApparel_" + stage + "_EachLayerAndPolicy", missing.Count == 0,
+                "five worn layers match the saved uniform", missing.Count == 0 ? "all five" : string.Join(",", missing.ToArray()));
+        }
+
         private static readonly string[] FitNicks =
         {
             "EqFitT60Female", "EqFitT60Male", "EqFitX01Female", "EqFitX01Male", "EqFitT45Female", "EqFitT45Male"

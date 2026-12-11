@@ -568,6 +568,8 @@ namespace TurboMegaMod
 
     public sealed class CompWeaponMods : ThingComp
     {
+        public static Func<Thing, IntVec3, Map, bool> TestPlaceModOverride;
+
         private List<InstalledModEntry> installedMods = new List<InstalledModEntry>();
 
         public CompProperties_WeaponMods Props
@@ -597,6 +599,11 @@ namespace TurboMegaMod
         public bool CanInstall(Thing modThing, out string failReason)
         {
             failReason = null;
+            if (parent == null || parent.Destroyed)
+            {
+                failReason = "Invalid host";
+                return false;
+            }
             if (MaxSlots <= 0)
             {
                 failReason = "No module slots available";
@@ -618,7 +625,10 @@ namespace TurboMegaMod
                 failReason = "Not a weapon module";
                 return false;
             }
-            if (mod.Props.rangedOnly && parent != null && parent.def != null && !parent.def.IsRangedWeapon)
+            bool isRangedHost = parent.def != null &&
+                (parent.def.IsRangedWeapon ||
+                 (parent is Building_TurretGun && parent.def.building != null && parent.def.building.turretGunDef != null));
+            if (mod.Props.rangedOnly && !isRangedHost)
             {
                 failReason = "Requires ranged weapon";
                 return false;
@@ -630,6 +640,7 @@ namespace TurboMegaMod
             }
             for (int i = 0; i < InstalledMods.Count; i++)
             {
+                if (InstalledMods[i] == null) continue;
                 if (InstalledMods[i].modDefName == modThing.def.defName)
                 {
                     failReason = "Duplicate module already installed";
@@ -662,61 +673,9 @@ namespace TurboMegaMod
             InstalledMods.Add(entry);
             return true;
         }
-        public Thing RemoveMod(int index, Map map, IntVec3 dropPos, Pawn pawn = null)
+        public Thing RemoveMod(int index, Map map, IntVec3 dropPos, Pawn pawn = null, bool allowLimboFallback = false)
         {
-            if (index < 0 || index >= InstalledMods.Count) return null;
-            InstalledModEntry entry = InstalledMods[index];
-            if (entry == null) return null;
-
-            Thing returned = entry.CreateReturnedThing();
-            if (returned == null) return null;
-
-            bool placed = false;
-            try
-            {
-                if (map != null && dropPos.InBounds(map))
-                {
-                    placed = GenPlace.TryPlaceThing(returned, dropPos, map, ThingPlaceMode.Near);
-                }
-
-                if (!placed && pawn != null && pawn.inventory != null && pawn.inventory.innerContainer != null)
-                {
-                    if (pawn.inventory.innerContainer.CanAcceptAnyOf(returned))
-                    {
-                        placed = pawn.inventory.innerContainer.TryAdd(returned, true);
-                    }
-                }
-
-                if (!placed)
-                {
-                    // Placement failed: preserve slot entry and clean up temporary thing
-                    returned.Destroy(DestroyMode.Vanish);
-                    return null;
-                }
-
-                InstalledMods.RemoveAt(index);
-                return returned;
-            }
-            catch (Exception ex)
-            {
-                TestMode.ReportException("[TMM] EquipmentSlots: exception during RemoveMod: ", ex);
-                // Reconcile according to actual state:
-                if (placed && (returned.Spawned || returned.holdingOwner != null))
-                {
-                    // Item was successfully placed in the world or inventory: slot entry MUST be removed
-                    if (InstalledMods.Contains(entry))
-                    {
-                        InstalledMods.Remove(entry);
-                    }
-                    return returned;
-                }
-                else
-                {
-                    // Item was not placed: clean up returned thing and preserve slot entry
-                    if (!returned.Destroyed) returned.Destroy(DestroyMode.Vanish);
-                    return null;
-                }
-            }
+            return ItemConsumption.RemoveInstalledMod(InstalledMods, index, map, dropPos, pawn, allowLimboFallback, TestPlaceModOverride);
         }
 
         public override string CompInspectStringExtra()
@@ -750,6 +709,87 @@ namespace TurboMegaMod
     /// Only a piece that is really Destroyed counts as consumed, whatever Destroy returned or threw.
     public static class ItemConsumption
     {
+        private static bool IsModDelivered(bool placed, bool callbackDelivered, Thing returned, Thing resultingThing)
+        {
+            if (placed || callbackDelivered) return true;
+            if (returned != null && (returned.Spawned || returned.holdingOwner != null)) return true;
+            if (resultingThing != null && resultingThing != returned && (resultingThing.Spawned || resultingThing.holdingOwner != null)) return true;
+            return false;
+        }
+
+        internal static Thing RemoveInstalledMod(List<InstalledModEntry> installedMods, int index, Map map, IntVec3 dropPos,
+            Pawn pawn, bool allowLimboFallback, Func<Thing, IntVec3, Map, bool> testPlaceOverride)
+        {
+            if (installedMods == null || index < 0 || index >= installedMods.Count) return null;
+            InstalledModEntry entry = installedMods[index];
+            if (entry == null) return null;
+
+            Thing returned = entry.CreateReturnedThing();
+            if (returned == null) return null;
+
+            bool placed = false;
+            bool callbackDelivered = false;
+            Thing resultingThing = null;
+            try
+            {
+                if (map != null && dropPos.InBounds(map))
+                {
+                    if (TestMode.Enabled && testPlaceOverride != null)
+                    {
+                        placed = testPlaceOverride(returned, dropPos, map);
+                    }
+                    else
+                    {
+                        placed = GenPlace.TryPlaceThing(returned, dropPos, map, ThingPlaceMode.Near, out resultingThing,
+                            delegate(Thing t, int count)
+                            {
+                                if (count > 0) callbackDelivered = true;
+                            });
+                    }
+                }
+
+                if (!IsModDelivered(placed, callbackDelivered, returned, resultingThing) &&
+                    !returned.Destroyed && pawn != null && pawn.inventory != null && pawn.inventory.innerContainer != null)
+                {
+                    if (pawn.inventory.innerContainer.CanAcceptAnyOf(returned))
+                    {
+                        placed = pawn.inventory.innerContainer.TryAdd(returned, true);
+                    }
+                }
+
+                if (!IsModDelivered(placed, callbackDelivered, returned, resultingThing) &&
+                    allowLimboFallback && !returned.Destroyed && !returned.Spawned && returned.holdingOwner == null)
+                {
+                    placed = StoryPaymentLimbo.Hold(returned);
+                }
+
+                if (!IsModDelivered(placed, callbackDelivered, returned, resultingThing))
+                {
+                    if (!returned.Destroyed) returned.Destroy(DestroyMode.Vanish);
+                    return null;
+                }
+
+                installedMods.Remove(entry);
+                return resultingThing ?? returned;
+            }
+            catch (Exception ex)
+            {
+                TestMode.ReportException("[TMM] EquipmentSlots: exception during RemoveMod: ", ex);
+                if (IsModDelivered(false, callbackDelivered, returned, resultingThing))
+                {
+                    installedMods.Remove(entry);
+                    return resultingThing ?? returned;
+                }
+                if (allowLimboFallback && !returned.Destroyed && !returned.Spawned && returned.holdingOwner == null &&
+                    StoryPaymentLimbo.Hold(returned))
+                {
+                    installedMods.Remove(entry);
+                    return returned;
+                }
+                if (!returned.Destroyed) returned.Destroy(DestroyMode.Vanish);
+                return null;
+            }
+        }
         public static int Consume(Thing stack, int count, IntVec3 pos, Map map)
         {
             if (stack == null || stack.Destroyed || count <= 0 || stack.stackCount < count) return 0;
@@ -886,61 +926,9 @@ namespace TurboMegaMod
             InstalledMods.Add(entry);
             return true;
         }
-        public Thing RemoveMod(int index, Map map, IntVec3 dropPos, Pawn pawn = null)
+        public Thing RemoveMod(int index, Map map, IntVec3 dropPos, Pawn pawn = null, bool allowLimboFallback = false)
         {
-            if (index < 0 || index >= InstalledMods.Count) return null;
-            InstalledModEntry entry = InstalledMods[index];
-            if (entry == null) return null;
-
-            Thing returned = entry.CreateReturnedThing();
-            if (returned == null) return null;
-
-            bool placed = false;
-            try
-            {
-                if (map != null && dropPos.InBounds(map))
-                {
-                    placed = GenPlace.TryPlaceThing(returned, dropPos, map, ThingPlaceMode.Near);
-                }
-
-                if (!placed && pawn != null && pawn.inventory != null && pawn.inventory.innerContainer != null)
-                {
-                    if (pawn.inventory.innerContainer.CanAcceptAnyOf(returned))
-                    {
-                        placed = pawn.inventory.innerContainer.TryAdd(returned, true);
-                    }
-                }
-
-                if (!placed)
-                {
-                    // Placement failed: preserve slot entry and clean up temporary thing
-                    returned.Destroy(DestroyMode.Vanish);
-                    return null;
-                }
-
-                InstalledMods.RemoveAt(index);
-                return returned;
-            }
-            catch (Exception ex)
-            {
-                TestMode.ReportException("[TMM] EquipmentSlots: exception during RemoveMod: ", ex);
-                // Reconcile according to actual state:
-                if (placed && (returned.Spawned || returned.holdingOwner != null))
-                {
-                    // Item was successfully placed in the world or inventory: slot entry MUST be removed
-                    if (InstalledMods.Contains(entry))
-                    {
-                        InstalledMods.Remove(entry);
-                    }
-                    return returned;
-                }
-                else
-                {
-                    // Item was not placed: clean up returned thing and preserve slot entry
-                    if (!returned.Destroyed) returned.Destroy(DestroyMode.Vanish);
-                    return null;
-                }
-            }
+            return ItemConsumption.RemoveInstalledMod(InstalledMods, index, map, dropPos, pawn, allowLimboFallback, null);
         }
 
         public float GetArmorOffset(StatDef stat)
@@ -2544,20 +2532,50 @@ namespace TurboMegaMod
             if (dinfo.Def == null || !dinfo.Def.ExternalViolenceFor(__instance)) return;
             if (dinfo.Weapon == null) return; // Unarmed or fists must never trigger weapon module charges!
 
-            // Only deduct from a confirmed active weapon instance scope (no global fallback or picking by Def!)
-            if (s_currentScope == null || s_currentScope.weapon == null) return;
-            if (s_currentScope.applied) return;
+            // Only deduct from a confirmed active weapon/turret instance scope (no global fallback or picking by Def!)
+            if (s_currentScope == null || s_currentScope.weapon == null || s_currentScope.applied) return;
+
+            Thing instigator = dinfo.Instigator;
+            Pawn attacker = instigator as Pawn;
+            Building_TurretGun turret = instigator as Building_TurretGun;
+            if (attacker == null && turret == null) return;
+
+            CompWeaponMods mods = null;
+            bool isRangedWeapon = false;
+            if (turret != null)
+            {
+                ThingDef turretGunDef = turret.def != null && turret.def.building != null ? turret.def.building.turretGunDef : null;
+                if (turretGunDef == null || turretGunDef != dinfo.Weapon) return;
+                ThingWithComps scopeWeapon = s_currentScope.weapon;
+                if (scopeWeapon != turret && (turret.gun == null || scopeWeapon != turret.gun)) return;
+                mods = turret.GetComp<CompWeaponMods>();
+                isRangedWeapon = true;
+            }
+            else
+            {
+                ThingWithComps weapon = s_currentScope.weapon;
+                if (weapon.def != dinfo.Weapon) return;
+                mods = weapon.GetComp<CompWeaponMods>();
+                isRangedWeapon = weapon.def != null && weapon.def.IsRangedWeapon;
+            }
+            if (mods == null || mods.InstalledMods.Count == 0) return;
+
+            bool hasEligibleMod = false;
+            for (int i = 0; i < mods.InstalledMods.Count; i++)
+            {
+                InstalledModEntry entry = mods.InstalledMods[i];
+                if (entry == null || !entry.CanTrigger) continue;
+                CompProperties_EquipmentMod mp = entry.ModProps;
+                if (mp == null || mp.extraDamageDef.NullOrEmpty() || mp.extraDamageAmount <= 0f) continue;
+                if (mp.rangedOnly && !isRangedWeapon) continue;
+                if (mp.extraDamageDef == "TMM_BoraxBurn" && !LegendaryUtil.IsLeviathan(__instance)) continue;
+                hasEligibleMod = true;
+                break;
+            }
+            if (!hasEligibleMod) return;
+
             s_currentScope.applied = true;
             s_lastProcessedHitId = s_currentScope.hitId;
-
-            Pawn attacker = dinfo.Instigator as Pawn;
-            if (attacker == null) return;
-
-            ThingWithComps weapon = s_currentScope.weapon;
-            if (weapon.def != dinfo.Weapon) return;
-
-            CompWeaponMods mods = weapon.GetComp<CompWeaponMods>();
-            if (mods == null || mods.InstalledMods.Count == 0) return;
 
             s_applyingModDamage = true;
             try
@@ -2571,7 +2589,7 @@ namespace TurboMegaMod
                     CompProperties_EquipmentMod mp = entry.ModProps;
                     if (mp == null || mp.extraDamageDef.NullOrEmpty() || mp.extraDamageAmount <= 0f) continue;
 
-                    if (mp.rangedOnly && (weapon.def == null || !weapon.def.IsRangedWeapon))
+                    if (mp.rangedOnly && !isRangedWeapon)
                     {
                         continue;
                     }
@@ -2587,7 +2605,7 @@ namespace TurboMegaMod
                     if (!__instance.Dead)
                     {
                         DamageInfo extraInfo = new DamageInfo(extraDef, mp.extraDamageAmount, mp.extraArmorPenetration,
-                            dinfo.Angle, attacker, dinfo.HitPart, dinfo.Weapon);
+                            dinfo.Angle, instigator, dinfo.HitPart, dinfo.Weapon);
                         __instance.TakeDamage(extraInfo);
                     }
                 }

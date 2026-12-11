@@ -343,6 +343,48 @@ namespace TurboMegaMod
                     + ", dismountedInLord=" + dismountedInAssaultLord);
             }
 
+            // Verify driver reseat rollback preserves pawn owner on forced failure, including save/reload persistence.
+            int rollbackTruckId = -1;
+            int rollbackPassengerId = -1;
+            bool preSaveRollbackOk = false;
+            FieldInfo forceReseatField = AccessTools.Field(typeof(VfBridge), "TestForceDriverReseatFail");
+            FieldInfo detachCountField = AccessTools.Field(typeof(VfBridge), "TestDriverReseatDetachCount");
+            try
+            {
+                Faction mmForRollback = FindFactionByDefName("TMM_MinutemenHuntersFaction") ?? gunners;
+                Def haulerDef = VfBridge.ResolveVehicleDef("TMM_Vehicle_CargoHauler");
+                IntVec3 rbCell = VehicleRaidPlacement.FindVehicleEdgeCell(map, VfBridge.GetVehicleSize(haulerDef), haulerDef);
+                if (haulerDef != null && rbCell.IsValid)
+                {
+                    Pawn rollbackTruck = VfBridge.SpawnVehicle(haulerDef, rbCell, map, mmForRollback, Rot4.North);
+                    if (rollbackTruck != null)
+                    {
+                        Pawn rollbackPassenger = FactionEventHelper.GenerateFactionPawn(mmForRollback, map, null, PawnKindDefOf.Villager);
+                        if (rollbackPassenger != null && TryAddToNonDriverSeat(rollbackTruck, rollbackPassenger))
+                        {
+                            rollbackTruckId = rollbackTruck.thingIDNumber;
+                            rollbackPassengerId = rollbackPassenger.thingIDNumber;
+                            ThingOwner formerOwner = rollbackPassenger.holdingOwner;
+                            int previousDetachCount = (int)detachCountField.GetValue(null);
+                            forceReseatField.SetValue(null, true);
+                            bool reseatRes = VfBridge.EnsureDriverSeated(rollbackTruck);
+                            forceReseatField.SetValue(null, false);
+                            preSaveRollbackOk = !reseatRes && formerOwner != null
+                                && ReferenceEquals(rollbackPassenger.holdingOwner, formerOwner)
+                                && (int)detachCountField.GetValue(null) == previousDetachCount + 1
+                                && !rollbackPassenger.Destroyed
+                                && VfBridge.GetAllPawnsAboard(rollbackTruck).Contains(rollbackPassenger);
+                            report.cargoFaultsPassed = CheckCargoFaults(rollbackTruck, mmForRollback, map);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                if (forceReseatField != null) forceReseatField.SetValue(null, false);
+                report.notes.Add("Rollback fixture setup warning: " + ex.Message);
+            }
+
             // =====================================================================
             // PART 2: Save mid-raid & Reload — vehicle, crew, and lord must survive
             // =====================================================================
@@ -428,7 +470,7 @@ namespace TurboMegaMod
                 }
             }
 
-            // Refresh map reference after reload.
+                    // Refresh map reference after reload.
             map = Find.AnyPlayerHomeMap != null ? Find.AnyPlayerHomeMap : Find.CurrentMap;
             if (map == null)
             {
@@ -437,6 +479,30 @@ namespace TurboMegaMod
             }
             colonyCenter = VehicleRaidPlacement.FindColonyCenter(map);
 
+            if (rollbackTruckId > 0 && rollbackPassengerId > 0)
+            {
+                Pawn reloadedRbTruck = map.mapPawns.AllPawnsSpawned.FirstOrDefault(p => p.thingIDNumber == rollbackTruckId);
+                Pawn reloadedRbPassenger = reloadedRbTruck != null
+                    ? VfBridge.GetAllPawnsAboard(reloadedRbTruck).FirstOrDefault(p => p.thingIDNumber == rollbackPassengerId)
+                    : null;
+                bool postLoadOwnerOk = reloadedRbPassenger != null && reloadedRbPassenger.holdingOwner != null && !reloadedRbPassenger.Destroyed;
+                report.driverReseatRollbackPassed = preSaveRollbackOk && postLoadOwnerOk;
+                if (!report.driverReseatRollbackPassed)
+                {
+                    report.notes.Add("Rollback owner check failed: preSaveOk=" + preSaveRollbackOk + " postLoadOk=" + postLoadOwnerOk);
+                }
+                if (reloadedRbTruck != null)
+                {
+                    VfBridge.DisembarkAll(reloadedRbTruck);
+                    if (reloadedRbPassenger != null && !reloadedRbPassenger.Destroyed)
+                    {
+                        if (reloadedRbPassenger.Spawned) reloadedRbPassenger.DeSpawn(DestroyMode.Vanish);
+                        reloadedRbPassenger.Destroy(DestroyMode.Vanish);
+                    }
+                    if (!reloadedRbTruck.Destroyed) reloadedRbTruck.Destroy(DestroyMode.Vanish);
+                }
+            }
+
             // =====================================================================
             // PART 3: Minutemen Peaceful Trade Visit on Cargo Hauler
             // =====================================================================
@@ -444,6 +510,7 @@ namespace TurboMegaMod
             // so the visit part depended on that fight. The visit is checked on a quiet map.
             foreach (Pawn raider in map.mapPawns.AllPawnsSpawned.Where(p => p.Faction != null && p.Faction.def == gunners.def).ToList()) raider.Destroy(DestroyMode.Vanish);
             EnsureColonyHasColonists(map, map.mapPawns.FreeColonistsSpawnedCount + 1);
+            EnsureUndownedNegotiator(map);
             Faction minutemen = FindFactionByDefName("TMM_MinutemenHuntersFaction");
             if (minutemen == null)
             {
@@ -503,11 +570,14 @@ namespace TurboMegaMod
             Pawn truck = visitMission.PrimaryVehicle;
             report.visitVehicleDefName = truck.def != null ? truck.def.defName : string.Empty;
             report.visitIsCargoHauler = string.Equals(report.visitVehicleDefName, "TMM_Vehicle_CargoHauler", StringComparison.Ordinal);
+            report.visitHasDriverAtSpawn = VfBridge.HasEnoughOperators(truck);
             report.visitTrunkStockCount = (truck.inventory != null && truck.inventory.innerContainer != null)
                 ? truck.inventory.innerContainer.Count
                 : 0;
 
-            float visitStartDist = truck.Position.DistanceTo(colonyCenter);
+            IntVec3 visitOrigin = truck.Position;
+            IntVec3 visitStaging = visitMission.stagingCell;
+            float visitStartDist = visitOrigin.DistanceTo(visitStaging);
             int visitArriveStartTick = Find.TickManager.TicksGame;
             int visitArriveFrames = 0;
             const int MaxVisitWaitTicks = 4800;
@@ -524,9 +594,9 @@ namespace TurboMegaMod
 
             report.visitTruckArrived = visitMission.phase == VehicleMissionPhase.Trading
                 && truck.Spawned
-                && truck.Position.DistanceTo(colonyCenter) < visitStartDist - 2f;
+                && truck.Position.DistanceTo(visitStaging) < visitStartDist - 2f;
 
-            if (!report.visitTruckArrived) report.notes.Add("Truck did not arrive: phase=" + visitMission.phase + " at " + truck.Position + " from distance " + visitStartDist.ToString("0.0") + " now " + truck.Position.DistanceTo(colonyCenter).ToString("0.0")
+            if (!report.visitTruckArrived) report.notes.Add("Truck did not arrive: phase=" + visitMission.phase + " at " + truck.Position + " from distance " + visitStartDist.ToString("0.0") + " now " + truck.Position.DistanceTo(visitStaging).ToString("0.0")
                 + " staging=" + visitMission.stagingCell + " ticks=" + (Find.TickManager.TicksGame - visitArriveStartTick) + " frames=" + visitArriveFrames + " stagnant=" + visitMission.stagnantTicks + " repath=" + visitMission.repathRetried + " pending=" + VfBridge.PathPending(truck));
             Pawn trader = visitMission.trader;
             report.visitTraderAvailable = trader != null
@@ -627,6 +697,468 @@ namespace TurboMegaMod
                     + ", aboard=" + VfBridge.GetAllPawnsAboard(truck).Count + ", crew: " + string.Join("; ", visitMission.crew.Select(p => p.LabelShort + " dead=" + p.Dead + " downed=" + p.Downed + " spawned=" + p.Spawned + " prisoner=" + p.IsPrisonerOfColony + " dist=" + (p.Spawned ? p.Position.DistanceTo(truck.Position) : -1f)).ToArray())
                     + ", hostiles on map=" + map.mapPawns.AllPawnsSpawned.Count(p => p.HostileTo(Faction.OfPlayer)) + " in fight with visitors=" + map.mapPawns.AllPawnsSpawned.Count(p => p.HostileTo(minutemen)));
             }
+
+            // =====================================================================
+            // PART 4: Edge-Stalled Vehicle Visit Fallback (Walk-In to Colony + Safe Depart)
+            // =====================================================================
+            VehicleMission stalledMission = null;
+            try
+            {
+                IncidentParms stallParms = new IncidentParms();
+                stallParms.target = map;
+                stallParms.faction = minutemen;
+                stallParms.forced = true;
+                stallParms.sendLetter = false;
+                stalledMission = IncidentWorker_TMMVehicleVisit.ExecuteVehicleVisit(stallParms);
+            }
+            catch (Exception ex)
+            {
+                report.notes.Add("Part 4 ExecuteVehicleVisit exception: " + ex.Message);
+            }
+
+            if (stalledMission != null && stalledMission.PrimaryVehicle != null && stalledMission.trader != null)
+            {
+                Pawn sTruck = stalledMission.PrimaryVehicle;
+                Pawn sTrader = stalledMission.trader;
+                // Stop the truck at the edge and eject driver so no driver remains; TickVisitMission must immediately
+                // disembark crew, send the trade lord toward the colony (not leave them stuck at edge), and expose trunk goods.
+                VfBridge.StopDead(sTruck);
+                VfBridge.SetDrafted(sTruck, false);
+                VfBridge.DisembarkAll(sTruck);
+
+                int stallWaitStart = Find.TickManager.TicksGame;
+                int stallFrames = 0;
+                while (stalledMission.phase == VehicleMissionPhase.DrivingIn
+                    && (Find.TickManager.TicksGame - stallWaitStart) < 300
+                    && stallFrames < 200)
+                {
+                    EnsureUnpausedFast();
+                    stallFrames++;
+                    yield return null;
+                }
+
+                // Wait for trader's LordJob_TradeWithColony chill spot to trigger walking inward toward colony
+                int walkStart = Find.TickManager.TicksGame;
+                int walkFrames = 0;
+                IntVec3 walkDestination = VehicleRaidPlacement.FindColonyCenter(map);
+                float edgeTraderDist = sTrader.Spawned ? sTrader.Position.DistanceTo(walkDestination) : 999f;
+                float minTraderDist = edgeTraderDist;
+                while ((Find.TickManager.TicksGame - walkStart) < 1200 && walkFrames < 800)
+                {
+                    EnsureUnpausedFast();
+                    if (sTrader.Spawned)
+                    {
+                        float d = sTrader.Position.DistanceTo(walkDestination);
+                        if (d < minTraderDist) minTraderDist = d;
+                        if (minTraderDist < edgeTraderDist - 5f) break;
+                    }
+                    walkFrames++;
+                    yield return null;
+                }
+
+                IntVec3 chill = VehicleRaidPlacement.FindVisitOnFootChillSpot(map, sTrader, stalledMission.stagingCell, sTruck.Position);
+                bool chillNotAtEdge = chill.DistanceToEdge(map) > 10 || chill.DistanceTo(walkDestination) < sTruck.Position.DistanceTo(walkDestination) - 5f;
+                bool walkedCloser = minTraderDist < edgeTraderDist - 1.5f;
+                bool stalledGoodsExposed = sTrader.trader != null && sTrader.trader.Goods.Any();
+                string traderJobNote = sTrader.CurJobDef != null ? sTrader.CurJobDef.defName : "null";
+
+                // Now destroy extra driver and disable trader's hands (Manipulation=0 -> !CanOperateMovement while keeping Moving=100%)
+                // so !EnsureDriverSeated(sTruck) is genuinely hit during BeginVisitDeparture.
+                foreach (Pawn c in stalledMission.crew)
+                {
+                    if (c != null && c != sTrader && !c.Destroyed) c.Destroy(DestroyMode.Vanish);
+                }
+                if (sTrader.health != null && sTrader.RaceProps != null && sTrader.RaceProps.body != null)
+                {
+                    List<BodyPartRecord> parts = sTrader.RaceProps.body.AllParts.ToList();
+                    for (int pi = 0; pi < parts.Count; pi++)
+                    {
+                        BodyPartRecord bpr = parts[pi];
+                        if (bpr != null && bpr.def == BodyPartDefOf.Hand && !sTrader.health.hediffSet.PartIsMissing(bpr))
+                        {
+                            sTrader.health.AddHediff(HediffDefOf.MissingBodyPart, bpr);
+                        }
+                    }
+                }
+                bool confirmedNoDriver = !VfBridge.EnsureDriverSeated(sTruck);
+
+                bool refusedUnsafeDeparture = CheckDepartureFaults(activeMgr, stalledMission, sTruck, sTrader);
+                int sDepStart = Find.TickManager.TicksGame;
+                int sDepFrames = 0;
+                while (stalledMission.phase != VehicleMissionPhase.Completed
+                    && (Find.TickManager.TicksGame - sDepStart) < 2800
+                    && sDepFrames < 1800)
+                {
+                    EnsureUnpausedFast();
+                    sDepFrames++;
+                    yield return null;
+                }
+
+                bool truckExitedOrEmpty = !sTruck.Spawned || VfBridge.GetAllPawnsAboard(sTruck).Count == 0;
+                bool traderValidOwner = !sTrader.Destroyed && (sTrader.Spawned || sTrader.holdingOwner != null
+                    || (Find.WorldPawns != null && Find.WorldPawns.Contains(sTrader)));
+                report.visitEdgeStallFallbackPassed = stalledMission.phase == VehicleMissionPhase.Completed
+                    && chillNotAtEdge
+                    && walkedCloser
+                    && stalledGoodsExposed
+                    && confirmedNoDriver
+                    && refusedUnsafeDeparture
+                    && truckExitedOrEmpty
+                    && traderValidOwner;
+                if (!report.visitEdgeStallFallbackPassed)
+                {
+                    report.notes.Add("Part 4 edge stall fallback failed: phase=" + stalledMission.phase
+                        + " chillNotAtEdge=" + chillNotAtEdge + " chill=" + chill + " truckPos=" + sTruck.Position
+                        + " walkedCloser=" + walkedCloser + " (" + edgeTraderDist.ToString("0.0") + "->" + minTraderDist.ToString("0.0") + ", job=" + traderJobNote + ")"
+                        + " goodsExposed=" + stalledGoodsExposed + " confirmedNoDriver=" + confirmedNoDriver
+                        + " truckExitedOrEmpty=" + truckExitedOrEmpty + " traderValidOwner=" + traderValidOwner
+                        + " refusedUnsafeDeparture=" + refusedUnsafeDeparture);
+                }
+                CleanupMissionForNextPhase(stalledMission);
+            }
+            else
+            {
+                report.notes.Add("Part 4 skipped: stalledMission or truck/trader null.");
+            }
+
+            // =====================================================================
+            // PART 5: Claimed / Faction-Changed Edge Visit Truck Safety + Gizmo
+            // =====================================================================
+            bool claimEdgeSaveOk = false;
+            bool claimGizmoOk = false;
+            VehicleMission claimMission = null;
+            try
+            {
+                IncidentParms claimParms = new IncidentParms();
+                claimParms.target = map;
+                claimParms.faction = minutemen;
+                claimParms.forced = true;
+                claimParms.sendLetter = false;
+                claimMission = IncidentWorker_TMMVehicleVisit.ExecuteVehicleVisit(claimParms);
+            }
+            catch (Exception ex)
+            {
+                report.notes.Add("Part 5a ExecuteVehicleVisit exception: " + ex.Message);
+            }
+
+            if (claimMission != null && claimMission.PrimaryVehicle != null && claimMission.trader != null)
+            {
+                Pawn cTruck = claimMission.PrimaryVehicle;
+                Pawn cTrader = claimMission.trader;
+                Thing marker = ThingMaker.MakeThing(ThingDefOf.Gold);
+                marker.stackCount = 17;
+                bool markerAdded = cTruck.inventory != null && cTruck.inventory.innerContainer != null
+                    && cTruck.inventory.innerContainer.TryAdd(marker, false);
+                int markerId = marker.thingIDNumber;
+                bool edgeSpawned = cTruck.Position.DistanceToEdge(map) <= 10;
+                TMM_VehicleMissionManager mgr5 = TMM_VehicleMissionManager.Instance;
+                bool preClaimMissionMatched = mgr5 != null && mgr5.FindVisitMissionForTrader(cTrader) == claimMission;
+                bool preClaimGoodsExposed = cTrader.trader != null && cTrader.trader.Goods != null
+                    && cTrader.trader.Goods.Any(g => g != null && g.thingIDNumber == markerId);
+
+                VfBridge.StopDead(cTruck);
+                VfBridge.SetDrafted(cTruck, false);
+                VfBridge.DisembarkAll(cTruck);
+                foreach (Pawn c in claimMission.crew)
+                {
+                    if (c != null && c != cTrader && !c.Destroyed) c.Destroy(DestroyMode.Vanish);
+                }
+                IntVec3 farCell;
+                if (!CellFinder.TryFindRandomCellNear(colonyCenter, map, 12,
+                    cell => cell.Standable(map) && cell.DistanceTo(cTruck.Position) >= 26f, out farCell))
+                {
+                    farCell = colonyCenter;
+                }
+                if (cTrader.Spawned)
+                {
+                    cTrader.pather.StopDead();
+                    cTrader.Position = farCell;
+                    cTrader.Notify_Teleported();
+                }
+                if (claimMission.tradeLord != null && map.lordManager != null)
+                {
+                    map.lordManager.RemoveLord(claimMission.tradeLord);
+                    claimMission.tradeLord = null;
+                }
+                claimMission.phase = VehicleMissionPhase.BoardingToLeave;
+                claimMission.phaseStartTick = Find.TickManager.TicksGame - 3000;
+                cTruck.SetFaction(Faction.OfPlayer);
+
+                int cTruckId = cTruck.thingIDNumber;
+                int cTraderId = cTrader.thingIDNumber;
+                int prevHash5 = RuntimeHelpers.GetHashCode(Current.Game);
+                GameDataSaveLoader.SaveGame(TempSaveName);
+                for (int f = 0; f < 10; f++) yield return null;
+                GameDataSaveLoader.LoadGame(TempSaveName);
+                int wait5 = 0;
+                while (RuntimeHelpers.GetHashCode(Current.Game) == prevHash5 && wait5 < 1800)
+                {
+                    wait5++;
+                    yield return null;
+                }
+                for (int f = 0; f < 20; f++) yield return null;
+
+                map = Find.AnyPlayerHomeMap != null ? Find.AnyPlayerHomeMap : Find.CurrentMap;
+                colonyCenter = VehicleRaidPlacement.FindColonyCenter(map);
+                EnsureUnpausedFast();
+                int tickWaitStart = Find.TickManager.TicksGame;
+                int tickWaitFrames = 0;
+                while ((Find.TickManager.TicksGame - tickWaitStart) < 80 && tickWaitFrames < 240)
+                {
+                    EnsureUnpausedFast();
+                    tickWaitFrames++;
+                    yield return null;
+                }
+
+                TMM_VehicleMissionManager rMgr5 = TMM_VehicleMissionManager.Instance;
+                Pawn rTruck = map != null ? map.mapPawns.AllPawnsSpawned.FirstOrDefault(p => p.thingIDNumber == cTruckId) : null;
+                Pawn rTrader = map != null ? map.mapPawns.AllPawnsSpawned.FirstOrDefault(p => p.thingIDNumber == cTraderId) : null;
+                bool truckIntact = rTruck != null && rTruck.Spawned && !rTruck.Destroyed && rTruck.Faction == Faction.OfPlayer;
+                bool markerIntact = truckIntact && rTruck.inventory != null && rTruck.inventory.innerContainer != null
+                    && rTruck.inventory.innerContainer.Any(t => t != null && !t.Destroyed && t.thingIDNumber == markerId && t.stackCount == 17);
+                bool unbound = rMgr5 != null && rTruck != null && rMgr5.FindMissionForVehicle(rTruck) == null
+                    && (rTrader == null || rMgr5.FindVisitMissionForTrader(rTrader) == null);
+                bool goodsUnbound = rTrader != null && rTrader.trader != null && (rTrader.trader.Goods == null
+                    || !rTrader.trader.Goods.Any(g => g != null && g.thingIDNumber == markerId));
+
+                bool soldNotInTruck = false;
+                Pawn neg5 = FindBestColonyNegotiator(map);
+                if (rTrader != null && rTrader.trader != null && neg5 != null && truckIntact)
+                {
+                    TradeSession.SetupWith(rTrader, neg5, false);
+                    Thing soldWood = ThingMaker.MakeThing(ThingDefOf.WoodLog);
+                    soldWood.stackCount = 5;
+                    try
+                    {
+                        rTrader.trader.GiveSoldThingToTrader(soldWood, 5, neg5);
+                    }
+                    finally
+                    {
+                        if (TradeSession.Active) TradeSession.Close();
+                    }
+                    soldNotInTruck = !rTruck.inventory.innerContainer.Contains(soldWood);
+                    if (!soldWood.Destroyed && soldWood.holdingOwner == null) soldWood.Destroy(DestroyMode.Vanish);
+                }
+
+                bool npcExitRejected = truckIntact && !VfBridge.ExitNpcVehicleFromMap(rTruck, null, false)
+                    && rTruck.Spawned && !rTruck.Destroyed
+                    && rTruck.inventory.innerContainer.Any(t => t != null && !t.Destroyed && t.thingIDNumber == markerId);
+
+                claimEdgeSaveOk = markerAdded && edgeSpawned && preClaimMissionMatched && preClaimGoodsExposed
+                    && truckIntact && markerIntact && unbound && goodsUnbound && soldNotInTruck && npcExitRejected;
+                if (!claimEdgeSaveOk)
+                {
+                    report.notes.Add("Part 5a failed: markerAdded=" + markerAdded + " edgeSpawned=" + edgeSpawned
+                        + " preMatch=" + preClaimMissionMatched + " preGoods=" + preClaimGoodsExposed
+                        + " truckIntact=" + truckIntact + " markerIntact=" + markerIntact
+                        + " unbound=" + unbound + " goodsUnbound=" + goodsUnbound
+                        + " soldNotInTruck=" + soldNotInTruck + " npcExitRejected=" + npcExitRejected);
+                }
+
+                if (rTruck != null && !rTruck.Destroyed)
+                {
+                    if (rTruck.Spawned) rTruck.DeSpawn(DestroyMode.Vanish);
+                    rTruck.Destroy(DestroyMode.Vanish);
+                }
+                if (rTrader != null && !rTrader.Destroyed)
+                {
+                    if (rTrader.Spawned) rTrader.DeSpawn(DestroyMode.Vanish);
+                    rTrader.Destroy(DestroyMode.Vanish);
+                }
+            }
+
+            try
+            {
+                Faction minutemen5 = FindFactionByDefName("TMM_MinutemenHuntersFaction") ?? minutemen;
+                IncidentParms gizmoParms = new IncidentParms();
+                gizmoParms.target = map;
+                gizmoParms.faction = minutemen5;
+                gizmoParms.forced = true;
+                gizmoParms.sendLetter = false;
+                VehicleMission gizmoMission = IncidentWorker_TMMVehicleVisit.ExecuteVehicleVisit(gizmoParms);
+                if (gizmoMission != null && gizmoMission.PrimaryVehicle != null && gizmoMission.trader != null)
+                {
+                    Pawn gTruck = gizmoMission.PrimaryVehicle;
+                    Pawn gTrader = gizmoMission.trader;
+                    VfBridge.StopDead(gTruck);
+                    VfBridge.SetDrafted(gTruck, false);
+                    VfBridge.DisembarkAll(gTruck);
+                    foreach (Pawn c in gizmoMission.crew)
+                    {
+                        if (c != null && c != gTrader && !c.Destroyed) c.Destroy(DestroyMode.Vanish);
+                    }
+                    IntVec3 gFar;
+                    if (!CellFinder.TryFindRandomCellNear(colonyCenter, map, 12,
+                        cell => cell.Standable(map) && cell.DistanceTo(gTruck.Position) >= 26f, out gFar))
+                    {
+                        gFar = colonyCenter;
+                    }
+                    if (gTrader.Spawned)
+                    {
+                        gTrader.pather.StopDead();
+                        gTrader.Position = gFar;
+                        gTrader.Notify_Teleported();
+                    }
+                    TMM_VehicleMissionManager gMgr = TMM_VehicleMissionManager.Instance;
+                    bool preGizmoMatch = gMgr != null && gMgr.FindVisitMissionForTrader(gTrader) == gizmoMission;
+                    string claimLabel = "TMM.VehicleRaid.ClaimLabel".Translate();
+                    Command_Action claimCmd = null;
+                    List<string> gizmoDebug = new List<string>();
+                    foreach (Gizmo g in gTruck.GetGizmos())
+                    {
+                        Command_Action cmd = g as Command_Action;
+                        string lbl = cmd != null ? (cmd.defaultLabel ?? "") : g.GetType().Name;
+                        gizmoDebug.Add(lbl);
+                        if (cmd != null && (cmd.defaultLabel == claimLabel
+                            || (!string.IsNullOrEmpty(cmd.defaultLabel) && (cmd.defaultLabel.IndexOf("Claim", StringComparison.OrdinalIgnoreCase) >= 0
+                                || cmd.defaultLabel.IndexOf("Захват", StringComparison.OrdinalIgnoreCase) >= 0))))
+                        {
+                            claimCmd = cmd;
+                            break;
+                        }
+                    }
+                    if (claimCmd != null)
+                    {
+                        claimCmd.action();
+                    }
+                    claimGizmoOk = preGizmoMatch && claimCmd != null
+                        && gTruck.Faction == Faction.OfPlayer
+                        && gMgr != null
+                        && gMgr.FindMissionForVehicle(gTruck) == null
+                        && gMgr.FindVisitMissionForTrader(gTrader) == null
+                        && gTruck.inventory != null && gTruck.inventory.innerContainer != null
+                        && gTruck.inventory.innerContainer.Count > 0;
+                    if (!claimGizmoOk)
+                    {
+                        int aboardCnt = VfBridge.GetAllPawnsAboard(gTruck).Count;
+                        int nearbyOwners = map.mapPawns.SpawnedPawnsInFaction(gTruck.Faction)
+                            .Count(p => p != null && p != gTruck && !p.Dead && !p.Downed && !VfBridge.IsVehiclePawn(p)
+                                && (p.Position - gTruck.Position).LengthHorizontalSquared <= 24f * 24f);
+                        report.notes.Add("Part 5b failed: preGizmoMatch=" + preGizmoMatch
+                            + " hasCmd=" + (claimCmd != null)
+                            + " playerFac=" + (gTruck.Faction == Faction.OfPlayer)
+                            + " unbound=" + (gMgr != null && gMgr.FindVisitMissionForTrader(gTrader) == null)
+                            + " aboard=" + aboardCnt + " nearby=" + nearbyOwners
+                            + " gTraderDist=" + gTrader.Position.DistanceTo(gTruck.Position).ToString("0.0")
+                            + " gizmos=[" + string.Join(", ", gizmoDebug.ToArray()) + "]");
+                    }
+                    if (!gTruck.Destroyed)
+                    {
+                        if (gTruck.Spawned) gTruck.DeSpawn(DestroyMode.Vanish);
+                        gTruck.Destroy(DestroyMode.Vanish);
+                    }
+                    CleanupMissionForNextPhase(gizmoMission);
+                }
+            }
+            catch (Exception ex)
+            {
+                report.notes.Add("Part 5b exception: " + ex.Message);
+            }
+            report.visitClaimedTruckSafePassed = claimEdgeSaveOk && claimGizmoOk;
+        }
+
+        private static bool CheckDepartureFaults(TMM_VehicleMissionManager manager, VehicleMission mission, Pawn truck, Pawn passenger)
+        {
+            if (manager == null || !TryAddToNonDriverSeat(truck, passenger)) return false;
+            manager.BeginVisitDeparture(mission);
+            int now = Find.TickManager.TicksGame;
+            mission.phaseStartTick = now - 2700;
+            MethodInfo tickVisit = AccessTools.Method(typeof(TMM_VehicleMissionManager), "TickVisitMission");
+            FieldInfo failRead = AccessTools.Field(typeof(VfBridge), "TestFailAboardRead");
+            FieldInfo failDisembark = AccessTools.Field(typeof(VfBridge), "TestFailDisembark");
+            try
+            {
+                failRead.SetValue(null, true);
+                tickVisit.Invoke(manager, new object[] { mission, now });
+                bool retainedOnUnknown = mission.phase == VehicleMissionPhase.BoardingToLeave &&
+                    truck.Spawned && passenger.holdingOwner != null;
+
+                failRead.SetValue(null, false);
+                failDisembark.SetValue(null, true);
+                tickVisit.Invoke(manager, new object[] { mission, now });
+                List<Pawn> aboard;
+                return retainedOnUnknown && mission.phase == VehicleMissionPhase.BoardingToLeave &&
+                    truck.Spawned && VfBridge.TryGetAllPawnsAboard(truck, out aboard) && aboard.Contains(passenger);
+            }
+            finally
+            {
+                failRead.SetValue(null, false);
+                failDisembark.SetValue(null, false);
+            }
+        }
+
+        private static bool CheckCargoFaults(Pawn truck, Faction faction, Map map)
+        {
+            MethodInfo stock = AccessTools.Method(typeof(IncidentWorker_TMMVehicleVisit), "StockTruckTrunk");
+            FieldInfo capacity = AccessTools.Field(typeof(VfBridge), "TestCargoCapacity");
+            FieldInfo beforeSilver = AccessTools.Field(typeof(IncidentWorker_TMMVehicleVisit), "TestBeforeAddTruckSilver");
+            TraderKindDef trader = DefDatabase<TraderKindDef>.AllDefsListForReading.First();
+            Thing steel = ThingMaker.MakeThing(ThingDefOf.Steel);
+            steel.stackCount = 20;
+            if (!truck.inventory.innerContainer.TryAdd(steel, false))
+            {
+                steel.Destroy();
+                return false;
+            }
+            Thing rejectedSilver = null;
+            int rejectedCount = 0;
+            float before = MassUtility.InventoryMass(truck);
+            try
+            {
+                capacity.SetValue(null, 0.5f);
+                stock.Invoke(null, new object[] { truck, trader, faction, map });
+                bool skippedUnknown = Mathf.Approximately(before, MassUtility.InventoryMass(truck));
+
+                capacity.SetValue(null, (before + ThingDefOf.Silver.BaseMass * 7.5f) / 0.8f);
+                beforeSilver.SetValue(null, (Action<Thing>)(silver =>
+                {
+                    rejectedSilver = silver;
+                    rejectedCount = silver.stackCount;
+                    throw new InvalidOperationException("Forced silver insertion failure");
+                }));
+                stock.Invoke(null, new object[] { truck, trader, faction, map });
+                return skippedUnknown && rejectedCount == 7 && rejectedSilver != null &&
+                    rejectedSilver.Destroyed && Mathf.Approximately(before, MassUtility.InventoryMass(truck));
+            }
+            finally
+            {
+                capacity.SetValue(null, null);
+                beforeSilver.SetValue(null, null);
+                if (!steel.Destroyed) steel.Destroy();
+            }
+        }
+
+        private static bool TryAddToNonDriverSeat(Pawn vehicle, Pawn passenger)
+        {
+            if (vehicle == null || passenger == null) return false;
+            FieldInfo handlersField = AccessTools.Field(vehicle.GetType(), "handlers");
+            PropertyInfo handlersProp = AccessTools.Property(vehicle.GetType(), "handlers");
+            object raw = handlersField != null ? handlersField.GetValue(vehicle) : (handlersProp != null ? handlersProp.GetValue(vehicle, null) : null);
+            IEnumerable handlers = raw as IEnumerable;
+            Type roleHandlerType = AccessTools.TypeByName("Vehicles.VehicleRoleHandler");
+            MethodInfo tryAdd2 = roleHandlerType != null ? AccessTools.Method(vehicle.GetType(), "TryAddPawn", new Type[] { typeof(Pawn), roleHandlerType }) : null;
+            if (handlers != null && tryAdd2 != null)
+            {
+                foreach (object h in handlers)
+                {
+                    if (h == null) continue;
+                    PropertyInfo roleProp = AccessTools.Property(h.GetType(), "role");
+                    FieldInfo roleField = AccessTools.Field(h.GetType(), "role");
+                    object roleObj = roleField != null ? roleField.GetValue(h) : (roleProp != null ? roleProp.GetValue(h, null) : null);
+                    if (roleObj == null) continue;
+                    PropertyInfo htProp = AccessTools.Property(roleObj.GetType(), "HandlingTypes");
+                    FieldInfo htField = AccessTools.Field(roleObj.GetType(), "HandlingTypes");
+                    object handling = htProp != null ? htProp.GetValue(roleObj, null) : (htField != null ? htField.GetValue(roleObj) : null);
+                    int mask = 0;
+                    try { if (handling != null) mask = Convert.ToInt32(handling); } catch { }
+                    if ((mask & 1) == 0 && (handling == null || handling.ToString().IndexOf("Movement", StringComparison.OrdinalIgnoreCase) < 0))
+                    {
+                        object res = tryAdd2.Invoke(vehicle, new object[] { passenger, h });
+                        if (res is bool && (bool)res) return true;
+                    }
+                }
+            }
+            return VfBridge.TryAddPawn(vehicle, passenger);
         }
 
         private static void EnsureUnpausedFast()
@@ -713,6 +1245,35 @@ namespace TurboMegaMod
             }
         }
 
+        private static void EnsureUndownedNegotiator(Map map)
+        {
+            if (map == null || FindBestColonyNegotiator(map) != null) return;
+            for (int attempt = 0; attempt < 16; attempt++)
+            {
+                Pawn p = PawnGenerator.GeneratePawn(new PawnGenerationRequest(
+                    PawnKindDefOf.Colonist, Faction.OfPlayer, PawnGenerationContext.NonPlayer, map.Tile,
+                    true, false, false, false, true, 1f, false, true, false, false,
+                    false, false, false, false, false, 0f, 0f, null, 1f,
+                    null, null, null, null, null, null, null, null, null, null, null, null,
+                    false, false, false, false, null, null, null, null, null, 0f,
+                    DevelopmentalStage.Adult)); // CHECK API
+                if (p == null) continue;
+                if (!p.Dead && !p.Downed && !p.WorkTagIsDisabled(WorkTags.Social))
+                {
+                    IntVec3 cell;
+                    if (!CellFinder.TryFindRandomCellNear(map.Center, map, 12,
+                        delegate(IntVec3 c) { return c.InBounds(map) && c.Standable(map) && !c.Fogged(map); },
+                        out cell))
+                    {
+                        cell = map.Center;
+                    }
+                    GenSpawn.Spawn(p, cell, map);
+                    return;
+                }
+                SaveHygiene.DiscardUnused(p);
+            }
+        }
+
         private static Pawn FindBestColonyNegotiator(Map map)
         {
             if (map == null || map.mapPawns == null) return null;
@@ -744,6 +1305,8 @@ namespace TurboMegaMod
                 && r.vfAvailable
                 && r.raidSpawnedAtEdge
                 && r.raidHasCrewAtSpawn
+                && r.driverReseatRollbackPassed
+                && r.cargoFaultsPassed
                 && r.raidPointsBudgetReasonable
                 && r.raidVehicleMovedCloser
                 && r.raidDismounted
@@ -754,12 +1317,15 @@ namespace TurboMegaMod
                 && r.reloadCrewPresent
                 && r.reloadLordPresent
                 && r.visitIsCargoHauler
+                && r.visitHasDriverAtSpawn
                 && r.visitTrunkStockCount > 0
                 && r.visitTruckArrived
                 && r.visitTraderAvailable
                 && r.visitTrunkGoodsExposed
                 && r.visitTradeSessionOpened
                 && r.visitTruckDeparted
+                && r.visitEdgeStallFallbackPassed
+                && r.visitClaimedTruckSafePassed
                 && r.insufficientBudgetRejected
                 && r.captiveRemained
                 && r.visitorDeparted
@@ -804,6 +1370,8 @@ namespace TurboMegaMod
             AppendJsonBool(sb, "raidSpawnedAtEdge", r.raidSpawnedAtEdge, true);
             AppendJsonInt(sb, "raidCrewAboardAtSpawn", r.raidCrewAboardAtSpawn, true);
             AppendJsonBool(sb, "raidHasCrewAtSpawn", r.raidHasCrewAtSpawn, true);
+            AppendJsonBool(sb, "driverReseatRollbackPassed", r.driverReseatRollbackPassed, true);
+            AppendJsonBool(sb, "cargoFaultsPassed", r.cargoFaultsPassed, true);
             AppendJsonFloat(sb, "raidRequestedPoints", r.raidRequestedPoints, true);
             AppendJsonFloat(sb, "raidVehiclePointsSpent", r.raidVehiclePointsSpent, true);
             AppendJsonFloat(sb, "raidPawnCombatPowerSum", r.raidPawnCombatPowerSum, true);
@@ -822,12 +1390,15 @@ namespace TurboMegaMod
             AppendJsonBool(sb, "reloadLordPresent", r.reloadLordPresent, true);
             AppendJsonString(sb, "visitVehicleDefName", r.visitVehicleDefName, true);
             AppendJsonBool(sb, "visitIsCargoHauler", r.visitIsCargoHauler, true);
+            AppendJsonBool(sb, "visitHasDriverAtSpawn", r.visitHasDriverAtSpawn, true);
             AppendJsonInt(sb, "visitTrunkStockCount", r.visitTrunkStockCount, true);
             AppendJsonBool(sb, "visitTruckArrived", r.visitTruckArrived, true);
             AppendJsonBool(sb, "visitTraderAvailable", r.visitTraderAvailable, true);
             AppendJsonBool(sb, "visitTrunkGoodsExposed", r.visitTrunkGoodsExposed, true);
             AppendJsonBool(sb, "visitTradeSessionOpened", r.visitTradeSessionOpened, true);
             AppendJsonBool(sb, "visitTruckDeparted", r.visitTruckDeparted, true);
+            AppendJsonBool(sb, "visitEdgeStallFallbackPassed", r.visitEdgeStallFallbackPassed, true);
+            AppendJsonBool(sb, "visitClaimedTruckSafePassed", r.visitClaimedTruckSafePassed, true);
             AppendJsonBool(sb, "insufficientBudgetRejected", r.insufficientBudgetRejected, true);
             AppendJsonBool(sb, "captiveRemained", r.captiveRemained, true);
             AppendJsonBool(sb, "visitorDeparted", r.visitorDeparted, true);
@@ -917,6 +1488,8 @@ namespace TurboMegaMod
             public bool raidSpawnedAtEdge;
             public int raidCrewAboardAtSpawn;
             public bool raidHasCrewAtSpawn;
+            public bool driverReseatRollbackPassed;
+            public bool cargoFaultsPassed;
             public float raidRequestedPoints;
             public float raidVehiclePointsSpent;
             public float raidPawnCombatPowerSum;
@@ -935,12 +1508,15 @@ namespace TurboMegaMod
             public bool reloadLordPresent;
             public string visitVehicleDefName = string.Empty;
             public bool visitIsCargoHauler;
+            public bool visitHasDriverAtSpawn;
             public int visitTrunkStockCount;
             public bool visitTruckArrived;
             public bool visitTraderAvailable;
             public bool visitTrunkGoodsExposed;
             public bool visitTradeSessionOpened;
             public bool visitTruckDeparted;
+            public bool visitEdgeStallFallbackPassed;
+            public bool visitClaimedTruckSafePassed;
             public bool insufficientBudgetRejected;
             public bool captiveRemained;
             public bool visitorDeparted;

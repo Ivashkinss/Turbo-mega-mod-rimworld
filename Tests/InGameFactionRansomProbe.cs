@@ -15,20 +15,31 @@ public static class FactionRansomLaunch
     // Fault injection only controls GenPlace availability; the escrow, coins,
     // placement, Scribe and release all use the real production implementation.
     public static int dropMode,allowedSilver=-1;
+    public static Pawn observedExit;
+    public static bool? observedCaravanPermission;
     static FactionRansomLaunch(){
         var args=Environment.GetCommandLineArgs();if(!args.Any(a=>a=="-tmm-ransom-probe"||a=="-tmm-ransom-reload"))return;
         var h=new Harmony("tmm.test.ransom.placement");
         h.Patch(AccessTools.PropertyGetter(typeof(MapTemperature),"OutdoorTemp"),prefix:new HarmonyMethod(typeof(FactionRansomLaunch),"Temp"));
         foreach(var m in typeof(GenPlace).GetMethods().Where(m=>m.Name=="TryPlaceThing"&&m.ReturnType==typeof(bool)&&m.GetParameters()[0].ParameterType==typeof(Thing)))h.Patch(m,prefix:new HarmonyMethod(typeof(FactionRansomLaunch),"Place"));
+        var afterReleasePrefix = new HarmonyMethod(typeof(FactionRansomLaunch), "ObserveExit")
+        {
+            after = new[] { "turbomegamod.ransom.exit" }
+        };
+        h.Patch(AccessTools.Method(typeof(Pawn), "ExitMap", new[] { typeof(bool), typeof(Rot4) }), prefix: afterReleasePrefix);
         if(args.Contains("-tmm-ransom-reload"))LongEventHandler.ExecuteWhenFinished(()=>GameDataSaveLoader.LoadGame("TMM-FactionRansom"));
     }
     private static bool Temp(ref float __result){__result=21;return false;}
+    private static void ObserveExit(Pawn __instance, bool allowedToJoinOrCreateCaravan)
+    {
+        if (__instance == observedExit) observedCaravanPermission = allowedToJoinOrCreateCaravan;
+    }
     private static bool Place(Thing __0,ref bool __result){if(__0.def!=ThingDefOf.Silver||dropMode==2)return true;if(dropMode==1){if(allowedSilver<0)allowedSilver=__0.thingIDNumber;if(allowedSilver==__0.thingIDNumber)return true;}__result=false;return false;}
 }
 public sealed class FactionRansomProbe:MapComponent
 {
     private Pawn accepted,refused,deceived;private Faction home;private Building_ComplexDesk desk;
-    private bool done,ui,saved,afterDeception;private int checks,stage,start,initialSilver,deceptionTick,acceptedPrice,refusedPrice,deceivedPrice,firstPayment;private string error;
+    private bool done,ui,saved,afterDeception,savedDuringExit;private int checks,stage,start,initialSilver,deceptionTick,acceptedPrice,refusedPrice,deceivedPrice,firstPayment;private string error;
     public FactionRansomProbe(Map map):base(map){}
     private FactionRansoms Book{get{return Current.Game.GetComponent<FactionRansoms>();}}
     private WorkBuyouts Labour{get{return Current.Game.GetComponent<WorkBuyouts>();}}
@@ -47,10 +58,11 @@ public sealed class FactionRansomProbe:MapComponent
     }
     private void Setup(){
         map.fogGrid.ClearAllFog();foreach(var p in map.mapPawns.FreeColonistsSpawned)Wait(p);
-        foreach(var cell in new CellRect(0,0,65,65)){foreach(var t in cell.GetThingList(map).ToArray())if(t is Building||t is Plant||t is Filth){if(t.def.destroyable)t.Destroy();else t.DeSpawn();}map.terrainGrid.SetTerrain(cell,TerrainDefOf.Soil);map.roofGrid.SetRoof(cell,null);}
+        var pad=new CellRect(0,0,65,65);
+        foreach(var cell in pad){foreach(var t in cell.GetThingList(map).ToArray())if(t is Building||t is Plant||t is Filth){if(t.def.destroyable)t.Destroy();else{IntVec3 safe;if(!CellFinder.TryFindRandomCellNear(map.Center,map,40,sc=>!pad.Contains(sc)&&sc.Standable(map),out safe))safe=map.Center;t.DeSpawn();GenSpawn.Spawn(t,safe,map);}}map.terrainGrid.SetTerrain(cell,TerrainDefOf.Soil);map.roofGrid.SetRoof(cell,null);}
         Area_Allowed area;map.areaManager.TryMakeNewAllowed(out area);foreach(var cell in new CellRect(36,36,24,21))area[cell]=true;
         desk=(Building_ComplexDesk)Build("TMM_ComplexDesk",new IntVec3(40,0,37));desk.area=area;desk.vipChance=0;map.regionAndRoomUpdater.RebuildAllRegionsAndRooms();desk.ApplyServiceAreas();
-        home=Find.FactionManager.AllFactionsListForReading.First(f=>!f.IsPlayer&&f.def.humanlikeFaction&&!f.defeated&&!f.HostileTo(Faction.OfPlayer)&&f.def.defName!="TMM_HellFaction");
+        home=Find.FactionManager.AllFactionsListForReading.First(f=>!f.IsPlayer&&f.def.humanlikeFaction&&!f.defeated&&f.HostileTo(Faction.OfPlayer)&&TurboMegaMod.Ransom.FactionRansomPricing.CalculateQuote(1000,f.def.defName,100).IsAllowed);
         const int partialPaymentPercent=200;
         accepted=Slave(true,new IntVec3(41,0,43),percent:partialPaymentPercent);refused=Slave(false,new IntVec3(44,0,46),true);deceived=Slave(true,new IntVec3(48,0,43));
         acceptedPrice=FactionRansoms.Quote(accepted,partialPaymentPercent).PriceSilver;refusedPrice=FactionRansoms.Quote(refused,100).PriceSilver;deceivedPrice=FactionRansoms.Quote(deceived,100).PriceSilver;firstPayment=ThingDefOf.Silver.stackLimit;initialSilver=Floor;var old=Labour.Begin(accepted,1200);Labour.Credit(accepted,"legacy-earned",100,false);
@@ -93,20 +105,68 @@ public sealed class FactionRansomProbe:MapComponent
             deceptionTick=c.deceptionTick;Check(!FactionRansoms.Deceive(deceived)&&c.deceptionTick==deceptionTick&&Book.totalRansomIncome==acceptedPrice+deceivedPrice,"Repeat deception changed history/income");
             afterDeception=true;GameDataSaveLoader.SaveGame("TMM-FactionRansom");Finish(true);return;
         }
+        if (savedDuringExit && stage == 0)
+        {
+            Check(accepted.Spawned && a.pendingFactionExit && a.released && accepted.guest.Released &&
+                accepted.CurJob != null && accepted.CurJob.exitMapOnArrival && !accepted.HostileTo(Faction.OfPlayer),
+                "Loading the in-progress exit lost its pending flag, neutral status or exit job");
+            start = GuestDossiers.Now;
+            stage = 2;
+            Find.TickManager.CurTimeSpeed = TimeSpeed.Normal;
+            return;
+        }
         if(stage==0){
             Check(c.deceived&&c.deceptionTick==deceptionTick&&c.originalFaction==home&&c.targetAmount==deceivedPrice&&c.IsFullyPaid&&!c.released,"Deception history failed actual load");
             Check(a.IsFullyPaid&&!a.deceived&&!a.released&&Book.totalRansomIncome==acceptedPrice+deceivedPrice&&Floor==initialSilver+acceptedPrice+deceivedPrice,"Paid pending release failed actual load");
+            Check(home.HostileTo(Faction.OfPlayer),"Ransom fixture must test a hostile original faction");
+            var guard=map.mapPawns.FreeColonistsSpawned.First();
+            guard.pather.StopDead();guard.Position=accepted.Position+new IntVec3(2,0,0);guard.Notify_Teleported();
             var cargo=ThingMaker.MakeThing(ThingDefOf.Steel);cargo.stackCount=5;GenSpawn.Spawn(cargo,accepted.Position,map);Check(accepted.carryTracker.TryStartCarry(cargo,5,false)==5,"Release cargo fixture failed");
-            Check(FactionRansoms.Release(accepted)&&a.released&&!a.deceived&&accepted.Faction==home,"Honest native release failed");
+            Check(FactionRansoms.Release(accepted)&&a.released&&a.pendingFactionExit&&!a.deceived&&accepted.guest.Released,"Honest native release failed");
+            Check(!accepted.HostileTo(Faction.OfPlayer)&&!guard.HostileTo(accepted)&&!GenHostility.IsActiveThreatToPlayer(accepted),"Released hostile-faction slave turned hostile while exiting");
+            Check(accepted.CurJob!=null&&accepted.CurJob.exitMapOnArrival,"Released slave was not sent to map exit");
             Check(cargo.Spawned&&cargo.stackCount==5&&accepted.carryTracker.CarriedThing==null&&accepted.inventory.innerContainer.Where(t=>t.def==ThingDefOf.Steel).Sum(t=>t.stackCount)==3,"Native release lost held cargo/personal inventory");
-            Check(FactionRansoms.Release(deceived)&&c.released&&c.deceived&&c.deceptionTick==deceptionTick&&deceived.Faction==home,"Late honest release erased prior deception");
+            Check(FactionRansoms.Release(deceived)&&c.released&&c.pendingFactionExit&&c.deceived&&c.deceptionTick==deceptionTick&&deceived.guest.Released,"Late honest release erased prior deception");
+            Check(!deceived.HostileTo(Faction.OfPlayer)&&!guard.HostileTo(deceived),"Late released hostile-faction slave turned hostile while exiting");
             Check(!FactionRansoms.Release(accepted)&&!FactionRansoms.Release(deceived)&&Book.totalRansomIncome==acceptedPrice+deceivedPrice&&Floor==initialSilver+acceptedPrice+deceivedPrice,"Repeat release paid or ran twice");
+            Wait(accepted);
+            Check(accepted.Spawned && a.pendingFactionExit && !accepted.CurJob.exitMapOnArrival,"Could not interrupt a genuine released-pawn exit");
             start=GuestDossiers.Now;stage=1;Find.TickManager.CurTimeSpeed=TimeSpeed.Normal;return;
         }
+        if (stage == 1)
+        {
+            if (GuestDossiers.Now - start > 1200 || !accepted.Spawned)
+                throw new Exception("Interrupted release did not resume on the map in time");
+            if (accepted.CurJob == null || !accepted.CurJob.exitMapOnArrival) return;
+            Check(a.pendingFactionExit && accepted.guest.Released && !accepted.HostileTo(Faction.OfPlayer),"Resumed release lost pending exit or neutral status");
+            savedDuringExit = true;
+            GameDataSaveLoader.SaveGame("TMM-FactionRansom");
+            Finish(true);
+            return;
+        }
         if(accepted.Spawned||deceived.Spawned){if(GuestDossiers.Now-start>8000)throw new Exception("Native released pawns did not actually leave");return;}
-        Check(a.released&&c.released&&c.deceived&&accepted.Faction==home&&deceived.Faction==home,"Real map exit lost history or original faction");Finish(true);
+        Check(a.released&&c.released&&!a.pendingFactionExit&&!c.pendingFactionExit&&c.deceived&&!accepted.Dead&&!deceived.Dead&&accepted.Faction==home&&deceived.Faction==home&&!accepted.IsSlave&&accepted.HostFaction==null,"Real map exit lost history, survival, or original faction");
+        if(Find.WorldPawns!=null&&Find.WorldPawns.Contains(accepted))Find.WorldPawns.RemovePawn(accepted);
+        var otherFac=Find.FactionManager.AllFactionsListForReading.First(f=>!f.IsPlayer&&f!=home&&f.def.humanlikeFaction&&!f.HostileTo(Faction.OfPlayer));
+        accepted.SetFaction(otherFac);GenSpawn.Spawn(accepted,map.Center,map);
+        Check(accepted.Faction==otherFac,"Second-exit setup faction mismatch before ExitMap");
+        accepted.ExitMap(true,Rot4.North);
+        var bAccepted=Labour.Entry(accepted);
+        Check(accepted.Faction==otherFac&&accepted.Faction!=home&&!a.pendingFactionExit&&a.released,"Old ransom history re-applied on subsequent ExitMap: fac="+(accepted.Faction==null?"null":accepted.Faction.Name)+" expected="+otherFac.Name+" pending="+a.pendingFactionExit+" rel="+a.released+" spawned="+accepted.Spawned+" bPending="+(bAccepted==null?"null":bAccepted.pendingFactionExit.ToString()));
+        if (Find.WorldPawns.Contains(accepted)) Find.WorldPawns.RemovePawn(accepted);
+        GenSpawn.Spawn(accepted,map.Center,map);
+        accepted.guest.Released = true;
+        a.pendingFactionExit = true;
+        accepted.guest.Released = false;
+        FactionRansomLaunch.observedExit = accepted;
+        FactionRansomLaunch.observedCaravanPermission = null;
+        try { accepted.ExitMap(true,Rot4.North); }
+        finally { FactionRansomLaunch.observedExit = null; }
+        Check(FactionRansomLaunch.observedCaravanPermission == true && !a.pendingFactionExit &&
+            accepted.Faction == otherFac && a.released, "Immediate exit after cancellation suppressed caravans or restored the old faction");
+        Finish(true);
     }
-    public override void ExposeData(){base.ExposeData();Scribe_References.Look(ref accepted,"rpAccepted");Scribe_References.Look(ref refused,"rpRefused");Scribe_References.Look(ref deceived,"rpDeceived");Scribe_References.Look(ref home,"rpHome");Scribe_References.Look(ref desk,"rpDesk");Scribe_Values.Look(ref saved,"rpSaved");Scribe_Values.Look(ref afterDeception,"rpAfterDeception");Scribe_Values.Look(ref initialSilver,"rpFloor");Scribe_Values.Look(ref acceptedPrice,"rpAcceptedPrice",1200);Scribe_Values.Look(ref refusedPrice,"rpRefusedPrice",1600);Scribe_Values.Look(ref deceivedPrice,"rpDeceivedPrice",350);Scribe_Values.Look(ref firstPayment,"rpFirstPayment",500);Scribe_Values.Look(ref deceptionTick,"rpDeceptionTick");}
+    public override void ExposeData(){base.ExposeData();Scribe_References.Look(ref accepted,"rpAccepted");Scribe_References.Look(ref refused,"rpRefused");Scribe_References.Look(ref deceived,"rpDeceived");Scribe_References.Look(ref home,"rpHome");Scribe_References.Look(ref desk,"rpDesk");Scribe_Values.Look(ref saved,"rpSaved");Scribe_Values.Look(ref afterDeception,"rpAfterDeception");Scribe_Values.Look(ref savedDuringExit,"rpSavedDuringExit");Scribe_Values.Look(ref initialSilver,"rpFloor");Scribe_Values.Look(ref acceptedPrice,"rpAcceptedPrice",1200);Scribe_Values.Look(ref refusedPrice,"rpRefusedPrice",1600);Scribe_Values.Look(ref deceivedPrice,"rpDeceivedPrice",350);Scribe_Values.Look(ref firstPayment,"rpFirstPayment",500);Scribe_Values.Look(ref deceptionTick,"rpDeceptionTick");}
     public override void MapComponentUpdate(){bool reload=Environment.GetCommandLineArgs().Contains("-tmm-ransom-reload");if(done||Find.CurrentMap!=map||(!reload&&!Environment.GetCommandLineArgs().Contains("-tmm-ransom-probe")))return;try{if(reload)Reload();else Setup();}catch(Exception e){error=e.ToString();Finish(reload);}}
     private void Finish(bool reload){done=true;File.WriteAllText(Path.Combine(GenFilePaths.SaveDataFolderPath,reload?"FactionRansomReloadProbe.json":"FactionRansomProbe.json"),"{\"passed\":"+(error==null?"true":"false")+",\"checks\":"+checks+",\"afterDeception\":"+(afterDeception?"true":"false")+",\"errors\":"+(error==null?"[]":"["+Q(error)+"]")+"}");}
     public override void MapComponentOnGUI(){if(ui||!done||accepted==null||Event.current.type!=EventType.Repaint)return;ui=true;string e=null;try{new Dialog_WorkBuyout(accepted).DoWindowContents(new Rect(0,0,660,610));new Dialog_WorkBuyout(refused).DoWindowContents(new Rect(0,0,660,610));}catch(Exception x){e=x.ToString();}File.WriteAllText(Path.Combine(GenFilePaths.SaveDataFolderPath,"FactionRansomUiProbe.json"),"{\"passed\":"+(e==null?"true":"false")+",\"visualLayoutInspected\":false,\"error\":"+(e==null?"null":Q(e))+"}");}

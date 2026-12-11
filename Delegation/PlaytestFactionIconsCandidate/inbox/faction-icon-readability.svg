@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1072 540" width="1072" height="540" role="img" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<title>Читаемость значков поселений: Анклав и Кланы нечисти</title>
+<desc>Лучший вариант: «подложка-кайма» (середина каждой тройки). Параметры: силуэт без изменений в масштабе 100% (окраска фракции сохранена); кайма снаружи края и вокруг внутренних отверстий толщиной 1 px (обводка 2 px под силуэтом, stroke-linejoin=round); цвет каймы #F3EEDF, непрозрачность 100%. Для 16 px оставить 1 px, для 24–32 px можно 1–1,25 px. Круглый фон (#E8E4DA, граница 0,75 px #1B1B1D, силуэт 72% диаметра) читается хуже на 16 px, так как силуэт уменьшается примерно до 11,5 px. Тестовые цвета #29292E и #4D0D1A игровые значения не меняют.</desc>
+<defs>
+<symbol id="enc" viewBox="123 298 584 584"><path d="M151,480 A287,287 0 1 0 679,480 L661,480 A262,262 0 1 1 169,480 Z"/><path d="M415.0,300.0 L424.2,328.3 L454.0,328.3 L429.9,345.8 L439.1,374.2 L415.0,356.7 L390.9,374.2 L400.1,345.8 L376.0,328.3 L405.8,328.3Z M290.0,339.0 L298.1,363.9 L324.2,363.9 L303.1,379.2 L311.2,404.1 L290.0,388.8 L268.8,404.1 L276.9,379.2 L255.8,363.9 L281.9,363.9Z M540.0,339.0 L548.1,363.9 L574.2,363.9 L553.1,379.2 L561.2,404.1 L540.0,388.8 L518.8,404.1 L526.9,379.2 L505.8,363.9 L531.9,363.9Z M191.0,427.1 L205.3,449.9 L231.4,443.4 L214.1,464.0 L228.3,486.8 L203.4,476.7 L186.1,497.3 L188.0,470.5 L163.1,460.4 L189.2,453.9Z M639.0,427.1 L640.8,453.9 L666.9,460.4 L642.0,470.5 L643.9,497.3 L626.6,476.7 L601.7,486.8 L615.9,464.0 L598.6,443.4 L624.7,449.9Z"/><path fill-rule="evenodd" d="M210,517 L268,495 L372,522 L368,500 L385,478 L410,468 L438,472 L458,490 L497,512 L468,525 L462,528 L562,495 L620,517 L530,593 L594,603 L500,660 L540,690 L475,722 L468,775 L415,803 L362,775 L355,722 L290,690 L330,660 L236,603 L300,593 Z M372,600 L415,625 L458,600 L458,622 L415,650 L372,622 Z"/></symbol>
+<symbol id="mon" viewBox="895 300 580 580"><path d="M1375,375 A287.5,287.5 0 1 0 1468,615 A213.7,213.7 0 1 1 1375,375 Z"/><path fill-rule="evenodd" d="M1100,520 L1150,498 L1355,486 L1405,492 L1382,556 L1398,676 L1320,721 L1180,721 L1100,692 L1170,558 L1128,560 Z M1232,548 L1325,548 L1322,668 L1232,668 Z"/></symbol>
+<pattern id="p0" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="0.8" fill="#8a7a4a" opacity=".35"/><circle cx="10" cy="10" r="0.7" fill="#fff" opacity=".25"/></pattern>
+<pattern id="p1" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M2,6 l6,-2 l4,3 l-3,4 l-6,-1z" fill="#000" opacity=".12"/><path d="M13,16 l5,-2 l3,3 l-4,3z" fill="#fff" opacity=".10"/></pattern>
+<pattern id="p2" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M2,10 l1,-6 M7,11 l1,-7 M10,8 l-1,-4" stroke="#6f9a58" stroke-width=".8" opacity=".35"/></pattern>
+</defs>
+<rect width="1072" height="540" fill="#161B22"/>
+<text x="24" y="34" font-size="20" font-weight="700" fill="#F1F3F6">Читаемость значков поселений · 16 / 24 / 32 px</text>
+<text x="24" y="54" font-size="12" fill="#9AA5B1">Слева направо в каждой тройке: текущий одноцветный вид · подложка-кайма · круглый фон. Цвет силуэта сохранён.</text>
+<rect x="24" y="70" width="500" height="400" rx="6" fill="#242C37"/>
+<text x="38" y="94" font-size="15" font-weight="700" fill="#F1F3F6">Анклав</text>
+<text x="100" y="94" font-size="11" fill="#8794A3">TMM_EnclaveFaction</text>
+<text x="184.0" y="118" font-size="11" font-weight="600" fill="#C5CDD6" text-anchor="middle">Текущий</text>
+<text x="144.0" y="133" font-size="9" fill="#8794A3" text-anchor="middle">16</text>
+<text x="184.0" y="133" font-size="9" fill="#8794A3" text-anchor="middle">24</text>
+<text x="224.0" y="133" font-size="9" fill="#8794A3" text-anchor="middle">32</text>
+<text x="316.0" y="118" font-size="11" font-weight="600" fill="#8BD3A0" text-anchor="middle">Подложка-кайма</text>
+<text x="276.0" y="133" font-size="9" fill="#8794A3" text-anchor="middle">16</text>
+<text x="316.0" y="133" font-size="9" fill="#8794A3" text-anchor="middle">24</text>
+<text x="356.0" y="133" font-size="9" fill="#8794A3" text-anchor="middle">32</text>
+<text x="448.0" y="118" font-size="11" font-weight="600" fill="#C5CDD6" text-anchor="middle">Круглый фон</text>
+<text x="408.0" y="133" font-size="9" fill="#8794A3" text-anchor="middle">16</text>
+<text x="448.0" y="133" font-size="9" fill="#8794A3" text-anchor="middle">24</text>
+<text x="488.0" y="133" font-size="9" fill="#8794A3" text-anchor="middle">32</text>
+<rect x="32" y="142" width="484" height="92" rx="4" fill="#D8C79A"/>
+<rect x="32" y="142" width="484" height="92" rx="4" fill="url(#p0)"/>
+<text x="40" y="158" font-size="11" font-weight="700" fill="#1B1B1D">Песок #D8C79A</text>
+<rect x="40" y="168" width="9" height="9" fill="#29292E" stroke="#1B1B1D" stroke-width=".6" opacity="1"/>
+<text x="54" y="176" font-size="10" fill="#1B1B1D">#29292E</text>
+<use href="#enc" x="136.0" y="162.0" width="16" height="16" fill="#29292E"/>
+<use href="#enc" x="172.0" y="158.0" width="24" height="24" fill="#29292E"/>
+<use href="#enc" x="208.0" y="154.0" width="32" height="32" fill="#29292E"/>
+<use href="#enc" x="268.0" y="162.0" width="16" height="16" fill="none" stroke="#F3EEDF" stroke-width="73.0" stroke-linejoin="round"/><use href="#enc" x="268.0" y="162.0" width="16" height="16" fill="#29292E"/>
+<use href="#enc" x="304.0" y="158.0" width="24" height="24" fill="none" stroke="#F3EEDF" stroke-width="48.7" stroke-linejoin="round"/><use href="#enc" x="304.0" y="158.0" width="24" height="24" fill="#29292E"/>
+<use href="#enc" x="340.0" y="154.0" width="32" height="32" fill="none" stroke="#F3EEDF" stroke-width="36.5" stroke-linejoin="round"/><use href="#enc" x="340.0" y="154.0" width="32" height="32" fill="#29292E"/>
+<circle cx="408.0" cy="170" r="7.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#enc" x="402.24" y="164.24" width="11.52" height="11.52" fill="#29292E"/>
+<circle cx="448.0" cy="170" r="11.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#enc" x="439.36" y="161.36" width="17.28" height="17.28" fill="#29292E"/>
+<circle cx="488.0" cy="170" r="15.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#enc" x="476.48" y="158.48" width="23.04" height="23.04" fill="#29292E"/>
+<rect x="40" y="212" width="9" height="9" fill="#4D0D1A" stroke="#1B1B1D" stroke-width=".6" opacity="1"/>
+<text x="54" y="220" font-size="10" fill="#1B1B1D">#4D0D1A</text>
+<use href="#enc" x="136.0" y="206.0" width="16" height="16" fill="#4D0D1A"/>
+<use href="#enc" x="172.0" y="202.0" width="24" height="24" fill="#4D0D1A"/>
+<use href="#enc" x="208.0" y="198.0" width="32" height="32" fill="#4D0D1A"/>
+<use href="#enc" x="268.0" y="206.0" width="16" height="16" fill="none" stroke="#F3EEDF" stroke-width="73.0" stroke-linejoin="round"/><use href="#enc" x="268.0" y="206.0" width="16" height="16" fill="#4D0D1A"/>
+<use href="#enc" x="304.0" y="202.0" width="24" height="24" fill="none" stroke="#F3EEDF" stroke-width="48.7" stroke-linejoin="round"/><use href="#enc" x="304.0" y="202.0" width="24" height="24" fill="#4D0D1A"/>
+<use href="#enc" x="340.0" y="198.0" width="32" height="32" fill="none" stroke="#F3EEDF" stroke-width="36.5" stroke-linejoin="round"/><use href="#enc" x="340.0" y="198.0" width="32" height="32" fill="#4D0D1A"/>
+<circle cx="408.0" cy="214" r="7.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#enc" x="402.24" y="208.24" width="11.52" height="11.52" fill="#4D0D1A"/>
+<circle cx="448.0" cy="214" r="11.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#enc" x="439.36" y="205.36" width="17.28" height="17.28" fill="#4D0D1A"/>
+<circle cx="488.0" cy="214" r="15.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#enc" x="476.48" y="202.48" width="23.04" height="23.04" fill="#4D0D1A"/>
+<rect x="32" y="242" width="484" height="92" rx="4" fill="#6E7076"/>
+<rect x="32" y="242" width="484" height="92" rx="4" fill="url(#p1)"/>
+<text x="40" y="258" font-size="11" font-weight="700" fill="#F4F4F4">Камень #6E7076</text>
+<rect x="40" y="268" width="9" height="9" fill="#29292E" stroke="#F4F4F4" stroke-width=".6" opacity="1"/>
+<text x="54" y="276" font-size="10" fill="#F4F4F4">#29292E</text>
+<use href="#enc" x="136.0" y="262.0" width="16" height="16" fill="#29292E"/>
+<use href="#enc" x="172.0" y="258.0" width="24" height="24" fill="#29292E"/>
+<use href="#enc" x="208.0" y="254.0" width="32" height="32" fill="#29292E"/>
+<use href="#enc" x="268.0" y="262.0" width="16" height="16" fill="none" stroke="#F3EEDF" stroke-width="73.0" stroke-linejoin="round"/><use href="#enc" x="268.0" y="262.0" width="16" height="16" fill="#29292E"/>
+<use href="#enc" x="304.0" y="258.0" width="24" height="24" fill="none" stroke="#F3EEDF" stroke-width="48.7" stroke-linejoin="round"/><use href="#enc" x="304.0" y="258.0" width="24" height="24" fill="#29292E"/>
+<use href="#enc" x="340.0" y="254.0" width="32" height="32" fill="none" stroke="#F3EEDF" stroke-width="36.5" stroke-linejoin="round"/><use href="#enc" x="340.0" y="254.0" width="32" height="32" fill="#29292E"/>
+<circle cx="408.0" cy="270" r="7.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#enc" x="402.24" y="264.24" width="11.52" height="11.52" fill="#29292E"/>
+<circle cx="448.0" cy="270" r="11.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#enc" x="439.36" y="261.36" width="17.28" height="17.28" fill="#29292E"/>
+<circle cx="488.0" cy="270" r="15.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#enc" x="476.48" y="258.48" width="23.04" height="23.04" fill="#29292E"/>
+<rect x="40" y="312" width="9" height="9" fill="#4D0D1A" stroke="#F4F4F4" stroke-width=".6" opacity="1"/>
+<text x="54" y="320" font-size="10" fill="#F4F4F4">#4D0D1A</text>
+<use href="#enc" x="136.0" y="306.0" width="16" height="16" fill="#4D0D1A"/>
+<use href="#enc" x="172.0" y="302.0" width="24" height="24" fill="#4D0D1A"/>
+<use href="#enc" x="208.0" y="298.0" width="32" height="32" fill="#4D0D1A"/>
+<use href="#enc" x="268.0" y="306.0" width="16" height="16" fill="none" stroke="#F3EEDF" stroke-width="73.0" stroke-linejoin="round"/><use href="#enc" x="268.0" y="306.0" width="16" height="16" fill="#4D0D1A"/>
+<use href="#enc" x="304.0" y="302.0" width="24" height="24" fill="none" stroke="#F3EEDF" stroke-width="48.7" stroke-linejoin="round"/><use href="#enc" x="304.0" y="302.0" width="24" height="24" fill="#4D0D1A"/>
+<use href="#enc" x="340.0" y="298.0" width="32" height="32" fill="none" stroke="#F3EEDF" stroke-width="36.5" stroke-linejoin="round"/><use href="#enc" x="340.0" y="298.0" width="32" height="32" fill="#4D0D1A"/>
+<circle cx="408.0" cy="314" r="7.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#enc" x="402.24" y="308.24" width="11.52" height="11.52" fill="#4D0D1A"/>
+<circle cx="448.0" cy="314" r="11.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#enc" x="439.36" y="305.36" width="17.28" height="17.28" fill="#4D0D1A"/>
+<circle cx="488.0" cy="314" r="15.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#enc" x="476.48" y="302.48" width="23.04" height="23.04" fill="#4D0D1A"/>
+<rect x="32" y="342" width="484" height="92" rx="4" fill="#2F4A30"/>
+<rect x="32" y="342" width="484" height="92" rx="4" fill="url(#p2)"/>
+<text x="40" y="358" font-size="11" font-weight="700" fill="#F4F4F4">Зелень #2F4A30</text>
+<rect x="40" y="368" width="9" height="9" fill="#29292E" stroke="#F4F4F4" stroke-width=".6" opacity="1"/>
+<text x="54" y="376" font-size="10" fill="#F4F4F4">#29292E</text>
+<use href="#enc" x="136.0" y="362.0" width="16" height="16" fill="#29292E"/>
+<use href="#enc" x="172.0" y="358.0" width="24" height="24" fill="#29292E"/>
+<use href="#enc" x="208.0" y="354.0" width="32" height="32" fill="#29292E"/>
+<use href="#enc" x="268.0" y="362.0" width="16" height="16" fill="none" stroke="#F3EEDF" stroke-width="73.0" stroke-linejoin="round"/><use href="#enc" x="268.0" y="362.0" width="16" height="16" fill="#29292E"/>
+<use href="#enc" x="304.0" y="358.0" width="24" height="24" fill="none" stroke="#F3EEDF" stroke-width="48.7" stroke-linejoin="round"/><use href="#enc" x="304.0" y="358.0" width="24" height="24" fill="#29292E"/>
+<use href="#enc" x="340.0" y="354.0" width="32" height="32" fill="none" stroke="#F3EEDF" stroke-width="36.5" stroke-linejoin="round"/><use href="#enc" x="340.0" y="354.0" width="32" height="32" fill="#29292E"/>
+<circle cx="408.0" cy="370" r="7.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#enc" x="402.24" y="364.24" width="11.52" height="11.52" fill="#29292E"/>
+<circle cx="448.0" cy="370" r="11.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#enc" x="439.36" y="361.36" width="17.28" height="17.28" fill="#29292E"/>
+<circle cx="488.0" cy="370" r="15.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#enc" x="476.48" y="358.48" width="23.04" height="23.04" fill="#29292E"/>
+<rect x="40" y="412" width="9" height="9" fill="#4D0D1A" stroke="#F4F4F4" stroke-width=".6" opacity="1"/>
+<text x="54" y="420" font-size="10" fill="#F4F4F4">#4D0D1A</text>
+<use href="#enc" x="136.0" y="406.0" width="16" height="16" fill="#4D0D1A"/>
+<use href="#enc" x="172.0" y="402.0" width="24" height="24" fill="#4D0D1A"/>
+<use href="#enc" x="208.0" y="398.0" width="32" height="32" fill="#4D0D1A"/>
+<use href="#enc" x="268.0" y="406.0" width="16" height="16" fill="none" stroke="#F3EEDF" stroke-width="73.0" stroke-linejoin="round"/><use href="#enc" x="268.0" y="406.0" width="16" height="16" fill="#4D0D1A"/>
+<use href="#enc" x="304.0" y="402.0" width="24" height="24" fill="none" stroke="#F3EEDF" stroke-width="48.7" stroke-linejoin="round"/><use href="#enc" x="304.0" y="402.0" width="24" height="24" fill="#4D0D1A"/>
+<use href="#enc" x="340.0" y="398.0" width="32" height="32" fill="none" stroke="#F3EEDF" stroke-width="36.5" stroke-linejoin="round"/><use href="#enc" x="340.0" y="398.0" width="32" height="32" fill="#4D0D1A"/>
+<circle cx="408.0" cy="414" r="7.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#enc" x="402.24" y="408.24" width="11.52" height="11.52" fill="#4D0D1A"/>
+<circle cx="448.0" cy="414" r="11.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#enc" x="439.36" y="405.36" width="17.28" height="17.28" fill="#4D0D1A"/>
+<circle cx="488.0" cy="414" r="15.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#enc" x="476.48" y="402.48" width="23.04" height="23.04" fill="#4D0D1A"/>
+<rect x="548" y="70" width="500" height="400" rx="6" fill="#242C37"/>
+<text x="562" y="94" font-size="15" font-weight="700" fill="#F1F3F6">Кланы нечисти</text>
+<text x="687" y="94" font-size="11" fill="#8794A3">TMM_MonsterClansFaction</text>
+<text x="708.0" y="118" font-size="11" font-weight="600" fill="#C5CDD6" text-anchor="middle">Текущий</text>
+<text x="668.0" y="133" font-size="9" fill="#8794A3" text-anchor="middle">16</text>
+<text x="708.0" y="133" font-size="9" fill="#8794A3" text-anchor="middle">24</text>
+<text x="748.0" y="133" font-size="9" fill="#8794A3" text-anchor="middle">32</text>
+<text x="840.0" y="118" font-size="11" font-weight="600" fill="#8BD3A0" text-anchor="middle">Подложка-кайма</text>
+<text x="800.0" y="133" font-size="9" fill="#8794A3" text-anchor="middle">16</text>
+<text x="840.0" y="133" font-size="9" fill="#8794A3" text-anchor="middle">24</text>
+<text x="880.0" y="133" font-size="9" fill="#8794A3" text-anchor="middle">32</text>
+<text x="972.0" y="118" font-size="11" font-weight="600" fill="#C5CDD6" text-anchor="middle">Круглый фон</text>
+<text x="932.0" y="133" font-size="9" fill="#8794A3" text-anchor="middle">16</text>
+<text x="972.0" y="133" font-size="9" fill="#8794A3" text-anchor="middle">24</text>
+<text x="1012.0" y="133" font-size="9" fill="#8794A3" text-anchor="middle">32</text>
+<rect x="556" y="142" width="484" height="92" rx="4" fill="#D8C79A"/>
+<rect x="556" y="142" width="484" height="92" rx="4" fill="url(#p0)"/>
+<text x="564" y="158" font-size="11" font-weight="700" fill="#1B1B1D">Песок #D8C79A</text>
+<rect x="564" y="168" width="9" height="9" fill="#29292E" stroke="#1B1B1D" stroke-width=".6" opacity="1"/>
+<text x="578" y="176" font-size="10" fill="#1B1B1D">#29292E</text>
+<use href="#mon" x="660.0" y="162.0" width="16" height="16" fill="#29292E"/>
+<use href="#mon" x="696.0" y="158.0" width="24" height="24" fill="#29292E"/>
+<use href="#mon" x="732.0" y="154.0" width="32" height="32" fill="#29292E"/>
+<use href="#mon" x="792.0" y="162.0" width="16" height="16" fill="none" stroke="#F3EEDF" stroke-width="72.5" stroke-linejoin="round"/><use href="#mon" x="792.0" y="162.0" width="16" height="16" fill="#29292E"/>
+<use href="#mon" x="828.0" y="158.0" width="24" height="24" fill="none" stroke="#F3EEDF" stroke-width="48.3" stroke-linejoin="round"/><use href="#mon" x="828.0" y="158.0" width="24" height="24" fill="#29292E"/>
+<use href="#mon" x="864.0" y="154.0" width="32" height="32" fill="none" stroke="#F3EEDF" stroke-width="36.2" stroke-linejoin="round"/><use href="#mon" x="864.0" y="154.0" width="32" height="32" fill="#29292E"/>
+<circle cx="932.0" cy="170" r="7.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#mon" x="926.24" y="164.24" width="11.52" height="11.52" fill="#29292E"/>
+<circle cx="972.0" cy="170" r="11.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#mon" x="963.36" y="161.36" width="17.28" height="17.28" fill="#29292E"/>
+<circle cx="1012.0" cy="170" r="15.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#mon" x="1000.48" y="158.48" width="23.04" height="23.04" fill="#29292E"/>
+<rect x="564" y="212" width="9" height="9" fill="#4D0D1A" stroke="#1B1B1D" stroke-width=".6" opacity="1"/>
+<text x="578" y="220" font-size="10" fill="#1B1B1D">#4D0D1A</text>
+<use href="#mon" x="660.0" y="206.0" width="16" height="16" fill="#4D0D1A"/>
+<use href="#mon" x="696.0" y="202.0" width="24" height="24" fill="#4D0D1A"/>
+<use href="#mon" x="732.0" y="198.0" width="32" height="32" fill="#4D0D1A"/>
+<use href="#mon" x="792.0" y="206.0" width="16" height="16" fill="none" stroke="#F3EEDF" stroke-width="72.5" stroke-linejoin="round"/><use href="#mon" x="792.0" y="206.0" width="16" height="16" fill="#4D0D1A"/>
+<use href="#mon" x="828.0" y="202.0" width="24" height="24" fill="none" stroke="#F3EEDF" stroke-width="48.3" stroke-linejoin="round"/><use href="#mon" x="828.0" y="202.0" width="24" height="24" fill="#4D0D1A"/>
+<use href="#mon" x="864.0" y="198.0" width="32" height="32" fill="none" stroke="#F3EEDF" stroke-width="36.2" stroke-linejoin="round"/><use href="#mon" x="864.0" y="198.0" width="32" height="32" fill="#4D0D1A"/>
+<circle cx="932.0" cy="214" r="7.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#mon" x="926.24" y="208.24" width="11.52" height="11.52" fill="#4D0D1A"/>
+<circle cx="972.0" cy="214" r="11.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#mon" x="963.36" y="205.36" width="17.28" height="17.28" fill="#4D0D1A"/>
+<circle cx="1012.0" cy="214" r="15.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#mon" x="1000.48" y="202.48" width="23.04" height="23.04" fill="#4D0D1A"/>
+<rect x="556" y="242" width="484" height="92" rx="4" fill="#6E7076"/>
+<rect x="556" y="242" width="484" height="92" rx="4" fill="url(#p1)"/>
+<text x="564" y="258" font-size="11" font-weight="700" fill="#F4F4F4">Камень #6E7076</text>
+<rect x="564" y="268" width="9" height="9" fill="#29292E" stroke="#F4F4F4" stroke-width=".6" opacity="1"/>
+<text x="578" y="276" font-size="10" fill="#F4F4F4">#29292E</text>
+<use href="#mon" x="660.0" y="262.0" width="16" height="16" fill="#29292E"/>
+<use href="#mon" x="696.0" y="258.0" width="24" height="24" fill="#29292E"/>
+<use href="#mon" x="732.0" y="254.0" width="32" height="32" fill="#29292E"/>
+<use href="#mon" x="792.0" y="262.0" width="16" height="16" fill="none" stroke="#F3EEDF" stroke-width="72.5" stroke-linejoin="round"/><use href="#mon" x="792.0" y="262.0" width="16" height="16" fill="#29292E"/>
+<use href="#mon" x="828.0" y="258.0" width="24" height="24" fill="none" stroke="#F3EEDF" stroke-width="48.3" stroke-linejoin="round"/><use href="#mon" x="828.0" y="258.0" width="24" height="24" fill="#29292E"/>
+<use href="#mon" x="864.0" y="254.0" width="32" height="32" fill="none" stroke="#F3EEDF" stroke-width="36.2" stroke-linejoin="round"/><use href="#mon" x="864.0" y="254.0" width="32" height="32" fill="#29292E"/>
+<circle cx="932.0" cy="270" r="7.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#mon" x="926.24" y="264.24" width="11.52" height="11.52" fill="#29292E"/>
+<circle cx="972.0" cy="270" r="11.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#mon" x="963.36" y="261.36" width="17.28" height="17.28" fill="#29292E"/>
+<circle cx="1012.0" cy="270" r="15.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#mon" x="1000.48" y="258.48" width="23.04" height="23.04" fill="#29292E"/>
+<rect x="564" y="312" width="9" height="9" fill="#4D0D1A" stroke="#F4F4F4" stroke-width=".6" opacity="1"/>
+<text x="578" y="320" font-size="10" fill="#F4F4F4">#4D0D1A</text>
+<use href="#mon" x="660.0" y="306.0" width="16" height="16" fill="#4D0D1A"/>
+<use href="#mon" x="696.0" y="302.0" width="24" height="24" fill="#4D0D1A"/>
+<use href="#mon" x="732.0" y="298.0" width="32" height="32" fill="#4D0D1A"/>
+<use href="#mon" x="792.0" y="306.0" width="16" height="16" fill="none" stroke="#F3EEDF" stroke-width="72.5" stroke-linejoin="round"/><use href="#mon" x="792.0" y="306.0" width="16" height="16" fill="#4D0D1A"/>
+<use href="#mon" x="828.0" y="302.0" width="24" height="24" fill="none" stroke="#F3EEDF" stroke-width="48.3" stroke-linejoin="round"/><use href="#mon" x="828.0" y="302.0" width="24" height="24" fill="#4D0D1A"/>
+<use href="#mon" x="864.0" y="298.0" width="32" height="32" fill="none" stroke="#F3EEDF" stroke-width="36.2" stroke-linejoin="round"/><use href="#mon" x="864.0" y="298.0" width="32" height="32" fill="#4D0D1A"/>
+<circle cx="932.0" cy="314" r="7.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#mon" x="926.24" y="308.24" width="11.52" height="11.52" fill="#4D0D1A"/>
+<circle cx="972.0" cy="314" r="11.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#mon" x="963.36" y="305.36" width="17.28" height="17.28" fill="#4D0D1A"/>
+<circle cx="1012.0" cy="314" r="15.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#mon" x="1000.48" y="302.48" width="23.04" height="23.04" fill="#4D0D1A"/>
+<rect x="556" y="342" width="484" height="92" rx="4" fill="#2F4A30"/>
+<rect x="556" y="342" width="484" height="92" rx="4" fill="url(#p2)"/>
+<text x="564" y="358" font-size="11" font-weight="700" fill="#F4F4F4">Зелень #2F4A30</text>
+<rect x="564" y="368" width="9" height="9" fill="#29292E" stroke="#F4F4F4" stroke-width=".6" opacity="1"/>
+<text x="578" y="376" font-size="10" fill="#F4F4F4">#29292E</text>
+<use href="#mon" x="660.0" y="362.0" width="16" height="16" fill="#29292E"/>
+<use href="#mon" x="696.0" y="358.0" width="24" height="24" fill="#29292E"/>
+<use href="#mon" x="732.0" y="354.0" width="32" height="32" fill="#29292E"/>
+<use href="#mon" x="792.0" y="362.0" width="16" height="16" fill="none" stroke="#F3EEDF" stroke-width="72.5" stroke-linejoin="round"/><use href="#mon" x="792.0" y="362.0" width="16" height="16" fill="#29292E"/>
+<use href="#mon" x="828.0" y="358.0" width="24" height="24" fill="none" stroke="#F3EEDF" stroke-width="48.3" stroke-linejoin="round"/><use href="#mon" x="828.0" y="358.0" width="24" height="24" fill="#29292E"/>
+<use href="#mon" x="864.0" y="354.0" width="32" height="32" fill="none" stroke="#F3EEDF" stroke-width="36.2" stroke-linejoin="round"/><use href="#mon" x="864.0" y="354.0" width="32" height="32" fill="#29292E"/>
+<circle cx="932.0" cy="370" r="7.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#mon" x="926.24" y="364.24" width="11.52" height="11.52" fill="#29292E"/>
+<circle cx="972.0" cy="370" r="11.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#mon" x="963.36" y="361.36" width="17.28" height="17.28" fill="#29292E"/>
+<circle cx="1012.0" cy="370" r="15.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#mon" x="1000.48" y="358.48" width="23.04" height="23.04" fill="#29292E"/>
+<rect x="564" y="412" width="9" height="9" fill="#4D0D1A" stroke="#F4F4F4" stroke-width=".6" opacity="1"/>
+<text x="578" y="420" font-size="10" fill="#F4F4F4">#4D0D1A</text>
+<use href="#mon" x="660.0" y="406.0" width="16" height="16" fill="#4D0D1A"/>
+<use href="#mon" x="696.0" y="402.0" width="24" height="24" fill="#4D0D1A"/>
+<use href="#mon" x="732.0" y="398.0" width="32" height="32" fill="#4D0D1A"/>
+<use href="#mon" x="792.0" y="406.0" width="16" height="16" fill="none" stroke="#F3EEDF" stroke-width="72.5" stroke-linejoin="round"/><use href="#mon" x="792.0" y="406.0" width="16" height="16" fill="#4D0D1A"/>
+<use href="#mon" x="828.0" y="402.0" width="24" height="24" fill="none" stroke="#F3EEDF" stroke-width="48.3" stroke-linejoin="round"/><use href="#mon" x="828.0" y="402.0" width="24" height="24" fill="#4D0D1A"/>
+<use href="#mon" x="864.0" y="398.0" width="32" height="32" fill="none" stroke="#F3EEDF" stroke-width="36.2" stroke-linejoin="round"/><use href="#mon" x="864.0" y="398.0" width="32" height="32" fill="#4D0D1A"/>
+<circle cx="932.0" cy="414" r="7.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#mon" x="926.24" y="408.24" width="11.52" height="11.52" fill="#4D0D1A"/>
+<circle cx="972.0" cy="414" r="11.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#mon" x="963.36" y="405.36" width="17.28" height="17.28" fill="#4D0D1A"/>
+<circle cx="1012.0" cy="414" r="15.625" fill="#E8E4DA" stroke="#1B1B1D" stroke-width="0.75"/><use href="#mon" x="1000.48" y="402.48" width="23.04" height="23.04" fill="#4D0D1A"/>
+<text x="24" y="498" font-size="12" fill="#C5CDD6">Лучший вариант — подложка-кайма: силуэт 100%, кайма 1 px цвета #F3EEDF вокруг внешнего и внутренних краёв (обводка 2 px под силуэтом, round-join).</text>
+<text x="24" y="516" font-size="12" fill="#9AA5B1">Круглый фон (#E8E4DA, граница 0,75 px #1B1B1D) уменьшает силуэт до 72% и на 16 px теряет мелкие детали. Тестовые цвета игровых значений не меняют.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0NWFmMGVhMC1lZjcyLTQ4OTUtYWVmNy1iYWUyNzhhNDZhZDUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaLfIr/5vUX2fOrAeWCq6r74AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowNDYyNjRiOC1kZmQwLTRmMzEtOTIyZS1hNDU3OTdjMDZjYzlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoUIBHNITAlFj+QG/R84DQWwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg5l1C9ysz/cQlP2odWJplv12G1OItXM+TJxwsFBQ5yw6kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaF90fZxuWbW/ETavhCs/rdEAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIOxgl2l+ehcR/zXrm8Q/NPgziNUMASl7uCuUJYNl95boZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GWqaZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjQ1YWYwZWEwLWVmNzItNDg5NS1hZWY3LWJhZTI3OGE0NmFkNS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjBkYmIxN2UwLTk4ODEtNGM0Ni1iZjRhLTE1ZDJkOWQ1ZWYxNHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDmXUL3KzP9xCU/ah1YmmW/XYbU4i1cz5MnHCwUFDnLDqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggEKPNHc3i22d7vadJnyxky1vLYQIC/4COZW3nvbYJSJOiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggWJ6atMOXj71fM/vtiMK/xYZBumeyU/txI8D+geCsbJF0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQPLjBgyjJzGM69WDErlYXEvuTZDAcRo59OSUtLlfPqiJpfZpe7HCcj8i24HBs1a2tTNpYv12ggNHTQn0Tzl2Ltg=</c2pa:manifest></metadata></svg>

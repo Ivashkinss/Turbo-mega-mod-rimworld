@@ -794,6 +794,8 @@ namespace TurboMegaMod
             if (!cacheDirty) return;
             cacheDirty = false;
 
+            string sortKey = sortStatColumn == null ? null : sortStatColumn.Key;
+            string filterKey = requiredStatFilter == null ? null : requiredStatFilter.Key;
             columns.Clear();
             allRows.Clear();
             availableTechLevels.Clear();
@@ -869,6 +871,13 @@ namespace TurboMegaMod
                 AddRangedColumn("TMM_GearRef_RangedBurst", (d, s, v) => Mathf.Max(1, v.burstShotCount));
                 AddRangedColumn("TMM_GearRef_RangedDps", (d, s, v) => EquipmentLoadoutStats.RangedDps(new EquipmentLoadoutEntry(d), null));
             }
+            sortStatColumn = columns.Find(c => c.Key == sortKey);
+            requiredStatFilter = columns.Find(c => c.Key == filterKey);
+            if (sortKind == SortColumnKind.Stat && sortStatColumn == null)
+            {
+                sortKind = SortColumnKind.Label;
+                sortAscending = true;
+            }
 
             for (int i = 0; i < defs.Count; i++)
             {
@@ -888,6 +897,7 @@ namespace TurboMegaMod
                 {
                     StatColumn col = columns[c];
                     float? val = col.ReadCustom == null ? TryGetStatValue(def, stuff, col) : col.ReadCustom(def, stuff);
+                    if (!IsUsableStat(val)) val = null;
                     row.Values[col] = val;
                     if (val.HasValue)
                     {
@@ -1059,7 +1069,7 @@ namespace TurboMegaMod
                 if (requiredStatFilter != null)
                 {
                     float? val;
-                    if (!row.Values.TryGetValue(requiredStatFilter, out val) || !val.HasValue)
+                    if (!row.Values.TryGetValue(requiredStatFilter, out val) || !IsUsableStat(val))
                     {
                         continue;
                     }
@@ -1078,17 +1088,16 @@ namespace TurboMegaMod
 
         private int CompareRows(GearRow a, GearRow b)
         {
-            int cmp = 0;
             if (sortKind == SortColumnKind.Label)
             {
-                cmp = string.Compare(a.Label, b.Label, StringComparison.CurrentCultureIgnoreCase);
+                int cmp = CompareLabels(a, b);
                 return sortAscending ? cmp : -cmp;
             }
 
             if (sortKind == SortColumnKind.Source)
             {
-                cmp = string.Compare(a.SourceName, b.SourceName, StringComparison.CurrentCultureIgnoreCase);
-                if (cmp == 0) cmp = string.Compare(a.Label, b.Label, StringComparison.CurrentCultureIgnoreCase);
+                int cmp = string.Compare(a.SourceName, b.SourceName, StringComparison.CurrentCultureIgnoreCase);
+                if (cmp == 0) cmp = CompareLabels(a, b);
                 return sortAscending ? cmp : -cmp;
             }
 
@@ -1099,22 +1108,28 @@ namespace TurboMegaMod
                 a.Values.TryGetValue(sortStatColumn, out va);
                 b.Values.TryGetValue(sortStatColumn, out vb);
 
-                // Отсутствующие значения всегда идут в конце при обоих направлениях сортировки.
-                if (!va.HasValue && !vb.HasValue)
+                bool hasA = IsUsableStat(va);
+                bool hasB = IsUsableStat(vb);
+                if (hasA != hasB) return hasA ? -1 : 1;
+                if (hasA)
                 {
-                    return string.Compare(a.Label, b.Label, StringComparison.CurrentCultureIgnoreCase);
-                }
-                if (!va.HasValue) return 1;
-                if (!vb.HasValue) return -1;
-
-                cmp = va.Value.CompareTo(vb.Value);
-                if (cmp != 0)
-                {
-                    return sortAscending ? cmp : -cmp;
+                    int cmp = va.Value.CompareTo(vb.Value);
+                    if (cmp != 0) return sortAscending ? cmp : -cmp;
                 }
             }
 
-            return string.Compare(a.Label, b.Label, StringComparison.CurrentCultureIgnoreCase);
+            return CompareLabels(a, b);
+        }
+
+        private static bool IsUsableStat(float? value)
+        {
+            return value.HasValue && !float.IsNaN(value.Value) && !float.IsInfinity(value.Value);
+        }
+
+        private static int CompareLabels(GearRow a, GearRow b)
+        {
+            int cmp = string.Compare(a.Label, b.Label, StringComparison.CurrentCultureIgnoreCase);
+            return cmp != 0 ? cmp : string.CompareOrdinal(a.Def.defName, b.Def.defName);
         }
 
         private sealed class Dialog_GearReferenceColumns : Window

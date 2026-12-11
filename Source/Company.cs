@@ -8,7 +8,7 @@ using Verse.AI;
 
 namespace TurboMegaMod
 {
-    // Ordinary paid conversation, without beds, romance or intimate actions.
+    // Private paid meetings in a guest's rented double bed.
     public sealed class CompanyWallet : IExposable, IThingHolder
     {
         public Pawn pawn;
@@ -103,17 +103,20 @@ namespace TurboMegaMod
         public static bool Fit(Pawn pawn)
         {
             return pawn != null && pawn.Spawned && !pawn.Dead && !pawn.Downed && !pawn.InMentalState && !pawn.Drafted && pawn.Awake() &&
-                pawn.health.capacities.CapableOf(PawnCapacityDefOf.Talking) &&
-                (pawn.needs.rest == null || pawn.needs.rest.CurLevelPercentage >= 0.3f) &&
-                (pawn.needs.food == null || pawn.needs.food.CurLevelPercentage >= 0.3f) &&
-                (pawn.needs.mood == null || pawn.needs.mood.CurLevelPercentage >= 0.25f);
+                (pawn.needs.rest == null || pawn.needs.rest.CurLevelPercentage >= 0.15f) &&
+                (pawn.needs.food == null || pawn.needs.food.CurLevelPercentage >= 0.2f) &&
+                (pawn.needs.mood == null || pawn.needs.mood.CurLevelPercentage >= 0.15f);
+        }
+        public static bool ActiveParticipant(Pawn pawn)
+        {
+            return pawn != null && pawn.Spawned && !pawn.Dead && !pawn.Downed && !pawn.InMentalState && !pawn.Drafted;
         }
         public static bool Participates(Pawn pawn, Building_ComplexDesk desk)
         {
             var employee = desk == null ? null : desk.Employee(pawn);
             return pawn != null && desk != null && desk.Active && pawn.Map == desk.Map &&
                 (pawn.IsColonist || pawn.IsSlaveOfColony) && !pawn.IsPrisoner &&
-                employee != null && employee.company && employee.mode != ComplexWorkMode.ColonyOnly &&
+                (employee == null || employee.mode != ComplexWorkMode.ColonyOnly) &&
                 pawn.workSettings != null && !pawn.WorkTypeIsDisabled(Work) && pawn.workSettings.GetPriority(Work) > 0;
         }
         public static float Willingness(Pawn pawn)
@@ -137,34 +140,41 @@ namespace TurboMegaMod
         public static int Quote(Pawn pawn, int percent)
         {
             int social = pawn.skills == null ? 0 : pawn.skills.GetSkill(SkillDefOf.Social).Level;
-            return Mathf.Max(1, Mathf.CeilToInt(Mathf.Max(20, 40 + social * 3 + pawn.GetStatValue(StatDefOf.PawnBeauty) * 10) * percent / 100f));
+            float beauty = pawn.GetStatValue(StatDefOf.PawnBeauty);
+            float basePrice = Mathf.Max(150f, 200f + social * 15f + beauty * 60f);
+            return Mathf.Max(1, Mathf.CeilToInt(basePrice * percent / 100f));
         }
         public static Building_Bed GuestRoom(Pawn pawn)
         {
             var bed = HotelBillingHooks.Bed(pawn);
-            if (bed == null || !bed.Spawned || bed.Medical || bed.Map != pawn.Map) return null;
+            if (bed == null || !bed.Spawned || bed.Medical || bed.Map != pawn.Map || bed.SleepingSlotsCount < 2) return null;
             var room = bed.GetRoom();
             if (room == null || room.PsychologicallyOutdoors || room.OpenRoofCount > 0) return null;
-            // A shared dormitory is not a private guest room. No bed is used
-            // by either conversation job; the bed only identifies the room.
             if (room.ContainedBeds.Any(b => b != bed)) return null;
+            if (bed.OwnersForReading.Any(o => o != null && o != pawn && !o.Dead && !o.Destroyed)) return null;
             return bed;
         }
         public static bool FindCells(Pawn guest, Pawn employee, Building_ComplexDesk desk, Building_Bed bed, out IntVec3 a, out IntVec3 b)
         {
             a = b = IntVec3.Invalid;
+            if (guest == null || employee == null || desk == null || bed == null || !bed.Spawned || bed.SleepingSlotsCount < 2) return false;
             var room = bed.GetRoom();
-            foreach (var cell in room.Cells.OrderBy(c => c.DistanceToSquared(bed.Position))) {
-                if (!cell.Standable(guest.Map) || cell.GetEdifice(guest.Map) != null || !desk.area[cell] || !RestaurantMeals.AllowedCell(guest, cell) ||
-                    !guest.CanReserveAndReach(cell, PathEndMode.OnCell, Danger.None)) continue;
-                foreach (var next in GenAdj.CellsAdjacentCardinal(cell, Rot4.North, IntVec2.One)) {
-                    if (!next.InBounds(guest.Map) || next.GetRoom(guest.Map) != room || !next.Standable(guest.Map) || next.GetEdifice(guest.Map) != null || !desk.area[next] ||
-                        !ComplexWorkPolicy.Allows(employee, next) || !ForbidUtility.InAllowedArea(next, employee) ||
-                        !employee.CanReserveAndReach(next, PathEndMode.OnCell, Danger.None)) continue;
-                    a = cell; b = next; return true;
-                }
-            }
-            return false;
+            var map = guest.Map;
+            if (room == null || map == null) return false;
+            IntVec3 slot0 = bed.GetSleepingSlotPos(0);
+            IntVec3 slot1 = bed.GetSleepingSlotPos(1);
+            if (!slot0.IsValid || !slot1.IsValid || slot0 == slot1) return false;
+            if (!slot0.InBounds(map) || !slot1.InBounds(map)) return false;
+            if (!slot0.Walkable(map) || !slot1.Walkable(map)) return false;
+            if (slot0.GetEdifice(map) != bed || slot1.GetEdifice(map) != bed) return false;
+            if (slot0.GetRoom(map) != room || slot1.GetRoom(map) != room) return false;
+            if (!desk.area[slot0] || !desk.area[slot1]) return false;
+            var occ0 = bed.GetCurOccupant(0);
+            var occ1 = bed.GetCurOccupant(1);
+            if ((occ0 != null && occ0 != guest) || (occ1 != null && occ1 != employee)) return false;
+            if (!RestaurantMeals.AllowedCell(guest, slot0) || !ComplexWorkPolicy.Allows(employee, slot1) || !ForbidUtility.InAllowedArea(slot1, employee)) return false;
+            if (!guest.CanReserveAndReach(slot0, PathEndMode.OnCell, Danger.None) || !employee.CanReserveAndReach(slot1, PathEndMode.OnCell, Danger.None)) return false;
+            a = slot0; b = slot1; return true;
         }
     }
 
@@ -220,13 +230,20 @@ namespace TurboMegaMod
         public bool Valid(CompanyOrder order)
         {
             if (order == null || order.completed || order.cancelled || order.desk == null || !order.desk.Active || !order.desk.companyOpen ||
-                !CompanyRules.Participates(order.employee, order.desk) || !CompanyRules.Fit(order.employee) || !CompanyRules.Fit(order.guest) ||
+                !CompanyRules.Participates(order.employee, order.desk) || !CompanyRules.ActiveParticipant(order.employee) || !CompanyRules.ActiveParticipant(order.guest) ||
                 !RestaurantMeals.Guest(order.guest) || order.guest.Map != map || Clinic.ActivePatient(order.guest) ||
                 order.guest.CurJobDef != CompanyRules.GuestJob || order.guest.CurJob.count != order.id ||
+                order.roomBed == null || !order.roomBed.Spawned || order.roomBed.SleepingSlotsCount < 2 ||
                 CompanyRules.GuestRoom(order.guest) != order.roomBed || Find.TickManager.TicksGame - order.created > 10000) return false;
             var room = order.roomBed.GetRoom();
-            return order.guestCell.InBounds(map) && order.employeeCell.InBounds(map) && order.guestCell.Standable(map) && order.employeeCell.Standable(map) &&
-                order.guestCell.GetEdifice(map) == null && order.employeeCell.GetEdifice(map) == null &&
+            IntVec3 slot0 = order.roomBed.GetSleepingSlotPos(0);
+            IntVec3 slot1 = order.roomBed.GetSleepingSlotPos(1);
+            bool matchesSlots = (order.guestCell == slot0 && order.employeeCell == slot1)
+                || (order.guestCell == slot1 && order.employeeCell == slot0);
+            return matchesSlots && order.guestCell != order.employeeCell &&
+                order.guestCell.InBounds(map) && order.employeeCell.InBounds(map) &&
+                order.guestCell.Walkable(map) && order.employeeCell.Walkable(map) &&
+                order.guestCell.GetEdifice(map) == order.roomBed && order.employeeCell.GetEdifice(map) == order.roomBed &&
                 order.guestCell.GetRoom(map) == room && order.employeeCell.GetRoom(map) == room &&
                 order.desk.area[order.guestCell] && order.desk.area[order.employeeCell] && RestaurantMeals.AllowedCell(order.guest, order.guestCell) &&
                 ComplexWorkPolicy.Allows(order.employee, order.employeeCell) && ForbidUtility.InAllowedArea(order.employeeCell, order.employee);
@@ -281,10 +298,12 @@ namespace TurboMegaMod
             nextOffer = tick + 1000;
             var desk = map.GetComponent<ComplexMap>().desk;
             if (desk == null || !desk.Active || !desk.companyOpen) return;
-            var employees = desk.employees.Where(e => CompanyRules.Participates(e.pawn, desk) && CompanyRules.Fit(e.pawn)).Select(e => e.pawn).ToArray();
+            var employees = map.mapPawns.AllPawnsSpawned
+                .Where(p => CompanyRules.Participates(p, desk) && CompanyRules.Fit(p))
+                .ToArray();
             if (employees.Length == 0) return;
             foreach (var guest in map.mapPawns.AllPawnsSpawned.ToArray()) {
-                if (!RestaurantMeals.Guest(guest) || !CompanyRules.Fit(guest) || guest.needs.joy == null || guest.needs.joy.CurLevelPercentage >= 0.65f || !Rand.Chance(0.05f)) continue;
+                if (!RestaurantMeals.Guest(guest) || !CompanyRules.Fit(guest) || (guest.needs.joy != null && guest.needs.joy.CurLevelPercentage >= 0.75f) || !Rand.Chance(0.10f)) continue;
                 Offer(guest, employees.RandomElement());
             }
         }
@@ -312,24 +331,40 @@ namespace TurboMegaMod
         public override bool TryMakePreToilReservations(bool errorOnFailed) { return pawn.Reserve(job.targetA, job, 1, -1, null, errorOnFailed); }
         protected override IEnumerable<Toil> MakeNewToils()
         {
-            AddFinishAction(condition => { var order = Order; if (order != null && !order.completed) order.cancelled = true; });
+            AddFinishAction(condition => {
+                asleep = false;
+                if (pawn != null && pawn.jobs != null) pawn.jobs.posture = PawnPosture.Standing;
+                var order = Order;
+                if (order != null && !order.completed) order.cancelled = true;
+            });
             this.FailOnDespawnedOrNull(TargetIndex.B);
             this.FailOn(() => Order == null || !pawn.Map.GetComponent<CompanyService>().Valid(Order));
             yield return Toils_Goto.GotoCell(TargetIndex.A, PathEndMode.OnCell);
-            var chat = new Toil { defaultCompleteMode = ToilCompleteMode.Never };
-            chat.tickAction = delegate {
+            var sleep = new Toil { defaultCompleteMode = ToilCompleteMode.Never };
+            sleep.initAction = delegate {
+                pawn.pather.StopDead();
+                pawn.jobs.posture = PawnPosture.LayingInBed;
+                asleep = true;
+            };
+            sleep.tickAction = delegate {
                 var order = Order;
                 if (order == null) { EndJobWith(JobCondition.Succeeded); return; }
+                pawn.jobs.posture = PawnPosture.LayingInBed;
+                asleep = true;
+                if (pawn.needs != null && pawn.needs.rest != null && order.roomBed != null)
+                {
+                    pawn.needs.rest.TickResting(order.roomBed.GetStatValue(StatDefOf.BedRestEffectiveness));
+                }
                 var other = Employee ? order.guest : order.employee;
-                pawn.rotationTracker.FaceCell(other.Position);
-                if (!Employee || order.employee.Position != order.employeeCell || order.guest.Position != order.guestCell || other.CurJobDef != CompanyRules.GuestJob) return;
+                if (!Employee || order.employee.Position != order.employeeCell || order.guest.Position != order.guestCell ||
+                    other.CurJobDef != CompanyRules.GuestJob || other.jobs == null || other.jobs.posture != PawnPosture.LayingInBed) return;
                 order.talked++;
                 if (order.employee.needs.joy != null) order.employee.needs.joy.GainJoy(0.00012f, JoyKindDefOf.Social);
-                if (order.guest.needs.joy != null) order.guest.needs.joy.GainJoy(0.00012f, JoyKindDefOf.Social);
-                if (order.talked % 250 == 0) MoteMaker.ThrowText(pawn.DrawPos, pawn.Map, "TMM.Company.Chat".Translate(), Color.white);
+                if (order.guest.needs.joy != null) order.guest.needs.joy.GainJoy(0.00018f, JoyKindDefOf.Social);
+                if (order.talked % 500 == 0) MoteMaker.ThrowText(pawn.DrawPos, pawn.Map, "TMM.Company.Chat".Translate(), Color.white);
                 if (order.talked >= CompanyRules.Duration && pawn.Map.GetComponent<CompanyService>().Finish(order)) EndJobWith(JobCondition.Succeeded);
             };
-            yield return chat;
+            yield return sleep;
         }
     }
     public sealed class JobDriver_CompanyGuest : JobDriver_Company { protected override bool Employee { get { return false; } } }

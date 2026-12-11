@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ==================== 1. Пистолет Макарова (ПМ, 9×18 мм) ==================== -->
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>TMM_Bullet_9x18mm</defName>
+    <label>9x18mm Makarov bullet</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>9</damageAmountBase>
+      <armorPenetrationBase>0.13</armorPenetrationBase>
+      <stoppingPower>0.5</stoppingPower>
+      <speed>58</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>TMM_Gun_MakarovPistol</defName>
+    <tradeTags><li>TMM_ModernWeapons</li></tradeTags>
+    <label>Makarov PM</label>
+    <description>A compact all-steel officer sidearm chambered in 9x18mm. Simple to manufacture and extremely fast to bring on target, it excels as a reliable close-quarters backup pistol despite modest stopping power.</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/TMM/TMM_Gun_MakarovPistol</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <uiIconScale>1.35</uiIconScale>
+    <soundInteract>Interact_Autopistol</soundInteract>
+    <recipeMaker>
+      <researchPrerequisite>BlowbackOperation</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>4</Crafting>
+      </skillRequirements>
+      <displayPriority>401</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <WorkToMake>4500</WorkToMake>
+      <Mass>0.75</Mass>
+      <AccuracyTouch>0.82</AccuracyTouch>
+      <AccuracyShort>0.72</AccuracyShort>
+      <AccuracyMedium>0.40</AccuracyMedium>
+      <AccuracyLong>0.22</AccuracyLong>
+      <RangedWeapon_Cooldown>0.90</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Steel>25</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <weaponTags Inherit="False"><li>TMM_ModernSidearm</li></weaponTags>
+    <weaponClasses>
+      <li>RangedLight</li>
+    </weaponClasses>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>TMM_Bullet_9x18mm</defaultProjectile>
+        <warmupTime>0.26</warmupTime>
+        <range>16.9</range>
+        <soundCast>Shot_Autopistol</soundCast>
+        <soundCastTail>GunTail_Light</soundCastTail>
+        <muzzleFlashScale>8</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>grip</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>8</power>
+        <cooldownTime>1.8</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>8</power>
+        <cooldownTime>1.8</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <!-- ==================== 2. Пистолет Glock 19 (переиспользует TMM_Bullet_9x19mm) ==================== -->
+
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>TMM_Gun_GlockNineteen</defName>
+    <tradeTags><li>TMM_ModernWeapons</li></tradeTags>
+    <label>Glock 19</label>
+    <description>A modern polymer-framed 9x19mm service pistol valued by militaries and security forces worldwide. Delivers rapid follow-up shots, crisp handling, and dependable accuracy at close and short range.</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/TMM/TMM_Gun_GlockNineteen</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <uiIconScale>1.35</uiIconScale>
+    <soundInteract>Interact_Autopistol</soundInteract>
+    <recipeMaker>
+      <researchPrerequisite>BlowbackOperation</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+      <displayPriority>402</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <WorkToMake>6200</WorkToMake>
+      <Mass>0.85</Mass>
+      <AccuracyTouch>0.84</AccuracyTouch>
+      <AccuracyShort>0.76</AccuracyShort>
+      <AccuracyMedium>0.46</AccuracyMedium>
+      <AccuracyLong>0.26</AccuracyLong>
+      <RangedWeapon_Cooldown>0.85</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Steel>30</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <weaponTags Inherit="False"><li>TMM_ModernSidearm</li></weaponTags>
+    <weaponClasses>
+      <li>RangedLight</li>
+    </weaponClasses>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>TMM_Bullet_9x19mm</defaultProjectile>
+        <warmupTime>0.30</warmupTime>
+        <range>18.9</range>
+        <soundCast>Shot_Autopistol</soundCast>
+        <soundCastTail>GunTail_Light</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>grip</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>8.5</power>
+        <cooldownTime>1.9</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>8.5</power>
+        <cooldownTime>1.9</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <!-- ==================== 3. Пистолет Colt M1911A1 (.45 ACP) ==================== -->
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>TMM_Bullet_45ACP</defName>
+    <label>.45 ACP bullet</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>14</damageAmountBase>
+      <armorPenetrationBase>0.16</armorPenetrationBase>
+      <stoppingPower>1.4</stoppingPower>
+      <speed>56</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>TMM_Gun_ColtM1911_Pistol</defName>
+    <tradeTags><li>TMM_ModernWeapons</li></tradeTags>
+    <label>Colt M1911A1</label>
+    <description>A classic single-action .45 ACP military pistol with blued steel construction and checkered walnut grip panels. Its heavy subsonic rounds pack formidable stopping power at the cost of a slightly slower firing cadence.</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/TMM/TMM_Gun_ColtM1911_Pistol</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <uiIconScale>1.3</uiIconScale>
+    <soundInteract>Interact_Autopistol</soundInteract>
+    <recipeMaker>
+      <researchPrerequisite>BlowbackOperation</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+      <displayPriority>403</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <WorkToMake>7000</WorkToMake>
+      <Mass>1.1</Mass>
+      <AccuracyTouch>0.79</AccuracyTouch>
+      <AccuracyShort>0.73</AccuracyShort>
+      <AccuracyMedium>0.48</AccuracyMedium>
+      <AccuracyLong>0.27</AccuracyLong>
+      <RangedWeapon_Cooldown>1.15</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Steel>35</Steel>
+      <WoodLog>5</WoodLog>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <weaponTags Inherit="False"><li>TMM_ModernSidearm</li></weaponTags>
+    <weaponClasses>
+      <li>RangedLight</li>
+    </weaponClasses>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>TMM_Bullet_45ACP</defaultProjectile>
+        <warmupTime>0.36</warmupTime>
+        <range>18.9</range>
+        <soundCast>Shot_Autopistol</soundCast>
+        <soundCastTail>GunTail_Medium</soundCastTail>
+        <muzzleFlashScale>10</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>grip</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>9.5</power>
+        <cooldownTime>2.0</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>9.5</power>
+        <cooldownTime>2.0</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <!-- ==================== 4. Пистолет Desert Eagle (.50 AE) ==================== -->
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>TMM_Bullet_50AE</defName>
+    <label>.50 AE bullet</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>20</damageAmountBase>
+      <armorPenetrationBase>0.28</armorPenetrationBase>
+      <stoppingPower>1.8</stoppingPower>
+      <speed>68</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>TMM_Gun_DesertEagle</defName>
+    <tradeTags><li>TMM_ModernWeapons</li></tradeTags>
+    <label>Desert Eagle .50 AE</label>
+    <description>A massive gas-operated magnum handgun firing devastating .50 Action Express cartridges. Heavy recoil enforces a deliberate recovery between shots, but each round punches cleanly through light armor at extended pistol range.</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/TMM/TMM_Gun_DesertEagle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <uiIconScale>1.25</uiIconScale>
+    <soundInteract>Interact_Autopistol</soundInteract>
+    <recipeMaker>
+      <researchPrerequisite>GasOperation</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <displayPriority>404</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <WorkToMake>14500</WorkToMake>
+      <Mass>2.0</Mass>
+      <AccuracyTouch>0.68</AccuracyTouch>
+      <AccuracyShort>0.74</AccuracyShort>
+      <AccuracyMedium>0.58</AccuracyMedium>
+      <AccuracyLong>0.36</AccuracyLong>
+      <RangedWeapon_Cooldown>1.50</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Steel>50</Steel>
+      <Plasteel>10</Plasteel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <weaponTags Inherit="False"><li>TMM_ModernSidearm</li></weaponTags>
+    <weaponClasses>
+      <li>RangedLight</li>
+    </weaponClasses>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>TMM_Bullet_50AE</defaultProjectile>
+        <warmupTime>0.48</warmupTime>
+        <range>21.9</range>
+        <soundCast>Shot_Revolver</soundCast>
+        <soundCastTail>GunTail_Medium</soundCastTail>
+        <muzzleFlashScale>12</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>grip</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>10.5</power>
+        <cooldownTime>2.1</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>10.5</power>
+        <cooldownTime>2.1</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+</Defs>

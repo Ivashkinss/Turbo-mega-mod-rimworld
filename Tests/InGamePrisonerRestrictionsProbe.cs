@@ -45,10 +45,12 @@ public sealed class PrisonerRestrictionsProbe : MapComponent
         if (!cond) errors.Add(name + ": " + detail);
     }
 
-    private Pawn SpawnPrisoner(XenotypeDef xeno, string factionDefName, IntVec3 pos)
+    private Pawn SpawnPrisoner(XenotypeDef xeno, string factionDefName, IntVec3 pos, bool ensureRecruitable = false)
     {
         Faction fac = factionDefName == null
-            ? Find.FactionManager.AllFactionsListForReading.FirstOrDefault(f => !f.IsPlayer && f.def.humanlikeFaction)
+            ? Find.FactionManager.AllFactionsListForReading.FirstOrDefault(f => !f.IsPlayer && f.def.humanlikeFaction
+                && f.def.defName != "TMM_HeavenFaction" && f.def.defName != "TMM_HellFaction"
+                && f.def.defName != "TMM_MonsterClansFaction" && f.def.defName != "TMM_GhoulsFaction")
             : Find.FactionManager.AllFactionsListForReading.FirstOrDefault(f => f.def.defName == factionDefName);
         if (fac == null) fac = Find.FactionManager.AllFactionsListForReading.FirstOrDefault(f => !f.IsPlayer);
 
@@ -65,6 +67,10 @@ public sealed class PrisonerRestrictionsProbe : MapComponent
         Pawn p = PawnGenerator.GeneratePawn(req);
         GenSpawn.Spawn(p, pos, map);
         p.guest.SetGuestStatus(Faction.OfPlayer, GuestStatus.Prisoner);
+        if (ensureRecruitable && p.guest != null)
+        {
+            p.guest.Recruitable = true;
+        }
         return p;
     }
 
@@ -120,14 +126,14 @@ public sealed class PrisonerRestrictionsProbe : MapComponent
             Pawn leviathan = SpawnPrisoner(DefDatabase<XenotypeDef>.GetNamed("TMM_Leviathan"), "TMM_MonsterClansFaction", basePos + new IntVec3(2, 0, 0));
             CheckBlocked("LeviathanBlocked", leviathan, "TMM_Prison_BlockedLeviathan");
 
-            Pawn regularGhoul = SpawnPrisoner(DefDatabase<XenotypeDef>.GetNamed("TMM_Ghoul"), "TMM_GhoulsFaction", basePos + new IntVec3(3, 0, 0));
+            Pawn regularGhoul = SpawnPrisoner(DefDatabase<XenotypeDef>.GetNamed("TMM_Ghoul"), "TMM_GhoulsFaction", basePos + new IntVec3(3, 0, 0), true);
             CheckAllowed("RegularGhoulAllowed", regularGhoul);
 
             Pawn feralGhoul = SpawnPrisoner(DefDatabase<XenotypeDef>.GetNamed("TMM_Ghoul"), "TMM_GhoulsFaction", basePos + new IntVec3(4, 0, 0));
             feralGhoul.mindState.mentalStateHandler.TryStartMentalState(DefDatabase<MentalStateDef>.GetNamed("TMM_MentalState_FeralGhoul"), null, true);
             CheckBlocked("FeralGhoulBlocked", feralGhoul, "TMM_Prison_BlockedFeralGhoul");
 
-            Pawn normalHuman = SpawnPrisoner(DefDatabase<XenotypeDef>.GetNamed("Baseliner"), null, basePos + new IntVec3(5, 0, 0));
+            Pawn normalHuman = SpawnPrisoner(DefDatabase<XenotypeDef>.GetNamed("Baseliner"), null, basePos + new IntVec3(5, 0, 0), true);
             CheckAllowed("NormalPrisonerAllowed", normalHuman);
 
             // Simulate legacy save with pre-assigned AttemptRecruit on Demon
@@ -155,7 +161,7 @@ public sealed class PrisonerRestrictionsProbe : MapComponent
             Pawn demonNoDlc = SpawnPrisoner(null, "TMM_HellFaction", basePos + new IntVec3(1, 0, 0));
             CheckBlocked("NoDlcDemonFactionBlocked", demonNoDlc, "TMM_Prison_BlockedDemon");
 
-            Pawn humanNoDlc = SpawnPrisoner(null, null, basePos + new IntVec3(2, 0, 0));
+            Pawn humanNoDlc = SpawnPrisoner(null, null, basePos + new IntVec3(2, 0, 0), true);
             CheckAllowed("NoDlcNormalPrisonerAllowed", humanNoDlc);
             WriteReport("PrisonRestrictNoDlcProbe.json");
         }

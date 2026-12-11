@@ -7,6 +7,13 @@ using Verse.AI;
 
 namespace TurboMegaMod
 {
+    public enum PatrolThreatMode
+    {
+        Native = 0,
+        Engage = 1,
+        AlertAndRetreat = 2
+    }
+
     [DefOf]
     public static class PatrolDefOf
     {
@@ -43,11 +50,72 @@ namespace TurboMegaMod
     {
         public Pawn pawn;
         public int routeId;
+        public int shiftStartHour = 0;
+        public int shiftEndHour = 24;
+        public bool allowDuringAnything = true;
+        public PatrolThreatMode threatMode = PatrolThreatMode.Engage;
+
+        public bool IsAllDay
+        {
+            get { return shiftStartHour == 0 && shiftEndHour == 24; }
+        }
+
+        public void NormalizeShift()
+        {
+            if (shiftStartHour == 0 && shiftEndHour == 24)
+                return;
+
+            if (shiftStartHour < 0) shiftStartHour = 0;
+            else if (shiftStartHour > 23) shiftStartHour = 23;
+
+            if (shiftEndHour < 0) shiftEndHour = 0;
+            else if (shiftEndHour > 24) shiftEndHour = 24;
+
+            if (shiftEndHour == 24 && shiftStartHour > 0)
+                return;
+
+            if (shiftStartHour == shiftEndHour)
+            {
+                shiftStartHour = 0;
+                shiftEndHour = 24;
+            }
+        }
+
+        public bool IsHourInShift(int hour)
+        {
+            hour = ((hour % 24) + 24) % 24;
+            if (IsAllDay)
+                return true;
+            if (shiftStartHour < shiftEndHour)
+                return hour >= shiftStartHour && hour < shiftEndHour;
+            if (shiftStartHour > shiftEndHour)
+                return hour >= shiftStartHour || hour < shiftEndHour;
+            return true;
+        }
+
+        public int CountSleepHoursInShift(Pawn p)
+        {
+            if (p == null || p.timetable == null)
+                return 0;
+            int count = 0;
+            for (int h = 0; h < 24; h++)
+            {
+                if (IsHourInShift(h) && p.timetable.GetAssignment(h) == TimeAssignmentDefOf.Sleep)
+                    count++;
+            }
+            return count;
+        }
 
         public void ExposeData()
         {
             Scribe_References.Look(ref pawn, "pawn");
             Scribe_Values.Look(ref routeId, "routeId", 0);
+            Scribe_Values.Look(ref shiftStartHour, "shiftStartHour", 0);
+            Scribe_Values.Look(ref shiftEndHour, "shiftEndHour", 24);
+            Scribe_Values.Look(ref allowDuringAnything, "allowDuringAnything", true);
+            Scribe_Values.Look(ref threatMode, "threatMode", PatrolThreatMode.Engage);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+                NormalizeShift();
         }
     }
 
@@ -59,6 +127,7 @@ namespace TurboMegaMod
         private List<PatrolAssignment> assignments = new List<PatrolAssignment>();
         private int nextRouteId = 1;
         private int selectedRouteId;
+        private int lastThreatAlertTick = -10000;
 
         // Legacy single-route migration fields.
         private List<IntVec3> legacyWaypoints;
@@ -250,15 +319,21 @@ namespace TurboMegaMod
             return true;
         }
 
-        public int GetAssignedRouteId(Pawn pawn)
+        public PatrolAssignment GetAssignment(Pawn pawn)
         {
-            if (pawn == null) return 0;
+            if (pawn == null) return null;
             for (int i = 0; i < assignments.Count; i++)
             {
                 if (assignments[i].pawn == pawn)
-                    return assignments[i].routeId;
+                    return assignments[i];
             }
-            return 0;
+            return null;
+        }
+
+        public int GetAssignedRouteId(Pawn pawn)
+        {
+            PatrolAssignment a = GetAssignment(pawn);
+            return a != null ? a.routeId : 0;
         }
 
         public PatrolRouteData GetAssignedRoute(Pawn pawn)
@@ -274,15 +349,161 @@ namespace TurboMegaMod
                 UnassignPawn(pawn);
                 return;
             }
-            for (int i = 0; i < assignments.Count; i++)
+            PatrolAssignment existing = GetAssignment(pawn);
+            if (existing != null)
             {
-                if (assignments[i].pawn == pawn)
-                {
-                    assignments[i].routeId = routeId;
-                    return;
-                }
+                existing.routeId = routeId;
+                return;
             }
             assignments.Add(new PatrolAssignment { pawn = pawn, routeId = routeId });
+        }
+
+        public void SetPawnShift(Pawn pawn, int startHour, int endHour, bool? allowDuringAnything = null)
+        {
+            PatrolAssignment a = GetAssignment(pawn);
+            if (a == null) return;
+            a.shiftStartHour = startHour;
+            a.shiftEndHour = endHour;
+            if (allowDuringAnything.HasValue)
+                a.allowDuringAnything = allowDuringAnything.Value;
+            a.NormalizeShift();
+        }
+
+        public void SetPawnAllowDuringAnything(Pawn pawn, bool allow)
+        {
+            PatrolAssignment a = GetAssignment(pawn);
+            if (a == null) return;
+            a.allowDuringAnything = allow;
+        }
+
+        public void SetPawnThreatMode(Pawn pawn, PatrolThreatMode mode)
+        {
+            PatrolAssignment a = GetAssignment(pawn);
+            if (a == null) return;
+            a.threatMode = mode;
+        }
+
+        public PatrolThreatMode GetPawnThreatMode(Pawn pawn)
+        {
+            PatrolAssignment a = GetAssignment(pawn);
+            return a != null ? a.threatMode : PatrolThreatMode.Engage;
+        }
+
+        internal float GetThreatScanRadius(Pawn pawn)
+        {
+            float radius = 18f;
+            if (pawn != null && pawn.equipment != null && pawn.equipment.PrimaryEq != null &&
+                pawn.equipment.PrimaryEq.PrimaryVerb != null && !pawn.equipment.PrimaryEq.PrimaryVerb.IsMeleeAttack)
+            {
+                radius = Mathf.Clamp(Mathf.Max(radius, pawn.equipment.PrimaryEq.PrimaryVerb.EffectiveRange), 18f, 26f);
+            }
+            return radius;
+        }
+
+        internal Thing FindNearbyThreat(Pawn pawn)
+        {
+            if (pawn == null || !pawn.Spawned || pawn.Map == null || pawn.Dead || pawn.Downed)
+                return null;
+            float maxDist = GetThreatScanRadius(pawn);
+            Map m = pawn.Map;
+            TargetScanFlags flags = TargetScanFlags.NeedLOSToAll | TargetScanFlags.NeedThreat | TargetScanFlags.NeedAutoTargetable;
+            IAttackTarget found = AttackTargetFinder.BestAttackTarget(
+                pawn,
+                flags,
+                delegate(Thing t)
+                {
+                    if (t == null || t.Destroyed || !t.Spawned || t.Map != m || !t.HostileTo(pawn))
+                        return false;
+                    if (!t.Position.InBounds(m) || t.Position.Fogged(m))
+                        return false;
+                    Pawn tp = t as Pawn;
+                    if (tp != null && (tp.Dead || tp.Downed))
+                        return false;
+                    return true;
+                },
+                0f,
+                maxDist);
+            return found != null ? found.Thing : null;
+        }
+
+        internal void NotifyThreatSpotted(Pawn pawn, Thing threat)
+        {
+            if (pawn == null || threat == null || Find.TickManager == null)
+                return;
+            int now = Find.TickManager.TicksGame;
+            if (now - lastThreatAlertTick < 600)
+                return;
+            lastThreatAlertTick = now;
+            Messages.Message(
+                "TMM.Patrol.ThreatSpotted".Translate(pawn.LabelShortCap, threat.LabelShort),
+                threat,
+                MessageTypeDefOf.ThreatSmall,
+                false);
+        }
+
+        internal Job TryBuildThreatResponseJob(Pawn pawn, PatrolAssignment assignment)
+        {
+            if (pawn == null || assignment == null || assignment.threatMode == PatrolThreatMode.Native)
+                return null;
+            if (pawn.playerSettings != null && pawn.playerSettings.hostilityResponse == HostilityResponseMode.Ignore)
+                return null;
+
+            Thing threat = FindNearbyThreat(pawn);
+            if (threat == null)
+                return null;
+
+            NotifyThreatSpotted(pawn, threat);
+
+            if (assignment.threatMode == PatrolThreatMode.AlertAndRetreat)
+            {
+                Job flee = FleeUtility.FleeJob(pawn, threat, 16);
+                if (flee != null)
+                {
+                    flee.expiryInterval = 240;
+                    flee.checkOverrideOnExpire = true;
+                    return flee;
+                }
+                return null;
+            }
+
+            Verb ranged = pawn.equipment != null && pawn.equipment.PrimaryEq != null
+                ? pawn.equipment.PrimaryEq.PrimaryVerb
+                : null;
+            if (ranged != null && !ranged.IsMeleeAttack && ranged.CanHitTarget(threat))
+            {
+                Job shoot = JobMaker.MakeJob(JobDefOf.AttackStatic, threat);
+                shoot.expiryInterval = 240;
+                shoot.checkOverrideOnExpire = true;
+                shoot.endIfCantShootTargetFromCurPos = true;
+                return shoot;
+            }
+
+            if (pawn.CanReach(threat, PathEndMode.Touch, Danger.Deadly))
+            {
+                Job melee = JobMaker.MakeJob(JobDefOf.AttackMelee, threat);
+                melee.expiryInterval = 240;
+                melee.checkOverrideOnExpire = true;
+                melee.maxNumMeleeAttacks = 3;
+                return melee;
+            }
+
+            return null;
+        }
+
+        public bool IsWithinShift(Pawn pawn)
+        {
+            if (pawn == null || pawn.Map == null)
+                return false;
+            PatrolAssignment a = GetAssignment(pawn);
+            if (a == null)
+                return false;
+            TimeAssignmentDef cur = pawn.timetable == null ? null : pawn.timetable.CurrentAssignment;
+            if (cur == TimeAssignmentDefOf.Sleep || cur == TimeAssignmentDefOf.Joy)
+                return false;
+            if (!a.allowDuringAnything && cur != TimeAssignmentDefOf.Work)
+                return false;
+            int hour = GenLocalDate.HourOfDay(pawn.Map);
+            return a.IsHourInShift(hour);
         }
 
         public void UnassignPawn(Pawn pawn)
@@ -334,16 +555,22 @@ namespace TurboMegaMod
                 !pawn.WorkTypeIsDisabled(PatrolDefOf.TMM_Patrol);
         }
 
-        internal static bool CanPatrol(Pawn pawn)
+        internal static bool CanPatrolIgnoringSchedule(Pawn pawn)
         {
             if (pawn == null || pawn.Map == null)
                 return false;
-            var shift = pawn.timetable == null ? null : pawn.timetable.CurrentAssignment;
-            return shift != TimeAssignmentDefOf.Sleep && shift != TimeAssignmentDefOf.Joy &&
-                IsEligiblePatroller(pawn) &&
+            return IsEligiblePatroller(pawn) &&
                 !pawn.Drafted && !pawn.Downed && !pawn.InMentalState &&
                 pawn.workSettings != null &&
                 pawn.workSettings.GetPriority(PatrolDefOf.TMM_Patrol) > 0;
+        }
+
+        internal static bool CanPatrol(Pawn pawn)
+        {
+            if (!CanPatrolIgnoringSchedule(pawn))
+                return false;
+            var shift = pawn.timetable == null ? null : pawn.timetable.CurrentAssignment;
+            return shift != TimeAssignmentDefOf.Sleep && shift != TimeAssignmentDefOf.Joy;
         }
 
         internal static bool Usable(Pawn pawn, IntVec3 cell)
@@ -412,9 +639,16 @@ namespace TurboMegaMod
             if (!ColonyPatrolRoute.CanPatrol(pawn))
                 return null;
             var comp = pawn.Map.GetComponent<ColonyPatrolRoute>();
+            if (comp == null || !comp.IsWithinShift(pawn))
+                return null;
             PatrolRouteData route = comp.GetAssignedRoute(pawn);
             if (route == null || route.waypoints.Count < 2)
                 return null;
+
+            PatrolAssignment assignment = comp.GetAssignment(pawn);
+            Job threatJob = comp.TryBuildThreatResponseJob(pawn, assignment);
+            if (threatJob != null)
+                return threatJob;
 
             // A work recheck should keep this lap if patrol still wins the think tree.
             Job current = pawn.CurJob;
@@ -461,12 +695,16 @@ namespace TurboMegaMod
         {
             AddEndCondition(() =>
             {
-                if (!ColonyPatrolRoute.CanPatrol(pawn))
+                if (!ColonyPatrolRoute.CanPatrolIgnoringSchedule(pawn))
                     return JobCondition.Incompletable;
                 var comp = pawn.Map.GetComponent<ColonyPatrolRoute>();
+                if (comp == null)
+                    return JobCondition.Incompletable;
                 PatrolRouteData assigned = comp.GetAssignedRoute(pawn);
                 if (assigned == null || !WorkGiver_ColonyPatrol.IsJobForRoute(job, assigned))
                     return JobCondition.Incompletable;
+                if (!comp.IsWithinShift(pawn))
+                    return JobCondition.Succeeded;
                 if (!ColonyPatrolRoute.Usable(pawn, job.GetTarget(TargetIndex.A).Cell))
                     return JobCondition.Incompletable;
                 return JobCondition.Ongoing;
@@ -474,9 +712,11 @@ namespace TurboMegaMod
 
             Toil walk = Toils_Goto.GotoCell(TargetIndex.A, PathEndMode.OnCell);
             walk.AddPreTickAction(RecheckWork);
+            walk.AddPreTickAction(CheckPatrolThreats);
             yield return walk;
             Toil wait = Toils_General.Wait(120);
             wait.AddPreTickAction(RecheckWork);
+            wait.AddPreTickAction(CheckPatrolThreats);
             yield return wait;
             Toil finish = Toils_General.Do(delegate { });
             yield return Toils_Jump.JumpIf(finish, () => job.targetQueueA == null || job.targetQueueA.Count == 0);
@@ -488,6 +728,20 @@ namespace TurboMegaMod
         private void RecheckWork()
         {
             if (pawn.IsHashIntervalTick(90))
+                pawn.jobs.CheckForJobOverride();
+        }
+
+        private void CheckPatrolThreats()
+        {
+            if (!pawn.IsHashIntervalTick(45) || pawn.Map == null)
+                return;
+            var comp = pawn.Map.GetComponent<ColonyPatrolRoute>();
+            PatrolAssignment a = comp != null ? comp.GetAssignment(pawn) : null;
+            if (a == null || a.threatMode == PatrolThreatMode.Native)
+                return;
+            if (pawn.playerSettings != null && pawn.playerSettings.hostilityResponse == HostilityResponseMode.Ignore)
+                return;
+            if (comp.FindNearbyThreat(pawn) != null)
                 pawn.jobs.CheckForJobOverride();
         }
     }

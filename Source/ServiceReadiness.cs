@@ -299,7 +299,7 @@ namespace TurboMegaMod
 
             data.totalEmployees = validEmployees.Count;
             data.residentEmployees = validEmployees.Count(e => e.resident);
-            data.companyEmployees = desk.companyOpen ? validEmployees.Count(e => e.company) : 0;
+            data.companyEmployees = desk.companyOpen ? map.mapPawns.AllPawnsSpawned.Count(p => CompanyRules.Participates(p, desk)) : 0;
 
             var cleanWork = DefDatabase<WorkTypeDef>.GetNamedSilentFail("Cleaning") ?? WorkTypeDefOf.Cleaning;
             data.cleanersReady = cleanWork == null ? 0 : eligibleColonyPawns.Count(p =>
@@ -309,9 +309,7 @@ namespace TurboMegaMod
                 Mode(desk, p) != ComplexWorkMode.ColonyOnly);
 
             var companyWork = CompanyRules.Work;
-            data.hostsReady = companyWork == null || !desk.Active ? 0 : eligibleColonyPawns.Count(p =>
-                validEmployees.Any(e => e.pawn == p && e.company) && !p.WorkTypeIsDisabled(companyWork) && p.workSettings.GetPriority(companyWork) > 0 &&
-                Mode(desk, p) != ComplexWorkMode.ColonyOnly);
+            data.hostsReady = companyWork == null || !desk.Active ? 0 : eligibleColonyPawns.Count(p => CompanyRules.Participates(p, desk));
 
             var cookWork = DefDatabase<WorkTypeDef>.GetNamedSilentFail("Cooking");
             data.cooksReady = cookWork == null ? 0 : eligibleColonyPawns.Count(p =>

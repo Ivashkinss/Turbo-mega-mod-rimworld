@@ -88,8 +88,9 @@ public sealed class CompanyProbe : MapComponent
     private void Setup()
     {
         foreach(var p in map.mapPawns.FreeColonistsSpawned)Wait(p);
+        foreach(var p in map.mapPawns.AllPawnsSpawned.ToArray())if(p.Faction!=null&&p.Faction.HostileTo(Faction.OfPlayer))p.Destroy();
         foreach(var c in new CellRect(38,38,24,15)){
-            foreach(var t in c.GetThingList(map).ToArray())if(t is Building||t is Plant)t.Destroy();
+            foreach(var t in c.GetThingList(map).ToArray())if(t is Building||t is Plant){if(t.def.destroyable)t.Destroy();else t.DeSpawn();}
             map.terrainGrid.SetTerrain(c,TerrainDefOf.Soil);map.roofGrid.SetRoof(c,null);map.areaManager.Home[c]=true;
         }
         var rect=new CellRect(40,40,8,8);
@@ -98,7 +99,7 @@ public sealed class CompanyProbe : MapComponent
         Spawn("Bed",new IntVec3(44,0,44));map.regionAndRoomUpdater.RebuildAllRegionsAndRooms();
         Area_Allowed area;map.areaManager.TryMakeNewAllowed(out area);foreach(var c in new CellRect(40,40,20,12))area[c]=true;
         desk=(Building_ComplexDesk)Spawn("TMM_ComplexDesk",new IntVec3(50,0,44));desk.area=area;desk.ApplyServiceAreas();
-        Func<Pawn,bool> capable=p=>!p.WorkTypeIsDisabled(CompanyRules.Work)&&!p.WorkTypeIsDisabled(WorkTypeDefOf.Hauling)&&p.health.capacities.CapableOf(PawnCapacityDefOf.Talking);
+        Func<Pawn,bool> capable=p=>!p.WorkTypeIsDisabled(CompanyRules.Work)&&!p.WorkTypeIsDisabled(WorkTypeDefOf.Hauling);
         employee=map.mapPawns.FreeColonistsSpawned.FirstOrDefault(capable);
         for(int attempt=0;employee==null&&attempt<32;attempt++){
             var candidate=PawnGenerator.GeneratePawn(PawnKindDefOf.Colonist,Faction.OfPlayer);
@@ -112,24 +113,38 @@ public sealed class CompanyProbe : MapComponent
         for(int h=0;h<24;h++)employee.timetable.SetAssignment(h,TimeAssignmentDefOf.Work);
         var faction=Find.FactionManager.AllFactionsListForReading.First(f=>!f.IsPlayer&&f.def.humanlikeFaction&&!f.HostileTo(Faction.OfPlayer));
         guest=PawnGenerator.GeneratePawn(PawnKindDefOf.Colonist,faction);GenSpawn.Spawn(guest,new IntVec3(43,0,43),map);ResetNeeds(guest);
-        guest.inventory.innerContainer.ClearAndDestroyContents();var silver=ThingMaker.MakeThing(ThingDefOf.Silver);silver.stackCount=500;guest.inventory.innerContainer.TryAdd(silver);
+        guest.inventory.innerContainer.ClearAndDestroyContents();var silver=ThingMaker.MakeThing(ThingDefOf.Silver);silver.stackCount=2000;guest.inventory.innerContainer.TryAdd(silver);
         AccessTools.Method(AccessTools.TypeByName("Hospitality.IncidentWorker_VisitorGroup"),"CreateLord").Invoke(null,new object[]{faction,new IntVec3(44,0,43),new List<Pawn>{guest},map,false,false,600000});guest.GetLord().ReceiveMemo("TravelArrived");
+        desk.SetCompany(employee,true);
+        AccessTools.Field(HotelBillingHooks.Guest(guest).GetType(),"bed").SetValue(HotelBillingHooks.Guest(guest),new IntVec3(44,0,44).GetThingList(map).OfType<Building_Bed>().Single());
+        Check(CompanyRules.GuestRoom(guest)==null&&Service.Offer(guest,employee)==null,"Single bed was not rejected for private meetings");
+        AccessTools.Field(HotelBillingHooks.Guest(guest).GetType(),"bed").SetValue(HotelBillingHooks.Guest(guest),null);
+        new IntVec3(44,0,44).GetThingList(map).OfType<Building_Bed>().Single().Destroy();
+        Spawn("DoubleBed",new IntVec3(44,0,44));map.regionAndRoomUpdater.RebuildAllRegionsAndRooms();desk.ApplyServiceAreas();
         var bed=new IntVec3(44,0,44).GetThingList(map).OfType<Building_Bed>().Single();
+        Check(bed.SleepingSlotsCount>=2,"Double bed fixture failed");
         AccessTools.Method(bed.GetType(),"TryClaimBed").Invoke(bed,new object[]{guest});AccessTools.Field(HotelBillingHooks.Guest(guest).GetType(),"bed").SetValue(HotelBillingHooks.Guest(guest),bed);Wait(guest);
-        Check(Service.Offer(guest,employee)==null,"Unassigned employee received conversation work");
-        Check(desk.SetCompany(employee,true)&&employee.workSettings.GetPriority(WorkTypeDefOf.Hauling)>0,"Enabling conversation erased other work");
-        Check(CompanyRules.Participates(employee,desk),"Ordinary colonist cannot join ordinary conversation service");
-        employee.needs.rest.CurLevelPercentage=0.1f;Check(Service.Offer(guest,employee)==null&&HotelBillingHooks.Money(guest)==500,"Tired employee charged for a session");ResetNeeds(employee);
+        Check(CompanyRules.GuestRoom(guest)==bed,"Rented double bed was rejected for private meetings");
+        desk.SetCompany(employee,false);
+        Check(Service.Offer(guest,employee)==null,"Unassigned employee received private meeting work");
+        Check(desk.SetCompany(employee,true)&&employee.workSettings.GetPriority(WorkTypeDefOf.Hauling)>0,"Enabling private meetings erased other work");
+        Check(CompanyRules.Participates(employee,desk),"Ordinary colonist cannot join private meetings");
+        employee.needs.rest.CurLevelPercentage=0.1f;Check(Service.Offer(guest,employee)==null&&HotelBillingHooks.Money(guest)==2000,"Tired employee charged for a session");ResetNeeds(employee);
         other=map.mapPawns.FreeColonistsSpawned.FirstOrDefault(p=>p!=employee);
         if(other==null){other=PawnGenerator.GeneratePawn(PawnKindDefOf.Colonist,Faction.OfPlayer);GenSpawn.Spawn(other,new IntVec3(51,0,44),map);Wait(other);}
         BuyoutCases();
         other.needs.rest.CurLevelPercentage=0.1f;Check(!Service.Consent(guest,other),"Tired worker agreed");ResetNeeds(other);
         Check(!Service.Consent(guest,other),"Repeated proposal rerolled an existing refusal");Service.decisions.Clear();
-        var order=Offer();price=order.price;Check(HotelBillingHooks.Money(guest)==500-price&&Wallet.Balance==0,"Booking did not hold real silver separately");
+        var order=Offer();price=order.price;Check(price>=150,"Private meeting price did not reflect premium tariff: "+price);
+        Check(HotelBillingHooks.Money(guest)==2000-price&&Wallet.Balance==0,"Booking did not hold real silver separately");
         desk.companyPercent=200;Check(order.price==price,"Booking price changed after rate adjustment");
-        order.cancelled=true;Service.Process();Service.Process();Check(HotelBillingHooks.Money(guest)==500&&Wallet.Balance==0,"Cancelled conversation did not refund exactly once");
+        order.cancelled=true;Service.Process();Service.Process();Check(HotelBillingHooks.Money(guest)==2000&&Wallet.Balance==0,"Cancelled session did not refund exactly once");
         employee.guest.SetGuestStatus(Faction.OfPlayer,GuestStatus.Slave);
-        Check(employee.IsSlaveOfColony&&desk.SetCompany(employee,true),"Slave cannot perform ordinary conversation work");
+        desk.SetCompany(employee,false);
+        employee.workSettings.SetPriority(CompanyRules.Work,2);
+        Check(employee.IsSlaveOfColony&&!employee.WorkTypeIsDisabled(CompanyRules.Work)&&CompanyRules.Participates(employee,desk),"Slave cannot participate in private meetings via work tab");
+        employee.workSettings.SetPriority(CompanyRules.Work,0);
+        Check(desk.SetCompany(employee,true)&&CompanyRules.Participates(employee,desk),"Slave cannot perform private meetings via desk");
         var book=Current.Game.GetComponent<WorkBuyouts>();
         Check(book.Begin(employee,10000)!=null,"Ordinary work buyout accounting did not start");
         other.guest.SetGuestStatus(Faction.OfPlayer,GuestStatus.Slave);
@@ -138,7 +153,7 @@ public sealed class CompanyProbe : MapComponent
         Check(sample.credited==0&&sample.halfRemainder==1,"Half-silver carry or duplicate guard failed");
         book.Credit(other,"fixture-half-2",1,true);Check(sample.credited==1&&sample.halfRemainder==0,"Two half shares did not make one silver");
         book.Credit(other,"fixture-cap",100,false);Check(sample.credited==3&&sample.Remaining==0,"Buyout credit exceeded its target");
-        desk.companyPercent=100;order=Offer();price=order.price;
+        desk.companyPercent=100;order=Offer();price=order.price;Check(price>=150,"Slave private meeting quote too low: "+price);
         desk.Employee(employee).mode=ComplexWorkMode.ColonyOnly;Check(!new WorkGiver_Company().HasJobOnThing(employee,desk),"Colony-only worker took complex conversation");
         desk.Employee(employee).mode=ComplexWorkMode.Both;
         var work=new WorkGiver_Company();Check(work.HasJobOnThing(employee,desk),"Mixed worker did not find accepted conversation");
@@ -157,7 +172,7 @@ public sealed class CompanyProbe : MapComponent
             if(reload&&stage==0){
                 Check(saved&&desk!=null&&employee!=null&&guest!=null,"Conversation save references missing");
                 var o=Service.ById(pendingId);Check(o!=null&&!o.cancelled&&!o.completed&&o.price==price&&o.talked>=savedTalked,"Pending session/quote/progress lost on load");
-                Check(HotelBillingHooks.Money(guest)+o.GetDirectlyHeldThings().Sum(t=>t.stackCount)==500&&Wallet.Balance==0&&Floor()==savedFloor,"Save/load duplicated/lost escrow");
+                Check(HotelBillingHooks.Money(guest)+o.GetDirectlyHeldThings().Sum(t=>t.stackCount)==2000&&Wallet.Balance==0&&Floor()==savedFloor,"Save/load duplicated/lost escrow");
                 Check(Current.Game.GetComponent<WorkBuyouts>().Entry(employee).active&&Current.Game.GetComponent<WorkBuyouts>().Entry(employee).credited==0,"Buyout state changed before completed work");
                 Check(Service.decisions.Any(d=>d.employee==other&&!d.agreed)&&!Service.Consent(guest,other),"Saved refusal was rerolled");
                 started=Find.TickManager.TicksGame;stage=1;
@@ -165,19 +180,37 @@ public sealed class CompanyProbe : MapComponent
             var order=Service.ById(pendingId);
             if(!reload&&stage==1){
                 if(order!=null&&order.talked<300&&Find.TickManager.TicksGame-started<4000)return;
-                Check(order!=null&&order.talked>=300&&employee.CurJobDef==CompanyRules.EmployeeJob&&guest.CurJobDef==CompanyRules.GuestJob,"Real conversation did not begin: employee="+employee.CurJob+" guest="+guest.CurJob+" order="+(order==null?"none":order.talked.ToString()));
-                Check(employee.Position==order.employeeCell&&guest.Position==order.guestCell&&employee.CurrentBed()==null&&guest.CurrentBed()==null,"Conversation used a bed or left the guest room");
+                Check(order!=null&&order.talked>=300&&employee.CurJobDef==CompanyRules.EmployeeJob&&guest.CurJobDef==CompanyRules.GuestJob,"Real private meeting did not begin: employee="+employee.CurJob+" guest="+guest.CurJob+" order="+(order==null?"none":order.talked.ToString()));
+                Check(employee.Position==order.employeeCell&&guest.Position==order.guestCell&&employee.CurrentBed()==order.roomBed&&guest.CurrentBed()==order.roomBed&&employee.jobs.posture==PawnPosture.LayingInBed&&guest.jobs.posture==PawnPosture.LayingInBed&&!employee.Awake()&&!guest.Awake(),"Private meeting did not put both pawns to sleep in the rented double bed");
                 savedTalked=order.talked;savedFloor=Floor();saved=true;GameDataSaveLoader.SaveGame("TMM-Company");Finish(false);return;
             }
             if(reload&&stage==1){
                 if(desk.companyIncome==0&&Find.TickManager.TicksGame-started<6000)return;
-                Check(Floor()==savedFloor+price&&Wallet.Balance==0&&Wallet.earned==price&&HotelBillingHooks.Money(guest)==500-price&&desk.companyIncome==price,"Real completed session did not pay the colony once");
+                Check(Floor()==savedFloor+price&&Wallet.Balance==0&&Wallet.earned==price&&HotelBillingHooks.Money(guest)==2000-price&&desk.companyIncome==price,"Real completed session did not pay the colony once");
                 var book=Current.Game.GetComponent<WorkBuyouts>();Check(book.Entry(employee).credited==price,"Ordinary conversation did not credit 100 percent toward buyout");
                 Check(guest.needs.mood.thoughts.memories.Memories.Any(m=>m.def.defName=="TMM_GoodCompany"),"Guest did not receive good-company thought");
                 Service.Process();Service.Process();Check(Floor()==savedFloor+price&&Wallet.earned==price&&book.Entry(employee).credited==price,"Repeated settlement duplicated income or buyout credit");
                 Check(desk.hotelIncome==0&&desk.restaurantIncome==0&&desk.clinicIncome==0&&desk.companyIncome==price,"Conversation mixed with other service accounts");
                 Check(GuestDossiers.Book.Find(guest.GetUniqueLoadID()).company==price,"Dossier conversation income lost or duplicated");
                 Check(book.Release(other)&&!other.IsSlaveOfColony&&book.Entry(other).released&&!book.Release(other),"Completed ordinary buyout did not release exactly once");
+                int moneyBeforeLegacy=HotelBillingHooks.Money(guest),incomeBeforeLegacy=desk.companyIncome;
+                var legacyOrder=new CompanyOrder{id=9999,guest=guest,employee=employee,desk=desk,roomBed=order!=null?order.roomBed:CompanyRules.GuestRoom(guest),
+                    guestCell=new IntVec3(45,0,43),employeeCell=new IntVec3(45,0,42),refundCell=desk.Position,price=50,created=Find.TickManager.TicksGame};
+                Check(legacyOrder.roomBed!=null,"Legacy fixture lost its rented double bed");
+                {
+                    var legacyCash=ThingMaker.MakeThing(ThingDefOf.Silver);legacyCash.stackCount=50;legacyOrder.GetDirectlyHeldThings().TryAdd(legacyCash);
+                    Service.orders.Add(legacyOrder);
+                    var slot0=legacyOrder.roomBed.GetSleepingSlotPos(0);var slot1=legacyOrder.roomBed.GetSleepingSlotPos(1);
+                    var oldGuestCell=legacyOrder.guestCell;var oldEmployeeCell=legacyOrder.employeeCell;
+                    legacyOrder.guestCell=slot0;legacyOrder.employeeCell=slot1;
+                    var legacyJob=JobMaker.MakeJob(CompanyRules.GuestJob,slot0,employee);legacyJob.count=legacyOrder.id;
+                    guest.jobs.StartJob(legacyJob,JobCondition.InterruptForced);
+                    Check(Service.Valid(legacyOrder),"Legacy fixture must pass every other validity check with current slots");
+                    legacyOrder.guestCell=oldGuestCell;legacyOrder.employeeCell=oldEmployeeCell;
+                    Check(!Service.Valid(legacyOrder),"Legacy non-slot order was falsely treated as valid");
+                    Service.Process();Service.Process();
+                    Check(legacyOrder.cancelled&&!Service.orders.Contains(legacyOrder)&&HotelBillingHooks.Money(guest)==moneyBeforeLegacy+50&&desk.companyIncome==incomeBeforeLegacy,"Legacy non-slot order did not refund exactly once");
+                }
                 Wait(employee);Wait(guest);desk.SetCompany(employee,false);
                 Check(employee.workSettings.GetPriority(CompanyRules.Work)==0&&employee.workSettings.GetPriority(WorkTypeDefOf.Hauling)>0,"Removing conversation did not restore previous work settings");
                 Finish(true);
