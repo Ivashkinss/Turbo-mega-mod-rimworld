@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ==================== 1. Ручной противотанковый гранатомёт РПГ-7 ==================== -->
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>TMM_Bullet_RPG7_Rocket</defName>
+    <label>PG-7V rocket warhead</label>
+    <thingClass>Projectile_Explosive</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bomb</damageDef>
+      <damageAmountBase>48</damageAmountBase>
+      <armorPenetrationBase>0.46</armorPenetrationBase>
+      <explosionRadius>2.4</explosionRadius>
+      <speed>44</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>TMM_Gun_RPG7_Launcher</defName>
+    <label>RPG-7 launcher</label>
+    <description>A rugged shoulder-fired anti-armor rocket-propelled grenade launcher featuring a flared steel venturi tube, wooden heat shield, dual pistol grips, and a fin-stabilized PG-7V shaped-charge warhead. Devastates fortifications, mechanoids, and clustered raiders with explosive blasts.</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/TMM/TMM_Gun_RPG7_Launcher</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <tradeTags>
+      <li>TMM_ModernWeapons</li>
+    </tradeTags>
+    <recipeMaker>
+      <researchPrerequisite>GasOperation</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+      <displayPriority>435</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <WorkToMake>46000</WorkToMake>
+      <Mass>6.8</Mass>
+      <RangedWeapon_Cooldown>3.8</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Steel>75</Steel>
+      <WoodLog>15</WoodLog>
+      <Chemfuel>40</Chemfuel>
+      <ComponentIndustrial>7</ComponentIndustrial>
+    </costList>
+    <weaponTags Inherit="False">
+      <li>TMM_ModernHeavy</li>
+    </weaponTags>
+    <weaponClasses>
+      <li>RangedHeavy</li>
+    </weaponClasses>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>TMM_Bullet_RPG7_Rocket</defaultProjectile>
+        <warmupTime>3.2</warmupTime>
+        <range>31.9</range>
+        <forcedMissRadius>1.6</forcedMissRadius>
+        <burstShotCount>1</burstShotCount>
+        <soundCast>InfernoCannon_Fire</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>14</muzzleFlashScale>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>frame</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>10.5</power>
+        <cooldownTime>2.2</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>10.5</power>
+        <cooldownTime>2.2</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <!-- ==================== 2. Ручной пулемёт M249 SAW (5.56×45 мм) ==================== -->
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>TMM_Bullet_556x45mm_SAW</defName>
+    <label>5.56x45mm SAW linked bullet</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>11</damageAmountBase>
+      <armorPenetrationBase>0.18</armorPenetrationBase>
+      <stoppingPower>0.9</stoppingPower>
+      <speed>78</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>TMM_Gun_M249_SAW</defName>
+    <label>M249 SAW</label>
+    <description>A belt-fed 5.56x45mm squad automatic light machine gun fitted with a ventilated heat shield, folding bipod, and high-capacity box magazine. Lays down dense eight-round bursts to suppress advancing infantry and shred unarmored swarms.</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/TMM/TMM_Gun_M249_SAW</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <tradeTags>
+      <li>TMM_ModernWeapons</li>
+    </tradeTags>
+    <recipeMaker>
+      <researchPrerequisite>PrecisionRifling</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+      <displayPriority>436</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <WorkToMake>52000</WorkToMake>
+      <Mass>7.5</Mass>
+      <AccuracyTouch>0.46</AccuracyTouch>
+      <AccuracyShort>0.58</AccuracyShort>
+      <AccuracyMedium>0.52</AccuracyMedium>
+      <AccuracyLong>0.34</AccuracyLong>
+      <RangedWeapon_Cooldown>2.2</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Steel>85</Steel>
+      <Plasteel>15</Plasteel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
+    <weaponTags Inherit="False">
+      <li>TMM_ModernHeavy</li>
+    </weaponTags>
+    <weaponClasses>
+      <li>RangedHeavy</li>
+    </weaponClasses>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>TMM_Bullet_556x45mm_SAW</defaultProjectile>
+        <warmupTime>2.3</warmupTime>
+        <range>31.9</range>
+        <burstShotCount>8</burstShotCount>
+        <ticksBetweenBurstShots>6</ticksBetweenBurstShots>
+        <soundCast>Shot_Minigun</soundCast>
+        <soundCastTail>GunTail_Medium</soundCastTail>
+        <muzzleFlashScale>10</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>stock</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>10</power>
+        <cooldownTime>2.1</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>10</power>
+        <cooldownTime>2.1</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <!-- ==================== 3. Боевой дробовик Franchi SPAS-12 (12 калибр) ==================== -->
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>TMM_Bullet_12Gauge_Buckshot</defName>
+    <label>12-gauge combat buckshot</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Shotgun</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>23</damageAmountBase>
+      <armorPenetrationBase>0.19</armorPenetrationBase>
+      <stoppingPower>3.2</stoppingPower>
+      <speed>58</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>TMM_Gun_SPAS12_Shotgun</defName>
+    <label>Franchi SPAS-12</label>
+    <description>An iconic dual-mode pump and semi-automatic 12-gauge combat shotgun recognized by its perforated steel barrel shroud and top-folding skeletal stock with arm hook. Delivers bone-crushing stopping power in tight corridors and breach assaults.</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/TMM/TMM_Gun_SPAS12_Shotgun</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_Shotgun</soundInteract>
+    <tradeTags>
+      <li>TMM_ModernWeapons</li>
+    </tradeTags>
+    <recipeMaker>
+      <researchPrerequisite>GasOperation</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <displayPriority>437</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <WorkToMake>28000</WorkToMake>
+      <Mass>4.4</Mass>
+      <AccuracyTouch>0.86</AccuracyTouch>
+      <AccuracyShort>0.82</AccuracyShort>
+      <AccuracyMedium>0.58</AccuracyMedium>
+      <AccuracyLong>0.30</AccuracyLong>
+      <RangedWeapon_Cooldown>1.15</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Steel>65</Steel>
+      <ComponentIndustrial>5</ComponentIndustrial>
+    </costList>
+    <weaponTags Inherit="False">
+      <li>TMM_ModernInfantry</li>
+    </weaponTags>
+    <weaponClasses>
+      <li>ShortShots</li>
+    </weaponClasses>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>TMM_Bullet_12Gauge_Buckshot</defaultProjectile>
+        <warmupTime>0.85</warmupTime>
+        <range>16.9</range>
+        <burstShotCount>1</burstShotCount>
+        <soundCast>Shot_Shotgun</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>11</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>stock</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>9.5</power>
+        <cooldownTime>2.0</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>9.5</power>
+        <cooldownTime>2.0</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <!-- ==================== 4. Снайперская винтовка AWM (.338 Lapua Magnum) ==================== -->
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>TMM_Bullet_338Lapua</defName>
+    <label>.338 Lapua Magnum bullet</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>30</damageAmountBase>
+      <armorPenetrationBase>0.44</armorPenetrationBase>
+      <stoppingPower>2.0</stoppingPower>
+      <speed>98</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>TMM_Gun_AWM_Sniper</defName>
+    <label>Accuracy International AWM</label>
+    <description>An arctic-warfare bolt-action sniper rifle chambered in .338 Lapua Magnum, housed in an olive-green polymer thumbhole chassis with a free-floating heavy barrel, muzzle brake, and long-range scope. Renowned for surgical accuracy and devastating penetration at extreme distances.</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/TMM/TMM_Gun_AWM_Sniper</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <tradeTags>
+      <li>TMM_ModernWeapons</li>
+    </tradeTags>
+    <recipeMaker>
+      <researchPrerequisite>PrecisionRifling</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <displayPriority>438</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <WorkToMake>54000</WorkToMake>
+      <Mass>6.5</Mass>
+      <AccuracyTouch>0.52</AccuracyTouch>
+      <AccuracyShort>0.74</AccuracyShort>
+      <AccuracyMedium>0.88</AccuracyMedium>
+      <AccuracyLong>0.91</AccuracyLong>
+      <RangedWeapon_Cooldown>2.1</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Steel>70</Steel>
+      <Plasteel>25</Plasteel>
+      <ComponentIndustrial>9</ComponentIndustrial>
+    </costList>
+    <weaponTags Inherit="False">
+      <li>TMM_ModernSniper</li>
+    </weaponTags>
+    <weaponClasses>
+      <li>LongShots</li>
+    </weaponClasses>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>TMM_Bullet_338Lapua</defaultProjectile>
+        <warmupTime>2.6</warmupTime>
+        <range>44.9</range>
+        <burstShotCount>1</burstShotCount>
+        <soundCast>Shot_SniperRifle</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>11</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>stock</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>9.5</power>
+        <cooldownTime>2.1</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>9.5</power>
+        <cooldownTime>2.1</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+</Defs>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Боеприпасы и снаряды (только label) -->
+  <TMM_Bullet_RPG7_Rocket.label>граната ПГ-7В</TMM_Bullet_RPG7_Rocket.label>
+  <TMM_Bullet_556x45mm_SAW.label>пулемётная пуля 5,56×45 мм</TMM_Bullet_556x45mm_SAW.label>
+  <TMM_Bullet_12Gauge_Buckshot.label>картечь 12-го калибра</TMM_Bullet_12Gauge_Buckshot.label>
+  <TMM_Bullet_338Lapua.label>пуля .338 Lapua Magnum</TMM_Bullet_338Lapua.label>
+
+  <!-- РПГ-7 -->
+  <TMM_Gun_RPG7_Launcher.label>гранатомёт РПГ-7</TMM_Gun_RPG7_Launcher.label>
+  <TMM_Gun_RPG7_Launcher.description>Надёжный ручной противотанковый гранатомёт с раструбом, деревянной теплозащитой, двумя рукоятками и кумулятивной боеголовкой ПГ-7В. Наносит разрушительный взрывной урон укреплениям, механоидам и скоплениям противника.</TMM_Gun_RPG7_Launcher.description>
+  <TMM_Gun_RPG7_Launcher.tools.frame.label>корпус</TMM_Gun_RPG7_Launcher.tools.frame.label>
+  <TMM_Gun_RPG7_Launcher.tools.barrel.label>труба</TMM_Gun_RPG7_Launcher.tools.barrel.label>
+
+  <!-- M249 SAW -->
+  <TMM_Gun_M249_SAW.label>ручной пулемёт M249 SAW</TMM_Gun_M249_SAW.label>
+  <TMM_Gun_M249_SAW.description>Ленточный ручной пулемёт калибра 5,56×45 мм с перфорированным кожухом ствола, сошками и вместительным коробом. Ведёт плотный подавляющий огонь длинными очередями по восемь выстрелов, останавливая волны пехоты.</TMM_Gun_M249_SAW.description>
+  <TMM_Gun_M249_SAW.tools.stock.label>приклад</TMM_Gun_M249_SAW.tools.stock.label>
+  <TMM_Gun_M249_SAW.tools.barrel.label>ствол</TMM_Gun_M249_SAW.tools.barrel.label>
+
+  <!-- Franchi SPAS-12 -->
+  <TMM_Gun_SPAS12_Shotgun.label>дробовик Franchi SPAS-12</TMM_Gun_SPAS12_Shotgun.label>
+  <TMM_Gun_SPAS12_Shotgun.description>Легендарный боевой помпово-полуавтоматический дробовик 12-го калибра с узнаваемым перфорированным теплозащитным кожухом и верхним складным прикладом с крюком. Обладает сокрушительным останавливающим действием на ближней дистанции.</TMM_Gun_SPAS12_Shotgun.description>
+  <TMM_Gun_SPAS12_Shotgun.tools.stock.label>приклад</TMM_Gun_SPAS12_Shotgun.tools.stock.label>
+  <TMM_Gun_SPAS12_Shotgun.tools.barrel.label>ствол</TMM_Gun_SPAS12_Shotgun.tools.barrel.label>
+
+  <!-- Accuracy International AWM -->
+  <TMM_Gun_AWM_Sniper.label>снайперская винтовка AWM (.338 Lapua)</TMM_Gun_AWM_Sniper.label>
+  <TMM_Gun_AWM_Sniper.description>Арктическая дальнобойная снайперская винтовка с продольно-скользящим затвором под мощный патрон .338 Lapua Magnum в оливковом корпусе с вырезом под большой палец, тяжёлым стволом и оптикой. Отличается исключительной точностью и бронебойностью на предельных дистанциях.</TMM_Gun_AWM_Sniper.description>
+  <TMM_Gun_AWM_Sniper.tools.stock.label>приклад</TMM_Gun_AWM_Sniper.tools.stock.label>
+  <TMM_Gun_AWM_Sniper.tools.barrel.label>ствол</TMM_Gun_AWM_Sniper.tools.barrel.label>
+
+</LanguageData>

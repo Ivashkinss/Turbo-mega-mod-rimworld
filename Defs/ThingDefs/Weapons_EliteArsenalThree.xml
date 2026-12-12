@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ==================== 1. ВСС «Винторез» (9×39 мм СП) ==================== -->
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>TMM_Bullet_9x39mmSP</defName>
+    <label>9x39mm SP armor-piercing bullet</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>19</damageAmountBase>
+      <armorPenetrationBase>0.36</armorPenetrationBase>
+      <stoppingPower>1.2</stoppingPower>
+      <speed>74</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>TMM_Gun_VSS_Vintorez</defName>
+    <label>VSS Vintorez</label>
+    <description>A specialized integrally suppressed 9x39mm marksman rifle equipped with a PSO-1 telescopic sight and skeletonized wooden stock. Fires heavy subsonic steel-core rounds that defeat body armor quietly and with swift target acquisition.</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/TMM/TMM_Gun_VSS_Vintorez</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <tradeTags>
+      <li>TMM_ModernWeapons</li>
+    </tradeTags>
+    <recipeMaker>
+      <researchPrerequisite>PrecisionRifling</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+      <displayPriority>431</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <WorkToMake>44000</WorkToMake>
+      <Mass>3.2</Mass>
+      <AccuracyTouch>0.64</AccuracyTouch>
+      <AccuracyShort>0.82</AccuracyShort>
+      <AccuracyMedium>0.86</AccuracyMedium>
+      <AccuracyLong>0.74</AccuracyLong>
+      <RangedWeapon_Cooldown>1.45</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Steel>55</Steel>
+      <Plasteel>15</Plasteel>
+      <WoodLog>10</WoodLog>
+      <ComponentIndustrial>7</ComponentIndustrial>
+    </costList>
+    <weaponTags Inherit="False">
+      <li>TMM_ModernSniper</li>
+    </weaponTags>
+    <weaponClasses>
+      <li>LongShots</li>
+    </weaponClasses>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>TMM_Bullet_9x39mmSP</defaultProjectile>
+        <warmupTime>1.5</warmupTime>
+        <range>34.9</range>
+        <burstShotCount>1</burstShotCount>
+        <soundCast>Shot_Autopistol</soundCast>
+        <soundCastTail>GunTail_Light</soundCastTail>
+        <muzzleFlashScale>3</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>stock</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2.0</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2.0</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <!-- ==================== 2. FN P90 PDW (5.7×28 мм) ==================== -->
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>TMM_Bullet_57x28mm</defName>
+    <label>5.7x28mm PDW bullet</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>10</damageAmountBase>
+      <armorPenetrationBase>0.25</armorPenetrationBase>
+      <stoppingPower>0.75</stoppingPower>
+      <speed>76</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>TMM_Gun_FN_P90_PDW</defName>
+    <label>FN P90</label>
+    <description>A compact ambidextrous bullpup personal defense weapon fed from a top-mounted translucent horizontal magazine. Unleashes rapid five-round bursts of high-velocity 5.7x28mm rounds engineered to penetrate modern body armor at close quarters.</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/TMM/TMM_Gun_FN_P90_PDW</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_SMG</soundInteract>
+    <tradeTags>
+      <li>TMM_ModernWeapons</li>
+    </tradeTags>
+    <recipeMaker>
+      <researchPrerequisite>GasOperation</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+      <displayPriority>432</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <WorkToMake>36000</WorkToMake>
+      <Mass>2.7</Mass>
+      <AccuracyTouch>0.86</AccuracyTouch>
+      <AccuracyShort>0.78</AccuracyShort>
+      <AccuracyMedium>0.48</AccuracyMedium>
+      <AccuracyLong>0.24</AccuracyLong>
+      <RangedWeapon_Cooldown>1.35</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Steel>45</Steel>
+      <Plasteel>15</Plasteel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+    </costList>
+    <weaponTags Inherit="False">
+      <li>TMM_ModernInfantry</li>
+    </weaponTags>
+    <weaponClasses>
+      <li>RangedLight</li>
+      <li>ShortShots</li>
+    </weaponClasses>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>TMM_Bullet_57x28mm</defaultProjectile>
+        <warmupTime>0.75</warmupTime>
+        <range>22.9</range>
+        <burstShotCount>5</burstShotCount>
+        <ticksBetweenBurstShots>5</ticksBetweenBurstShots>
+        <soundCast>Shot_HeavySMG</soundCast>
+        <soundCastTail>GunTail_Light</soundCastTail>
+        <muzzleFlashScale>8</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>stock</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>8.5</power>
+        <cooldownTime>1.9</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>8.5</power>
+        <cooldownTime>1.9</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <!-- ==================== 3. FN SCAR-H (7.62×51 мм NATO) ==================== -->
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>TMM_Bullet_762x51mmNATO</defName>
+    <label>7.62x51mm NATO bullet</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>18</damageAmountBase>
+      <armorPenetrationBase>0.30</armorPenetrationBase>
+      <stoppingPower>1.5</stoppingPower>
+      <speed>84</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>TMM_Gun_SCAR_Heavy</defName>
+    <label>FN SCAR-H</label>
+    <description>A modular 7.62x51mm NATO special operations battle rifle finished in flat dark earth with a heavy folding stock and magnified combat optic. Delivers hard-hitting controlled two-round bursts capable of dominating medium and long-range firefights.</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/TMM/TMM_Gun_SCAR_Heavy</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <tradeTags>
+      <li>TMM_ModernWeapons</li>
+    </tradeTags>
+    <recipeMaker>
+      <researchPrerequisite>PrecisionRifling</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <displayPriority>433</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <WorkToMake>48000</WorkToMake>
+      <Mass>3.9</Mass>
+      <AccuracyTouch>0.64</AccuracyTouch>
+      <AccuracyShort>0.78</AccuracyShort>
+      <AccuracyMedium>0.80</AccuracyMedium>
+      <AccuracyLong>0.68</AccuracyLong>
+      <RangedWeapon_Cooldown>1.75</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Steel>65</Steel>
+      <Plasteel>20</Plasteel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
+    <weaponTags Inherit="False">
+      <li>TMM_ModernInfantry</li>
+    </weaponTags>
+    <weaponClasses>
+      <li>RangedHeavy</li>
+    </weaponClasses>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>TMM_Bullet_762x51mmNATO</defaultProjectile>
+        <warmupTime>1.65</warmupTime>
+        <range>33.9</range>
+        <burstShotCount>2</burstShotCount>
+        <ticksBetweenBurstShots>9</ticksBetweenBurstShots>
+        <soundCast>Shot_AssaultRifle</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>10</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>stock</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>9.5</power>
+        <cooldownTime>2.0</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>9.5</power>
+        <cooldownTime>2.0</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <!-- ==================== 4. Barrett M82A1 (.50 BMG) ==================== -->
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>TMM_Bullet_50BMG</defName>
+    <label>.50 BMG anti-materiel round</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>42</damageAmountBase>
+      <armorPenetrationBase>0.58</armorPenetrationBase>
+      <stoppingPower>3.5</stoppingPower>
+      <speed>105</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>TMM_Gun_Barrett_AntiMateriel</defName>
+    <label>Barrett M82A1 .50 BMG</label>
+    <description>A massive semi-automatic .50 BMG anti-materiel rifle featuring a fluted heavy barrel, dual-baffle arrowhead muzzle brake, folding bipod, and high-power sniper optics. Slow to aim and recover, yet each shot punches straight through heavy armor and mechanoid plating at extreme range.</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/TMM/TMM_Gun_Barrett_AntiMateriel</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <tradeTags>
+      <li>TMM_ModernWeapons</li>
+    </tradeTags>
+    <recipeMaker>
+      <researchPrerequisite>PrecisionRifling</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>9</Crafting>
+      </skillRequirements>
+      <displayPriority>434</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <WorkToMake>68000</WorkToMake>
+      <Mass>13.5</Mass>
+      <AccuracyTouch>0.46</AccuracyTouch>
+      <AccuracyShort>0.68</AccuracyShort>
+      <AccuracyMedium>0.86</AccuracyMedium>
+      <AccuracyLong>0.92</AccuracyLong>
+      <RangedWeapon_Cooldown>2.6</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Steel>95</Steel>
+      <Plasteel>45</Plasteel>
+      <ComponentIndustrial>12</ComponentIndustrial>
+    </costList>
+    <weaponTags Inherit="False">
+      <li>TMM_ModernHeavy</li>
+    </weaponTags>
+    <weaponClasses>
+      <li>LongShots</li>
+      <li>RangedHeavy</li>
+    </weaponClasses>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>TMM_Bullet_50BMG</defaultProjectile>
+        <warmupTime>3.4</warmupTime>
+        <range>46.9</range>
+        <burstShotCount>1</burstShotCount>
+        <soundCast>Shot_SniperRifle</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>14</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>stock</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>11</power>
+        <cooldownTime>2.3</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>11</power>
+        <cooldownTime>2.3</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+</Defs>
