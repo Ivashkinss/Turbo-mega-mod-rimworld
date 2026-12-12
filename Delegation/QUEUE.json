@@ -3,6 +3,45 @@
     "paused":  false,
     "tasks":  [
                   {
+                      "id":  "CodexPreReleaseHighRiskAudit021",
+                      "state":  "accepted",
+                      "assignee":  "codex",
+                      "kind":  "accept",
+                      "taskFile":  "Delegation/CodexPreReleaseHighRiskAudit021/TASK.md",
+                      "outputDir":  "Tools/Build/CodexPreReleaseHighRiskAudit021",
+                      "expectedOutputs":  [
+                                              "REPORT.md"
+                                          ],
+                      "createdUtc":  "2026-12-12T13:05:00Z",
+                      "note":  "Accepted for v0.21 release: Codex confirmed all 20 regression suites and 89 logs on unified DLL a62bc508af5016fe6b26271264612f3bbd26e42201db04977e0c1ac52e927ab7; sole blocker (RimWorld 1.6 in About.xml supportedVersions) resolved per user choice by keeping 1.7 only."
+                  },
+                  {
+                      "id":  "CodexWallSpotlightSmartModes",
+                      "state":  "accepted",
+                      "assignee":  "codex",
+                      "kind":  "implement",
+                      "taskFile":  "Delegation/CodexWallSpotlightSmartModes/TASK.md",
+                      "outputDir":  "Tools/Build/CodexWallSpotlightSmartModes",
+                      "expectedOutputs":  [
+                                              "REPORT.md"
+                                          ],
+                      "createdUtc":  "2026-12-12T10:56:00Z",
+                      "note":  "Accepted on unified DLL a62bc508af5016fe6b26271264612f3bbd26e42201db04977e0c1ac52e927ab7 (WallSpotlight 27+7, WatchtowerGuard 11+6, SaveFixtures 4/4, FactionApparel 262 -> 266/266 & Equipment 65/65 with Neon #87, checked 3001 refs missing 0, runtimeErrors 0, unresolvedReferences 0)."
+                  },
+                  {
+                      "id":  "CodexWatchtowerGuardShifts",
+                      "state":  "accepted",
+                      "assignee":  "codex",
+                      "kind":  "implement",
+                      "taskFile":  "Delegation/CodexWatchtowerGuardShifts/TASK.md",
+                      "outputDir":  "Tools/Build/CodexWatchtowerGuardShifts",
+                      "expectedOutputs":  [
+                                              "REPORT.md"
+                                          ],
+                      "createdUtc":  "2026-12-12T10:05:00Z",
+                      "note":  "Accepted on unified DLL 4e604208ea014fc0349bba43f94733fe4855664b106f5f02d8be5a98a56d8153 (Guard 11+6, Watchtower 19+4, PatrolShifts 11+4, PatrolThreats 8+2, FactionApparel 255, missing 0, runtimeErrors 0, unresolvedReferences 0). Neon #86 also integrated and verified (FactionApparel 262/262, Equipment 65/65)."
+                  },
+                  {
                       "id":  "CodexWatchtowerProbeDeterminism",
                       "state":  "accepted",
                       "assignee":  "codex",

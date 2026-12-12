@@ -4,8 +4,8 @@
     "fullUserModSet":  true,
     "gameVersion":  "1.7.5000 rev1275",
     "localization":  {
-                         "keyed":  3914,
-                         "scalarFields":  4508,
+                         "keyed":  3928,
+                         "scalarFields":  4568,
                          "grammarLines":  94,
                          "displayPatches":  12,
                          "passed":  true,
@@ -16,7 +16,7 @@
     "mapActivity":  {
                         "mapLoaded":  true,
                         "observedActiveSeconds":  30,
-                        "framesAdvanced":  3751,
+                        "framesAdvanced":  4182,
                         "ticksAdvanced":  1780,
                         "newsWindowsDismissedInTest":  0
                     },
@@ -40,7 +40,7 @@
     "gpuLost":  false,
     "visualUiVerified":  false,
     "stoppedByTest":  true,
-    "productionAssemblySha256":  "1ac1ae664acf63a9453b156730ffd3f8b977214ac804b1f4f12d07f8e763f780",
+    "productionAssemblySha256":  "a62bc508af5016fe6b26271264612f3bbd26e42201db04977e0c1ac52e927ab7",
     "equipment":  {
                       "passed":  true,
                       "checksCount":  65,
@@ -48,8 +48,8 @@
                                      {
                                          "name":  "Backpack_IncreasesCarryingCapacity",
                                          "passed":  true,
-                                         "expected":  "carry\u003e122, kg\u003e65",
-                                         "actual":  "carry=72-\u003e139, kg=35-\u003e135"
+                                         "expected":  "carry\u003e125, kg\u003e65",
+                                         "actual":  "carry=75-\u003e145, kg=35-\u003e135"
                                      },
                                      {
                                          "name":  "WeaponMod_InstallJobSucceeded",
@@ -61,7 +61,7 @@
                                          "name":  "WeaponMod_HolyWaterTriggersOnHit",
                                          "passed":  true,
                                          "expected":  "holy water burn on the shot demon",
-                                         "actual":  "burn=True, dmg=29.0"
+                                         "actual":  "burn=True, dmg=58.0"
                                      },
                                      {
                                          "name":  "WeaponMod_RemainsPermanentAfterHits",
@@ -73,13 +73,13 @@
                                          "name":  "WeaponMod_HolyWaterHurtsDemonMoreThanHuman",
                                          "passed":  true,
                                          "expected":  "demon \u003e= 1.4 x human for the same holy water hit",
-                                         "actual":  "demon=24.0(dead=False), human=8.0 (ordinary 8.0, factor 1.00) | Сокол factor=1.00 heat=0.00 traits=Undergrounder genes=FireResistant,TMM_Gene_DemonHolyBane apparel= injuries=Burn@Torso:24.0 | Комар factor=1.00 heat=0.00 traits=Nerves genes= apparel= injuries=Burn@Torso:8.0"
+                                         "actual":  "demon=24.0(dead=False), human=8.0 (ordinary 8.0, factor 1.00) | Леркроубаи factor=1.00 heat=0.00 traits=NaturalMood,SpeedOffset genes=FireResistant,TMM_Gene_DemonHolyBane apparel= injuries=Scratch@Eye:2.0,Burn@Torso:24.0 | Белка factor=1.00 heat=0.00 traits=Undergrounder,DrugDesire genes= apparel= injuries=Burn@Torso:8.0"
                                      },
                                      {
                                          "name":  "WeaponMod_RemoveJobReturnsItem",
                                          "passed":  true,
                                          "expected":  "removed \u0026 returned charges=19",
-                                         "actual":  "started=True, jobDone=True, ticks=2667, remaining=0, returnedCharges=19"
+                                         "actual":  "started=True, jobDone=True, ticks=2544, remaining=0, returnedCharges=19"
                                      },
                                      {
                                          "name":  "ApparelMod_BallisticWeaveBoostsArmor",
@@ -199,49 +199,49 @@
                                          "name":  "Lorenzo_ClearPadAndPushCorridor",
                                          "passed":  true,
                                          "expected":  "hitAt and +Z 1..3 standable",
-                                         "actual":  "pad=(137, 0, 129)"
+                                         "actual":  "pad=(138, 0, 122)"
                                      },
                                      {
                                          "name":  "Lorenzo_WaveDamageBeforePush_0",
                                          "passed":  true,
                                          "expected":  "actual wave damage precedes displacement for every pushed target",
-                                         "actual":  "Human16268: damageTick=8059 pushTick=-1 (0, 0, 0) -\u003e (0, 0, 0) | Human16273: damageTick=8059 pushTick=8064 (137, 0, 129) -\u003e (142, 0, 131)"
+                                         "actual":  "Human18161: damageTick=7870 pushTick=7875 (138, 0, 122) -\u003e (140, 0, 123) | Human18165: damageTick=7870 pushTick=7875 (138, 0, 122) -\u003e (140, 0, 123)"
                                      },
                                      {
                                          "name":  "Lorenzo_DamagesAndPushes_0",
                                          "passed":  true,
                                          "expected":  "hurt and pushed",
-                                         "actual":  "dealt=83.0 moved=0.0/5.4 dead=True/False blasts=1 at (137, 0, 129) victims (137, 0, 129)  dmgfactor=1 job=+(137, 0, 129)  dmgfactor=1 job= hediffs Crush@Arm,Burn@Pelvis,Burn@Torso | MissingBodyPart@Leg,MissingBodyPart@Femur,MissingBodyPart@Tibia,MissingBodyPart@Foot,MissingBodyPart@Toe,MissingBodyPart@Toe,MissingBodyPart@Toe,MissingBodyPart@Toe,MissingBodyPart@Toe,BloodLoss"
+                                         "actual":  "dealt=70.9 moved=2.2/2.2 dead=False/False blasts=1 at (138, 0, 122) victims (138, 0, 122)  dmgfactor=1 job=+(138, 0, 122)  dmgfactor=1 job= hediffs MissingBodyPart@Leg,MissingBodyPart@Femur,MissingBodyPart@Tibia,MissingBodyPart@Foot,MissingBodyPart@Toe,MissingBodyPart@Toe,MissingBodyPart@Toe,MissingBodyPart@Toe,MissingBodyPart@Toe,Burn@Leg,BloodLoss | Crush@Leg,BloodLoss"
                                      },
                                      {
                                          "name":  "Lorenzo_ModuleTriggersOncePerImpact",
                                          "passed":  true,
                                          "expected":  "charges 19 after an explosion with two victims, scope closed",
-                                         "actual":  "installed=True scopeClosed=True dealt=83.0 charges=19 burn=True"
+                                         "actual":  "installed=True scopeClosed=True dealt=70.9 charges=19 burn=True"
                                      },
                                      {
                                          "name":  "Lorenzo_WaveDamageBeforePush_1",
                                          "passed":  true,
                                          "expected":  "actual wave damage precedes displacement for every pushed target",
-                                         "actual":  "Human16288: damageTick=8179 pushTick=8184 (137, 0, 129) -\u003e (139, 0, 131) | Human16293: damageTick=8179 pushTick=8184 (137, 0, 129) -\u003e (139, 0, 131)"
+                                         "actual":  "Human18174: damageTick=7990 pushTick=7995 (138, 0, 122) -\u003e (140, 0, 123) | Human18178: damageTick=7990 pushTick=7995 (138, 0, 122) -\u003e (140, 0, 123)"
                                      },
                                      {
                                          "name":  "Lorenzo_DamagesAndPushes_1",
                                          "passed":  true,
                                          "expected":  "hurt and pushed",
-                                         "actual":  "dealt=58.0 moved=2.8/2.8 dead=False/False blasts=1 at (137, 0, 129) victims (137, 0, 129)  dmgfactor=1 job=+(137, 0, 129)  dmgfactor=1 job= hediffs Gunshot@Foot,Crush@Leg,BloodLoss | Gunshot@Leg,Crush@Leg,BloodLoss"
+                                         "actual":  "dealt=63.0 moved=2.2/2.2 dead=False/False blasts=1 at (138, 0, 122) victims (138, 0, 122)  dmgfactor=1 job=+(138, 0, 122)  dmgfactor=1 job= hediffs Scratch@Arm,Crush@Leg,BloodLoss | WoodenFoot@Foot,MissingBodyPart@Toe,MissingBodyPart@Toe,MissingBodyPart@Toe,MissingBodyPart@Toe,MissingBodyPart@Toe,Crush@Torso,BloodLoss"
                                      },
                                      {
                                          "name":  "Lorenzo_SecondInstanceDoesNotUseFirstsModule",
                                          "passed":  true,
                                          "expected":  "charges stay 19",
-                                         "actual":  "dealt=58.0 charges=19"
+                                         "actual":  "dealt=63.0 charges=19"
                                      },
                                      {
                                          "name":  "Lorenzo_BlockedPathRefusesPush",
                                          "passed":  true,
                                          "expected":  "damage \u003e 0 and pushTick == -1 when +Z blocked",
-                                         "actual":  "dealt=29.0 pushTick=-1 pos=(137, 0, 129)"
+                                         "actual":  "dealt=34.0 pushTick=-1 pos=(138, 0, 122)"
                                      },
                                      {
                                          "name":  "LegendaryFlight_InFlight",
@@ -337,7 +337,7 @@
                                          "name":  "ModernApparel_AutoWearWithLayeredArmor",
                                          "passed":  true,
                                          "expected":  "Wear stored headgear",
-                                         "actual":  "Wear TMM_Apparel_TacticalFastHelmet16335"
+                                         "actual":  "Wear TMM_Apparel_TacticalFastHelmet18217"
                                      },
                                      {
                                          "name":  "PowerArmor_Fresh_EqFitT60Female",
@@ -349,7 +349,7 @@
                                          "name":  "PowerArmor_Fresh_EqFitT60Male",
                                          "passed":  true,
                                          "expected":  "worn, body=Male, tree resolved, portrait drawn without the error material",
-                                         "actual":  "armor=True, helmet=True, body=Male, tree=True, opaquePx=9265, magentaPx=0, onMap=True"
+                                         "actual":  "armor=True, helmet=True, body=Male, tree=True, opaquePx=9269, magentaPx=0, onMap=True"
                                      },
                                      {
                                          "name":  "PowerArmor_Fresh_EqFitX01Female",
@@ -367,13 +367,13 @@
                                          "name":  "PowerArmor_Fresh_EqFitT45Female",
                                          "passed":  true,
                                          "expected":  "worn, body=Female, tree resolved, portrait drawn without the error material",
-                                         "actual":  "armor=True, helmet=n/a, body=Female, tree=True, opaquePx=7676, magentaPx=0, onMap=True"
+                                         "actual":  "armor=True, helmet=n/a, body=Female, tree=True, opaquePx=9977, magentaPx=0, onMap=True"
                                      },
                                      {
                                          "name":  "PowerArmor_Fresh_EqFitT45Male",
                                          "passed":  true,
                                          "expected":  "worn, body=Male, tree resolved, portrait drawn without the error material",
-                                         "actual":  "armor=True, helmet=n/a, body=Male, tree=True, opaquePx=9291, magentaPx=0, onMap=True"
+                                         "actual":  "armor=True, helmet=n/a, body=Male, tree=True, opaquePx=9763, magentaPx=0, onMap=True"
                                      },
                                      {
                                          "name":  "PowerArmor_Fresh_NoTextureErrors",

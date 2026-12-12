@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Боеприпасы (только label) -->
+  <TMM_Bullet_9x39mmSP.label>бронебойная пуля 9×39 мм СП</TMM_Bullet_9x39mmSP.label>
+  <TMM_Bullet_57x28mm.label>пуля 5,7×28 мм PDW</TMM_Bullet_57x28mm.label>
+  <TMM_Bullet_762x51mmNATO.label>пуля 7,62×51 мм NATO</TMM_Bullet_762x51mmNATO.label>
+  <TMM_Bullet_50BMG.label>крупнокалиберная пуля .50 BMG</TMM_Bullet_50BMG.label>
+
+  <!-- ВСС «Винторез» -->
+  <TMM_Gun_VSS_Vintorez.label>ВСС «Винторез»</TMM_Gun_VSS_Vintorez.label>
+  <TMM_Gun_VSS_Vintorez.description>Специальная бесшумная снайперская винтовка калибра 9×39 мм с интегрированным глушителем, прицелом ПСО-1 и скелетным деревянным прикладом. Ведёт точную малошумную стрельбу тяжёлыми бронебойными пулями с быстрым наведением на средних и дальних дистанциях.</TMM_Gun_VSS_Vintorez.description>
+  <TMM_Gun_VSS_Vintorez.tools.stock.label>приклад</TMM_Gun_VSS_Vintorez.tools.stock.label>
+  <TMM_Gun_VSS_Vintorez.tools.barrel.label>ствол</TMM_Gun_VSS_Vintorez.tools.barrel.label>
+
+  <!-- FN P90 -->
+  <TMM_Gun_FN_P90_PDW.label>пистолет-пулемёт FN P90</TMM_Gun_FN_P90_PDW.label>
+  <TMM_Gun_FN_P90_PDW.description>Компактный футуристичный пистолет-пулемёт схемы булл-пап с верхним прозрачным магазином под патрон 5,7×28 мм. Выпускает скоростные очереди по пять бронебойных пуль с превосходной кучностью в ближнем бою.</TMM_Gun_FN_P90_PDW.description>
+  <TMM_Gun_FN_P90_PDW.tools.stock.label>приклад</TMM_Gun_FN_P90_PDW.tools.stock.label>
+  <TMM_Gun_FN_P90_PDW.tools.barrel.label>ствол</TMM_Gun_FN_P90_PDW.tools.barrel.label>
+
+  <!-- FN SCAR-H -->
+  <TMM_Gun_SCAR_Heavy.label>штурмовая винтовка FN SCAR-H</TMM_Gun_SCAR_Heavy.label>
+  <TMM_Gun_SCAR_Heavy.description>Модульная тяжёлая штурмовая и марксманская винтовка калибра 7,62×51 мм NATO в песочно-коричневом исполнении с массивным складным прикладом и оптикой. Ведёт мощные контролируемые очереди по два выстрела на средних и дальних дистанциях.</TMM_Gun_SCAR_Heavy.description>
+  <TMM_Gun_SCAR_Heavy.tools.stock.label>приклад</TMM_Gun_SCAR_Heavy.tools.stock.label>
+  <TMM_Gun_SCAR_Heavy.tools.barrel.label>ствол</TMM_Gun_SCAR_Heavy.tools.barrel.label>
+
+  <!-- Barrett M82A1 .50 BMG -->
+  <TMM_Gun_Barrett_AntiMateriel.label>винтовка Barrett M82A1 (.50 BMG)</TMM_Gun_Barrett_AntiMateriel.label>
+  <TMM_Gun_Barrett_AntiMateriel.description>Тяжёлая самозарядная крупнокалиберная антиматериальная винтовка под патрон .50 BMG с каннелированным стволом, клиновидным дульным тормозом, сошками и мощной оптикой. Требует долгой подготовки выстрела, но пробивает тяжелейшую броню и обшивку механоидов на предельной дистанции.</TMM_Gun_Barrett_AntiMateriel.description>
+  <TMM_Gun_Barrett_AntiMateriel.tools.stock.label>приклад</TMM_Gun_Barrett_AntiMateriel.tools.stock.label>
+  <TMM_Gun_Barrett_AntiMateriel.tools.barrel.label>ствол</TMM_Gun_Barrett_AntiMateriel.tools.barrel.label>
+
+</LanguageData>

@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ==================== 1. Оружейная стойка / пирамида 2×1 ==================== -->
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>TMM_MilitaryWeaponRack</defName>
+    <label>armory weapon rack</label>
+    <description>A reinforced steel-and-timber military arms rack fitted with vertical rifle cradles, locking retention bars, and a lower compartment for magazines and slings. Keeps weapons neatly organized, protected from deterioration, and ready for rapid issue.</description>
+    <thingClass>Building_Storage</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Furniture/TMM/TMM_MilitaryWeaponRack</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(2.1, 1.15)</drawSize>
+      <shadowData>
+        <volume>(1.85, 0.75, 0.75)</volume>
+        <offset>(0, 0, -0.05)</offset>
+      </shadowData>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <size>(2, 1)</size>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>40</pathCost>
+    <fillPercent>0.45</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <canOverlapZones>false</canOverlapZones>
+    <surfaceType>Item</surfaceType>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>Security</designationCategory>
+    <uiOrder>2110</uiOrder>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <WorkToBuild>1400</WorkToBuild>
+      <Mass>24</Mass>
+      <Beauty>3</Beauty>
+      <Flammability>0.25</Flammability>
+    </statBases>
+    <costList>
+      <Steel>55</Steel>
+      <WoodLog>15</WoodLog>
+    </costList>
+    <inspectorTabs>
+      <li>ITab_Storage</li>
+    </inspectorTabs>
+    <building>
+      <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+      <maxItemsInCell>3</maxItemsInCell>
+      <fixedStorageSettings>
+        <filter>
+          <categories>
+            <li>Weapons</li>
+          </categories>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Preferred</priority>
+        <filter>
+          <categories>
+            <li>Weapons</li>
+          </categories>
+        </filter>
+      </defaultStorageSettings>
+    </building>
+    <researchPrerequisites>
+      <li>Smithing</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- ==================== 2. Стойка-манекен для брони 1×1 ==================== -->
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>TMM_ArmorStand</defName>
+    <label>tactical armor stand</label>
+    <description>A weighted steel frame and padded crossbar engineered to hold tactical vests, combat helmets, and complete field loadouts upright. Stores up to four pieces of apparel in one tile without letting gear clutter the floor or degrade.</description>
+    <thingClass>Building_Storage</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Furniture/TMM/TMM_ArmorStand</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(1.2, 1.2)</drawSize>
+      <shadowData>
+        <volume>(0.55, 0.85, 0.55)</volume>
+        <offset>(0, 0, -0.05)</offset>
+      </shadowData>
+      <damageData>
+        <rect>(0.15, 0.15, 0.7, 0.7)</rect>
+      </damageData>
+    </graphicData>
+    <size>(1, 1)</size>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>35</pathCost>
+    <fillPercent>0.55</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <canOverlapZones>false</canOverlapZones>
+    <surfaceType>Item</surfaceType>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>Security</designationCategory>
+    <uiOrder>2120</uiOrder>
+    <statBases>
+      <MaxHitPoints>160</MaxHitPoints>
+      <WorkToBuild>1100</WorkToBuild>
+      <Mass>18</Mass>
+      <Beauty>5</Beauty>
+      <Flammability>0.20</Flammability>
+    </statBases>
+    <costList>
+      <Steel>40</Steel>
+      <Cloth>15</Cloth>
+    </costList>
+    <inspectorTabs>
+      <li>ITab_Storage</li>
+    </inspectorTabs>
+    <building>
+      <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+      <maxItemsInCell>4</maxItemsInCell>
+      <fixedStorageSettings>
+        <filter>
+          <categories>
+            <li>Apparel</li>
+          </categories>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Preferred</priority>
+        <filter>
+          <categories>
+            <li>Apparel</li>
+          </categories>
+        </filter>
+      </defaultStorageSettings>
+    </building>
+    <researchPrerequisites>
+      <li>ComplexFurniture</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- ==================== 3. Армейский контейнер снабжения 2×1 ==================== -->
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>TMM_MilitaryAmmoCrate</defName>
+    <label>heavy supply &amp; ammo crate</label>
+    <description>A heavy-gauge olive-steel military logistics chest reinforced with timber ribs, gasketed lid latches, and stencil markings. Built to store dense stacks of manufactured munitions, components, raw materials, and spare weaponry.</description>
+    <thingClass>Building_Storage</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Furniture/TMM/TMM_MilitaryAmmoCrate</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(2.1, 1.15)</drawSize>
+      <shadowData>
+        <volume>(1.85, 0.55, 0.85)</volume>
+        <offset>(0, 0, -0.05)</offset>
+      </shadowData>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <size>(2, 1)</size>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>45</pathCost>
+    <fillPercent>0.50</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <canOverlapZones>false</canOverlapZones>
+    <surfaceType>Item</surfaceType>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>Security</designationCategory>
+    <uiOrder>2130</uiOrder>
+    <statBases>
+      <MaxHitPoints>240</MaxHitPoints>
+      <WorkToBuild>1300</WorkToBuild>
+      <Mass>28</Mass>
+      <Beauty>1</Beauty>
+      <Flammability>0.15</Flammability>
+    </statBases>
+    <costList>
+      <Steel>60</Steel>
+      <WoodLog>20</WoodLog>
+    </costList>
+    <inspectorTabs>
+      <li>ITab_Storage</li>
+    </inspectorTabs>
+    <building>
+      <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+      <maxItemsInCell>4</maxItemsInCell>
+      <fixedStorageSettings>
+        <filter>
+          <categories>
+            <li>Manufactured</li>
+            <li>ResourcesRaw</li>
+            <li>Weapons</li>
+          </categories>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Preferred</priority>
+        <filter>
+          <categories>
+            <li>Manufactured</li>
+          </categories>
+        </filter>
+      </defaultStorageSettings>
+    </building>
+    <researchPrerequisites>
+      <li>ComplexFurniture</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- ==================== 4. Тактическая доска инструктажа 2×1 ==================== -->
+
+  <ThingDef ParentName="FurnitureWithQualityBase">
+    <defName>TMM_FieldBriefingBoard</defName>
+    <label>tactical briefing board</label>
+    <description>A freestanding steel-framed military briefing stand displaying a pinned sector map, tactical movement arrows, reconnaissance photographs, and color-coded unit notes. Adds command-post atmosphere and visual appeal to armories, barracks, and operations rooms.</description>
+    <graphicData>
+      <texPath>Things/Building/Furniture/TMM/TMM_FieldBriefingBoard</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(2.1, 1.2)</drawSize>
+      <shadowData>
+        <volume>(1.8, 0.85, 0.55)</volume>
+        <offset>(0, 0, -0.05)</offset>
+      </shadowData>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <size>(2, 1)</size>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>40</pathCost>
+    <fillPercent>0.50</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <canOverlapZones>false</canOverlapZones>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>Security</designationCategory>
+    <uiOrder>2140</uiOrder>
+    <statBases>
+      <MaxHitPoints>140</MaxHitPoints>
+      <WorkToBuild>1800</WorkToBuild>
+      <Mass>20</Mass>
+      <Beauty>8</Beauty>
+      <Flammability>0.6</Flammability>
+    </statBases>
+    <costList>
+      <Steel>30</Steel>
+      <WoodLog>35</WoodLog>
+      <Cloth>15</Cloth>
+    </costList>
+    <researchPrerequisites>
+      <li>TMM_WastelandMilitaryGear</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- ==================== 5. Усиленная бетонно-мешочная баррикада 1×1 ==================== -->
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>TMM_ReinforcedBarricade</defName>
+    <label>reinforced bunker barricade</label>
+    <description>A heavy low-profile defensive emplacement combining a monolithic stone or metal core, bolted steel top ribs, and a front cushion of packed sandbags. Provides superior ballistic cover while allowing defenders to fire over the crest and climb past when needed.</description>
+    <graphicData>
+      <texPath>Things/Building/Security/TMM_ReinforcedBarricade</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(1.15, 1.15)</drawSize>
+      <shadowData>
+        <volume>(0.9, 0.55, 0.9)</volume>
+        <offset>(0, 0, -0.05)</offset>
+      </shadowData>
+      <damageData>
+        <rect>(0.08, 0.08, 0.84, 0.84)</rect>
+      </damageData>
+    </graphicData>
+    <size>(1, 1)</size>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>45</pathCost>
+    <fillPercent>0.65</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <canOverlapZones>false</canOverlapZones>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>Security</designationCategory>
+    <uiOrder>2150</uiOrder>
+    <statBases>
+      <MaxHitPoints>460</MaxHitPoints>
+      <WorkToBuild>1400</WorkToBuild>
+      <Mass>45</Mass>
+      <Flammability>0.05</Flammability>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <costList>
+      <Steel>25</Steel>
+      <Cloth>10</Cloth>
+    </costList>
+    <stuffCategories>
+      <li>Stony</li>
+      <li>Metallic</li>
+    </stuffCategories>
+    <costStuffCount>20</costStuffCount>
+    <building>
+      <ai_combatDangerous>false</ai_combatDangerous>
+    </building>
+    <researchPrerequisites>
+      <li>TMM_DefenseFortifications</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+</Defs>

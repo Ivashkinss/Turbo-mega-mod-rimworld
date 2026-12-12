@@ -200,24 +200,40 @@ namespace TurboMegaMod
 
         public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
         {
+            map.GetComponent<WatchtowerRoster>().RemoveTower(parent);
             ClearAllOccupantHediffs(map);
             base.PostDeSpawn(map, mode);
         }
 
         public override void PostDestroy(DestroyMode mode, Map previousMap)
         {
+            if (previousMap != null) previousMap.GetComponent<WatchtowerRoster>().RemoveTower(parent);
             ClearAllOccupantHediffs(previousMap);
             base.PostDestroy(mode, previousMap);
+        }
+
+        public override IEnumerable<Gizmo> CompGetGizmosExtra()
+        {
+            if (!parent.Spawned || parent.Faction != Faction.OfPlayer) yield break;
+            yield return new Command_Action
+            {
+                defaultLabel = "TMM.Watchtower.GuardsGizmo".Translate(),
+                defaultDesc = "TMM.Watchtower.GuardsDesc".Translate(),
+                icon = TexCommand.Draft,
+                action = () => Find.WindowStack.Add(new Dialog_WatchtowerGuards((Building)parent))
+            };
         }
 
         public override string CompInspectStringExtra()
         {
             if (Props == null) return null;
-            return "TMM.Watchtower.Inspect".Translate(
+            string info = "TMM.Watchtower.Inspect".Translate(
                 Props.stories,
                 ActiveOccupantCount,
                 Props.maxOccupants,
                 Props.rangeBonus.ToString("0"));
+            if (!parent.Spawned || parent.Faction != Faction.OfPlayer) return info;
+            return info + "\n" + parent.Map.GetComponent<WatchtowerRoster>().Status((Building)parent);
         }
 
         public override IEnumerable<FloatMenuOption> CompFloatMenuOptions(Pawn selPawn)

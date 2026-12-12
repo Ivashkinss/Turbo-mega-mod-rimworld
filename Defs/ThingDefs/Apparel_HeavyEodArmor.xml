@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ==================== Тяжёлый сапёрно-штурмовой бронежилет (EOD, Middle) ==================== -->
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>TMM_Apparel_HeavyEodArmor</defName>
+    <label>heavy EOD assault vest</label>
+    <description>An ultra-heavy explosive ordnance disposal and breaching armor vest built from multi-layered plasteel trauma plates, aramid backing, a high blast-deflecting collar, articulated shoulder pauldrons, and a groin guard. Worn on the middle layer over a combat shirt, it delivers exceptional ballistic, blunt, and thermal protection at the cost of reduced movement speed.</description>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>TMM_ModernApparel</li>
+    </tradeTags>
+    <recipeMaker>
+      <unfinishedThingDef>UnfinishedTechArmor</unfinishedThingDef>
+      <researchPrerequisite>TMM_WastelandMilitaryGear</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <recipeUsers Inherit="False">
+        <li>TableMachining</li>
+      </recipeUsers>
+    </recipeMaker>
+    <graphicData>
+      <texPath>Things/Item/TMM/Apparel/TMM_Apparel_HeavyEodArmor</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.98</drawSize>
+    </graphicData>
+    <statBases>
+      <WorkToMake>22000</WorkToMake>
+      <MaxHitPoints>340</MaxHitPoints>
+      <Mass>7.8</Mass>
+      <Flammability>0.20</Flammability>
+      <ArmorRating_Sharp>1.08</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.56</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.42</ArmorRating_Heat>
+      <Insulation_Cold>10</Insulation_Cold>
+      <Insulation_Heat>2</Insulation_Heat>
+      <EquipDelay>4.5</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>-0.22</MoveSpeed>
+      <Flammability>-0.25</Flammability>
+    </equippedStatOffsets>
+    <thingCategories>
+      <li>ApparelArmor</li>
+    </thingCategories>
+    <costList>
+      <Plasteel>45</Plasteel>
+      <Steel>65</Steel>
+      <Cloth>45</Cloth>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/TMM/TMM_Apparel_HeavyEodArmor/TMM_Apparel_HeavyEodArmor</wornGraphicPath>
+      <layers>
+        <li>Middle</li>
+      </layers>
+      <tags>
+        <li>IndustrialMilitaryAdvanced</li>
+        <li>TMM_ModernCombatWear</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+      <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+    </apparel>
+  </ThingDef>
+
+</Defs>

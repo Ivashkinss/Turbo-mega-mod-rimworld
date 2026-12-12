@@ -62,7 +62,8 @@ function Run-Pass($testRoot, $extraArgs, $waitFile, $logPrefix) {
             $proc.Kill()
             if (!$proc.WaitForExit(10000)) { throw 'WallSpotlight test process did not exit.' }
         }
-        $stdoutText = [IO.File]::ReadAllText($stdoutPath, [Text.Encoding]::UTF8)
+        $stdoutText = [IO.File]::ReadAllText($stdoutPath, [Text.Encoding]::UTF8) + "`n" +
+            [IO.File]::ReadAllText($stderrPath, [Text.Encoding]::UTF8)
         $runtimeErrors = @([regex]::Matches($stdoutText, '(?m)^\d+:\d+:\d+\s+(ERROR|CRIT)')).Count
         $unresolvedReferences = @([regex]::Matches($stdoutText, 'Could not resolve (cross-)?reference|Could not find think node with key|Could not find class|missing reference|Failed to load reference|Could not load reference')).Count
         $gpuLost = $stdoutText.Contains('VK_ERROR_DEVICE_LOST')

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <WorkGiverDef>
+    <defName>TMM_WatchtowerGuard</defName>
+    <label>guard a watchtower</label>
+    <giverClass>TurboMegaMod.WorkGiver_WatchtowerGuard</giverClass>
+    <workType>TMM_Patrol</workType>
+    <priorityInType>110</priorityInType>
+    <verb>guard</verb>
+    <gerund>standing guard</gerund>
+  </WorkGiverDef>
+  <JobDef>
+    <defName>TMM_WatchtowerGuardPost</defName>
+    <driverClass>TurboMegaMod.JobDriver_WatchtowerGuard</driverClass>
+    <reportString>Standing guard on a watchtower.</reportString>
+  </JobDef>
+</Defs>

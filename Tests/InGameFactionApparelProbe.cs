@@ -659,6 +659,223 @@ namespace TurboMegaMod
             AddCheck("SpecialistMilitary84_FiveLayerStacking", fiveLayers,
                 "shirt+carrier+softshell+pasgt+medicPack all worn",
                 string.Format("fiveLayers={0}, wornCount={1}", fiveLayers, specWearer != null ? specWearer.apparel.WornApparel.Count : -1));
+
+            // ---------------- Neon #85: Officer Dress Greatcoat & Elite Arsenal Three ----------------
+            string[] elite85Defs = new string[]
+            {
+                "TMM_Apparel_OfficerGreatcoat",
+                "TMM_Bullet_9x39mmSP",
+                "TMM_Gun_VSS_Vintorez",
+                "TMM_Bullet_57x28mm",
+                "TMM_Gun_FN_P90_PDW",
+                "TMM_Bullet_762x51mmNATO",
+                "TMM_Gun_SCAR_Heavy",
+                "TMM_Bullet_50BMG",
+                "TMM_Gun_Barrett_AntiMateriel"
+            };
+            int elite85Loaded = 0;
+            for (int i = 0; i < elite85Defs.Length; i++)
+            {
+                if (DefDatabase<ThingDef>.GetNamedSilentFail(elite85Defs[i]) != null) elite85Loaded++;
+            }
+            AddCheck("EliteArsenal85_All9DefsLoaded", elite85Loaded == 9, "9", elite85Loaded.ToString());
+
+            CheckModernWeapon("EliteArsenal85_Gun_VSS_Vintorez", "TMM_Gun_VSS_Vintorez", "TMM_Bullet_9x39mmSP");
+            CheckModernWeapon("EliteArsenal85_Gun_FN_P90", "TMM_Gun_FN_P90_PDW", "TMM_Bullet_57x28mm");
+            CheckModernWeapon("EliteArsenal85_Gun_SCAR_Heavy", "TMM_Gun_SCAR_Heavy", "TMM_Bullet_762x51mmNATO");
+            CheckModernWeapon("EliteArsenal85_Gun_Barrett", "TMM_Gun_Barrett_AntiMateriel", "TMM_Bullet_50BMG");
+
+            Apparel greatcoat = MakeApparel("TMM_Apparel_OfficerGreatcoat");
+            bool greatcoatIconOk = HasValidSingleTexture(greatcoat);
+            bool greatcoatWornOk = greatcoat != null;
+            if (greatcoatWornOk)
+            {
+                for (int b = 0; b < bodies.Length && greatcoatWornOk; b++)
+                {
+                    ApparelGraphicRecord rec;
+                    if (!ApparelGraphicRecordGetter.TryGetGraphicApparel(greatcoat, bodies[b], false, out rec) || rec.graphic == null)
+                    {
+                        greatcoatWornOk = false;
+                        break;
+                    }
+                    for (int r = 0; r < rots.Length; r++)
+                    {
+                        Material mat = rec.graphic.MatAt(rots[r]);
+                        if (mat == null || mat.mainTexture == null || mat.mainTexture == BaseContent.BadTex)
+                        {
+                            greatcoatWornOk = false;
+                            break;
+                        }
+                    }
+                }
+            }
+            AddCheck("EliteArsenal85_OfficerGreatcoatTextures", greatcoatIconOk && greatcoatWornOk,
+                "icon+5x3 worn textures", string.Format("icon={0}, worn5x3={1}", greatcoatIconOk, greatcoatWornOk));
+
+            Pawn officerWearer = SpawnPawn(null, Faction.OfPlayer, origin + new IntVec3(4, 0, 1));
+            Apparel officerShirt = MakeApparel("TMM_Apparel_CombatShirt");
+            Apparel officerCap = MakeApparel("TMM_Apparel_OfficerPeakedCap");
+            if (officerWearer != null && officerShirt != null) officerWearer.apparel.Wear(officerShirt, false);
+            if (officerWearer != null && officerCap != null) officerWearer.apparel.Wear(officerCap, false);
+            if (officerWearer != null && greatcoat != null) officerWearer.apparel.Wear(greatcoat, false);
+            bool officerLayerOk = officerWearer != null && officerShirt != null && officerCap != null && greatcoat != null
+                && officerWearer.apparel.WornApparel.Contains(officerShirt)
+                && officerWearer.apparel.WornApparel.Contains(officerCap)
+                && officerWearer.apparel.WornApparel.Contains(greatcoat);
+            float coatSocial = greatcoat != null ? StatWorker.StatOffsetFromGear(greatcoat, StatDefOf.SocialImpact) : 0f;
+            float coatNeg = greatcoat != null ? StatWorker.StatOffsetFromGear(greatcoat, StatDefOf.NegotiationAbility) : 0f;
+            float coatCold = greatcoat != null ? greatcoat.GetStatValue(StatDefOf.Insulation_Cold) : 0f;
+            float coatSharp = greatcoat != null ? greatcoat.GetStatValue(StatDefOf.ArmorRating_Sharp) : 0f;
+            AddCheck("EliteArsenal85_OfficerGreatcoatEquipAndStats",
+                officerLayerOk && coatSocial >= 0.10f && coatNeg >= 0.06f && coatCold >= 22f && coatSharp >= 0.40f,
+                "worn3, social>=0.10, neg>=0.06, cold>=22, sharp>=0.40",
+                string.Format("worn3={0}, social={1:0.00}, neg={2:0.00}, cold={3:0.0}, sharp={4:0.00}",
+                    officerLayerOk, coatSocial, coatNeg, coatCold, coatSharp));
+
+            // ---------------- Neon #86: Heavy EOD Armor & Heavy Support Four ----------------
+            string[] heavy86Defs = new string[]
+            {
+                "TMM_Apparel_HeavyEodArmor",
+                "TMM_Bullet_RPG7_Rocket",
+                "TMM_Gun_RPG7_Launcher",
+                "TMM_Bullet_556x45mm_SAW",
+                "TMM_Gun_M249_SAW",
+                "TMM_Bullet_12Gauge_Buckshot",
+                "TMM_Gun_SPAS12_Shotgun",
+                "TMM_Bullet_338Lapua",
+                "TMM_Gun_AWM_Sniper"
+            };
+            int heavy86Loaded = 0;
+            for (int i = 0; i < heavy86Defs.Length; i++)
+            {
+                if (DefDatabase<ThingDef>.GetNamedSilentFail(heavy86Defs[i]) != null) heavy86Loaded++;
+            }
+            AddCheck("HeavySupport86_All9DefsLoaded", heavy86Loaded == 9, "9", heavy86Loaded.ToString());
+
+            CheckModernWeapon("HeavySupport86_Gun_RPG7", "TMM_Gun_RPG7_Launcher", "TMM_Bullet_RPG7_Rocket");
+            CheckModernWeapon("HeavySupport86_Gun_M249_SAW", "TMM_Gun_M249_SAW", "TMM_Bullet_556x45mm_SAW");
+            CheckModernWeapon("HeavySupport86_Gun_SPAS12", "TMM_Gun_SPAS12_Shotgun", "TMM_Bullet_12Gauge_Buckshot");
+            CheckModernWeapon("HeavySupport86_Gun_AWM", "TMM_Gun_AWM_Sniper", "TMM_Bullet_338Lapua");
+
+            Apparel eodArmor = MakeApparel("TMM_Apparel_HeavyEodArmor");
+            bool eodIconOk = HasValidSingleTexture(eodArmor);
+            bool eodWornOk = eodArmor != null;
+            if (eodWornOk)
+            {
+                for (int b = 0; b < bodies.Length && eodWornOk; b++)
+                {
+                    ApparelGraphicRecord rec;
+                    if (!ApparelGraphicRecordGetter.TryGetGraphicApparel(eodArmor, bodies[b], false, out rec) || rec.graphic == null)
+                    {
+                        eodWornOk = false;
+                        break;
+                    }
+                    for (int r = 0; r < rots.Length; r++)
+                    {
+                        Material mat = rec.graphic.MatAt(rots[r]);
+                        if (mat == null || mat.mainTexture == null || mat.mainTexture == BaseContent.BadTex)
+                        {
+                            eodWornOk = false;
+                            break;
+                        }
+                    }
+                }
+            }
+            AddCheck("HeavySupport86_HeavyEodArmorTextures", eodIconOk && eodWornOk,
+                "icon+5x3 worn textures", string.Format("icon={0}, worn5x3={1}", eodIconOk, eodWornOk));
+
+            Pawn eodWearer = SpawnPawn(null, Faction.OfPlayer, origin + new IntVec3(5, 0, 1));
+            Apparel eodShirt = MakeApparel("TMM_Apparel_CombatShirt");
+            Apparel eodCoat = MakeApparel("TMM_Apparel_OfficerGreatcoat");
+            Apparel eodHelm = MakeApparel("TMM_Apparel_AltynAssaultHelmet");
+            if (eodWearer != null && eodShirt != null) eodWearer.apparel.Wear(eodShirt, false);
+            if (eodWearer != null && eodArmor != null) eodWearer.apparel.Wear(eodArmor, false);
+            if (eodWearer != null && eodCoat != null) eodWearer.apparel.Wear(eodCoat, false);
+            if (eodWearer != null && eodHelm != null) eodWearer.apparel.Wear(eodHelm, false);
+            bool eodLayersOk = eodWearer != null && eodShirt != null && eodArmor != null && eodCoat != null && eodHelm != null
+                && eodWearer.apparel.WornApparel.Contains(eodShirt)
+                && eodWearer.apparel.WornApparel.Contains(eodArmor)
+                && eodWearer.apparel.WornApparel.Contains(eodCoat)
+                && eodWearer.apparel.WornApparel.Contains(eodHelm);
+            float eodSharp = eodArmor != null ? eodArmor.GetStatValue(StatDefOf.ArmorRating_Sharp) : 0f;
+            float eodBlunt = eodArmor != null ? eodArmor.GetStatValue(StatDefOf.ArmorRating_Blunt) : 0f;
+            float eodMove = eodArmor != null ? StatWorker.StatOffsetFromGear(eodArmor, StatDefOf.MoveSpeed) : 0f;
+            float eodFlame = eodArmor != null ? StatWorker.StatOffsetFromGear(eodArmor, StatDefOf.Flammability) : 0f;
+            AddCheck("HeavySupport86_HeavyEodArmorEquipAndStats",
+                eodLayersOk && eodSharp >= 1.05f && eodBlunt >= 0.50f && eodMove <= -0.20f && eodFlame <= -0.20f,
+                "worn4, sharp>=1.05, blunt>=0.50, move<=-0.20, flame<=-0.20",
+                string.Format("worn4={0}, sharp={1:0.00}, blunt={2:0.00}, move={3:0.00}, flame={4:0.00}",
+                    eodLayersOk, eodSharp, eodBlunt, eodMove, eodFlame));
+
+            // ---------------- Neon #87: Military Armory & Field Fortifications ----------------
+            string[] armory87Defs = new string[]
+            {
+                "TMM_MilitaryWeaponRack",
+                "TMM_ArmorStand",
+                "TMM_MilitaryAmmoCrate",
+                "TMM_FieldBriefingBoard",
+                "TMM_ReinforcedBarricade"
+            };
+            int armory87Loaded = 0;
+            for (int i = 0; i < armory87Defs.Length; i++)
+            {
+                if (DefDatabase<ThingDef>.GetNamedSilentFail(armory87Defs[i]) != null) armory87Loaded++;
+            }
+            AddCheck("MilitaryArmory87_All5DefsLoaded", armory87Loaded == 5, "5", armory87Loaded.ToString());
+
+            bool armoryTexOk = true;
+            Rot4[] allRots = new Rot4[] { Rot4.North, Rot4.South, Rot4.East, Rot4.West };
+            for (int i = 0; i < armory87Defs.Length && armoryTexOk; i++)
+            {
+                ThingDef bd = DefDatabase<ThingDef>.GetNamedSilentFail(armory87Defs[i]);
+                Thing b = bd != null ? ThingMaker.MakeThing(bd, bd.MadeFromStuff ? ThingDefOf.Steel : null) : null;
+                if (b == null || b.Graphic == null)
+                {
+                    armoryTexOk = false;
+                    break;
+                }
+                for (int r = 0; r < allRots.Length; r++)
+                {
+                    Material mat = b.Graphic.MatAt(allRots[r]);
+                    if (mat == null || mat.mainTexture == null || mat.mainTexture == BaseContent.BadTex)
+                    {
+                        armoryTexOk = false;
+                        break;
+                    }
+                }
+            }
+            AddCheck("MilitaryArmory87_MultiTexturesValid", armoryTexOk, "5x4 rot mats valid", armoryTexOk.ToString());
+
+            ThingDef rackDef = DefDatabase<ThingDef>.GetNamedSilentFail("TMM_MilitaryWeaponRack");
+            ThingDef standDef = DefDatabase<ThingDef>.GetNamedSilentFail("TMM_ArmorStand");
+            ThingDef crateDef = DefDatabase<ThingDef>.GetNamedSilentFail("TMM_MilitaryAmmoCrate");
+            ThingDef akDef = DefDatabase<ThingDef>.GetNamedSilentFail("TMM_Gun_AK74M");
+            ThingDef eodDef = DefDatabase<ThingDef>.GetNamedSilentFail("TMM_Apparel_HeavyEodArmor");
+            Thing akThing = akDef != null ? ThingMaker.MakeThing(akDef) : null;
+            Thing eodThing = eodDef != null ? ThingMaker.MakeThing(eodDef) : null;
+            Thing compThing = ThingMaker.MakeThing(ThingDefOf.ComponentIndustrial);
+            bool rackAllowsAk = rackDef != null && rackDef.building != null && rackDef.building.fixedStorageSettings != null
+                && akThing != null && rackDef.building.fixedStorageSettings.AllowedToAccept(akThing)
+                && eodThing != null && !rackDef.building.fixedStorageSettings.AllowedToAccept(eodThing);
+            bool standAllowsEod = standDef != null && standDef.building != null && standDef.building.fixedStorageSettings != null
+                && eodThing != null && standDef.building.fixedStorageSettings.AllowedToAccept(eodThing)
+                && akThing != null && !standDef.building.fixedStorageSettings.AllowedToAccept(akThing);
+            bool crateAllowsComp = crateDef != null && crateDef.building != null && crateDef.building.fixedStorageSettings != null
+                && crateDef.building.fixedStorageSettings.AllowedToAccept(compThing);
+            AddCheck("MilitaryArmory87_StorageSettingsValid", rackAllowsAk && standAllowsEod && crateAllowsComp,
+                "rack=weapons, stand=apparel, crate=manufactured",
+                string.Format("rack={0}, stand={1}, crate={2}", rackAllowsAk, standAllowsEod, crateAllowsComp));
+
+            ThingDef barricadeDef = DefDatabase<ThingDef>.GetNamedSilentFail("TMM_ReinforcedBarricade");
+            ThingDef boardDef = DefDatabase<ThingDef>.GetNamedSilentFail("TMM_FieldBriefingBoard");
+            ResearchProjectDef milGearRes = DefDatabase<ResearchProjectDef>.GetNamedSilentFail("TMM_WastelandMilitaryGear");
+            bool barStatsOk = barricadeDef != null && barricadeDef.fillPercent >= 0.65f
+                && barricadeDef.GetStatValueAbstract(StatDefOf.MaxHitPoints, ThingDefOf.Steel) >= 450f;
+            bool boardStatsOk = boardDef != null && boardDef.GetStatValueAbstract(StatDefOf.Beauty) >= 8f
+                && milGearRes != null && boardDef.researchPrerequisites != null && boardDef.researchPrerequisites.Contains(milGearRes);
+            AddCheck("MilitaryArmory87_BarricadeAndBriefingStats", barStatsOk && boardStatsOk,
+                "bar(fill>=0.65,hp>=450) & board(beauty>=8,res=MilGear)",
+                string.Format("bar={0}, board={1}", barStatsOk, boardStatsOk));
         }
 
         private void CheckModernWeapon(string checkName, string gunDefName, string bulletDefName)

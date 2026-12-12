@@ -19,6 +19,7 @@ namespace TurboMegaMod
     {
         public static WorkTypeDef TMM_Patrol;
         public static JobDef TMM_PatrolRoute;
+        public static JobDef TMM_WatchtowerGuardPost;
 
         static PatrolDefOf()
         {
@@ -91,6 +92,15 @@ namespace TurboMegaMod
             if (shiftStartHour > shiftEndHour)
                 return hour >= shiftStartHour || hour < shiftEndHour;
             return true;
+        }
+
+        public bool IsOnShift()
+        {
+            if (pawn == null || pawn.Map == null) return false;
+            var current = pawn.timetable == null ? null : pawn.timetable.CurrentAssignment;
+            if (current == TimeAssignmentDefOf.Sleep || current == TimeAssignmentDefOf.Joy) return false;
+            if (!allowDuringAnything && current != TimeAssignmentDefOf.Work) return false;
+            return IsHourInShift(GenLocalDate.HourOfDay(pawn.Map));
         }
 
         public int CountSleepHoursInShift(Pawn p)
@@ -495,15 +505,7 @@ namespace TurboMegaMod
             if (pawn == null || pawn.Map == null)
                 return false;
             PatrolAssignment a = GetAssignment(pawn);
-            if (a == null)
-                return false;
-            TimeAssignmentDef cur = pawn.timetable == null ? null : pawn.timetable.CurrentAssignment;
-            if (cur == TimeAssignmentDefOf.Sleep || cur == TimeAssignmentDefOf.Joy)
-                return false;
-            if (!a.allowDuringAnything && cur != TimeAssignmentDefOf.Work)
-                return false;
-            int hour = GenLocalDate.HourOfDay(pawn.Map);
-            return a.IsHourInShift(hour);
+            return a != null && a.IsOnShift();
         }
 
         public void UnassignPawn(Pawn pawn)

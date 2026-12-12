@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ==================== Офицерская парадная шинель (Shell) ==================== -->
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>TMM_Apparel_OfficerGreatcoat</defName>
+    <label>officer dress greatcoat</label>
+    <description>A heavy double-breasted military wool greatcoat cut to wear over a tunic or combat shirt. Finished with a warm fur-trimmed collar, brass buttons, gold-braided shoulder boards, and a cinching leather belt, it shields commanders from bitter cold and shrapnel while lending unmistakable presence in diplomacy.</description>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>TMM_ModernApparel</li>
+    </tradeTags>
+    <recipeMaker>
+      <researchPrerequisite>TMM_WastelandMilitaryGear</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <recipeUsers Inherit="False">
+        <li>ElectricTailoringBench</li>
+      </recipeUsers>
+    </recipeMaker>
+    <graphicData>
+      <texPath>Things/Item/TMM/Apparel/TMM_Apparel_OfficerGreatcoat</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.98</drawSize>
+    </graphicData>
+    <statBases>
+      <WorkToMake>8800</WorkToMake>
+      <MaxHitPoints>245</MaxHitPoints>
+      <Mass>2.6</Mass>
+      <Flammability>0.55</Flammability>
+      <ArmorRating_Sharp>0.42</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.24</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.20</ArmorRating_Heat>
+      <Insulation_Cold>24</Insulation_Cold>
+      <Insulation_Heat>4</Insulation_Heat>
+      <EquipDelay>2.4</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <SocialImpact>0.12</SocialImpact>
+      <NegotiationAbility>0.08</NegotiationAbility>
+    </equippedStatOffsets>
+    <thingCategories>
+      <li>ApparelMisc</li>
+    </thingCategories>
+    <costList>
+      <Cloth>65</Cloth>
+      <Synthread>25</Synthread>
+      <Leather_Plain>20</Leather_Plain>
+      <Steel>10</Steel>
+    </costList>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/TMM/TMM_Apparel_OfficerGreatcoat/TMM_Apparel_OfficerGreatcoat</wornGraphicPath>
+      <layers>
+        <li>Shell</li>
+      </layers>
+      <tags>
+        <li>IndustrialMilitaryAdvanced</li>
+        <li>TMM_ModernFieldwear</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+      <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+    </apparel>
+  </ThingDef>
+
+</Defs>

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
 using RimWorld;
@@ -6,6 +7,8 @@ using Verse;
 
 namespace TurboMegaMod
 {
+    public enum WallSpotlightMode { AlwaysOn, AutoNight, AlertOnly }
+
     public sealed class CompProperties_WallSpotlight : CompProperties_Glower
     {
         public CompProperties_WallSpotlight()
@@ -16,6 +19,62 @@ namespace TurboMegaMod
 
     public sealed class CompWallSpotlight : CompGlower
     {
+        private WallSpotlightMode mode = WallSpotlightMode.AlwaysOn;
+        public WallSpotlightMode Mode { get { return mode; } }
+        private string ModeLabel { get { return ("TMM.Spotlight." + mode).Translate(); } }
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref mode, "mode", WallSpotlightMode.AlwaysOn);
+        }
+
+        public override IEnumerable<Gizmo> CompGetGizmosExtra()
+        {
+            foreach (var gizmo in base.CompGetGizmosExtra()) yield return gizmo;
+            if (parent.Faction != Faction.OfPlayer) yield break;
+            yield return new Command_Action
+            {
+                defaultLabel = "TMM.Spotlight.Command".Translate(ModeLabel),
+                defaultDesc = "TMM.Spotlight.Hint".Translate(),
+                icon = parent.def.uiIcon,
+                action = delegate
+                {
+                    mode = (WallSpotlightMode)(((int)mode + 1) % 3);
+                    UpdateLight();
+                }
+            };
+        }
+
+        public override string CompInspectStringExtra()
+        {
+            return "TMM.Spotlight.Inspect".Translate(ModeLabel);
+        }
+
+        private bool ShouldProject(Map map)
+        {
+            if (mode == WallSpotlightMode.AutoNight) return map.skyManager.CurSkyGlow < 0.5f;
+            if (mode != WallSpotlightMode.AlertOnly) return true;
+            foreach (var target in map.attackTargetsCache.TargetsHostileToFaction(Faction.OfPlayer))
+                if (target.Thing.Spawned && !target.ThreatDisabled(null) &&
+                    GenHostility.IsActiveThreatToPlayer(target)) return true;
+            return false;
+        }
+
+        private void IlluminateHostiles(Map map)
+        {
+            foreach (var target in map.attackTargetsCache.TargetsHostileToFaction(Faction.OfPlayer))
+            {
+                var pawn = target.Thing as Pawn;
+                if (pawn == null || pawn.Map != map || pawn.Dead || !pawn.HostileTo(Faction.OfPlayer) ||
+                    !LightsCell(map, pawn.Position)) continue;
+                var def = DefDatabase<HediffDef>.GetNamed("TMM_Hediff_SpotlightIlluminated");
+                var effect = pawn.health.hediffSet.GetFirstHediffOfDef(def) ?? pawn.health.AddHediff(def);
+                // Refresh a single short lease, even where multiple beams overlap.
+                if (effect != null) effect.TryGetComp<HediffComp_Disappears>().ticksToDisappear = 45;
+            }
+        }
+
         private const int ThrowDistance = 5;
         private const float BeamRadius = 6f;
         private static readonly ColorInt BeamColor = new ColorInt(250, 229, 178, 0);
@@ -47,7 +106,7 @@ namespace TurboMegaMod
 
         protected override bool ShouldBeLitNow
         {
-            get { return !UsesProjection && base.ShouldBeLitNow && HasSupport(parent.Map); }
+            get { return !UsesProjection && base.ShouldBeLitNow && HasSupport(parent.Map) && ShouldProject(parent.Map); }
         }
 
         private GlowGrid registeredGrid;
@@ -117,10 +176,17 @@ namespace TurboMegaMod
 
         private void UpdateLight()
         {
-            if (!UsesProjection) return;
             Map map = parent.Map;
             CompPowerTrader power = parent.GetComp<CompPowerTrader>();
-            if (map == null || power == null || !power.PowerOn ||
+            if (map == null || power == null) return;
+            bool active = ShouldProject(map);
+            power.PowerOutput = -power.Props.PowerConsumption * (active ? 1f : 0.1f);
+            if (!UsesProjection)
+            {
+                UpdateLit(map);
+                return;
+            }
+            if (!active || !power.PowerOn ||
                 !FlickUtility.WantsToBeOn(parent) || !HasSupport(map))
             {
                 RemoveLight();
@@ -137,11 +203,14 @@ namespace TurboMegaMod
             }
 
             GlowGrid grid = map.glowGrid;
-            if (registeredGrid == grid && registeredCell == center) return;
-            RemoveLight();
-            lightHandle = RegisterProjectedLight(grid, center, BeamRadius, BeamColor, 0f, false);
-            registeredGrid = grid;
-            registeredCell = center;
+            if (registeredGrid != grid || registeredCell != center)
+            {
+                RemoveLight();
+                lightHandle = RegisterProjectedLight(grid, center, BeamRadius, BeamColor, 0f, false);
+                registeredGrid = grid;
+                registeredCell = center;
+            }
+            IlluminateHostiles(map);
         }
 
         private void RemoveLight()
