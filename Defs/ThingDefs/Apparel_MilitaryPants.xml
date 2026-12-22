@@ -46,6 +46,7 @@
       </defaultOutfitTags>
     </apparel>
     <recipeMaker>
+      <researchPrerequisite>TMM_FieldTextiles</researchPrerequisite>
       <recipeUsers Inherit="False">
         <li>HandTailoringBench</li>
         <li>ElectricTailoringBench</li>

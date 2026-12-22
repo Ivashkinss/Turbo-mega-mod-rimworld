@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TMM.Spotlight.StateOff>выключен</TMM.Spotlight.StateOff>
+  <TMM.Spotlight.StateActive>светит</TMM.Spotlight.StateActive>
+  <TMM.Spotlight.StateStandby>ожидание</TMM.Spotlight.StateStandby>
+  <TMM.Spotlight.InspectWithState>Режим прожектора — {0} ({1})</TMM.Spotlight.InspectWithState>
+
+  <TMM.Garrison.OpenGizmo>Пульт гарнизона</TMM.Garrison.OpenGizmo>
+  <TMM.Garrison.OpenDesc>Открыть сводный пульт управления вышками, патрулями и настенными прожекторами.</TMM.Garrison.OpenDesc>
+  <TMM.Garrison.SpotlightAllGizmo>Режим всех прожекторов</TMM.Garrison.SpotlightAllGizmo>
+  <TMM.Garrison.SpotlightAllDesc>Задать выбранный режим всем настенным прожекторам на этой карте.</TMM.Garrison.SpotlightAllDesc>
+  <TMM.Garrison.SpotlightAllApplied>Режим «{1}» применён ко всем прожекторам: {0}.</TMM.Garrison.SpotlightAllApplied>
+
+  <TMM.Garrison.Title>Пульт гарнизона и обороны</TMM.Garrison.Title>
+  <TMM.Garrison.TabWatchtowers>Вышки ({0})</TMM.Garrison.TabWatchtowers>
+  <TMM.Garrison.TabPatrols>Патрули ({0})</TMM.Garrison.TabPatrols>
+  <TMM.Garrison.TabSpotlights>Прожекторы ({0})</TMM.Garrison.TabSpotlights>
+  <TMM.Garrison.EmptyWatchtowers>На этой карте нет сторожевых вышек.</TMM.Garrison.EmptyWatchtowers>
+  <TMM.Garrison.EmptyPatrols>На этой карте ещё нет маршрутов патрулирования.</TMM.Garrison.EmptyPatrols>
+  <TMM.Garrison.EmptySpotlights>На этой карте нет настенных прожекторов.</TMM.Garrison.EmptySpotlights>
+  <TMM.Garrison.TowerSummary>{0} ({1} яр.): караул {2}, на смене {3}, мест {4}</TMM.Garrison.TowerSummary>
+  <TMM.Garrison.PatrolSummary>{0}: точек {1}, бойцов {2}, на смене {3}</TMM.Garrison.PatrolSummary>
+  <TMM.Garrison.SpotlightSummary>{0} — {1} ({2})</TMM.Garrison.SpotlightSummary>
+  <TMM.Garrison.SpotlightsBar>Всего прожекторов: {0} | светят: {1} | ожидание/выкл.: {2}</TMM.Garrison.SpotlightsBar>
+  <TMM.Garrison.SetAllPrefix>Все: {0}</TMM.Garrison.SetAllPrefix>
+  <TMM.Garrison.CycleBtn>Сменить</TMM.Garrison.CycleBtn>
+  <TMM.Garrison.JumpBtn>Перейти</TMM.Garrison.JumpBtn>
+  <TMM.Garrison.ShiftAllBtn>Смена всем</TMM.Garrison.ShiftAllBtn>
+  <TMM.Garrison.GuardsBtn>Караул</TMM.Garrison.GuardsBtn>
+  <TMM.Garrison.RoutesBtn>Маршруты</TMM.Garrison.RoutesBtn>
+  <TMM.Garrison.ShiftGapHint>Сейчас нет никого на смене!</TMM.Garrison.ShiftGapHint>
+  <TMM.Garrison.TooFewPointsHint>Мало точек (&lt; 2)</TMM.Garrison.TooFewPointsHint>
+  <TMM.Garrison.ShiftAllApplied>Смена {0} задана бойцам: {1}.</TMM.Garrison.ShiftAllApplied>
+
+  <TMM.Ranks.OpenGuideOption>Справка: что дают звания...</TMM.Ranks.OpenGuideOption>
+  <TMM.Ranks.OpenGuideBtn>Бонусы званий</TMM.Ranks.OpenGuideBtn>
+  <TMM.Ranks.GuideTitle>Роли и звания колонистов — бонусы и требования</TMM.Ranks.GuideTitle>
+  <TMM.Ranks.RolesHeader>Профессии и роли</TMM.Ranks.RolesHeader>
+  <TMM.Ranks.RoleMeta>{0} | Профильный навык: {1}</TMM.Ranks.RoleMeta>
+  <TMM.Ranks.WorkTypesLabel>Приоритетные работы: {0}</TMM.Ranks.WorkTypesLabel>
+  <TMM.Ranks.CurrentRoleBonuses>Текущие бонусы ({0}):</TMM.Ranks.CurrentRoleBonuses>
+  <TMM.Ranks.NextBonusesHeader>Следующее звание даст:</TMM.Ranks.NextBonusesHeader>
+  <TMM.Ranks.ReadyNow>Все требования выполнены — можно повышать!</TMM.Ranks.ReadyNow>
+  <TMM.Ranks.NoRoleHint>Выберите роль, чтобы выставить приоритеты работ, форму и открывать бонусы за рост звания. Откройте «Справка: что дают звания...» в этом меню, чтобы увидеть все прибавки и ауры командира.</TMM.Ranks.NoRoleHint>
+  <TMM.Ranks.MoodBonus>Настроение: {0}</TMM.Ranks.MoodBonus>
+  <TMM.Ranks.AuraHeader>Аура командира ({0} кл. на военных):</TMM.Ranks.AuraHeader>
+  <TMM.Ranks.NoBonuses>Начальное звание без прямых статов (выставляет приоритеты работ и форму).</TMM.Ranks.NoBonuses>
+  <TMM.Ranks.RequirementsHeader>Требования:</TMM.Ranks.RequirementsHeader>
+  <TMM.Ranks.RequirementSkillOnly>{0}: {1}</TMM.Ranks.RequirementSkillOnly>
+  <TMM.Ranks.RequirementSkillProgress>{0}: {1} (сейчас {2})</TMM.Ranks.RequirementSkillProgress>
+  <TMM.Ranks.RequirementRecordProgress>{0}: {1} (сейчас {2})</TMM.Ranks.RequirementRecordProgress>
+  <TMM.Ranks.RankHeader>Ранг {0}: {1}</TMM.Ranks.RankHeader>
+  <TMM.Ranks.CurrentRankBadge>[Текущее]</TMM.Ranks.CurrentRankBadge>
+  <TMM.Ranks.AssignThisRoleBtn>Назначить эту роль</TMM.Ranks.AssignThisRoleBtn>
+  <TMM.Ranks.RankFirstHint>Стартовое звание (выдаётся сразу)</TMM.Ranks.RankFirstHint>
+
+  <TMM.Alert.PromotionLabel>Готово повышение ({0})</TMM.Alert.PromotionLabel>
+  <TMM.Alert.PromotionDesc>Эти колонисты выполнили требования для следующего звания:\n\n{0}\n\nНажмите на оповещение, чтобы перейти к колонисту.</TMM.Alert.PromotionDesc>
+  <TMM.Alert.RansomLabel>Выкуп за пленника получен ({0})</TMM.Alert.RansomLabel>
+  <TMM.Alert.RansomDesc>Фракция уже оплатила выкуп и ждёт освобождения пленника:\n\n{0}\n\nНажмите на оповещение, чтобы перейти к пленнику.</TMM.Alert.RansomDesc>
+  <TMM.Alert.UnmannedTowerLabel>Вышка без караула ({0})</TMM.Alert.UnmannedTowerLabel>
+  <TMM.Alert.UnmannedTowerDesc>На этих вышках назначены часовые, но сейчас ни один из них не на смене:\n\n{0}\n\nНажмите, чтобы перейти к вышке и поправить смены.</TMM.Alert.UnmannedTowerDesc>
+</LanguageData>

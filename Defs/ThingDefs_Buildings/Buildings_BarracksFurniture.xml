@@ -26,7 +26,7 @@
     <pathCost>30</pathCost>
     <passability>PassThroughOnly</passability>
     <fillPercent>0.4</fillPercent>
-    <designationCategory>Furniture</designationCategory>
+    <designationCategory>TMM_RoomBarracks</designationCategory>
     <uiOrder>2020</uiOrder>
   </ThingDef>
 
@@ -60,7 +60,7 @@
     <pathCost>30</pathCost>
     <passability>PassThroughOnly</passability>
     <fillPercent>0.35</fillPercent>
-    <designationCategory>Furniture</designationCategory>
+    <designationCategory>TMM_RoomBarracks</designationCategory>
     <uiOrder>2021</uiOrder>
   </ThingDef>
 
@@ -93,7 +93,7 @@
     <pathCost>30</pathCost>
     <passability>PassThroughOnly</passability>
     <fillPercent>0.4</fillPercent>
-    <designationCategory>Furniture</designationCategory>
+    <designationCategory>TMM_RoomBarracks</designationCategory>
     <uiOrder>2022</uiOrder>
   </ThingDef>
 </Defs>

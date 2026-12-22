@@ -1,0 +1,514 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="FurnitureBase">
+    <defName>TMM_RoomSquadStool</defName>
+    <label>squad stool</label>
+    <description>A sturdy seat for off-duty soldiers near workbenches or tables.</description>
+    <designationCategory>TMM_RoomBarracks</designationCategory>
+    <uiOrder>2100</uiOrder>
+    <size>(1,1)</size>
+    <graphicData>
+      <texPath>Things/Building/Furniture/Rooms/TMM_RoomSquadStool</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.55,1.55)</drawSize>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <statBases>
+      <MaxHitPoints>90</MaxHitPoints>
+      <WorkToBuild>420</WorkToBuild>
+      <Mass>9</Mass>
+      <Beauty>1</Beauty>
+      <Flammability>0.85</Flammability>
+      <Comfort>0.58</Comfort>
+    </statBases>
+    <costList>
+      <Steel>26</Steel>
+      <Cloth>8</Cloth>
+    </costList>
+    <fillPercent>0.38</fillPercent>
+    <pathCost>25</pathCost>
+    <building>
+      <isSittable>true</isSittable>
+      <paintable>true</paintable>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="StorageShelfBase">
+    <defName>TMM_RoomSupplyLocker</defName>
+    <label>squad supply cabinet</label>
+    <description>Stores weapons, apparel and medicine in two stacks per cell.</description>
+    <designationCategory>TMM_RoomBarracks</designationCategory>
+    <uiOrder>2110</uiOrder>
+    <size>(2,1)</size>
+    <graphicData>
+      <texPath>Things/Building/Furniture/Rooms/TMM_RoomSupplyLocker</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2.45,1.55)</drawSize>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <statBases>
+      <MaxHitPoints>145</MaxHitPoints>
+      <WorkToBuild>1350</WorkToBuild>
+      <Mass>32</Mass>
+      <Beauty>2</Beauty>
+      <Flammability>0.35</Flammability>
+    </statBases>
+    <costList>
+      <Steel>70</Steel>
+    </costList>
+    <stuffCategories Inherit="False" />
+    <building>
+      <maxItemsInCell>2</maxItemsInCell>
+      <fixedStorageSettings Inherit="False">
+        <filter>
+          <categories>
+            <li>Weapons</li>
+            <li>Apparel</li>
+            <li>Medicine</li>
+          </categories>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings Inherit="False">
+        <priority>Preferred</priority>
+        <filter>
+          <categories>
+            <li>Weapons</li>
+            <li>Apparel</li>
+            <li>Medicine</li>
+          </categories>
+        </filter>
+      </defaultStorageSettings>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="FurnitureBase">
+    <defName>TMM_RoomDutyBoard</defName>
+    <label>duty board</label>
+    <description>A freestanding timetable and notice board for keeping the barracks orderly.</description>
+    <designationCategory>TMM_RoomBarracks</designationCategory>
+    <uiOrder>2120</uiOrder>
+    <size>(1,1)</size>
+    <graphicData>
+      <texPath>Things/Building/Furniture/Rooms/TMM_RoomDutyBoard</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.55,1.55)</drawSize>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <statBases>
+      <MaxHitPoints>75</MaxHitPoints>
+      <WorkToBuild>700</WorkToBuild>
+      <Mass>8</Mass>
+      <Beauty>5</Beauty>
+      <Flammability>0.85</Flammability>
+    </statBases>
+    <costList>
+      <WoodLog>23</WoodLog>
+      <Steel>8</Steel>
+    </costList>
+    <fillPercent>0.25</fillPercent>
+    <pathCost>22</pathCost>
+  </ThingDef>
+
+  <ThingDef ParentName="FurnitureBase">
+    <defName>TMM_RoomDutyLamp</defName>
+    <label>duty lamp</label>
+    <description>A hard-wearing work lamp with a neutral light. Draws 35 W.</description>
+    <designationCategory>TMM_RoomBarracks</designationCategory>
+    <uiOrder>2130</uiOrder>
+    <size>(1,1)</size>
+    <graphicData>
+      <texPath>Things/Building/Furniture/Rooms/TMM_RoomDutyLamp</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.55,1.55)</drawSize>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <passability>Standable</passability>
+    <statBases>
+      <MaxHitPoints>90</MaxHitPoints>
+      <WorkToBuild>550</WorkToBuild>
+      <Mass>5</Mass>
+      <Beauty>1</Beauty>
+      <Flammability>0.35</Flammability>
+    </statBases>
+    <costList>
+      <Steel>26</Steel>
+    </costList>
+    <fillPercent>0.12</fillPercent>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>35</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>7</glowRadius>
+        <glowColor>(188,214,220,0)</glowColor>
+      </li>
+    </comps>
+    <researchPrerequisites>
+      <li>Electricity</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <ThingDef ParentName="FurnitureBase">
+    <defName>TMM_RoomLoungeSofa</defName>
+    <label>lounge sofa</label>
+    <description>A deep upholstered seat with high comfort for use at a table or recreation spot.</description>
+    <designationCategory>TMM_RoomLiving</designationCategory>
+    <uiOrder>2140</uiOrder>
+    <size>(2,1)</size>
+    <graphicData>
+      <texPath>Things/Building/Furniture/Rooms/TMM_RoomLoungeSofa</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2.45,1.55)</drawSize>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <statBases>
+      <MaxHitPoints>115</MaxHitPoints>
+      <WorkToBuild>7200</WorkToBuild>
+      <Mass>36</Mass>
+      <Beauty>5</Beauty>
+      <Flammability>0.85</Flammability>
+      <Comfort>0.83</Comfort>
+    </statBases>
+    <costList>
+      <WoodLog>40</WoodLog>
+      <Cloth>105</Cloth>
+    </costList>
+    <fillPercent>0.38</fillPercent>
+    <pathCost>25</pathCost>
+    <building>
+      <isSittable>true</isSittable>
+      <paintable>true</paintable>
+    </building>
+    <researchPrerequisites>
+      <li>ComplexFurniture</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <ThingDef ParentName="TableGatherSpotBase">
+    <defName>TMM_RoomCoffeeTable</defName>
+    <label>coffee table</label>
+    <description>A low communal table used for snacks or gathering in a lounge.</description>
+    <designationCategory>TMM_RoomLiving</designationCategory>
+    <uiOrder>2150</uiOrder>
+    <size>(2,1)</size>
+    <graphicData>
+      <texPath>Things/Building/Furniture/Rooms/TMM_RoomCoffeeTable</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2.45,1.55)</drawSize>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <statBases>
+      <MaxHitPoints>85</MaxHitPoints>
+      <WorkToBuild>950</WorkToBuild>
+      <Mass>17</Mass>
+      <Beauty>3</Beauty>
+      <Flammability>0.85</Flammability>
+    </statBases>
+    <costList>
+      <WoodLog>50</WoodLog>
+      <Steel>6</Steel>
+    </costList>
+    <stuffCategories Inherit="False" />
+    <surfaceType>Eat</surfaceType>
+    <fillPercent>0.45</fillPercent>
+    <pathCost>30</pathCost>
+    <building>
+      <paintable>true</paintable>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="FurnitureBase">
+    <defName>TMM_RoomWovenRug</defName>
+    <label>woven rug</label>
+    <description>A patterned rug that improves beauty without blocking movement.</description>
+    <designationCategory>TMM_RoomLiving</designationCategory>
+    <uiOrder>2160</uiOrder>
+    <size>(2,2)</size>
+    <graphicData>
+      <texPath>Things/Building/Furniture/Rooms/TMM_RoomWovenRug</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.45,2.45)</drawSize>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <passability>Standable</passability>
+    <statBases>
+      <MaxHitPoints>65</MaxHitPoints>
+      <WorkToBuild>2500</WorkToBuild>
+      <Mass>6</Mass>
+      <Beauty>7</Beauty>
+      <Flammability>0.85</Flammability>
+    </statBases>
+    <costList>
+      <Cloth>55</Cloth>
+    </costList>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <building>
+      <isEdifice>false</isEdifice>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="FurnitureBase">
+    <defName>TMM_RoomDisplayCabinet</defName>
+    <label>display cabinet</label>
+    <description>A finished cabinet with decorative porcelain and glassware.</description>
+    <designationCategory>TMM_RoomLiving</designationCategory>
+    <uiOrder>2170</uiOrder>
+    <size>(2,1)</size>
+    <graphicData>
+      <texPath>Things/Building/Furniture/Rooms/TMM_RoomDisplayCabinet</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2.45,1.55)</drawSize>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <statBases>
+      <MaxHitPoints>95</MaxHitPoints>
+      <WorkToBuild>2300</WorkToBuild>
+      <Mass>23</Mass>
+      <Beauty>8</Beauty>
+      <Flammability>0.85</Flammability>
+    </statBases>
+    <costList>
+      <WoodLog>58</WoodLog>
+      <Steel>12</Steel>
+    </costList>
+    <fillPercent>0.25</fillPercent>
+    <pathCost>22</pathCost>
+  </ThingDef>
+
+  <ThingDef ParentName="FurnitureBase">
+    <defName>TMM_RoomAmberFloorLamp</defName>
+    <label>amber floor lamp</label>
+    <description>A shaded lamp that casts a warm light across the lounge. Draws 25 W.</description>
+    <designationCategory>TMM_RoomLiving</designationCategory>
+    <uiOrder>2180</uiOrder>
+    <size>(1,1)</size>
+    <graphicData>
+      <texPath>Things/Building/Furniture/Rooms/TMM_RoomAmberFloorLamp</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.55,1.55)</drawSize>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <passability>Standable</passability>
+    <statBases>
+      <MaxHitPoints>75</MaxHitPoints>
+      <WorkToBuild>780</WorkToBuild>
+      <Mass>7</Mass>
+      <Beauty>3</Beauty>
+      <Flammability>0.35</Flammability>
+    </statBases>
+    <costList>
+      <Steel>20</Steel>
+      <Cloth>12</Cloth>
+    </costList>
+    <fillPercent>0.12</fillPercent>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>25</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>8</glowRadius>
+        <glowColor>(255,178,110,0)</glowColor>
+      </li>
+    </comps>
+    <researchPrerequisites>
+      <li>Electricity</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <ThingDef ParentName="FurnitureBase">
+    <defName>TMM_RoomBedsideTable</defName>
+    <label>bedside table</label>
+    <description>Adds 0.04 comfort when placed next to the head of a compatible bed.</description>
+    <designationCategory>TMM_RoomBedroom</designationCategory>
+    <uiOrder>2190</uiOrder>
+    <size>(1,1)</size>
+    <graphicData>
+      <texPath>Things/Building/Furniture/Rooms/TMM_RoomBedsideTable</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.55,1.55)</drawSize>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>850</WorkToBuild>
+      <Mass>9</Mass>
+      <Beauty>3</Beauty>
+      <Flammability>0.85</Flammability>
+    </statBases>
+    <costList>
+      <WoodLog>32</WoodLog>
+      <Steel>4</Steel>
+    </costList>
+    <surfaceType>Item</surfaceType>
+    <fillPercent>0.36</fillPercent>
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+    </placeWorkers>
+    <comps>
+      <li Class="CompProperties_Facility">
+        <statOffsets>
+          <Comfort>0.04</Comfort>
+        </statOffsets>
+        <maxSimultaneous>1</maxSimultaneous>
+        <mustBePlacedAdjacentCardinalToBedHead>true</mustBePlacedAdjacentCardinalToBedHead>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="StorageShelfBase">
+    <defName>TMM_RoomClothingChest</defName>
+    <label>clothing chest</label>
+    <description>A wooden dresser that holds two stacks of apparel per cell.</description>
+    <designationCategory>TMM_RoomBedroom</designationCategory>
+    <uiOrder>2200</uiOrder>
+    <size>(2,1)</size>
+    <graphicData>
+      <texPath>Things/Building/Furniture/Rooms/TMM_RoomClothingChest</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2.45,1.55)</drawSize>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <statBases>
+      <MaxHitPoints>110</MaxHitPoints>
+      <WorkToBuild>1600</WorkToBuild>
+      <Mass>24</Mass>
+      <Beauty>4</Beauty>
+      <Flammability>0.85</Flammability>
+    </statBases>
+    <costList>
+      <WoodLog>64</WoodLog>
+      <Steel>8</Steel>
+    </costList>
+    <stuffCategories Inherit="False" />
+    <building>
+      <maxItemsInCell>2</maxItemsInCell>
+      <fixedStorageSettings Inherit="False">
+        <filter>
+          <categories>
+            <li>Apparel</li>
+          </categories>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings Inherit="False">
+        <priority>Preferred</priority>
+        <filter>
+          <categories>
+            <li>Apparel</li>
+          </categories>
+        </filter>
+      </defaultStorageSettings>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="FurnitureBase">
+    <defName>TMM_RoomLandscapePanel</defName>
+    <label>framed landscape</label>
+    <description>A framed landscape on a low stand that adds beauty to the bedroom.</description>
+    <designationCategory>TMM_RoomBedroom</designationCategory>
+    <uiOrder>2210</uiOrder>
+    <size>(1,1)</size>
+    <graphicData>
+      <texPath>Things/Building/Furniture/Rooms/TMM_RoomLandscapePanel</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.55,1.55)</drawSize>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <statBases>
+      <MaxHitPoints>70</MaxHitPoints>
+      <WorkToBuild>1600</WorkToBuild>
+      <Mass>6</Mass>
+      <Beauty>7</Beauty>
+      <Flammability>0.85</Flammability>
+    </statBases>
+    <costList>
+      <WoodLog>18</WoodLog>
+      <Cloth>15</Cloth>
+    </costList>
+    <fillPercent>0.25</fillPercent>
+    <pathCost>22</pathCost>
+  </ThingDef>
+
+  <ThingDef ParentName="FurnitureBase">
+    <defName>TMM_RoomVanityMirror</defName>
+    <label>vanity mirror</label>
+    <description>A floor-standing mirror with a bronze frame and decorative legs.</description>
+    <designationCategory>TMM_RoomBedroom</designationCategory>
+    <uiOrder>2220</uiOrder>
+    <size>(1,1)</size>
+    <graphicData>
+      <texPath>Things/Building/Furniture/Rooms/TMM_RoomVanityMirror</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.55,1.55)</drawSize>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+    <statBases>
+      <MaxHitPoints>72</MaxHitPoints>
+      <WorkToBuild>1400</WorkToBuild>
+      <Mass>12</Mass>
+      <Beauty>6</Beauty>
+      <Flammability>0.85</Flammability>
+    </statBases>
+    <costList>
+      <Steel>26</Steel>
+      <WoodLog>12</WoodLog>
+    </costList>
+    <fillPercent>0.25</fillPercent>
+    <pathCost>22</pathCost>
+  </ThingDef>
+
+  <ThingDef ParentName="FurnitureBase">
+    <defName>TMM_RoomReadingLamp</defName>
+    <label>reading lamp</label>
+    <description>A low lamp with a focused light for reading near the bed. Draws 18 W.</description>
+    <designationCategory>TMM_RoomBedroom</designationCategory>
+    <uiOrder>2230</uiOrder>
+    <size>(1,1)</size>
+    <graphicData>
+      <texPath>Things/Building/Furniture/Rooms/TMM_RoomReadingLamp</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.55,1.55)</drawSize>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <passability>Standable</passability>
+    <statBases>
+      <MaxHitPoints>65</MaxHitPoints>
+      <WorkToBuild>640</WorkToBuild>
+      <Mass>4</Mass>
+      <Beauty>2</Beauty>
+      <Flammability>0.35</Flammability>
+    </statBases>
+    <costList>
+      <Steel>17</Steel>
+      <Cloth>5</Cloth>
+    </costList>
+    <fillPercent>0.12</fillPercent>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>18</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>5</glowRadius>
+        <glowColor>(235,185,139,0)</glowColor>
+      </li>
+    </comps>
+    <researchPrerequisites>
+      <li>Electricity</li>
+    </researchPrerequisites>
+  </ThingDef>
+</Defs>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TMM.Spotlight.StateOff>off</TMM.Spotlight.StateOff>
+  <TMM.Spotlight.StateActive>active</TMM.Spotlight.StateActive>
+  <TMM.Spotlight.StateStandby>standby</TMM.Spotlight.StateStandby>
+  <TMM.Spotlight.InspectWithState>Spotlight mode: {0} ({1})</TMM.Spotlight.InspectWithState>
+
+  <TMM.Garrison.OpenGizmo>Garrison console</TMM.Garrison.OpenGizmo>
+  <TMM.Garrison.OpenDesc>Open the unified console for watchtowers, patrols, and wall spotlights.</TMM.Garrison.OpenDesc>
+  <TMM.Garrison.SpotlightAllGizmo>All spotlights mode</TMM.Garrison.SpotlightAllGizmo>
+  <TMM.Garrison.SpotlightAllDesc>Apply the selected mode to every wall spotlight on this map.</TMM.Garrison.SpotlightAllDesc>
+  <TMM.Garrison.SpotlightAllApplied>Applied "{1}" mode to {0} wall spotlight(s).</TMM.Garrison.SpotlightAllApplied>
+
+  <TMM.Garrison.Title>Garrison and Defense Console</TMM.Garrison.Title>
+  <TMM.Garrison.TabWatchtowers>Watchtowers ({0})</TMM.Garrison.TabWatchtowers>
+  <TMM.Garrison.TabPatrols>Patrols ({0})</TMM.Garrison.TabPatrols>
+  <TMM.Garrison.TabSpotlights>Spotlights ({0})</TMM.Garrison.TabSpotlights>
+  <TMM.Garrison.EmptyWatchtowers>No watchtowers built on this map.</TMM.Garrison.EmptyWatchtowers>
+  <TMM.Garrison.EmptyPatrols>No patrol routes configured on this map.</TMM.Garrison.EmptyPatrols>
+  <TMM.Garrison.EmptySpotlights>No wall spotlights built on this map.</TMM.Garrison.EmptySpotlights>
+  <TMM.Garrison.TowerSummary>{0} (tier {1}): assigned {2}, on shift {3}, slots {4}</TMM.Garrison.TowerSummary>
+  <TMM.Garrison.PatrolSummary>{0}: {1} waypoints, {2} assigned, {3} on shift</TMM.Garrison.PatrolSummary>
+  <TMM.Garrison.SpotlightSummary>{0} — {1} ({2})</TMM.Garrison.SpotlightSummary>
+  <TMM.Garrison.SpotlightsBar>Total spotlights: {0} | active: {1} | standby/off: {2}</TMM.Garrison.SpotlightsBar>
+  <TMM.Garrison.SetAllPrefix>All: {0}</TMM.Garrison.SetAllPrefix>
+  <TMM.Garrison.CycleBtn>Switch</TMM.Garrison.CycleBtn>
+  <TMM.Garrison.JumpBtn>Jump</TMM.Garrison.JumpBtn>
+  <TMM.Garrison.ShiftAllBtn>Shift all</TMM.Garrison.ShiftAllBtn>
+  <TMM.Garrison.GuardsBtn>Guards</TMM.Garrison.GuardsBtn>
+  <TMM.Garrison.RoutesBtn>Routes</TMM.Garrison.RoutesBtn>
+  <TMM.Garrison.ShiftGapHint>No one is currently on shift!</TMM.Garrison.ShiftGapHint>
+  <TMM.Garrison.TooFewPointsHint>Too few waypoints (&lt; 2)</TMM.Garrison.TooFewPointsHint>
+  <TMM.Garrison.ShiftAllApplied>Shift {0} applied to {1} guard(s).</TMM.Garrison.ShiftAllApplied>
+
+  <TMM.Ranks.OpenGuideOption>Guide: what ranks grant...</TMM.Ranks.OpenGuideOption>
+  <TMM.Ranks.OpenGuideBtn>Ranks guide</TMM.Ranks.OpenGuideBtn>
+  <TMM.Ranks.GuideTitle>Colony Roles and Ranks — Bonuses &amp; Requirements</TMM.Ranks.GuideTitle>
+  <TMM.Ranks.RolesHeader>Roles</TMM.Ranks.RolesHeader>
+  <TMM.Ranks.RoleMeta>{0} | Key skill: {1}</TMM.Ranks.RoleMeta>
+  <TMM.Ranks.WorkTypesLabel>Priority work: {0}</TMM.Ranks.WorkTypesLabel>
+  <TMM.Ranks.CurrentRoleBonuses>Current bonuses ({0}):</TMM.Ranks.CurrentRoleBonuses>
+  <TMM.Ranks.NextBonusesHeader>Next rank grants:</TMM.Ranks.NextBonusesHeader>
+  <TMM.Ranks.ReadyNow>All requirements met — ready to promote!</TMM.Ranks.ReadyNow>
+  <TMM.Ranks.NoRoleHint>Select a role to grant automatic work priorities, uniform presets, and rank bonuses. Open the guide in this menu to inspect all rank stats and commander auras.</TMM.Ranks.NoRoleHint>
+  <TMM.Ranks.MoodBonus>Mood: {0}</TMM.Ranks.MoodBonus>
+  <TMM.Ranks.AuraHeader>Commander aura ({0} cells):</TMM.Ranks.AuraHeader>
+  <TMM.Ranks.NoBonuses>Entry rank without direct stat modifiers (grants role work priorities &amp; uniform).</TMM.Ranks.NoBonuses>
+  <TMM.Ranks.RequirementsHeader>Requirements:</TMM.Ranks.RequirementsHeader>
+  <TMM.Ranks.RequirementSkillOnly>{0}: {1}</TMM.Ranks.RequirementSkillOnly>
+  <TMM.Ranks.RequirementSkillProgress>{0}: {1} (now {2})</TMM.Ranks.RequirementSkillProgress>
+  <TMM.Ranks.RequirementRecordProgress>{0}: {1} (now {2})</TMM.Ranks.RequirementRecordProgress>
+  <TMM.Ranks.RankHeader>Rank {0}: {1}</TMM.Ranks.RankHeader>
+  <TMM.Ranks.CurrentRankBadge>[Current]</TMM.Ranks.CurrentRankBadge>
+  <TMM.Ranks.AssignThisRoleBtn>Assign this role</TMM.Ranks.AssignThisRoleBtn>
+  <TMM.Ranks.RankFirstHint>Initial rank (assigned immediately)</TMM.Ranks.RankFirstHint>
+
+  <TMM.Alert.PromotionLabel>Promotion ready ({0})</TMM.Alert.PromotionLabel>
+  <TMM.Alert.PromotionDesc>These colonists meet all requirements for their next rank:\n\n{0}\n\nClick this alert to jump to a colonist.</TMM.Alert.PromotionDesc>
+  <TMM.Alert.RansomLabel>Ransom paid ({0})</TMM.Alert.RansomLabel>
+  <TMM.Alert.RansomDesc>A faction has completed ransom payment and is waiting for release:\n\n{0}\n\nClick this alert to jump to the prisoner.</TMM.Alert.RansomDesc>
+  <TMM.Alert.UnmannedTowerLabel>Unmanned watchtower ({0})</TMM.Alert.UnmannedTowerLabel>
+  <TMM.Alert.UnmannedTowerDesc>These watchtowers have assigned guards, but none are currently on shift:\n\n{0}\n\nClick to jump to a watchtower and adjust shifts.</TMM.Alert.UnmannedTowerDesc>
+</LanguageData>

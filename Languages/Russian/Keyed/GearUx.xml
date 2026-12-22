@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TMM.GearUx.AvailAll>Доступность: Все</TMM.GearUx.AvailAll>
+  <TMM.GearUx.AvailStock>Есть на складе</TMM.GearUx.AvailStock>
+  <TMM.GearUx.AvailCraftable>Можно скрафтить</TMM.GearUx.AvailCraftable>
+  <TMM.GearUx.AvailResearched>Изучено</TMM.GearUx.AvailResearched>
+
+  <TMM.GearUx.CompareBtn>Сравнить ({0}/2)</TMM.GearUx.CompareBtn>
+  <TMM.GearUx.CompareNeedTwo>Нажмите ПКМ на две вещи в таблице, чтобы выбрать слоты A и B для сравнения рядом.</TMM.GearUx.CompareNeedTwo>
+  <TMM.GearUx.CompareTitle>Сравнение снаряжения</TMM.GearUx.CompareTitle>
+  <TMM.GearUx.CompareSetA>Сравнить: выбрать как A</TMM.GearUx.CompareSetA>
+  <TMM.GearUx.CompareSetB>Сравнить: выбрать как B</TMM.GearUx.CompareSetB>
+  <TMM.GearUx.CompareOpenNow>Открыть сравнение (A против B)</TMM.GearUx.CompareOpenNow>
+  <TMM.GearUx.CompareInfoCard>Открыть карточку</TMM.GearUx.CompareInfoCard>
+  <TMM.GearUx.CompareColMetric>Характеристика</TMM.GearUx.CompareColMetric>
+  <TMM.GearUx.CompareColDelta>Разница (A - B)</TMM.GearUx.CompareColDelta>
+  <TMM.GearUx.CompareCardBtn>Инфо</TMM.GearUx.CompareCardBtn>
+  <TMM.GearUx.CompareNoRows>Не найдено общих числовых характеристик для сравнения.</TMM.GearUx.CompareNoRows>
+
+  <TMM.GearUx.OrderOneOnBench>Заказать 1 шт. на верстаке</TMM.GearUx.OrderOneOnBench>
+  <TMM.GearUx.OrderOneShort>Заказать 1 шт.</TMM.GearUx.OrderOneShort>
+  <TMM.GearUx.OrderOneSuccess>Создан заказ на пошив/крафт «{0}» на {1}.</TMM.GearUx.OrderOneSuccess>
+  <TMM.GearUx.OrderOneFail>На карте нет подходящего свободного станка (лимит 15 заданий) для «{0}».</TMM.GearUx.OrderOneFail>
+
+  <TMM.GearUx.StockHave>На складе: {0}</TMM.GearUx.StockHave>
+  <TMM.GearUx.StockMissing>Нет на складе</TMM.GearUx.StockMissing>
+  <TMM.GearUx.PresetsBtn>Пресеты</TMM.GearUx.PresetsBtn>
+  <TMM.GearUx.PresetApplied>Применён пресет «{0}».</TMM.GearUx.PresetApplied>
+  <TMM.GearUx.OrderMissingBtn>Заказать недостающее</TMM.GearUx.OrderMissingBtn>
+  <TMM.GearUx.OrderMissingResult>Заказано на станках: {0} | Уже есть у колонии: {1} | Недоступно сейчас: {2}.</TMM.GearUx.OrderMissingResult>
+
+  <TMM.GearUx.PresetAssault>Штурмовик (SCAR-H + Бронежилет)</TMM.GearUx.PresetAssault>
+  <TMM.GearUx.PresetSniper>Снайпер (AWM + Софтшелл)</TMM.GearUx.PresetSniper>
+  <TMM.GearUx.PresetEod>Сапёр EOD (M249 + Броня EOD)</TMM.GearUx.PresetEod>
+  <TMM.GearUx.PresetOfficer>Офицер (VSS + Шинель)</TMM.GearUx.PresetOfficer>
+  <TMM.GearUx.PresetMedic>Медик (P90 + Медрюкзак)</TMM.GearUx.PresetMedic>
+</LanguageData>

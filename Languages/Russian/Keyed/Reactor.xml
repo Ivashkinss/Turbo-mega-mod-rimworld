@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TMM.Reactor.OnePerColony>У колонии может быть только один реактор с учётом чертежей и незавершённых построек.</TMM.Reactor.OnePerColony>
+  <TMM.Reactor.Upgrade1>Модернизация реактора — распределительный щит</TMM.Reactor.Upgrade1>
+  <TMM.Reactor.Upgrade2>Модернизация реактора — резервный блок</TMM.Reactor.Upgrade2>
+  <TMM.Reactor.Upgrade3>Модернизация реактора — узел колониальной сети</TMM.Reactor.Upgrade3>
+  <TMM.Reactor.UpgradeDescription>Сложите на складах карты реактора {0}, затем выберите «Установить улучшение» у работающего реактора. После установки номинальная мощность составит {1} Вт.</TMM.Reactor.UpgradeDescription>
+  <TMM.Reactor.AcceptFirst>Примите это улучшение во вкладке «Задания».</TMM.Reactor.AcceptFirst>
+  <TMM.Reactor.PowerFirst>Включите реактор и устраните поломки перед установкой улучшения.</TMM.Reactor.PowerFirst>
+  <TMM.Reactor.NeedsStock>Нужно на местных складах — {0}.</TMM.Reactor.NeedsStock>
+  <TMM.Reactor.Install>Установить улучшение</TMM.Reactor.Install>
+  <TMM.Reactor.InstallDesc>Возьмите из местных складов {0}, чтобы завершить задание на улучшение реактора.</TMM.Reactor.InstallDesc>
+  <TMM.Reactor.PaymentChanged>Установить улучшение не удалось. Проверьте склады и реактор.</TMM.Reactor.PaymentChanged>
+  <TMM.Reactor.LevelPower>Уровень реактора {0}/{1} · номинальная мощность {2} Вт</TMM.Reactor.LevelPower>
+</LanguageData>
