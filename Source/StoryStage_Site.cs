@@ -175,7 +175,8 @@ namespace TurboMegaMod
 
             string letterTitle = StoryUtil.Format(!label.NullOrEmpty() ? label : (ctx.def != null ? ctx.def.label : "TMM.Story.Site.Title".Translate().ToString()), ctx);
             string letterBody = StoryUtil.Format(!text.NullOrEmpty() ? text : Objective(ctx), ctx);
-            Find.LetterStack.ReceiveLetter(letterTitle, letterBody, LetterDefOf.NeutralEvent, new LookTargets(site)); // CHECK API
+            Find.LetterStack.ReceiveLetter(letterTitle, letterBody, LetterDefOf.NeutralEvent, new LookTargets(site),
+                quest: QuestJournal.FindQuest(ctx.run.nativeQuestId));
         }
 
         public override string Tick(StoryContext ctx)

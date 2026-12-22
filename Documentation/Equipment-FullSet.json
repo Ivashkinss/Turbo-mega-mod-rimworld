@@ -1,444 +1,442 @@
-﻿{
-    "component":  "Equipment",
-    "originalComponentActive":  false,
-    "fullUserModSet":  true,
-    "gameVersion":  "1.7.5000 rev1275",
-    "localization":  {
-                         "keyed":  3928,
-                         "scalarFields":  4568,
-                         "grammarLines":  94,
-                         "displayPatches":  12,
-                         "passed":  true,
-                         "errors":  [
-
-                                    ]
-                     },
-    "mapActivity":  {
-                        "mapLoaded":  true,
-                        "observedActiveSeconds":  30,
-                        "framesAdvanced":  4182,
-                        "ticksAdvanced":  1780,
-                        "newsWindowsDismissedInTest":  0
-                    },
-    "settingsUi":  {
-                       "passed":  true
-                   },
-    "odysseyGrammar":  {
-                           "passed":  true,
-                           "odysseyActive":  true,
-                           "checks":  252,
-                           "errors":  [
-
-                                      ]
-                       },
-    "runtimeErrors":  0,
-    "knownExternalRuntimeErrors":  0,
-    "unexpectedRuntimeErrors":  0,
-    "knownExternalMessages":  [
-
-                              ],
-    "gpuLost":  false,
-    "visualUiVerified":  false,
-    "stoppedByTest":  true,
-    "productionAssemblySha256":  "a62bc508af5016fe6b26271264612f3bbd26e42201db04977e0c1ac52e927ab7",
-    "equipment":  {
-                      "passed":  true,
-                      "checksCount":  65,
-                      "checks":  [
-                                     {
-                                         "name":  "Backpack_IncreasesCarryingCapacity",
-                                         "passed":  true,
-                                         "expected":  "carry\u003e125, kg\u003e65",
-                                         "actual":  "carry=75-\u003e145, kg=35-\u003e135"
-                                     },
-                                     {
-                                         "name":  "WeaponMod_InstallJobSucceeded",
-                                         "passed":  true,
-                                         "expected":  "jobDone=true, permanent holy water module",
-                                         "actual":  "jobDone=True, count=1, charges=0"
-                                     },
-                                     {
-                                         "name":  "WeaponMod_HolyWaterTriggersOnHit",
-                                         "passed":  true,
-                                         "expected":  "holy water burn on the shot demon",
-                                         "actual":  "burn=True, dmg=58.0"
-                                     },
-                                     {
-                                         "name":  "WeaponMod_RemainsPermanentAfterHits",
-                                         "passed":  true,
-                                         "expected":  "active at zero charges",
-                                         "actual":  "0"
-                                     },
-                                     {
-                                         "name":  "WeaponMod_HolyWaterHurtsDemonMoreThanHuman",
-                                         "passed":  true,
-                                         "expected":  "demon \u003e= 1.4 x human for the same holy water hit",
-                                         "actual":  "demon=24.0(dead=False), human=8.0 (ordinary 8.0, factor 1.00) | Леркроубаи factor=1.00 heat=0.00 traits=NaturalMood,SpeedOffset genes=FireResistant,TMM_Gene_DemonHolyBane apparel= injuries=Scratch@Eye:2.0,Burn@Torso:24.0 | Белка factor=1.00 heat=0.00 traits=Undergrounder,DrugDesire genes= apparel= injuries=Burn@Torso:8.0"
-                                     },
-                                     {
-                                         "name":  "WeaponMod_RemoveJobReturnsItem",
-                                         "passed":  true,
-                                         "expected":  "removed \u0026 returned charges=19",
-                                         "actual":  "started=True, jobDone=True, ticks=2544, remaining=0, returnedCharges=19"
-                                     },
-                                     {
-                                         "name":  "ApparelMod_BallisticWeaveBoostsArmor",
-                                         "passed":  true,
-                                         "expected":  "+0.25 sharp",
-                                         "actual":  "jobDone=True, sharp=0.11-\u003e0.36"
-                                     },
-                                     {
-                                         "name":  "Layers_BackpackAndPowerArmorCoexist",
-                                         "passed":  true,
-                                         "expected":  "all 3 worn simultaneously",
-                                         "actual":  "True"
-                                     },
-                                     {
-                                         "name":  "Layers_VanillaSuitReplacesOnlyPowerArmor",
-                                         "passed":  true,
-                                         "expected":  "vanilla suit, backpack, duster",
-                                         "actual":  "True"
-                                     },
-                                     {
-                                         "name":  "Equipment_ModuleRemovalFailurePreservesSlotEntry",
-                                         "passed":  true,
-                                         "expected":  "slot entry preserved (count=1, returned=null)",
-                                         "actual":  "returned=null, count=1"
-                                     },
-                                     {
-                                         "name":  "Equipment_MultipartMeleeDeductsExactlyOneCharge",
-                                         "passed":  true,
-                                         "expected":  "charges=29 (deducted 1 for multipart hit)",
-                                         "actual":  "29"
-                                     },
-                                     {
-                                         "name":  "Equipment_HitWithoutWeaponScopeDoesNotDeduct",
-                                         "passed":  true,
-                                         "expected":  "30",
-                                         "actual":  "30"
-                                     },
-                                     {
-                                         "name":  "Equipment_ProjectileAfterWeaponSwapDoesNotDeductFromNewWeapon",
-                                         "passed":  true,
-                                         "expected":  "rifleA=24, rifleB=30",
-                                         "actual":  "rifleA=24, rifleB=30"
-                                     },
-                                     {
-                                         "name":  "Install_silent_stack3",
-                                         "passed":  true,
-                                         "expected":  "refused, same amount",
-                                         "actual":  "installed=False slots=0 total 3-\u003e3 stack=3"
-                                     },
-                                     {
-                                         "name":  "Install_silent_stack1",
-                                         "passed":  true,
-                                         "expected":  "refused, same amount",
-                                         "actual":  "installed=False slots=0 total 1-\u003e1 stack=1"
-                                     },
-                                     {
-                                         "name":  "Install_before_stack3",
-                                         "passed":  true,
-                                         "expected":  "refused, same amount",
-                                         "actual":  "installed=False slots=0 total 3-\u003e3 stack=3"
-                                     },
-                                     {
-                                         "name":  "Install_before_stack1",
-                                         "passed":  true,
-                                         "expected":  "refused, same amount",
-                                         "actual":  "installed=False slots=0 total 1-\u003e1 stack=1"
-                                     },
-                                     {
-                                         "name":  "Install_after_stack3",
-                                         "passed":  true,
-                                         "expected":  "installed, one less",
-                                         "actual":  "installed=True slots=1 total 3-\u003e2 stack=2"
-                                     },
-                                     {
-                                         "name":  "Install_after_stack1",
-                                         "passed":  true,
-                                         "expected":  "installed, one less",
-                                         "actual":  "installed=True slots=1 total 1-\u003e0 stack=destroyed"
-                                     },
-                                     {
-                                         "name":  "Colt_silent_stack10",
-                                         "passed":  true,
-                                         "expected":  "rounds spent = charges gained (0)",
-                                         "actual":  "ok=False loaded=0 charges+0 rounds 10-\u003e10"
-                                     },
-                                     {
-                                         "name":  "Colt_silent_stack6",
-                                         "passed":  true,
-                                         "expected":  "rounds spent = charges gained (0)",
-                                         "actual":  "ok=False loaded=0 charges+0 rounds 6-\u003e6"
-                                     },
-                                     {
-                                         "name":  "Colt_before_stack10",
-                                         "passed":  true,
-                                         "expected":  "rounds spent = charges gained (0)",
-                                         "actual":  "ok=False loaded=0 charges+0 rounds 10-\u003e10"
-                                     },
-                                     {
-                                         "name":  "Colt_before_stack6",
-                                         "passed":  true,
-                                         "expected":  "rounds spent = charges gained (0)",
-                                         "actual":  "ok=False loaded=0 charges+0 rounds 6-\u003e6"
-                                     },
-                                     {
-                                         "name":  "Colt_after_stack10",
-                                         "passed":  true,
-                                         "expected":  "rounds spent = charges gained (6)",
-                                         "actual":  "ok=True loaded=6 charges+6 rounds 10-\u003e4"
-                                     },
-                                     {
-                                         "name":  "Colt_after_stack6",
-                                         "passed":  true,
-                                         "expected":  "rounds spent = charges gained (6)",
-                                         "actual":  "ok=True loaded=6 charges+6 rounds 6-\u003e0"
-                                     },
-                                     {
-                                         "name":  "Lorenzo_ClearPadAndPushCorridor",
-                                         "passed":  true,
-                                         "expected":  "hitAt and +Z 1..3 standable",
-                                         "actual":  "pad=(138, 0, 122)"
-                                     },
-                                     {
-                                         "name":  "Lorenzo_WaveDamageBeforePush_0",
-                                         "passed":  true,
-                                         "expected":  "actual wave damage precedes displacement for every pushed target",
-                                         "actual":  "Human18161: damageTick=7870 pushTick=7875 (138, 0, 122) -\u003e (140, 0, 123) | Human18165: damageTick=7870 pushTick=7875 (138, 0, 122) -\u003e (140, 0, 123)"
-                                     },
-                                     {
-                                         "name":  "Lorenzo_DamagesAndPushes_0",
-                                         "passed":  true,
-                                         "expected":  "hurt and pushed",
-                                         "actual":  "dealt=70.9 moved=2.2/2.2 dead=False/False blasts=1 at (138, 0, 122) victims (138, 0, 122)  dmgfactor=1 job=+(138, 0, 122)  dmgfactor=1 job= hediffs MissingBodyPart@Leg,MissingBodyPart@Femur,MissingBodyPart@Tibia,MissingBodyPart@Foot,MissingBodyPart@Toe,MissingBodyPart@Toe,MissingBodyPart@Toe,MissingBodyPart@Toe,MissingBodyPart@Toe,Burn@Leg,BloodLoss | Crush@Leg,BloodLoss"
-                                     },
-                                     {
-                                         "name":  "Lorenzo_ModuleTriggersOncePerImpact",
-                                         "passed":  true,
-                                         "expected":  "charges 19 after an explosion with two victims, scope closed",
-                                         "actual":  "installed=True scopeClosed=True dealt=70.9 charges=19 burn=True"
-                                     },
-                                     {
-                                         "name":  "Lorenzo_WaveDamageBeforePush_1",
-                                         "passed":  true,
-                                         "expected":  "actual wave damage precedes displacement for every pushed target",
-                                         "actual":  "Human18174: damageTick=7990 pushTick=7995 (138, 0, 122) -\u003e (140, 0, 123) | Human18178: damageTick=7990 pushTick=7995 (138, 0, 122) -\u003e (140, 0, 123)"
-                                     },
-                                     {
-                                         "name":  "Lorenzo_DamagesAndPushes_1",
-                                         "passed":  true,
-                                         "expected":  "hurt and pushed",
-                                         "actual":  "dealt=63.0 moved=2.2/2.2 dead=False/False blasts=1 at (138, 0, 122) victims (138, 0, 122)  dmgfactor=1 job=+(138, 0, 122)  dmgfactor=1 job= hediffs Scratch@Arm,Crush@Leg,BloodLoss | WoodenFoot@Foot,MissingBodyPart@Toe,MissingBodyPart@Toe,MissingBodyPart@Toe,MissingBodyPart@Toe,MissingBodyPart@Toe,Crush@Torso,BloodLoss"
-                                     },
-                                     {
-                                         "name":  "Lorenzo_SecondInstanceDoesNotUseFirstsModule",
-                                         "passed":  true,
-                                         "expected":  "charges stay 19",
-                                         "actual":  "dealt=63.0 charges=19"
-                                     },
-                                     {
-                                         "name":  "Lorenzo_BlockedPathRefusesPush",
-                                         "passed":  true,
-                                         "expected":  "damage \u003e 0 and pushTick == -1 when +Z blocked",
-                                         "actual":  "dealt=34.0 pushTick=-1 pos=(138, 0, 122)"
-                                     },
-                                     {
-                                         "name":  "LegendaryFlight_InFlight",
-                                         "passed":  true,
-                                         "expected":  "held by the transporter, reserved",
-                                         "actual":  "held=True module=True"
-                                     },
-                                     {
-                                         "name":  "LegendaryFlight_Fresh_SecondIssueRefused",
-                                         "passed":  true,
-                                         "expected":  "no grant, copy gone, original reserved",
-                                         "actual":  "granted=False copyGone=True original=True reserved=True"
-                                     },
-                                     {
-                                         "name":  "LegendaryFlight_OldDuplicateTouchesNothing",
-                                         "passed":  true,
-                                         "expected":  "both exist, reservation with the original",
-                                         "actual":  "original=True duplicate=True"
-                                     },
-                                     {
-                                         "name":  "PowerArmor_RealSuitsStillRecognized",
-                                         "passed":  true,
-                                         "expected":  "5 suits recognized",
-                                         "actual":  "5"
-                                     },
-                                     {
-                                         "name":  "PowerArmor_NoHeadgearOnPowerArmorLayer",
-                                         "passed":  true,
-                                         "expected":  "none",
-                                         "actual":  "none"
-                                     },
-                                     {
-                                         "name":  "PowerArmor_WornGraphicsResolve",
-                                         "passed":  true,
-                                         "expected":  "35",
-                                         "actual":  "35"
-                                     },
-                                     {
-                                         "name":  "ModernApparel_RipstopDesertPants_Slot",
-                                         "passed":  true,
-                                         "expected":  "one legs item",
-                                         "actual":  "legs"
-                                     },
-                                     {
-                                         "name":  "ModernApparel_BduWoodlandPants_Slot",
-                                         "passed":  true,
-                                         "expected":  "one legs item",
-                                         "actual":  "legs"
-                                     },
-                                     {
-                                         "name":  "ModernApparel_GorkaMountainPants_Slot",
-                                         "passed":  true,
-                                         "expected":  "one legs item",
-                                         "actual":  "legs"
-                                     },
-                                     {
-                                         "name":  "ModernApparel_OfficerPeakedCap_Slot",
-                                         "passed":  true,
-                                         "expected":  "one head item",
-                                         "actual":  "head"
-                                     },
-                                     {
-                                         "name":  "ModernApparel_SovietUshanka_Slot",
-                                         "passed":  true,
-                                         "expected":  "one head item",
-                                         "actual":  "head"
-                                     },
-                                     {
-                                         "name":  "ModernApparel_SpecialForcesBeret_Slot",
-                                         "passed":  true,
-                                         "expected":  "one head item",
-                                         "actual":  "head"
-                                     },
-                                     {
-                                         "name":  "ModernApparel_AltynAssaultHelmet_Slot",
-                                         "passed":  true,
-                                         "expected":  "one head item",
-                                         "actual":  "head"
-                                     },
-                                     {
-                                         "name":  "ModernApparel_TacticalFastHelmet_Slot",
-                                         "passed":  true,
-                                         "expected":  "one head item",
-                                         "actual":  "head"
-                                     },
-                                     {
-                                         "name":  "ModernApparel_Fresh_EachLayerAndPolicy",
-                                         "passed":  true,
-                                         "expected":  "five worn layers match the saved uniform",
-                                         "actual":  "all five"
-                                     },
-                                     {
-                                         "name":  "ModernApparel_AutoWearWithLayeredArmor",
-                                         "passed":  true,
-                                         "expected":  "Wear stored headgear",
-                                         "actual":  "Wear TMM_Apparel_TacticalFastHelmet18217"
-                                     },
-                                     {
-                                         "name":  "PowerArmor_Fresh_EqFitT60Female",
-                                         "passed":  true,
-                                         "expected":  "worn, body=Female, tree resolved, portrait drawn without the error material",
-                                         "actual":  "armor=True, helmet=True, body=Female, tree=True, opaquePx=8266, magentaPx=0, onMap=True"
-                                     },
-                                     {
-                                         "name":  "PowerArmor_Fresh_EqFitT60Male",
-                                         "passed":  true,
-                                         "expected":  "worn, body=Male, tree resolved, portrait drawn without the error material",
-                                         "actual":  "armor=True, helmet=True, body=Male, tree=True, opaquePx=9269, magentaPx=0, onMap=True"
-                                     },
-                                     {
-                                         "name":  "PowerArmor_Fresh_EqFitX01Female",
-                                         "passed":  true,
-                                         "expected":  "worn, body=Female, tree resolved, portrait drawn without the error material",
-                                         "actual":  "armor=True, helmet=True, body=Female, tree=True, opaquePx=8273, magentaPx=0, onMap=True"
-                                     },
-                                     {
-                                         "name":  "PowerArmor_Fresh_EqFitX01Male",
-                                         "passed":  true,
-                                         "expected":  "worn, body=Male, tree resolved, portrait drawn without the error material",
-                                         "actual":  "armor=True, helmet=True, body=Male, tree=True, opaquePx=9267, magentaPx=0, onMap=True"
-                                     },
-                                     {
-                                         "name":  "PowerArmor_Fresh_EqFitT45Female",
-                                         "passed":  true,
-                                         "expected":  "worn, body=Female, tree resolved, portrait drawn without the error material",
-                                         "actual":  "armor=True, helmet=n/a, body=Female, tree=True, opaquePx=9977, magentaPx=0, onMap=True"
-                                     },
-                                     {
-                                         "name":  "PowerArmor_Fresh_EqFitT45Male",
-                                         "passed":  true,
-                                         "expected":  "worn, body=Male, tree resolved, portrait drawn without the error material",
-                                         "actual":  "armor=True, helmet=n/a, body=Male, tree=True, opaquePx=9763, magentaPx=0, onMap=True"
-                                     },
-                                     {
-                                         "name":  "PowerArmor_Fresh_NoTextureErrors",
-                                         "passed":  true,
-                                         "expected":  "none",
-                                         "actual":  ""
-                                     },
-                                     {
-                                         "name":  "Picker_OnlyStoredItemAvailable",
-                                         "passed":  true,
-                                         "expected":  "stored only",
-                                         "actual":  "1"
-                                     },
-                                     {
-                                         "name":  "Picker_RejectsNewlyForbiddenItem",
-                                         "passed":  true,
-                                         "expected":  "refused",
-                                         "actual":  "True"
-                                     },
-                                     {
-                                         "name":  "Picker_WearsStoredItem",
-                                         "passed":  true,
-                                         "expected":  "worn by test pawn",
-                                         "actual":  "True"
-                                     },
-                                     {
-                                         "name":  "Picker_ClickOpens_shell",
-                                         "passed":  true,
-                                         "expected":  "shell",
-                                         "actual":  "shell"
-                                     },
-                                     {
-                                         "name":  "Picker_ClickOpens_head",
-                                         "passed":  true,
-                                         "expected":  "head",
-                                         "actual":  "head"
-                                     },
-                                     {
-                                         "name":  "Picker_CheckboxUpdatesHideUnavailable",
-                                         "passed":  true,
-                                         "expected":  "hidden",
-                                         "actual":  "True"
-                                     },
-                                     {
-                                         "name":  "Picker_GuiProbeRan",
-                                         "passed":  true,
-                                         "expected":  "OnGUI pass",
-                                         "actual":  "True"
-                                     },
-                                     {
-                                         "name":  "ITab_RepaintNoExceptions",
-                                         "passed":  true,
-                                         "expected":  "true",
-                                         "actual":  "True"
-                                     },
-                                     {
-                                         "name":  "CharacterEditor_Opened",
-                                         "passed":  true,
-                                         "expected":  "editor window drawn for 60 frames",
-                                         "actual":  "windows=1"
-                                     }
-                                 ],
-                      "errors":  [
-
-                                 ]
-                  },
-    "passed":  true
+{
+  "component": "Equipment",
+  "originalComponentActive": false,
+  "fullUserModSet": true,
+  "gameVersion": "1.7.5000 rev1275",
+  "localization": {
+    "keyed": 4043,
+    "scalarFields": 4582,
+    "grammarLines": 94,
+    "displayPatches": 12,
+    "passed": true,
+    "errors": []
+  },
+  "mapActivity": {
+    "mapLoaded": true,
+    "observedActiveSeconds": 30,
+    "framesAdvanced": 4195,
+    "ticksAdvanced": 1774,
+    "newsWindowsDismissedInTest": 0
+  },
+  "settingsUi": {
+    "passed": true
+  },
+  "odysseyGrammar": {
+    "passed": true,
+    "odysseyActive": true,
+    "checks": 252,
+    "errors": []
+  },
+  "runtimeErrors": 0,
+  "knownExternalRuntimeErrors": 0,
+  "unexpectedRuntimeErrors": 0,
+  "knownExternalMessages": [],
+  "gpuLost": false,
+  "visualUiVerified": false,
+  "stoppedByTest": true,
+  "productionAssemblySha256": "e435ad205d6cdab425b48f9e8bfa9296ea0b5308822469aac5e7703f4a594035",
+  "equipment": {
+    "passed": true,
+    "checksCount": 66,
+    "checks": [
+      {
+        "name": "Backpack_IncreasesCarryingCapacity",
+        "passed": true,
+        "expected": "carry>125, kg>65",
+        "actual": "carry=75->145, kg=35->135"
+      },
+      {
+        "name": "WeaponMod_InstallJobSucceeded",
+        "passed": true,
+        "expected": "jobDone=true, permanent holy water module",
+        "actual": "jobDone=True, count=1, charges=0"
+      },
+      {
+        "name": "WeaponMod_HolyWaterTriggersOnHit",
+        "passed": true,
+        "expected": "holy water burn on the shot demon",
+        "actual": "burn=True, dmg=40.0"
+      },
+      {
+        "name": "WeaponMod_RemainsPermanentAfterHits",
+        "passed": true,
+        "expected": "active at zero charges",
+        "actual": "0"
+      },
+      {
+        "name": "WeaponMod_HolyWaterHurtsDemonMoreThanHuman",
+        "passed": true,
+        "expected": "demon >= 1.4 x human for the same holy water hit",
+        "actual": "demon=24.0(dead=False), human=8.0 (ordinary 8.0, factor 1.00) | Реба factor=1.00 heat=0.00 traits=NaturalMood,Industriousness genes=FireResistant,TMM_Gene_DemonHolyBane apparel= injuries=Burn@Torso:24.0 | Червь factor=1.00 heat=0.00 traits=Nimble genes= apparel= injuries=Burn@Torso:8.0"
+      },
+      {
+        "name": "WeaponMod_RemoveJobReturnsItem",
+        "passed": true,
+        "expected": "removed & returned charges=19",
+        "actual": "started=True, jobDone=True, ticks=2570, remaining=0, returnedCharges=19"
+      },
+      {
+        "name": "ApparelMod_BallisticWeaveBoostsArmor",
+        "passed": true,
+        "expected": "+0.25 sharp",
+        "actual": "jobDone=True, sharp=0.11->0.36"
+      },
+      {
+        "name": "Layers_BackpackAndPowerArmorCoexist",
+        "passed": true,
+        "expected": "all 3 worn simultaneously",
+        "actual": "True"
+      },
+      {
+        "name": "Layers_VanillaSuitReplacesOnlyPowerArmor",
+        "passed": true,
+        "expected": "vanilla suit, backpack, duster",
+        "actual": "True"
+      },
+      {
+        "name": "Equipment_ModuleRemovalFailurePreservesSlotEntry",
+        "passed": true,
+        "expected": "slot entry preserved (count=1, returned=null)",
+        "actual": "returned=null, count=1"
+      },
+      {
+        "name": "Equipment_MultipartMeleeDeductsExactlyOneCharge",
+        "passed": true,
+        "expected": "charges=29 (deducted 1 for multipart hit)",
+        "actual": "29"
+      },
+      {
+        "name": "Equipment_HitWithoutWeaponScopeDoesNotDeduct",
+        "passed": true,
+        "expected": "30",
+        "actual": "30"
+      },
+      {
+        "name": "Equipment_ProjectileAfterWeaponSwapDoesNotDeductFromNewWeapon",
+        "passed": true,
+        "expected": "rifleA=24, rifleB=30",
+        "actual": "rifleA=24, rifleB=30"
+      },
+      {
+        "name": "Install_silent_stack3",
+        "passed": true,
+        "expected": "refused, same amount",
+        "actual": "installed=False slots=0 total 3->3 stack=3"
+      },
+      {
+        "name": "Install_silent_stack1",
+        "passed": true,
+        "expected": "refused, same amount",
+        "actual": "installed=False slots=0 total 1->1 stack=1"
+      },
+      {
+        "name": "Install_before_stack3",
+        "passed": true,
+        "expected": "refused, same amount",
+        "actual": "installed=False slots=0 total 3->3 stack=3"
+      },
+      {
+        "name": "Install_before_stack1",
+        "passed": true,
+        "expected": "refused, same amount",
+        "actual": "installed=False slots=0 total 1->1 stack=1"
+      },
+      {
+        "name": "Install_after_stack3",
+        "passed": true,
+        "expected": "installed, one less",
+        "actual": "installed=True slots=1 total 3->2 stack=2"
+      },
+      {
+        "name": "Install_after_stack1",
+        "passed": true,
+        "expected": "installed, one less",
+        "actual": "installed=True slots=1 total 1->0 stack=destroyed"
+      },
+      {
+        "name": "Colt_silent_stack10",
+        "passed": true,
+        "expected": "rounds spent = charges gained (0)",
+        "actual": "ok=False loaded=0 charges+0 rounds 10->10"
+      },
+      {
+        "name": "Colt_silent_stack6",
+        "passed": true,
+        "expected": "rounds spent = charges gained (0)",
+        "actual": "ok=False loaded=0 charges+0 rounds 6->6"
+      },
+      {
+        "name": "Colt_before_stack10",
+        "passed": true,
+        "expected": "rounds spent = charges gained (0)",
+        "actual": "ok=False loaded=0 charges+0 rounds 10->10"
+      },
+      {
+        "name": "Colt_before_stack6",
+        "passed": true,
+        "expected": "rounds spent = charges gained (0)",
+        "actual": "ok=False loaded=0 charges+0 rounds 6->6"
+      },
+      {
+        "name": "Colt_after_stack10",
+        "passed": true,
+        "expected": "rounds spent = charges gained (6)",
+        "actual": "ok=True loaded=6 charges+6 rounds 10->4"
+      },
+      {
+        "name": "Colt_after_stack6",
+        "passed": true,
+        "expected": "rounds spent = charges gained (6)",
+        "actual": "ok=True loaded=6 charges+6 rounds 6->0"
+      },
+      {
+        "name": "Lorenzo_ClearPadAndPushCorridor",
+        "passed": true,
+        "expected": "hitAt and +Z 1..3 standable",
+        "actual": "pad=(136, 0, 126)"
+      },
+      {
+        "name": "Lorenzo_WaveDamageBeforePush_0",
+        "passed": true,
+        "expected": "actual wave damage precedes displacement for every pushed target",
+        "actual": "Human38182: damageTick=8258 pushTick=8263 (136, 0, 126) -> (138, 0, 127) | Human38184: damageTick=8258 pushTick=8263 (136, 0, 126) -> (138, 0, 127)"
+      },
+      {
+        "name": "Lorenzo_DamagesAndPushes_0",
+        "passed": true,
+        "expected": "hurt and pushed",
+        "actual": "dealt=60.9 moved=2.2/2.2 dead=False/False blasts=1 at (136, 0, 126) victims (136, 0, 126)  dmgfactor=1 job=+(136, 0, 126)  dmgfactor=1 job= hediffs Crush@Leg,Burn@Radius,Burn@Arm,BloodLoss,Hypothermia | MissingBodyPart@Toe,BloodLoss,Hypothermia"
+      },
+      {
+        "name": "Lorenzo_ModuleTriggersOncePerImpact",
+        "passed": true,
+        "expected": "charges 19 after an explosion with two victims, scope closed",
+        "actual": "installed=True scopeClosed=True dealt=60.9 charges=19 burn=True"
+      },
+      {
+        "name": "Lorenzo_WaveDamageBeforePush_1",
+        "passed": true,
+        "expected": "actual wave damage precedes displacement for every pushed target",
+        "actual": "Human38193: damageTick=8378 pushTick=8383 (136, 0, 126) -> (138, 0, 126) | Human38198: damageTick=8378 pushTick=8383 (136, 0, 126) -> (138, 0, 126)"
+      },
+      {
+        "name": "Lorenzo_DamagesAndPushes_1",
+        "passed": true,
+        "expected": "hurt and pushed",
+        "actual": "dealt=57.9 moved=2.0/2.0 dead=False/False blasts=1 at (136, 0, 126) victims (136, 0, 126)  dmgfactor=1 job=+(136, 0, 126)  dmgfactor=1 job= hediffs Crush@Leg,BloodLoss,Hypothermia | Crush@Leg,BloodLoss,Hypothermia"
+      },
+      {
+        "name": "Lorenzo_SecondInstanceDoesNotUseFirstsModule",
+        "passed": true,
+        "expected": "charges stay 19",
+        "actual": "dealt=57.9 charges=19"
+      },
+      {
+        "name": "Lorenzo_BlockedPathRefusesPush",
+        "passed": true,
+        "expected": "damage > 0 and pushTick == -1 when +Z blocked",
+        "actual": "dealt=34.0 pushTick=-1 pos=(136, 0, 126)"
+      },
+      {
+        "name": "LegendaryFlight_InFlight",
+        "passed": true,
+        "expected": "held by the transporter, reserved",
+        "actual": "held=True module=True"
+      },
+      {
+        "name": "LegendaryFlight_Fresh_SecondIssueRefused",
+        "passed": true,
+        "expected": "no grant, copy gone, original reserved",
+        "actual": "granted=False copyGone=True original=True reserved=True"
+      },
+      {
+        "name": "LegendaryFlight_OldDuplicateTouchesNothing",
+        "passed": true,
+        "expected": "both exist, reservation with the original",
+        "actual": "original=True duplicate=True"
+      },
+      {
+        "name": "PowerArmor_RealSuitsStillRecognized",
+        "passed": true,
+        "expected": "5 suits recognized",
+        "actual": "5"
+      },
+      {
+        "name": "PowerArmor_NoHeadgearOnPowerArmorLayer",
+        "passed": true,
+        "expected": "none",
+        "actual": "none"
+      },
+      {
+        "name": "PowerArmor_WornGraphicsResolve",
+        "passed": true,
+        "expected": "35",
+        "actual": "35"
+      },
+      {
+        "name": "ModernApparel_RipstopDesertPants_Slot",
+        "passed": true,
+        "expected": "one legs item",
+        "actual": "legs"
+      },
+      {
+        "name": "ModernApparel_BduWoodlandPants_Slot",
+        "passed": true,
+        "expected": "one legs item",
+        "actual": "legs"
+      },
+      {
+        "name": "ModernApparel_GorkaMountainPants_Slot",
+        "passed": true,
+        "expected": "one legs item",
+        "actual": "legs"
+      },
+      {
+        "name": "ModernApparel_OfficerPeakedCap_Slot",
+        "passed": true,
+        "expected": "one head item",
+        "actual": "head"
+      },
+      {
+        "name": "ModernApparel_SovietUshanka_Slot",
+        "passed": true,
+        "expected": "one head item",
+        "actual": "head"
+      },
+      {
+        "name": "ModernApparel_SpecialForcesBeret_Slot",
+        "passed": true,
+        "expected": "one head item",
+        "actual": "head"
+      },
+      {
+        "name": "ModernApparel_AltynAssaultHelmet_Slot",
+        "passed": true,
+        "expected": "one head item",
+        "actual": "head"
+      },
+      {
+        "name": "ModernApparel_TacticalFastHelmet_Slot",
+        "passed": true,
+        "expected": "one head item",
+        "actual": "head"
+      },
+      {
+        "name": "ModernApparel_Fresh_EachLayerAndPolicy",
+        "passed": true,
+        "expected": "five worn layers match the saved uniform",
+        "actual": "all five"
+      },
+      {
+        "name": "ModernApparel_AutoWearWithLayeredArmor",
+        "passed": true,
+        "expected": "Wear stored headgear",
+        "actual": "Wear TMM_Apparel_TacticalFastHelmet38390"
+      },
+      {
+        "name": "PowerArmor_Fresh_EqFitT60Female",
+        "passed": true,
+        "expected": "worn, body=Female, tree resolved, portrait drawn without the error material",
+        "actual": "armor=True, helmet=True, body=Female, tree=True, opaquePx=8266, magentaPx=0, onMap=True"
+      },
+      {
+        "name": "PowerArmor_Fresh_EqFitT60Male",
+        "passed": true,
+        "expected": "worn, body=Male, tree resolved, portrait drawn without the error material",
+        "actual": "armor=True, helmet=True, body=Male, tree=True, opaquePx=9269, magentaPx=0, onMap=True"
+      },
+      {
+        "name": "PowerArmor_Fresh_EqFitX01Female",
+        "passed": true,
+        "expected": "worn, body=Female, tree resolved, portrait drawn without the error material",
+        "actual": "armor=True, helmet=True, body=Female, tree=True, opaquePx=8306, magentaPx=0, onMap=True"
+      },
+      {
+        "name": "PowerArmor_Fresh_EqFitX01Male",
+        "passed": true,
+        "expected": "worn, body=Male, tree resolved, portrait drawn without the error material",
+        "actual": "armor=True, helmet=True, body=Male, tree=True, opaquePx=9267, magentaPx=0, onMap=True"
+      },
+      {
+        "name": "PowerArmor_Fresh_EqFitT45Female",
+        "passed": true,
+        "expected": "worn, body=Female, tree resolved, portrait drawn without the error material",
+        "actual": "armor=True, helmet=n/a, body=Female, tree=True, opaquePx=9201, magentaPx=0, onMap=True"
+      },
+      {
+        "name": "PowerArmor_Fresh_EqFitT45Male",
+        "passed": true,
+        "expected": "worn, body=Male, tree resolved, portrait drawn without the error material",
+        "actual": "armor=True, helmet=n/a, body=Male, tree=True, opaquePx=9465, magentaPx=0, onMap=True"
+      },
+      {
+        "name": "PowerArmor_Fresh_NoTextureErrors",
+        "passed": true,
+        "expected": "none",
+        "actual": ""
+      },
+      {
+        "name": "Picker_OnlyStoredItemAvailable",
+        "passed": true,
+        "expected": "stored only",
+        "actual": "1"
+      },
+      {
+        "name": "Picker_RejectsNewlyForbiddenItem",
+        "passed": true,
+        "expected": "refused",
+        "actual": "True"
+      },
+      {
+        "name": "Picker_WearsStoredItem",
+        "passed": true,
+        "expected": "worn by test pawn",
+        "actual": "True"
+      },
+      {
+        "name": "PaperDoll_TorsoButtonsSelectPowerArmor",
+        "passed": true,
+        "expected": "powerarmor",
+        "actual": "powerarmor"
+      },
+      {
+        "name": "Picker_ClickOpens_shell",
+        "passed": true,
+        "expected": "shell",
+        "actual": "shell"
+      },
+      {
+        "name": "Picker_ClickOpens_head",
+        "passed": true,
+        "expected": "head",
+        "actual": "head"
+      },
+      {
+        "name": "Picker_CheckboxUpdatesHideUnavailable",
+        "passed": true,
+        "expected": "hidden",
+        "actual": "True"
+      },
+      {
+        "name": "Picker_GuiProbeRan",
+        "passed": true,
+        "expected": "OnGUI pass",
+        "actual": "True"
+      },
+      {
+        "name": "ITab_RepaintNoExceptions",
+        "passed": true,
+        "expected": "true",
+        "actual": "True"
+      },
+      {
+        "name": "CharacterEditor_Opened",
+        "passed": true,
+        "expected": "editor window drawn for 60 frames",
+        "actual": "windows=1"
+      }
+    ],
+    "errors": []
+  },
+  "passed": true
 }

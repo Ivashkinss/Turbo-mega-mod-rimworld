@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ResearchProjectDef>
+    <defName>TMM_FieldTextiles</defName>
+    <label>field textiles</label>
+    <description>Unlock canvas and military backpacks and cargo trousers at tailoring benches.</description>
+    <baseCost>550</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>ComplexClothing</li>
+    </prerequisites>
+    <researchViewX>8.5</researchViewX>
+    <researchViewY>4.4</researchViewY>
+    <tab>TMM_Wasteland</tab>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>TMM_WastelandCompactArms</defName>
+    <label>compact arsenal</label>
+    <description>Unlock the mod’s compact weapons at the machining table.</description>
+    <baseCost>650</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>BlowbackOperation</li>
+    </prerequisites>
+    <researchViewX>10.5</researchViewX>
+    <researchViewY>0.8</researchViewY>
+    <tab>TMM_Wasteland</tab>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>TMM_WastelandServiceArms</defName>
+    <label>service arsenal</label>
+    <description>Unlock the mod’s standard service weapons at the machining table.</description>
+    <baseCost>950</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>GasOperation</li>
+    </prerequisites>
+    <researchViewX>10.5</researchViewX>
+    <researchViewY>2</researchViewY>
+    <tab>TMM_Wasteland</tab>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>TMM_WastelandPrecisionArms</defName>
+    <label>precision arsenal</label>
+    <description>Unlock the mod’s precision and heavy weapons at the machining table.</description>
+    <baseCost>1400</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>PrecisionRifling</li>
+    </prerequisites>
+    <researchViewX>10.5</researchViewX>
+    <researchViewY>3.2</researchViewY>
+    <tab>TMM_Wasteland</tab>
+  </ResearchProjectDef>
+</Defs>

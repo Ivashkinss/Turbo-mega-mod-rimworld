@@ -4,8 +4,8 @@
     "fullUserModSet":  true,
     "gameVersion":  "1.7.5000 rev1275",
     "localization":  {
-                         "keyed":  3652,
-                         "scalarFields":  4292,
+                         "keyed":  4020,
+                         "scalarFields":  4570,
                          "grammarLines":  94,
                          "displayPatches":  12,
                          "passed":  true,
@@ -16,8 +16,8 @@
     "mapActivity":  {
                         "mapLoaded":  true,
                         "observedActiveSeconds":  30,
-                        "framesAdvanced":  3453,
-                        "ticksAdvanced":  25910,
+                        "framesAdvanced":  3462,
+                        "ticksAdvanced":  26383,
                         "newsWindowsDismissedInTest":  0
                     },
     "settingsUi":  {
@@ -41,17 +41,17 @@
     "gpuLost":  false,
     "visualUiVerified":  false,
     "stoppedByTest":  true,
-    "productionAssemblySha256":  "0f9f82d1f2d6e15e2aa0f917767efb5e9a22e6735f65cc9c693231062b604176",
+    "productionAssemblySha256":  "c6ffa8db1d9234b46f3af5f2202bc5d484959d0bfa6cd75bfba245a93f05aebf",
     "storyEngine":  {
                         "passed":  true,
-                        "checksCount":  48,
+                        "checksCount":  54,
                         "facts":  [
                                       "anomalyJournalReferences=1 holder= worldPawn=False",
                                       "case=delayed",
                                       "fixtureRelationsCleaned=true",
                                       "unsavedReferences=2",
-                                      "guestWalkTicks=3746",
-                                      "goodwill before=0 natural=0 expected=15 real=15"
+                                      "guestWalkTicks=2998",
+                                      "goodwill before=0 natural=20 expected=19 real=19"
                                   ],
                         "checks":  [
                                        {
@@ -87,8 +87,8 @@
                                        {
                                            "name":  "TwoChoices",
                                            "passed":  true,
-                                           "expected":  "2",
-                                           "actual":  "2"
+                                           "expected":  "two answers and optional journal link",
+                                           "actual":  "3"
                                        },
                                        {
                                            "name":  "ChoiceFlagSet",
@@ -112,13 +112,19 @@
                                            "name":  "AdvancedToWait",
                                            "passed":  true,
                                            "expected":  "stage #1 with deadline",
-                                           "actual":  "#1/60777"
+                                           "actual":  "#1/60688"
                                        },
                                        {
                                            "name":  "StaleLetterOnlyCloses",
                                            "passed":  true,
                                            "expected":  "one close option",
                                            "actual":  "1"
+                                       },
+                                       {
+                                           "name":  "ZeroSynthNotPresentBeforePrologue",
+                                           "passed":  true,
+                                           "expected":  "not present before the prologue completes",
+                                           "actual":  "checked"
                                        },
                                        {
                                            "name":  "OpeningCompleted",
@@ -131,6 +137,36 @@
                                            "passed":  true,
                                            "expected":  "true",
                                            "actual":  "true"
+                                       },
+                                       {
+                                           "name":  "ZeroSynthJoinedFresh",
+                                           "passed":  true,
+                                           "expected":  "one spawned colonist and the joined flag",
+                                           "actual":  "1/true"
+                                       },
+                                       {
+                                           "name":  "ZeroSynthNoFoodOrSleepFresh",
+                                           "passed":  true,
+                                           "expected":  "no Food/Rest needs",
+                                           "actual":  "True/True"
+                                       },
+                                       {
+                                           "name":  "ZeroSynthCannotUseViolenceFresh",
+                                           "passed":  true,
+                                           "expected":  "Violent disabled",
+                                           "actual":  "True"
+                                       },
+                                       {
+                                           "name":  "ZeroSynthHealthFresh",
+                                           "passed":  true,
+                                           "expected":  "near eight times adult human health scale",
+                                           "actual":  "8"
+                                       },
+                                       {
+                                           "name":  "ZeroSynthAllSkills20Fresh",
+                                           "passed":  true,
+                                           "expected":  "all skills are 20 after attempted decay",
+                                           "actual":  "20,20,20,20,20,20,20,20,20,20,20,20"
                                        },
                                        {
                                            "name":  "CastielGoalStarted",
@@ -285,8 +321,8 @@
                                        {
                                            "name":  "HeavenGoodwillExact",
                                            "passed":  true,
-                                           "expected":  "15",
-                                           "actual":  "15"
+                                           "expected":  "19",
+                                           "actual":  "19"
                                        },
                                        {
                                            "name":  "RepeatedChoiceNoEffect",
@@ -327,8 +363,8 @@
                                        {
                                            "name":  "ChronicleLogsDecisions",
                                            "passed":  true,
-                                           "expected":  "two log lines",
-                                           "actual":  "## РђРєС‚ 1 | Р“РѕР»РѕРґРёСЃРє-РљР»СЋС‡: Р Р°СЃС€РёС„СЂРѕРІР°РЅРѕ СЃРµРєС‚РѕСЂРѕРІ 1 РёР· 4 | ## РђРєС‚РёРІРЅС‹Рµ Р·Р°РґР°РЅРёСЏ (0) | ## Р›РёРЅРёРё С„СЂР°РєС†РёР№ | вЂў Р‘СЂР°С‚СЃС‚РІРѕ РЎС‚Р°Р»Рё: 0 / 7 | вЂў РђРЅРєР»Р°РІ: 0 / 5 | вЂў Р”СЂСѓР¶РµР»СЋР±РЅС‹Рµ СЃСѓРїРµСЂРјСѓС‚Р°РЅС‚С‹: 0 / 5 | вЂў Р Р°Р·СѓРјРЅС‹Рµ РіСѓР»Рё: 0 / 5 | вЂў РЎС‚СЂРµР»РєРё: 0 / 7 | вЂў Р’РѕРёРЅСЃС‚РІРѕ РќРµР±РµСЃ: 0 / 6 | вЂў Р”РµРјРѕРЅС‹ РђРґР°: 0 / 5 | вЂў РРЅСЃС‚РёС‚СѓС‚: 0 / 6 | вЂў Р‘СЂРёС‚Р°РЅСЃРєРёРµ РџСЂРѕСЃРІРµС‰С‘РЅРЅС‹Рµ: 0 / 7 | вЂў РњРёРЅРёС‚РјРµРЅС‹ Рё РѕС…РѕС‚РЅРёРєРё: 0 / 14 | вЂў РљР»Р°РЅС‹ РЅРµС‡РёСЃС‚Рё: 0 / 6 | вЂў РР·РіРѕРё Р‘СЂР°С‚СЃС‚РІР°: 0 / 5 | вЂў РџРѕРґР·РµРјРєР°: 0 / 6 | вЂў Р’РѕР»С‚-РўРµРє: 0 / 6 | вЂў Р”РёРєРёРµ СЃСѓРїРµСЂРјСѓС‚Р°РЅС‚С‹: 0 / 5 | ## РџСЂРёРЅСЏС‚С‹Рµ СЂРµС€РµРЅРёСЏ (2) | вЂў Р“РѕСЃС‚СЊ РІ Р±РµР¶РµРІРѕРј РїР»Р°С‰Рµ в†’ trust | вЂў РЎРёРіРЅР°Р» РїРѕРґ С„СѓРЅРґР°РјРµРЅС‚РѕРј в†’ done"
+                                           "expected":  "translated choice label without internal outcomes",
+                                           "actual":  "## РђРєС‚ 1 | Р“РѕР»РѕРґРёСЃРє-РљР»СЋС‡: Р Р°СЃС€РёС„СЂРѕРІР°РЅРѕ СЃРµРєС‚РѕСЂРѕРІ 1 РёР· 4 | ## РђРєС‚РёРІРЅС‹Рµ Р·Р°РґР°РЅРёСЏ (0) | ## Р›РёРЅРёРё С„СЂР°РєС†РёР№ | вЂў Р‘СЂР°С‚СЃС‚РІРѕ РЎС‚Р°Р»Рё: 0 / 7 | вЂў РђРЅРєР»Р°РІ: 0 / 5 | вЂў Р”СЂСѓР¶РµР»СЋР±РЅС‹Рµ СЃСѓРїРµСЂРјСѓС‚Р°РЅС‚С‹: 0 / 5 | вЂў Р Р°Р·СѓРјРЅС‹Рµ РіСѓР»Рё: 0 / 5 | вЂў РЎС‚СЂРµР»РєРё: 0 / 7 | вЂў Р’РѕРёРЅСЃС‚РІРѕ РќРµР±РµСЃ: 0 / 6 | вЂў Р”РµРјРѕРЅС‹ РђРґР°: 0 / 5 | вЂў РРЅСЃС‚РёС‚СѓС‚: 0 / 6 | вЂў Р‘СЂРёС‚Р°РЅСЃРєРёРµ РџСЂРѕСЃРІРµС‰С‘РЅРЅС‹Рµ: 0 / 7 | вЂў РњРёРЅРёС‚РјРµРЅС‹ Рё РѕС…РѕС‚РЅРёРєРё: 0 / 14 | вЂў РљР»Р°РЅС‹ РЅРµС‡РёСЃС‚Рё: 0 / 6 | вЂў РР·РіРѕРё Р‘СЂР°С‚СЃС‚РІР°: 0 / 5 | вЂў РџРѕРґР·РµРјРєР°: 0 / 6 | вЂў Р’РѕР»С‚-РўРµРє: 0 / 6 | вЂў Р”РёРєРёРµ СЃСѓРїРµСЂРјСѓС‚Р°РЅС‚С‹: 0 / 5 | ## РџСЂРёРЅСЏС‚С‹Рµ СЂРµС€РµРЅРёСЏ (2) | вЂў Р“РѕСЃС‚СЊ РІ Р±РµР¶РµРІРѕРј РїР»Р°С‰Рµ в†’ Р’С‹СЃР»СѓС€Р°С‚СЊ РіРѕСЃС‚СЏ Рё РїРѕРѕР±РµС‰Р°С‚СЊ Р·Р°С‰РёС‰Р°С‚СЊ РСЃРєСЂСѓ | вЂў РЎРёРіРЅР°Р» РїРѕРґ С„СѓРЅРґР°РјРµРЅС‚РѕРј в†’ Р·Р°РІРµСЂС€РµРЅРѕ"
                                        },
                                        {
                                            "name":  "GuestStaysAfterTrust",

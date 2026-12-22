@@ -81,7 +81,8 @@ namespace TurboMegaMod
                 string title = StoryUtil.Format(!label.NullOrEmpty() ? label : (ctx.def != null ? ctx.def.label : "TMM.Story.Raid.Title".Translate().ToString()), ctx);
                 string body = StoryUtil.Format(text, ctx);
                 Find.LetterStack.ReceiveLetter(title, body, LetterDefOf.ThreatSmall,
-                    ctx.Home != null ? new LookTargets(ctx.Home.Center, ctx.Home) : LookTargets.Invalid); // CHECK API
+                    ctx.Home != null ? new LookTargets(ctx.Home.Center, ctx.Home) : LookTargets.Invalid,
+                    quest: QuestJournal.FindQuest(ctx.run.nativeQuestId));
             }
         }
 

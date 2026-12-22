@@ -190,6 +190,17 @@ namespace TurboMegaMod
             __result = __result.Concat(extra);
         }
 
+        public static void AssignRoleWithUniformDialog(Pawn p, ColonyRoleDef role)
+        {
+            ColonyRoles currentRoles = ColonyRoles.Instance;
+            if (p == null || p.Dead || p.Destroyed || !p.IsFreeColonist || role == null || currentRoles == null) return;
+            ColonyRoleAssignment existing = currentRoles.For(p);
+            ColonyRank rank = existing != null && existing.role == role ? existing.Rank : role.ranks.FirstOrDefault();
+            ApparelPolicy policy = ColonyRankUniforms.EnsurePolicyFor(role, rank);
+            if (policy == null) currentRoles.Assign(p, role);
+            else Find.WindowStack.Add(new Dialog_UniformLoadout(role, rank, policy, p));
+        }
+
         private static Gizmo Make(Pawn p)
         {
             ColonyRoles roles = ColonyRoles.Instance;
@@ -198,25 +209,19 @@ namespace TurboMegaMod
             return new Command_Action
             {
                 defaultLabel = "TMM.Roles.Gizmo".Translate() + ": " + current,
-                defaultDesc = "TMM.Roles.GizmoDesc".Translate(),
+                defaultDesc = ColonyRankFormatting.BuildRoleGizmoTooltip(p, a),
                 icon = TexCommand.Draft,
                 action = () =>
                 {
-                    var opts = new List<FloatMenuOption>();
+                    var opts = new List<FloatMenuOption>
+                    {
+                        new FloatMenuOption("TMM.Ranks.OpenGuideOption".Translate(), () => Find.WindowStack.Add(new Dialog_ColonyRanks(p)))
+                    };
                     foreach (ColonyRoleDef r in DefDatabase<ColonyRoleDef>.AllDefsListForReading.OrderBy(r => r.Military).ThenBy(r => r.label))
                     {
                         ColonyRoleDef role = r;
                         string tag = (role.Military ? "TMM.Roles.Military" : "TMM.Roles.Civil").Translate().ToString();
-                        opts.Add(new FloatMenuOption(tag + ": " + role.LabelCap, () =>
-                        {
-                            ColonyRoles currentRoles = ColonyRoles.Instance;
-                            if (currentRoles == null) return;
-                            ColonyRoleAssignment existing = currentRoles.For(p);
-                            ColonyRank rank = existing != null && existing.role == role ? existing.Rank : role.ranks.FirstOrDefault();
-                            ApparelPolicy policy = ColonyRankUniforms.EnsurePolicyFor(role, rank);
-                            if (policy == null) currentRoles.Assign(p, role);
-                            else Find.WindowStack.Add(new Dialog_UniformLoadout(role, rank, policy, p));
-                        }));
+                        opts.Add(new FloatMenuOption(tag + ": " + role.LabelCap, () => AssignRoleWithUniformDialog(p, role)));
                     }
                     opts.Add(new FloatMenuOption("TMM.Roles.Clear".Translate(), () => { if (ColonyRoles.Instance != null) ColonyRoles.Instance.Assign(p, null); }));
                     Find.WindowStack.Add(new FloatMenu(opts));

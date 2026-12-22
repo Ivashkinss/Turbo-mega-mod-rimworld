@@ -9,10 +9,10 @@ using Verse;
 
 namespace TurboMegaMod
 {
-    internal sealed class Dialog_UniformLoadout : Window
+    public sealed class Dialog_UniformLoadout : Window
     {
-        private static readonly string[] LeftSlots = { "head", "eyes", "skin", "middle", "shell" };
-        private static readonly string[] RightSlots = { "legs", "belt", "backpack", "powerarmor", "other" };
+        private static readonly string[] LeftSlots = { "head", "eyes", "legs" };
+        private static readonly string[] RightSlots = { "backpack", "belt", "other" };
         private readonly Pawn pawn;
         private readonly ColonyRoleDef role;
         private readonly ColonyRank rank;
@@ -21,6 +21,12 @@ namespace TurboMegaMod
         private readonly List<ThingDef> weapons;
         private readonly BodyDef body;
         private EquipmentLoadoutStats stats;
+        private string torsoLayer = "shell";
+
+        public static Dialog_UniformLoadout Create(ColonyRoleDef role, ColonyRank rank, ApparelPolicy policy, Pawn pawn = null)
+        {
+            return new Dialog_UniformLoadout(role, rank, policy, pawn);
+        }
 
         internal Dialog_UniformLoadout(ColonyRoleDef role, ColonyRank rank, ApparelPolicy policy, Pawn pawn = null)
         {
@@ -38,29 +44,57 @@ namespace TurboMegaMod
             RefreshStats();
         }
 
-        public override Vector2 InitialSize { get { return new Vector2(670f, 485f); } }
+        public override Vector2 InitialSize { get { return new Vector2(750f, 560f); } }
 
         public override void DoWindowContents(Rect rect)
         {
             Text.Font = GameFont.Medium;
             Widgets.Label(new Rect(rect.x, rect.y, rect.width, 34f), "TMM_Loadout_UniformTitle".Translate(policy.label));
             Text.Font = GameFont.Small;
-            const float size = 62f;
-            const float step = 66f;
+            const float size = 68f;
+            const float step = 73f;
+            float sideWidth = Mathf.Min(168f, rect.width * 0.26f);
             for (int i = 0; i < LeftSlots.Length; i++)
-                DrawApparelSlot(new Rect(rect.x, rect.y + 42f + i * step, 148f, size), LeftSlots[i]);
+                DrawApparelSlot(new Rect(rect.x, rect.y + 62f + i * step, sideWidth, size), LeftSlots[i]);
             for (int i = 0; i < RightSlots.Length; i++)
-                DrawApparelSlot(new Rect(rect.xMax - 148f, rect.y + 42f + i * step, 148f, size), RightSlots[i]);
+                DrawApparelSlot(new Rect(rect.xMax - sideWidth, rect.y + 62f + i * step, sideWidth, size), RightSlots[i]);
 
-            Rect center = new Rect(rect.x + 165f, rect.y + 42f, rect.width - 330f, 140f);
+            float centerWidth = rect.width - sideWidth * 2f - 18f;
+            float centerX = rect.x + sideWidth + 9f;
+            EquipmentPaperDoll.DrawPortrait(new Rect(centerX, rect.y + 39f, centerWidth, 148f), pawn);
+            torsoLayer = EquipmentPaperDoll.DrawLayers(new Rect(centerX, rect.y + 191f, centerWidth, 32f), torsoLayer);
+            DrawApparelSlot(new Rect(centerX + 6f, rect.y + 230f, centerWidth - 12f, size), torsoLayer);
+            Rect center = new Rect(centerX, rect.y + 303f, centerWidth, 140f);
             Widgets.DrawBoxSolid(center, new Color(0.14f, 0.15f, 0.17f, 0.9f));
             stats.Draw(center.ContractedBy(10f));
             Text.Font = GameFont.Tiny;
             Widgets.Label(new Rect(center.x + 10f, center.y + 101f, center.width - 20f, 36f), "TMM_Loadout_TemplateStats".Translate());
             Text.Font = GameFont.Small;
 
-            DrawWeaponSlot(new Rect(center.x, center.yMax + 15f, center.width, size), true);
-            DrawWeaponSlot(new Rect(center.x, center.yMax + 15f + step, center.width, size), false);
+            DrawWeaponSlot(new Rect(rect.x, rect.y + 314f, sideWidth, size), true);
+            DrawWeaponSlot(new Rect(rect.xMax - sideWidth, rect.y + 314f, sideWidth, size), false);
+
+            if (Widgets.ButtonText(new Rect(rect.x, rect.yMax - 38f, 125f, 34f), "TMM.GearUx.PresetsBtn".Translate()))
+            {
+                var opts = new List<FloatMenuOption>();
+                foreach (GearCraftUtility.GearPreset p in GearCraftUtility.Presets)
+                {
+                    GearCraftUtility.GearPreset preset = p;
+                    string label = preset.Key.Translate().ToString();
+                    opts.Add(new FloatMenuOption(label, delegate
+                    {
+                        ApplyPreset(preset);
+                        Messages.Message("TMM.GearUx.PresetApplied".Translate(label), MessageTypeDefOf.NeutralEvent, false);
+                    }));
+                }
+                Find.WindowStack.Add(new FloatMenu(opts));
+            }
+            if (Find.CurrentMap != null && Widgets.ButtonText(new Rect(rect.x + 133f, rect.yMax - 38f, 195f, 34f), "TMM.GearUx.OrderMissingBtn".Translate()))
+            {
+                int queued, avail, unavail;
+                QueueMissingForMap(Find.CurrentMap, out queued, out avail, out unavail);
+                Messages.Message("TMM.GearUx.OrderMissingResult".Translate(queued, avail, unavail), MessageTypeDefOf.NeutralEvent, false);
+            }
 
             string apply = (pawn == null ? "TMM_Loadout_Save" : "TMM_Loadout_Assign").Translate();
             if (Widgets.ButtonText(new Rect(rect.xMax - 220f, rect.yMax - 38f, 220f, 34f), apply))
@@ -73,15 +107,29 @@ namespace TurboMegaMod
         private void DrawApparelSlot(Rect rect, string slot)
         {
             Func<ThingDef, bool> matches = def => Matches(def, slot);
-            DrawSlot(rect, SlotKey(slot).Translate(), apparel.FirstOrDefault(matches), apparel.Count(matches),
-                () => Pick(matches, true, choice => ChangeApparel(matches, choice)));
+            ThingDef current = apparel.FirstOrDefault(matches);
+            string label = EquipmentPaperDoll.SlotLabel(slot);
+            DrawSlot(rect, label, current, apparel.Count(matches), delegate
+            {
+                Thing worn = pawn == null || pawn.apparel == null ? null :
+                    pawn.apparel.WornApparel.FirstOrDefault(a => matches(a.def));
+                Pick(label, matches, true, current, worn, choice => ChangeApparel(matches, choice));
+            });
         }
 
         private void DrawWeaponSlot(Rect rect, bool ranged)
         {
             Func<ThingDef, bool> matches = def => ranged ? def.IsRangedWeapon : def.IsMeleeWeapon;
-            DrawSlot(rect, (ranged ? "TMM_Loadout_RangedSlot" : "TMM_Loadout_MeleeSlot").Translate(),
-                weapons.FirstOrDefault(matches), weapons.Count(matches), () => Pick(matches, false, choice =>
+            string label = (ranged ? "TMM.GearLayers.MainRanged" : "TMM.GearLayers.BackupMelee").Translate();
+            ThingDef current = weapons.FirstOrDefault(matches);
+            DrawSlot(rect, label, current, weapons.Count(matches), delegate
+            {
+                Thing equipped = pawn == null || pawn.equipment == null ? null : pawn.equipment.Primary;
+                Thing worn = equipped != null && matches(equipped.def) ? equipped : null;
+                if (!ranged && pawn != null)
+                    worn = EquipmentUtil.GetSidearms(pawn).FirstOrDefault(w => matches(w.def)) ?? worn;
+
+                Pick(label, matches, false, current, worn, choice =>
                 {
                     weapons.RemoveAll(def => matches(def));
                     if (choice != null)
@@ -90,7 +138,8 @@ namespace TurboMegaMod
                         else weapons.Add(choice);
                     }
                     RefreshStats();
-                }));
+                });
+            });
         }
 
         private static void DrawSlot(Rect rect, string label, ThingDef item, int options, Action choose)
@@ -98,29 +147,55 @@ namespace TurboMegaMod
             Rect icon = new Rect(rect.x, rect.y, 62f, 62f);
             ITab_TMM_Equipment.DrawSlotFrame(icon, item != null);
             if (item != null) Widgets.DefIcon(icon.ContractedBy(6f), item, item.MadeFromStuff ? GenStuff.DefaultStuffFor(item) : null);
-            Rect content = new Rect(icon.xMax + 5f, rect.y + 7f, rect.width - icon.width - 6f, 51f);
+            Rect content = new Rect(icon.xMax + 5f, rect.y + 3f, rect.width - icon.width - 6f, rect.height - 4f);
             Text.Font = GameFont.Tiny;
-            Widgets.Label(new Rect(content.x, content.y, content.width, 19f), label);
+            Widgets.Label(new Rect(content.x, content.y, content.width, 18f), label);
             if (item != null)
             {
                 string name = options > 1 ? "TMM_Loadout_Alternatives".Translate(item.LabelCap, options - 1).ToString() : item.LabelCap.ToString();
-                Widgets.Label(new Rect(content.x, content.y + 19f, content.width, 30f), name);
+                Widgets.Label(new Rect(content.x, content.y + 18f, content.width, 28f), name.Truncate(content.width));
+                Map curMap = Find.CurrentMap;
+                if (curMap != null)
+                {
+                    int stock = GearCraftUtility.CountInColonyStock(curMap, item);
+                    GUI.color = stock > 0 ? new Color(0.55f, 0.95f, 0.62f) : new Color(0.95f, 0.84f, 0.45f);
+                    Widgets.Label(new Rect(content.x, content.y + 46f, content.width, 18f),
+                        stock > 0 ? "TMM.GearUx.StockHave".Translate(stock) : "TMM.GearUx.StockMissing".Translate());
+                    GUI.color = Color.white;
+                }
                 TooltipHandler.TipRegion(rect, name);
             }
             Text.Font = GameFont.Small;
             if (Widgets.ButtonInvisible(rect)) choose();
         }
 
-        private void Pick(Func<ThingDef, bool> matches, bool clothing, Action<ThingDef> choose)
+        public void ApplyPreset(GearCraftUtility.GearPreset preset)
         {
-            var options = new List<FloatMenuOption> { new FloatMenuOption("TMM_Loadout_EmptySlot".Translate(), () => choose(null)) };
-            foreach (ThingDef def in DefDatabase<ThingDef>.AllDefsListForReading
-                .Where(def => def.IsApparel == clothing && (clothing || def.IsWeapon) && matches(def)).OrderBy(def => def.label))
+            if (preset == null) return;
+            foreach (ThingDef def in preset.ResolveDefs())
             {
-                ThingDef choice = def;
-                options.Add(new FloatMenuOption(choice.LabelCap, () => choose(choice)));
+                if (def.IsWeapon)
+                {
+                    weapons.RemoveAll(w => w != null && w.IsRangedWeapon == def.IsRangedWeapon);
+                    if (def.IsRangedWeapon) weapons.Insert(0, def);
+                    else weapons.Add(def);
+                }
+                else if (def.IsApparel)
+                {
+                    string slot = ITab_TMM_Equipment.ApparelSlot(def);
+                    apparel.RemoveAll(a => ITab_TMM_Equipment.ApparelSlot(a) == slot || !ApparelUtility.CanWearTogether(a, def, body));
+                    apparel.Insert(0, def);
+                }
             }
-            Find.WindowStack.Add(new FloatMenu(options));
+            RefreshStats();
+        }
+
+        private static void Pick(string label, Func<ThingDef, bool> matches, bool clothing,
+            ThingDef current, Thing worn, Action<ThingDef> choose)
+        {
+            var options = DefDatabase<ThingDef>.AllDefsListForReading
+                .Where(def => def.IsApparel == clothing && (clothing || def.IsWeapon) && matches(def)).OrderBy(def => def.label);
+            Find.WindowStack.Add(new Dialog_UniformGearPicker(label, current, worn, options, choose));
         }
 
         private void ChangeApparel(Func<ThingDef, bool> matches, ThingDef selected)
@@ -149,15 +224,34 @@ namespace TurboMegaMod
             if (pawn.outfits != null) pawn.outfits.CurrentApparelPolicy = policy;
         }
 
+        private List<List<ThingDef>> BuildMissingSlotGroups()
+        {
+            var groups = new List<List<ThingDef>>();
+            foreach (string slot in LeftSlots.Concat(EquipmentPaperDoll.TorsoSlots).Concat(RightSlots))
+            {
+                List<ThingDef> slotDefs = apparel.Where(def => Matches(def, slot)).ToList();
+                if (slotDefs.Count > 0)
+                    groups.Add(slotDefs);
+            }
+            List<ThingDef> ranged = weapons.Where(w => w != null && w.IsRangedWeapon).ToList();
+            if (ranged.Count > 0)
+                groups.Add(ranged);
+            List<ThingDef> melee = weapons.Where(w => w != null && w.IsMeleeWeapon && !w.IsRangedWeapon).ToList();
+            if (melee.Count > 0)
+                groups.Add(melee);
+            return groups;
+        }
+
+        public void QueueMissingForMap(Map map, out int queued, out int avail, out int unavail)
+        {
+            GearCraftUtility.QueueMissingLoadoutSlots(map, pawn, BuildMissingSlotGroups(), body, out queued, out avail, out unavail);
+        }
+
         private static bool Matches(ThingDef def, string slot)
         {
             return ITab_TMM_Equipment.ApparelSlot(def) == slot;
         }
 
-        private static string SlotKey(string slot)
-        {
-            return slot == "powerarmor" ? "TMM_Slot_PowerArmor" : slot == "other" ? "TMM_Loadout_OtherSlot" : "TMM_Slot_" + slot.CapitalizeFirst();
-        }
     }
 
     [StaticConstructorOnStartup]

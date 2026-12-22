@@ -1,1650 +1,1642 @@
-﻿{
-    "component":  "FactionApparel",
-    "originalComponentActive":  false,
-    "fullUserModSet":  true,
-    "gameVersion":  "1.7.5000 rev1275",
-    "localization":  {
-                         "keyed":  3928,
-                         "scalarFields":  4568,
-                         "grammarLines":  94,
-                         "displayPatches":  12,
-                         "passed":  true,
-                         "errors":  [
-
-                                    ]
-                     },
-    "mapActivity":  {
-                        "mapLoaded":  true,
-                        "observedActiveSeconds":  30,
-                        "framesAdvanced":  3961,
-                        "ticksAdvanced":  1758,
-                        "newsWindowsDismissedInTest":  0
-                    },
-    "settingsUi":  {
-                       "passed":  true
-                   },
-    "odysseyGrammar":  {
-                           "passed":  true,
-                           "odysseyActive":  true,
-                           "checks":  252,
-                           "errors":  [
-
-                                      ]
-                       },
-    "runtimeErrors":  0,
-    "knownExternalRuntimeErrors":  0,
-    "unexpectedRuntimeErrors":  0,
-    "knownExternalMessages":  [
-
-                              ],
-    "gpuLost":  false,
-    "visualUiVerified":  false,
-    "stoppedByTest":  true,
-    "productionAssemblySha256":  "a62bc508af5016fe6b26271264612f3bbd26e42201db04977e0c1ac52e927ab7",
-    "factionApparel":  {
-                           "passed":  true,
-                           "checksCount":  266,
-                           "checks":  [
-                                          {
-                                              "name":  "ModernGear_Stock_Caravan_Outlander_CombatSupplier",
-                                              "passed":  true,
-                                              "expected":  "all 20 generated",
-                                              "actual":  "20 found, missing "
-                                          },
-                                          {
-                                              "name":  "ModernGear_Stock_Orbital_CombatSupplier",
-                                              "passed":  true,
-                                              "expected":  "all 20 generated",
-                                              "actual":  "20 found, missing "
-                                          },
-                                          {
-                                              "name":  "ModernGear_PawnPool_TMM_Gun_AK74M",
-                                              "passed":  true,
-                                              "expected":  "eligible industrial military kind only",
-                                              "actual":  "eligible=Mercenary_Gunner,Mercenary_Gunner_Acidifier,PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Mercenary_GunnerTox,Mercenary_EliteTox,Mercenary_Gunner_Yttakin,Mercenary_Elite_Yttakin,TMM_HuntersHunter, lowTech="
-                                          },
-                                          {
-                                              "name":  "ModernGear_PawnPool_TMM_Gun_M4A1_Carbine",
-                                              "passed":  true,
-                                              "expected":  "eligible industrial military kind only",
-                                              "actual":  "eligible=Mercenary_Gunner,Mercenary_Gunner_Acidifier,PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Mercenary_GunnerTox,Mercenary_EliteTox,Mercenary_Gunner_Yttakin,Mercenary_Elite_Yttakin,TMM_HuntersHunter, lowTech="
-                                          },
-                                          {
-                                              "name":  "ModernGear_PawnPool_TMM_Gun_SVD_Dragunov",
-                                              "passed":  true,
-                                              "expected":  "eligible industrial military kind only",
-                                              "actual":  "eligible=Mercenary_Sniper,Mercenary_Sniper_Acidifier,Mercenary_Sniper_Yttakin,TMM_HuntersHunter, lowTech="
-                                          },
-                                          {
-                                              "name":  "ModernGear_PawnPool_TMM_Gun_PKM_MachineGun",
-                                              "passed":  true,
-                                              "expected":  "eligible industrial military kind only",
-                                              "actual":  "eligible=Mercenary_Heavy,Mercenary_Heavy_Yttakin,TMM_HuntersHunter, lowTech="
-                                          },
-                                          {
-                                              "name":  "ModernGear_PawnPool_TMM_Gun_MP5_SubmachineGun",
-                                              "passed":  true,
-                                              "expected":  "eligible industrial military kind only",
-                                              "actual":  "eligible=Mercenary_Gunner,Mercenary_Gunner_Acidifier,PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Town_Guard,Mercenary_GunnerTox,Mercenary_EliteTox,Mercenary_Gunner_Yttakin,Mercenary_Elite_Yttakin,TMM_HuntersHunter, lowTech="
-                                          },
-                                          {
-                                              "name":  "ModernGear_PawnPool_TMM_Gun_BenelliMFour",
-                                              "passed":  true,
-                                              "expected":  "eligible industrial military kind only",
-                                              "actual":  "eligible=Mercenary_Gunner,Mercenary_Gunner_Acidifier,PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Town_Guard,Mercenary_GunnerTox,Mercenary_EliteTox,Mercenary_Gunner_Yttakin,Mercenary_Elite_Yttakin,TMM_HuntersHunter, lowTech="
-                                          },
-                                          {
-                                              "name":  "ModernGear_PawnPool_TMM_Gun_MakarovPistol",
-                                              "passed":  true,
-                                              "expected":  "eligible industrial military kind only",
-                                              "actual":  "eligible=PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Town_Guard,Mercenary_EliteTox,Mercenary_Elite_Yttakin,TMM_HuntersMilitiaman,TMM_HuntersMedic, lowTech="
-                                          },
-                                          {
-                                              "name":  "ModernGear_PawnPool_TMM_Gun_GlockNineteen",
-                                              "passed":  true,
-                                              "expected":  "eligible industrial military kind only",
-                                              "actual":  "eligible=PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Town_Guard,Mercenary_EliteTox,Mercenary_Elite_Yttakin,TMM_HuntersMilitiaman,TMM_HuntersMedic, lowTech="
-                                          },
-                                          {
-                                              "name":  "ModernGear_PawnPool_TMM_Gun_ColtM1911_Pistol",
-                                              "passed":  true,
-                                              "expected":  "eligible industrial military kind only",
-                                              "actual":  "eligible=PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Town_Guard,Mercenary_EliteTox,Mercenary_Elite_Yttakin,TMM_HuntersMilitiaman,TMM_HuntersMedic, lowTech="
-                                          },
-                                          {
-                                              "name":  "ModernGear_PawnPool_TMM_Gun_DesertEagle",
-                                              "passed":  true,
-                                              "expected":  "eligible industrial military kind only",
-                                              "actual":  "eligible=PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Town_Guard,Mercenary_EliteTox,Mercenary_Elite_Yttakin,TMM_HuntersMilitiaman,TMM_HuntersMedic, lowTech="
-                                          },
-                                          {
-                                              "name":  "ModernGear_PawnPool_TMM_Apparel_PlateCarrier",
-                                              "passed":  true,
-                                              "expected":  "eligible industrial military kind only",
-                                              "actual":  "eligible=Mercenary_Gunner,Mercenary_Gunner_Acidifier,Mercenary_Sniper,Mercenary_Sniper_Acidifier,PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Mercenary_Gunner_Pig,Mercenary_Elite_Pig,TMM_HuntersHunter, lowTech="
-                                          },
-                                          {
-                                              "name":  "ModernGear_PawnPool_TMM_Apparel_TacticalFastHelmet",
-                                              "passed":  true,
-                                              "expected":  "eligible industrial military kind only",
-                                              "actual":  "eligible=Mercenary_Gunner,Mercenary_Gunner_Acidifier,Mercenary_Sniper,Mercenary_Sniper_Acidifier,PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Mercenary_Gunner_Pig,Mercenary_Elite_Pig,TMM_HuntersHunter, lowTech="
-                                          },
-                                          {
-                                              "name":  "ModernGear_PawnPool_TMM_Apparel_RipstopDesertPants",
-                                              "passed":  true,
-                                              "expected":  "eligible industrial military kind only",
-                                              "actual":  "eligible=Mercenary_Gunner,Mercenary_Gunner_Acidifier,Mercenary_Sniper,Mercenary_Sniper_Acidifier,PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Town_Guard,Mercenary_Gunner_Pig,Mercenary_Elite_Pig,TMM_HuntersMilitiaman,TMM_HuntersHunter,TMM_HuntersMedic, lowTech="
-                                          },
-                                          {
-                                              "name":  "ModernGear_PawnPool_TMM_Apparel_TacticalSoftshell",
-                                              "passed":  true,
-                                              "expected":  "eligible industrial military kind only",
-                                              "actual":  "eligible=Mercenary_Gunner,Mercenary_Gunner_Acidifier,Mercenary_Sniper,Mercenary_Sniper_Acidifier,PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Town_Guard,Mercenary_Gunner_Pig,Mercenary_Elite_Pig,TMM_HuntersMilitiaman,TMM_HuntersHunter,TMM_HuntersMedic, lowTech="
-                                          },
-                                          {
-                                              "name":  "ModernGear_PawnPool_TMM_Apparel_OfficerPeakedCap",
-                                              "passed":  true,
-                                              "expected":  "eligible industrial military kind only",
-                                              "actual":  "eligible=Mercenary_Gunner,Mercenary_Gunner_Acidifier,Mercenary_Sniper,Mercenary_Sniper_Acidifier,PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Town_Guard,Mercenary_Gunner_Pig,Mercenary_Elite_Pig,TMM_HuntersMilitiaman,TMM_HuntersHunter,TMM_HuntersMedic, lowTech="
-                                          },
-                                          {
-                                              "name":  "ModernGear_PawnPool_TMM_Apparel_SovietUshanka",
-                                              "passed":  true,
-                                              "expected":  "eligible industrial military kind only",
-                                              "actual":  "eligible=Mercenary_Gunner,Mercenary_Gunner_Acidifier,Mercenary_Sniper,Mercenary_Sniper_Acidifier,PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Town_Guard,Mercenary_Gunner_Pig,Mercenary_Elite_Pig,TMM_HuntersMilitiaman,TMM_HuntersHunter,TMM_HuntersMedic, lowTech="
-                                          },
-                                          {
-                                              "name":  "ModernGear_PawnPool_TMM_Apparel_SpecialForcesBeret",
-                                              "passed":  true,
-                                              "expected":  "eligible industrial military kind only",
-                                              "actual":  "eligible=Mercenary_Gunner,Mercenary_Gunner_Acidifier,Mercenary_Sniper,Mercenary_Sniper_Acidifier,PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Mercenary_Gunner_Pig,Mercenary_Elite_Pig,TMM_HuntersHunter, lowTech="
-                                          },
-                                          {
-                                              "name":  "ModernGear_PawnPool_TMM_Apparel_AltynAssaultHelmet",
-                                              "passed":  true,
-                                              "expected":  "eligible industrial military kind only",
-                                              "actual":  "eligible=Mercenary_Gunner,Mercenary_Gunner_Acidifier,Mercenary_Sniper,Mercenary_Sniper_Acidifier,PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Mercenary_Gunner_Pig,Mercenary_Elite_Pig,TMM_HuntersHunter, lowTech="
-                                          },
-                                          {
-                                              "name":  "ModernGear_PawnPool_TMM_Apparel_BduWoodlandPants",
-                                              "passed":  true,
-                                              "expected":  "eligible industrial military kind only",
-                                              "actual":  "eligible=Mercenary_Gunner,Mercenary_Gunner_Acidifier,Mercenary_Sniper,Mercenary_Sniper_Acidifier,PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Town_Guard,Mercenary_Gunner_Pig,Mercenary_Elite_Pig,TMM_HuntersMilitiaman,TMM_HuntersHunter,TMM_HuntersMedic, lowTech="
-                                          },
-                                          {
-                                              "name":  "ModernGear_PawnPool_TMM_Apparel_GorkaMountainPants",
-                                              "passed":  true,
-                                              "expected":  "eligible industrial military kind only",
-                                              "actual":  "eligible=Mercenary_Gunner,Mercenary_Gunner_Acidifier,Mercenary_Sniper,Mercenary_Sniper_Acidifier,PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Mercenary_Gunner_Pig,Mercenary_Elite_Pig,TMM_HuntersHunter, lowTech="
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_LocalizedRows",
-                                              "passed":  true,
-                                              "expected":  "10 loaded labels",
-                                              "actual":  ""
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_ReportedMass",
-                                              "passed":  true,
-                                              "expected":  "all new rows use the game\u0027s mass stat",
-                                              "actual":  ""
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_Label_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_Label_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_Source_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_Source_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:MarketValue_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:MarketValue_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:MaxHitPoints_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:MaxHitPoints_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:Nutrition_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:Nutrition_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:Flammability_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:Flammability_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:Mass_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:Mass_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:WorkToMake_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:WorkToMake_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:Beauty_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:Beauty_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:SellPriceFactor_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:SellPriceFactor_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:DeteriorationRate_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:DeteriorationRate_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:AccuracyTouch_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:AccuracyTouch_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:AccuracyShort_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:AccuracyShort_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:AccuracyMedium_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:AccuracyMedium_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:AccuracyLong_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:AccuracyLong_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:RangedWeapon_Cooldown_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:RangedWeapon_Cooldown_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:MeleeWeapon_AverageDPS_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:MeleeWeapon_AverageDPS_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:MeleeWeapon_AverageArmorPenetration_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:MeleeWeapon_AverageArmorPenetration_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:StuffPower_Armor_Sharp_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:StuffPower_Armor_Sharp_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:StuffPower_Armor_Blunt_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:StuffPower_Armor_Blunt_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:StuffPower_Armor_Heat_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:StuffPower_Armor_Heat_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:StuffPower_Insulation_Cold_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:StuffPower_Insulation_Cold_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:BluntDamageMultiplier_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:BluntDamageMultiplier_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:StuffPower_Insulation_Heat_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:StuffPower_Insulation_Heat_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:SharpDamageMultiplier_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_BASE:SharpDamageMultiplier_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_CUSTOM:TMM_GearRef_RangedDamage_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_CUSTOM:TMM_GearRef_RangedDamage_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_CUSTOM:TMM_GearRef_RangedRange_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_CUSTOM:TMM_GearRef_RangedRange_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_CUSTOM:TMM_GearRef_RangedWarmup_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_CUSTOM:TMM_GearRef_RangedWarmup_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_CUSTOM:TMM_GearRef_RangedBurst_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_CUSTOM:TMM_GearRef_RangedBurst_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_CUSTOM:TMM_GearRef_RangedDps_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_CUSTOM:TMM_GearRef_RangedDps_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "135 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Weapons_ReopenKeepsColumn",
-                                              "passed":  true,
-                                              "expected":  "current sort and filter columns rebound",
-                                              "actual":  "column retained"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_LocalizedRows",
-                                              "passed":  true,
-                                              "expected":  "10 loaded labels",
-                                              "actual":  ""
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_ReportedMass",
-                                              "passed":  true,
-                                              "expected":  "all new rows use the game\u0027s mass stat",
-                                              "actual":  ""
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_Label_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_Label_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_Source_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_Source_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:MarketValue_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:MarketValue_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:MaxHitPoints_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:MaxHitPoints_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:Flammability_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:Flammability_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:Mass_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:Mass_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:WorkToMake_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:WorkToMake_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:Beauty_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:Beauty_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:DeteriorationRate_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:DeteriorationRate_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:ArmorRating_Sharp_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:ArmorRating_Sharp_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:ArmorRating_Blunt_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:ArmorRating_Blunt_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:ArmorRating_Heat_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:ArmorRating_Heat_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:Insulation_Cold_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:Insulation_Cold_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:Insulation_Heat_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:Insulation_Heat_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:EnergyShieldEnergyMax_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:EnergyShieldEnergyMax_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:EnergyShieldRechargeRate_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:EnergyShieldRechargeRate_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:JumpRange_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:JumpRange_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:PackRadius_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:PackRadius_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:EquipDelay_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_BASE:EquipDelay_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:SlaveSuppressionOffset_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:SlaveSuppressionOffset_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:PsychicSensitivityOffset_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:PsychicSensitivityOffset_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:Flammability_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:Flammability_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:MoveSpeed_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:MoveSpeed_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:CarryingCapacity_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:CarryingCapacity_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:PsychicEntropyRecoveryRate_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:PsychicEntropyRecoveryRate_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:PsychicSensitivity_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:PsychicSensitivity_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:ToxicResistance_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:ToxicResistance_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:ToxicEnvironmentResistance_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:ToxicEnvironmentResistance_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:VacuumResistance_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:VacuumResistance_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:MentalBreakThreshold_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:MentalBreakThreshold_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:PainShockThreshold_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:PainShockThreshold_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:InjuryHealingFactor_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:InjuryHealingFactor_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:WorkSpeedGlobalOffsetMech_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:WorkSpeedGlobalOffsetMech_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:MechControlGroups_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:MechControlGroups_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:MechBandwidth_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:MechBandwidth_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:MeleeDamageFactor_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:MeleeDamageFactor_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:AM_GrappleCooldown_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:AM_GrappleCooldown_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:AM_GrappleRadius_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:AM_GrappleRadius_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:AM_GrappleSpeed_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:AM_GrappleSpeed_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:MeleeDodgeChance_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:MeleeDodgeChance_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:MeleeHitChance_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:MeleeHitChance_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:ShootingAccuracyPawn_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:ShootingAccuracyPawn_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:AimingDelayFactor_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:AimingDelayFactor_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:RangedCooldownFactor_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:RangedCooldownFactor_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:NegotiationAbility_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:NegotiationAbility_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:TradePriceImprovement_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:TradePriceImprovement_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:SocialImpact_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:SocialImpact_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:SuppressionPower_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:SuppressionPower_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:WorkSpeedGlobal_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:WorkSpeedGlobal_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:GeneralLaborSpeed_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:GeneralLaborSpeed_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:MedicalTendQuality_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:MedicalTendQuality_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:MedicalTendSpeed_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:MedicalTendSpeed_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:ConstructionSpeed_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:ConstructionSpeed_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:ResearchSpeed_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:ResearchSpeed_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:HuntingStealth_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:HuntingStealth_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:EntityStudyRate_True",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_OFF:EntityStudyRate_False",
-                                              "passed":  true,
-                                              "expected":  "ordered with missing values last",
-                                              "actual":  "200 rows"
-                                          },
-                                          {
-                                              "name":  "GearReference_Apparel_ReopenKeepsColumn",
-                                              "passed":  true,
-                                              "expected":  "current sort and filter columns rebound",
-                                              "actual":  "column retained"
-                                          },
-                                          {
-                                              "name":  "Research_All10Loaded",
-                                              "passed":  true,
-                                              "expected":  "10",
-                                              "actual":  "10"
-                                          },
-                                          {
-                                              "name":  "Faction_Hell_Suit",
-                                              "passed":  true,
-                                              "expected":  "worn, sharp\u003e=0.15, delta\u003e=0.15",
-                                              "actual":  "worn=True, sharp=0.18, delta=+0.20"
-                                          },
-                                          {
-                                              "name":  "Faction_BoS_Scribe",
-                                              "passed":  true,
-                                              "expected":  "worn, sharp\u003e=0.20, delta\u003e=0.10",
-                                              "actual":  "worn=True, sharp=0.24, delta=+0.12"
-                                          },
-                                          {
-                                              "name":  "Faction_Outcasts_Recon",
-                                              "passed":  true,
-                                              "expected":  "worn, sharp\u003e=0.30, delta\u003e=0.08",
-                                              "actual":  "worn=True, sharp=0.34, delta=+0.12"
-                                          },
-                                          {
-                                              "name":  "Faction_Enclave_Officer",
-                                              "passed":  true,
-                                              "expected":  "worn, sharp\u003e=0.25, delta\u003e=0.12",
-                                              "actual":  "worn=True, sharp=0.28, delta=+0.15"
-                                          },
-                                          {
-                                              "name":  "Faction_Institute_LabCoat",
-                                              "passed":  true,
-                                              "expected":  "worn, sharp\u003e=0.14, delta\u003e=0.14",
-                                              "actual":  "worn=True, sharp=0.16, delta=+0.16"
-                                          },
-                                          {
-                                              "name":  "Faction_Railroad_Coat",
-                                              "passed":  true,
-                                              "expected":  "worn, sharp\u003e=0.90, delta\u003e=0.06",
-                                              "actual":  "worn=True, sharp=0.94, delta=+0.10"
-                                          },
-                                          {
-                                              "name":  "Faction_Gunners_Combat",
-                                              "passed":  true,
-                                              "expected":  "worn, sharp\u003e=0.88, delta\u003c=-0.02",
-                                              "actual":  "worn=True, sharp=0.92, delta=-0.05"
-                                          },
-                                          {
-                                              "name":  "Faction_VaultTec_Jumpsuit",
-                                              "passed":  true,
-                                              "expected":  "worn, sharp\u003e=0.20, delta\u003e=0.06",
-                                              "actual":  "worn=True, sharp=0.22, delta=+0.08"
-                                          },
-                                          {
-                                              "name":  "Faction_Hunters_Duster",
-                                              "passed":  true,
-                                              "expected":  "worn, sharp\u003e=0.50, delta\u003e=0.04",
-                                              "actual":  "worn=True, sharp=0.54, delta=+0.06"
-                                          },
-                                          {
-                                              "name":  "Faction_MoL_TweedSuit",
-                                              "passed":  true,
-                                              "expected":  "worn, sharp\u003e=0.42, delta\u003e=0.10",
-                                              "actual":  "worn=True, sharp=0.46, delta=+0.12"
-                                          },
-                                          {
-                                              "name":  "Faction_Ghouls_Frockcoat",
-                                              "passed":  true,
-                                              "expected":  "worn, sharp\u003e=0.40, delta\u003e=0.15",
-                                              "actual":  "worn=True, sharp=0.44, delta=+0.20"
-                                          },
-                                          {
-                                              "name":  "Faction_MonsterClans_NocturnalCoatSpeed008",
-                                              "passed":  true,
-                                              "expected":  "delta ~ +0.08",
-                                              "actual":  "+0.077"
-                                          },
-                                          {
-                                              "name":  "Race_AngelCoatBlockedOnHuman",
-                                              "passed":  true,
-                                              "expected":  "all false",
-                                              "actual":  "hasParts=False, canEquip=False, worn=False"
-                                          },
-                                          {
-                                              "name":  "Race_AngelCoatWornByAngel",
-                                              "passed":  true,
-                                              "expected":  "hasParts=true, worn=true",
-                                              "actual":  "hasParts=True, worn=True"
-                                          },
-                                          {
-                                              "name":  "Race_MutantArmorBlockedOnHuman",
-                                              "passed":  true,
-                                              "expected":  "both false",
-                                              "actual":  "hasParts=False, worn=False"
-                                          },
-                                          {
-                                              "name":  "Race_MutantArmorWornBySuperMutant",
-                                              "passed":  true,
-                                              "expected":  "both worn",
-                                              "actual":  "hasParts=True, bothWorn=True"
-                                          },
-                                          {
-                                              "name":  "QuestRecipe_LockedWithoutFlagAndUnlockedWithFlag",
-                                              "passed":  true,
-                                              "expected":  "t60(lock-\u003eopen) \u0026 coat(lock-\u003eopen)",
-                                              "actual":  "t60(True-\u003eTrue), coat(True-\u003eTrue)"
-                                          },
-                                          {
-                                              "name":  "PowerArmor_LayerTMM_PowerArmorAndStacks",
-                                              "passed":  true,
-                                              "expected":  "all 4 in TMM_PowerArmor \u0026 stacks over coat+backpack",
-                                              "actual":  "allLayer=True, stacked=True"
-                                          },
-                                          {
-                                              "name":  "Special_BioferriteCarapaceSelfRepair",
-                                              "passed":  true,
-                                              "expected":  "HP increased",
-                                              "actual":  "True"
-                                          },
-                                          {
-                                              "name":  "Special_AngelRaimentReducesDemonDamage",
-                                              "passed":  true,
-                                              "expected":  "bare=20, armored=13 (-35%)",
-                                              "actual":  "armored=13.0, bare=20.0"
-                                          },
-                                          {
-                                              "name":  "ModernMilitary_All6DefsLoaded",
-                                              "passed":  true,
-                                              "expected":  "6",
-                                              "actual":  "6"
-                                          },
-                                          {
-                                              "name":  "ModernMilitary_Gun_AK74M",
-                                              "passed":  true,
-                                              "expected":  "spawned, texOk, proj=TMM_Bullet_545x39mm",
-                                              "actual":  "texOk=True, projOk=True, label=автомат АК-74М"
-                                          },
-                                          {
-                                              "name":  "ModernMilitary_Gun_M4A1",
-                                              "passed":  true,
-                                              "expected":  "spawned, texOk, proj=TMM_Bullet_556x45mm",
-                                              "actual":  "texOk=True, projOk=True, label=карабин M4A1"
-                                          },
-                                          {
-                                              "name":  "ModernMilitary_PlateCarrierTextures",
-                                              "passed":  true,
-                                              "expected":  "icon+5x3 worn textures",
-                                              "actual":  "icon=True, worn5x3=True"
-                                          },
-                                          {
-                                              "name":  "ModernMilitary_FastHelmetTextures",
-                                              "passed":  true,
-                                              "expected":  "icon+3 worn textures",
-                                              "actual":  "icon=True, worn3=True"
-                                          },
-                                          {
-                                              "name":  "ModernMilitary_EquipAndArmorStats",
-                                              "passed":  true,
-                                              "expected":  "wornBoth=true, carrier\u003e=1.05, helmet\u003e=0.90",
-                                              "actual":  "wornBoth=True, carrier=1.08, helmet=0.92"
-                                          },
-                                          {
-                                              "name":  "ModernArsenalTwo_All9DefsLoaded",
-                                              "passed":  true,
-                                              "expected":  "9",
-                                              "actual":  "9"
-                                          },
-                                          {
-                                              "name":  "ModernArsenalTwo_Gun_SVD",
-                                              "passed":  true,
-                                              "expected":  "spawned, texOk, proj=TMM_Bullet_762x54mmR",
-                                              "actual":  "texOk=True, projOk=True, label=СВД Драгунова"
-                                          },
-                                          {
-                                              "name":  "ModernArsenalTwo_Gun_PKM",
-                                              "passed":  true,
-                                              "expected":  "spawned, texOk, proj=TMM_Bullet_762x54mmR",
-                                              "actual":  "texOk=True, projOk=True, label=пулемёт ПКМ"
-                                          },
-                                          {
-                                              "name":  "ModernArsenalTwo_Gun_MP5",
-                                              "passed":  true,
-                                              "expected":  "spawned, texOk, proj=TMM_Bullet_9x19mm",
-                                              "actual":  "texOk=True, projOk=True, label=пистолет-пулемёт MP5"
-                                          },
-                                          {
-                                              "name":  "ModernArsenalTwo_Gun_BenelliMFour",
-                                              "passed":  true,
-                                              "expected":  "spawned, texOk, proj=TMM_Bullet_12Gauge",
-                                              "actual":  "texOk=True, projOk=True, label=тактический дробовик Benelli M4"
-                                          },
-                                          {
-                                              "name":  "ModernArsenalTwo_RipstopPantsTextureAndStats",
-                                              "passed":  true,
-                                              "expected":  "texOk, heatInsul\u003e=15, move\u003e=+0.04",
-                                              "actual":  "texOk=True, heat=17.0, move=+0.05"
-                                          },
-                                          {
-                                              "name":  "ModernArsenalTwo_SoftshellTextures",
-                                              "passed":  true,
-                                              "expected":  "icon+5x3 worn textures",
-                                              "actual":  "icon=True, worn5x3=True"
-                                          },
-                                          {
-                                              "name":  "ModernArsenalTwo_FullLayeredEquip",
-                                              "passed":  true,
-                                              "expected":  "pants+carrier+softshell+helmet worn together",
-                                              "actual":  "fullLayered=True, count=4"
-                                          },
-                                          {
-                                              "name":  "WorldMilitary82_All13DefsLoaded",
-                                              "passed":  true,
-                                              "expected":  "13",
-                                              "actual":  "13"
-                                          },
-                                          {
-                                              "name":  "WorldMilitary82_Gun_Makarov",
-                                              "passed":  true,
-                                              "expected":  "spawned, texOk, proj=TMM_Bullet_9x18mm",
-                                              "actual":  "texOk=True, projOk=True, label=пистолет Макарова (ПМ)"
-                                          },
-                                          {
-                                              "name":  "WorldMilitary82_Gun_Glock19",
-                                              "passed":  true,
-                                              "expected":  "spawned, texOk, proj=TMM_Bullet_9x19mm",
-                                              "actual":  "texOk=True, projOk=True, label=пистолет Glock 19"
-                                          },
-                                          {
-                                              "name":  "WorldMilitary82_Gun_ColtM1911",
-                                              "passed":  true,
-                                              "expected":  "spawned, texOk, proj=TMM_Bullet_45ACP",
-                                              "actual":  "texOk=True, projOk=True, label=пистолет Colt M1911A1"
-                                          },
-                                          {
-                                              "name":  "WorldMilitary82_Gun_DesertEagle",
-                                              "passed":  true,
-                                              "expected":  "spawned, texOk, proj=TMM_Bullet_50AE",
-                                              "actual":  "texOk=True, projOk=True, label=пистолет Desert Eagle .50 AE"
-                                          },
-                                          {
-                                              "name":  "WorldMilitary82_PantsTexturesAndStats",
-                                              "passed":  true,
-                                              "expected":  "bdu(tex,stealth\u003e=0.05,carry\u003e=5), gorka(tex,cold\u003e=12,sharp\u003e=0.22)",
-                                              "actual":  "bdu(True,0.06,6), gorka(True,14.0,0.24)"
-                                          },
-                                          {
-                                              "name":  "WorldMilitary82_HeadgearTextures",
-                                              "passed":  true,
-                                              "expected":  "4 icons + 4x3 worn textures",
-                                              "actual":  "ok=True, checked=4"
-                                          },
-                                          {
-                                              "name":  "WorldMilitary82_EquipAndStats",
-                                              "passed":  true,
-                                              "expected":  "altyn\u003e=1.00, capSocial\u003e=0.10, ushankaCold\u003e=30, beretAim\u003c=-0.04",
-                                              "actual":  "altyn=1.04(worn=True), capSocial=+0.12(worn=True), ushankaCold=32.0, beretAim=-0.05"
-                                          },
-                                          {
-                                              "name":  "SpecialistMilitary84_All4DefsLoaded",
-                                              "passed":  true,
-                                              "expected":  "4",
-                                              "actual":  "4"
-                                          },
-                                          {
-                                              "name":  "SpecialistMilitary84_CombatShirtTextures",
-                                              "passed":  true,
-                                              "expected":  "icon+5x3 worn textures",
-                                              "actual":  "icon=True, worn5x3=True"
-                                          },
-                                          {
-                                              "name":  "SpecialistMilitary84_PasgtTextures",
-                                              "passed":  true,
-                                              "expected":  "icon+3 worn textures, sharp\u003e=0.75",
-                                              "actual":  "icon=True, worn3=True, sharp=0.78"
-                                          },
-                                          {
-                                              "name":  "SpecialistMilitary84_BackpacksAndStats",
-                                              "passed":  true,
-                                              "expected":  "medic(carry\u003e=25,qual\u003e=0.09,spd\u003e=0.14,kg\u003e=20) + sapper(carry\u003e=45,constr\u003e=0.11,work\u003e=0.04,kg\u003e=35)",
-                                              "actual":  "tex=True, med(25,0.10,0.15,kg=20), sap(45,0.12,0.05,kg=35)"
-                                          },
-                                          {
-                                              "name":  "SpecialistMilitary84_FiveLayerStacking",
-                                              "passed":  true,
-                                              "expected":  "shirt+carrier+softshell+pasgt+medicPack all worn",
-                                              "actual":  "fiveLayers=True, wornCount=5"
-                                          },
-                                          {
-                                              "name":  "EliteArsenal85_All9DefsLoaded",
-                                              "passed":  true,
-                                              "expected":  "9",
-                                              "actual":  "9"
-                                          },
-                                          {
-                                              "name":  "EliteArsenal85_Gun_VSS_Vintorez",
-                                              "passed":  true,
-                                              "expected":  "spawned, texOk, proj=TMM_Bullet_9x39mmSP",
-                                              "actual":  "texOk=True, projOk=True, label=ВСС «Винторез»"
-                                          },
-                                          {
-                                              "name":  "EliteArsenal85_Gun_FN_P90",
-                                              "passed":  true,
-                                              "expected":  "spawned, texOk, proj=TMM_Bullet_57x28mm",
-                                              "actual":  "texOk=True, projOk=True, label=пистолет-пулемёт FN P90"
-                                          },
-                                          {
-                                              "name":  "EliteArsenal85_Gun_SCAR_Heavy",
-                                              "passed":  true,
-                                              "expected":  "spawned, texOk, proj=TMM_Bullet_762x51mmNATO",
-                                              "actual":  "texOk=True, projOk=True, label=штурмовая винтовка FN SCAR-H"
-                                          },
-                                          {
-                                              "name":  "EliteArsenal85_Gun_Barrett",
-                                              "passed":  true,
-                                              "expected":  "spawned, texOk, proj=TMM_Bullet_50BMG",
-                                              "actual":  "texOk=True, projOk=True, label=винтовка Barrett M82A1 (.50 BMG)"
-                                          },
-                                          {
-                                              "name":  "EliteArsenal85_OfficerGreatcoatTextures",
-                                              "passed":  true,
-                                              "expected":  "icon+5x3 worn textures",
-                                              "actual":  "icon=True, worn5x3=True"
-                                          },
-                                          {
-                                              "name":  "EliteArsenal85_OfficerGreatcoatEquipAndStats",
-                                              "passed":  true,
-                                              "expected":  "worn3, social\u003e=0.10, neg\u003e=0.06, cold\u003e=22, sharp\u003e=0.40",
-                                              "actual":  "worn3=True, social=0.12, neg=0.08, cold=24.0, sharp=0.42"
-                                          },
-                                          {
-                                              "name":  "HeavySupport86_All9DefsLoaded",
-                                              "passed":  true,
-                                              "expected":  "9",
-                                              "actual":  "9"
-                                          },
-                                          {
-                                              "name":  "HeavySupport86_Gun_RPG7",
-                                              "passed":  true,
-                                              "expected":  "spawned, texOk, proj=TMM_Bullet_RPG7_Rocket",
-                                              "actual":  "texOk=True, projOk=True, label=гранатомёт РПГ-7"
-                                          },
-                                          {
-                                              "name":  "HeavySupport86_Gun_M249_SAW",
-                                              "passed":  true,
-                                              "expected":  "spawned, texOk, proj=TMM_Bullet_556x45mm_SAW",
-                                              "actual":  "texOk=True, projOk=True, label=ручной пулемёт M249 SAW"
-                                          },
-                                          {
-                                              "name":  "HeavySupport86_Gun_SPAS12",
-                                              "passed":  true,
-                                              "expected":  "spawned, texOk, proj=TMM_Bullet_12Gauge_Buckshot",
-                                              "actual":  "texOk=True, projOk=True, label=дробовик Franchi SPAS-12"
-                                          },
-                                          {
-                                              "name":  "HeavySupport86_Gun_AWM",
-                                              "passed":  true,
-                                              "expected":  "spawned, texOk, proj=TMM_Bullet_338Lapua",
-                                              "actual":  "texOk=True, projOk=True, label=снайперская винтовка AWM (.338 Lapua)"
-                                          },
-                                          {
-                                              "name":  "HeavySupport86_HeavyEodArmorTextures",
-                                              "passed":  true,
-                                              "expected":  "icon+5x3 worn textures",
-                                              "actual":  "icon=True, worn5x3=True"
-                                          },
-                                          {
-                                              "name":  "HeavySupport86_HeavyEodArmorEquipAndStats",
-                                              "passed":  true,
-                                              "expected":  "worn4, sharp\u003e=1.05, blunt\u003e=0.50, move\u003c=-0.20, flame\u003c=-0.20",
-                                              "actual":  "worn4=True, sharp=1.08, blunt=0.56, move=-0.22, flame=-0.25"
-                                          },
-                                          {
-                                              "name":  "MilitaryArmory87_All5DefsLoaded",
-                                              "passed":  true,
-                                              "expected":  "5",
-                                              "actual":  "5"
-                                          },
-                                          {
-                                              "name":  "MilitaryArmory87_MultiTexturesValid",
-                                              "passed":  true,
-                                              "expected":  "5x4 rot mats valid",
-                                              "actual":  "True"
-                                          },
-                                          {
-                                              "name":  "MilitaryArmory87_StorageSettingsValid",
-                                              "passed":  true,
-                                              "expected":  "rack=weapons, stand=apparel, crate=manufactured",
-                                              "actual":  "rack=True, stand=True, crate=True"
-                                          },
-                                          {
-                                              "name":  "MilitaryArmory87_BarricadeAndBriefingStats",
-                                              "passed":  true,
-                                              "expected":  "bar(fill\u003e=0.65,hp\u003e=450) \u0026 board(beauty\u003e=8,res=MilGear)",
-                                              "actual":  "bar=True, board=True"
-                                          }
-                                      ],
-                           "errors":  [
-
-                                      ]
-                       },
-    "passed":  true
+{
+  "component": "FactionApparel",
+  "originalComponentActive": false,
+  "fullUserModSet": true,
+  "gameVersion": "1.7.5000 rev1275",
+  "localization": {
+    "keyed": 4043,
+    "scalarFields": 4582,
+    "grammarLines": 94,
+    "displayPatches": 12,
+    "passed": true,
+    "errors": []
+  },
+  "mapActivity": {
+    "mapLoaded": true,
+    "observedActiveSeconds": 30,
+    "framesAdvanced": 4050,
+    "ticksAdvanced": 1748,
+    "newsWindowsDismissedInTest": 0
+  },
+  "settingsUi": {
+    "passed": true
+  },
+  "odysseyGrammar": {
+    "passed": true,
+    "odysseyActive": true,
+    "checks": 252,
+    "errors": []
+  },
+  "runtimeErrors": 0,
+  "knownExternalRuntimeErrors": 0,
+  "unexpectedRuntimeErrors": 0,
+  "knownExternalMessages": [],
+  "gpuLost": false,
+  "visualUiVerified": false,
+  "stoppedByTest": true,
+  "productionAssemblySha256": "e435ad205d6cdab425b48f9e8bfa9296ea0b5308822469aac5e7703f4a594035",
+  "factionApparel": {
+    "passed": true,
+    "checksCount": 266,
+    "checks": [
+      {
+        "name": "ModernGear_Stock_Caravan_Outlander_CombatSupplier",
+        "passed": true,
+        "expected": "all 20 generated",
+        "actual": "20 found, missing "
+      },
+      {
+        "name": "ModernGear_Stock_Orbital_CombatSupplier",
+        "passed": true,
+        "expected": "all 20 generated",
+        "actual": "20 found, missing "
+      },
+      {
+        "name": "ModernGear_PawnPool_TMM_Gun_AK74M",
+        "passed": true,
+        "expected": "eligible industrial military kind only",
+        "actual": "eligible=Mercenary_Gunner,Mercenary_Gunner_Acidifier,PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Mercenary_GunnerTox,Mercenary_EliteTox,Mercenary_Gunner_Yttakin,Mercenary_Elite_Yttakin,TMM_HuntersHunter, lowTech="
+      },
+      {
+        "name": "ModernGear_PawnPool_TMM_Gun_M4A1_Carbine",
+        "passed": true,
+        "expected": "eligible industrial military kind only",
+        "actual": "eligible=Mercenary_Gunner,Mercenary_Gunner_Acidifier,PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Mercenary_GunnerTox,Mercenary_EliteTox,Mercenary_Gunner_Yttakin,Mercenary_Elite_Yttakin,TMM_HuntersHunter, lowTech="
+      },
+      {
+        "name": "ModernGear_PawnPool_TMM_Gun_SVD_Dragunov",
+        "passed": true,
+        "expected": "eligible industrial military kind only",
+        "actual": "eligible=Mercenary_Sniper,Mercenary_Sniper_Acidifier,Mercenary_Sniper_Yttakin,TMM_HuntersHunter, lowTech="
+      },
+      {
+        "name": "ModernGear_PawnPool_TMM_Gun_PKM_MachineGun",
+        "passed": true,
+        "expected": "eligible industrial military kind only",
+        "actual": "eligible=Mercenary_Heavy,Mercenary_Heavy_Yttakin,TMM_HuntersHunter, lowTech="
+      },
+      {
+        "name": "ModernGear_PawnPool_TMM_Gun_MP5_SubmachineGun",
+        "passed": true,
+        "expected": "eligible industrial military kind only",
+        "actual": "eligible=Mercenary_Gunner,Mercenary_Gunner_Acidifier,PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Town_Guard,Mercenary_GunnerTox,Mercenary_EliteTox,Mercenary_Gunner_Yttakin,Mercenary_Elite_Yttakin,TMM_HuntersHunter, lowTech="
+      },
+      {
+        "name": "ModernGear_PawnPool_TMM_Gun_BenelliMFour",
+        "passed": true,
+        "expected": "eligible industrial military kind only",
+        "actual": "eligible=Mercenary_Gunner,Mercenary_Gunner_Acidifier,PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Town_Guard,Mercenary_GunnerTox,Mercenary_EliteTox,Mercenary_Gunner_Yttakin,Mercenary_Elite_Yttakin,TMM_HuntersHunter, lowTech="
+      },
+      {
+        "name": "ModernGear_PawnPool_TMM_Gun_MakarovPistol",
+        "passed": true,
+        "expected": "eligible industrial military kind only",
+        "actual": "eligible=PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Town_Guard,Mercenary_EliteTox,Mercenary_Elite_Yttakin,TMM_HuntersMilitiaman,TMM_HuntersMedic, lowTech="
+      },
+      {
+        "name": "ModernGear_PawnPool_TMM_Gun_GlockNineteen",
+        "passed": true,
+        "expected": "eligible industrial military kind only",
+        "actual": "eligible=PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Town_Guard,Mercenary_EliteTox,Mercenary_Elite_Yttakin,TMM_HuntersMilitiaman,TMM_HuntersMedic, lowTech="
+      },
+      {
+        "name": "ModernGear_PawnPool_TMM_Gun_ColtM1911_Pistol",
+        "passed": true,
+        "expected": "eligible industrial military kind only",
+        "actual": "eligible=PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Town_Guard,Mercenary_EliteTox,Mercenary_Elite_Yttakin,TMM_HuntersMilitiaman,TMM_HuntersMedic, lowTech="
+      },
+      {
+        "name": "ModernGear_PawnPool_TMM_Gun_DesertEagle",
+        "passed": true,
+        "expected": "eligible industrial military kind only",
+        "actual": "eligible=PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Town_Guard,Mercenary_EliteTox,Mercenary_Elite_Yttakin,TMM_HuntersMilitiaman,TMM_HuntersMedic, lowTech="
+      },
+      {
+        "name": "ModernGear_PawnPool_TMM_Apparel_PlateCarrier",
+        "passed": true,
+        "expected": "eligible industrial military kind only",
+        "actual": "eligible=Mercenary_Gunner,Mercenary_Gunner_Acidifier,Mercenary_Sniper,Mercenary_Sniper_Acidifier,PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Mercenary_Gunner_Pig,Mercenary_Elite_Pig,TMM_HuntersHunter, lowTech="
+      },
+      {
+        "name": "ModernGear_PawnPool_TMM_Apparel_TacticalFastHelmet",
+        "passed": true,
+        "expected": "eligible industrial military kind only",
+        "actual": "eligible=Mercenary_Gunner,Mercenary_Gunner_Acidifier,Mercenary_Sniper,Mercenary_Sniper_Acidifier,PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Mercenary_Gunner_Pig,Mercenary_Elite_Pig,TMM_HuntersHunter, lowTech="
+      },
+      {
+        "name": "ModernGear_PawnPool_TMM_Apparel_RipstopDesertPants",
+        "passed": true,
+        "expected": "eligible industrial military kind only",
+        "actual": "eligible=Mercenary_Gunner,Mercenary_Gunner_Acidifier,Mercenary_Sniper,Mercenary_Sniper_Acidifier,PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Town_Guard,Mercenary_Gunner_Pig,Mercenary_Elite_Pig,TMM_HuntersMilitiaman,TMM_HuntersHunter,TMM_HuntersMedic, lowTech="
+      },
+      {
+        "name": "ModernGear_PawnPool_TMM_Apparel_TacticalSoftshell",
+        "passed": true,
+        "expected": "eligible industrial military kind only",
+        "actual": "eligible=Mercenary_Gunner,Mercenary_Gunner_Acidifier,Mercenary_Sniper,Mercenary_Sniper_Acidifier,PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Town_Guard,Mercenary_Gunner_Pig,Mercenary_Elite_Pig,TMM_HuntersMilitiaman,TMM_HuntersHunter,TMM_HuntersMedic, lowTech="
+      },
+      {
+        "name": "ModernGear_PawnPool_TMM_Apparel_OfficerPeakedCap",
+        "passed": true,
+        "expected": "eligible industrial military kind only",
+        "actual": "eligible=Mercenary_Gunner,Mercenary_Gunner_Acidifier,Mercenary_Sniper,Mercenary_Sniper_Acidifier,PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Town_Guard,Mercenary_Gunner_Pig,Mercenary_Elite_Pig,TMM_HuntersMilitiaman,TMM_HuntersHunter,TMM_HuntersMedic, lowTech="
+      },
+      {
+        "name": "ModernGear_PawnPool_TMM_Apparel_SovietUshanka",
+        "passed": true,
+        "expected": "eligible industrial military kind only",
+        "actual": "eligible=Mercenary_Gunner,Mercenary_Gunner_Acidifier,Mercenary_Sniper,Mercenary_Sniper_Acidifier,PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Town_Guard,Mercenary_Gunner_Pig,Mercenary_Elite_Pig,TMM_HuntersMilitiaman,TMM_HuntersHunter,TMM_HuntersMedic, lowTech="
+      },
+      {
+        "name": "ModernGear_PawnPool_TMM_Apparel_SpecialForcesBeret",
+        "passed": true,
+        "expected": "eligible industrial military kind only",
+        "actual": "eligible=Mercenary_Gunner,Mercenary_Gunner_Acidifier,Mercenary_Sniper,Mercenary_Sniper_Acidifier,PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Mercenary_Gunner_Pig,Mercenary_Elite_Pig,TMM_HuntersHunter, lowTech="
+      },
+      {
+        "name": "ModernGear_PawnPool_TMM_Apparel_AltynAssaultHelmet",
+        "passed": true,
+        "expected": "eligible industrial military kind only",
+        "actual": "eligible=Mercenary_Gunner,Mercenary_Gunner_Acidifier,Mercenary_Sniper,Mercenary_Sniper_Acidifier,PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Mercenary_Gunner_Pig,Mercenary_Elite_Pig,TMM_HuntersHunter, lowTech="
+      },
+      {
+        "name": "ModernGear_PawnPool_TMM_Apparel_BduWoodlandPants",
+        "passed": true,
+        "expected": "eligible industrial military kind only",
+        "actual": "eligible=Mercenary_Gunner,Mercenary_Gunner_Acidifier,Mercenary_Sniper,Mercenary_Sniper_Acidifier,PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Town_Guard,Mercenary_Gunner_Pig,Mercenary_Elite_Pig,TMM_HuntersMilitiaman,TMM_HuntersHunter,TMM_HuntersMedic, lowTech="
+      },
+      {
+        "name": "ModernGear_PawnPool_TMM_Apparel_GorkaMountainPants",
+        "passed": true,
+        "expected": "eligible industrial military kind only",
+        "actual": "eligible=Mercenary_Gunner,Mercenary_Gunner_Acidifier,Mercenary_Sniper,Mercenary_Sniper_Acidifier,PirateBoss,Mercenary_Elite,Mercenary_Elite_Acidifier,Mercenary_Gunner_Pig,Mercenary_Elite_Pig,TMM_HuntersHunter, lowTech="
+      },
+      {
+        "name": "GearReference_Weapons_LocalizedRows",
+        "passed": true,
+        "expected": "10 loaded labels",
+        "actual": ""
+      },
+      {
+        "name": "GearReference_Weapons_ReportedMass",
+        "passed": true,
+        "expected": "all new rows use the game's mass stat",
+        "actual": ""
+      },
+      {
+        "name": "GearReference_Weapons_Label_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_Label_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_Source_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_Source_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:MarketValue_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:MarketValue_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:MaxHitPoints_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:MaxHitPoints_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:Nutrition_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:Nutrition_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:Flammability_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:Flammability_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:Mass_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:Mass_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:WorkToMake_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:WorkToMake_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:Beauty_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:Beauty_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:SellPriceFactor_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:SellPriceFactor_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:DeteriorationRate_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:DeteriorationRate_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:AccuracyTouch_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:AccuracyTouch_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:AccuracyShort_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:AccuracyShort_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:AccuracyMedium_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:AccuracyMedium_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:AccuracyLong_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:AccuracyLong_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:RangedWeapon_Cooldown_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:RangedWeapon_Cooldown_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:MeleeWeapon_AverageDPS_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:MeleeWeapon_AverageDPS_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:MeleeWeapon_AverageArmorPenetration_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:MeleeWeapon_AverageArmorPenetration_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:StuffPower_Armor_Sharp_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:StuffPower_Armor_Sharp_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:StuffPower_Armor_Blunt_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:StuffPower_Armor_Blunt_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:StuffPower_Armor_Heat_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:StuffPower_Armor_Heat_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:StuffPower_Insulation_Cold_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:StuffPower_Insulation_Cold_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:BluntDamageMultiplier_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:BluntDamageMultiplier_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:StuffPower_Insulation_Heat_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:StuffPower_Insulation_Heat_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:SharpDamageMultiplier_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_BASE:SharpDamageMultiplier_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_CUSTOM:TMM_GearRef_RangedDamage_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_CUSTOM:TMM_GearRef_RangedDamage_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_CUSTOM:TMM_GearRef_RangedRange_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_CUSTOM:TMM_GearRef_RangedRange_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_CUSTOM:TMM_GearRef_RangedWarmup_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_CUSTOM:TMM_GearRef_RangedWarmup_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_CUSTOM:TMM_GearRef_RangedBurst_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_CUSTOM:TMM_GearRef_RangedBurst_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_CUSTOM:TMM_GearRef_RangedDps_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_CUSTOM:TMM_GearRef_RangedDps_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "135 rows"
+      },
+      {
+        "name": "GearReference_Weapons_ReopenKeepsColumn",
+        "passed": true,
+        "expected": "current sort and filter columns rebound",
+        "actual": "column retained"
+      },
+      {
+        "name": "GearReference_Apparel_LocalizedRows",
+        "passed": true,
+        "expected": "10 loaded labels",
+        "actual": ""
+      },
+      {
+        "name": "GearReference_Apparel_ReportedMass",
+        "passed": true,
+        "expected": "all new rows use the game's mass stat",
+        "actual": ""
+      },
+      {
+        "name": "GearReference_Apparel_Label_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_Label_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_Source_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_Source_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:MarketValue_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:MarketValue_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:MaxHitPoints_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:MaxHitPoints_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:Flammability_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:Flammability_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:Mass_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:Mass_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:WorkToMake_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:WorkToMake_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:Beauty_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:Beauty_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:DeteriorationRate_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:DeteriorationRate_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:ArmorRating_Sharp_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:ArmorRating_Sharp_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:ArmorRating_Blunt_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:ArmorRating_Blunt_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:ArmorRating_Heat_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:ArmorRating_Heat_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:Insulation_Cold_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:Insulation_Cold_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:Insulation_Heat_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:Insulation_Heat_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:EnergyShieldEnergyMax_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:EnergyShieldEnergyMax_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:EnergyShieldRechargeRate_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:EnergyShieldRechargeRate_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:JumpRange_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:JumpRange_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:PackRadius_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:PackRadius_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:EquipDelay_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_BASE:EquipDelay_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:SlaveSuppressionOffset_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:SlaveSuppressionOffset_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:PsychicSensitivityOffset_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:PsychicSensitivityOffset_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:Flammability_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:Flammability_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:MoveSpeed_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:MoveSpeed_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:CarryingCapacity_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:CarryingCapacity_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:PsychicEntropyRecoveryRate_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:PsychicEntropyRecoveryRate_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:PsychicSensitivity_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:PsychicSensitivity_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:ToxicResistance_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:ToxicResistance_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:ToxicEnvironmentResistance_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:ToxicEnvironmentResistance_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:VacuumResistance_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:VacuumResistance_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:MentalBreakThreshold_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:MentalBreakThreshold_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:PainShockThreshold_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:PainShockThreshold_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:InjuryHealingFactor_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:InjuryHealingFactor_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:WorkSpeedGlobalOffsetMech_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:WorkSpeedGlobalOffsetMech_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:MechControlGroups_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:MechControlGroups_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:MechBandwidth_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:MechBandwidth_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:MeleeDamageFactor_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:MeleeDamageFactor_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:AM_GrappleCooldown_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:AM_GrappleCooldown_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:AM_GrappleRadius_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:AM_GrappleRadius_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:AM_GrappleSpeed_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:AM_GrappleSpeed_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:MeleeDodgeChance_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:MeleeDodgeChance_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:MeleeHitChance_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:MeleeHitChance_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:ShootingAccuracyPawn_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:ShootingAccuracyPawn_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:AimingDelayFactor_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:AimingDelayFactor_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:RangedCooldownFactor_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:RangedCooldownFactor_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:NegotiationAbility_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:NegotiationAbility_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:TradePriceImprovement_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:TradePriceImprovement_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:SocialImpact_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:SocialImpact_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:SuppressionPower_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:SuppressionPower_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:WorkSpeedGlobal_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:WorkSpeedGlobal_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:GeneralLaborSpeed_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:GeneralLaborSpeed_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:MedicalTendQuality_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:MedicalTendQuality_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:MedicalTendSpeed_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:MedicalTendSpeed_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:ConstructionSpeed_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:ConstructionSpeed_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:ResearchSpeed_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:ResearchSpeed_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:HuntingStealth_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:HuntingStealth_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:EntityStudyRate_True",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_OFF:EntityStudyRate_False",
+        "passed": true,
+        "expected": "ordered with missing values last",
+        "actual": "200 rows"
+      },
+      {
+        "name": "GearReference_Apparel_ReopenKeepsColumn",
+        "passed": true,
+        "expected": "current sort and filter columns rebound",
+        "actual": "column retained"
+      },
+      {
+        "name": "Research_All10Loaded",
+        "passed": true,
+        "expected": "10",
+        "actual": "10"
+      },
+      {
+        "name": "Faction_Hell_Suit",
+        "passed": true,
+        "expected": "worn, sharp>=0.15, delta>=0.15",
+        "actual": "worn=True, sharp=0.18, delta=+0.20"
+      },
+      {
+        "name": "Faction_BoS_Scribe",
+        "passed": true,
+        "expected": "worn, sharp>=0.20, delta>=0.10",
+        "actual": "worn=True, sharp=0.24, delta=+0.12"
+      },
+      {
+        "name": "Faction_Outcasts_Recon",
+        "passed": true,
+        "expected": "worn, sharp>=0.30, delta>=0.08",
+        "actual": "worn=True, sharp=0.34, delta=+0.12"
+      },
+      {
+        "name": "Faction_Enclave_Officer",
+        "passed": true,
+        "expected": "worn, sharp>=0.25, delta>=0.12",
+        "actual": "worn=True, sharp=0.28, delta=+0.15"
+      },
+      {
+        "name": "Faction_Institute_LabCoat",
+        "passed": true,
+        "expected": "worn, sharp>=0.14, delta>=0.14",
+        "actual": "worn=True, sharp=0.16, delta=+0.16"
+      },
+      {
+        "name": "Faction_Railroad_Coat",
+        "passed": true,
+        "expected": "worn, sharp>=0.90, delta>=0.06",
+        "actual": "worn=True, sharp=0.94, delta=+0.10"
+      },
+      {
+        "name": "Faction_Gunners_Combat",
+        "passed": true,
+        "expected": "worn, sharp>=0.88, delta<=-0.02",
+        "actual": "worn=True, sharp=0.92, delta=-0.05"
+      },
+      {
+        "name": "Faction_VaultTec_Jumpsuit",
+        "passed": true,
+        "expected": "worn, sharp>=0.20, delta>=0.06",
+        "actual": "worn=True, sharp=0.22, delta=+0.08"
+      },
+      {
+        "name": "Faction_Hunters_Duster",
+        "passed": true,
+        "expected": "worn, sharp>=0.50, delta>=0.04",
+        "actual": "worn=True, sharp=0.54, delta=+0.06"
+      },
+      {
+        "name": "Faction_MoL_TweedSuit",
+        "passed": true,
+        "expected": "worn, sharp>=0.42, delta>=0.10",
+        "actual": "worn=True, sharp=0.46, delta=+0.12"
+      },
+      {
+        "name": "Faction_Ghouls_Frockcoat",
+        "passed": true,
+        "expected": "worn, sharp>=0.40, delta>=0.15",
+        "actual": "worn=True, sharp=0.44, delta=+0.20"
+      },
+      {
+        "name": "Faction_MonsterClans_NocturnalCoatSpeed008",
+        "passed": true,
+        "expected": "delta ~ +0.08",
+        "actual": "+0.080"
+      },
+      {
+        "name": "Race_AngelCoatBlockedOnHuman",
+        "passed": true,
+        "expected": "all false",
+        "actual": "hasParts=False, canEquip=False, worn=False"
+      },
+      {
+        "name": "Race_AngelCoatWornByAngel",
+        "passed": true,
+        "expected": "hasParts=true, worn=true",
+        "actual": "hasParts=True, worn=True"
+      },
+      {
+        "name": "Race_MutantArmorBlockedOnHuman",
+        "passed": true,
+        "expected": "both false",
+        "actual": "hasParts=False, worn=False"
+      },
+      {
+        "name": "Race_MutantArmorWornBySuperMutant",
+        "passed": true,
+        "expected": "both worn",
+        "actual": "hasParts=True, bothWorn=True"
+      },
+      {
+        "name": "QuestRecipe_LockedWithoutFlagAndUnlockedWithFlag",
+        "passed": true,
+        "expected": "t60(lock->open) & coat(lock->open)",
+        "actual": "t60(True->True), coat(True->True)"
+      },
+      {
+        "name": "PowerArmor_LayerTMM_PowerArmorAndStacks",
+        "passed": true,
+        "expected": "all 4 in TMM_PowerArmor & stacks over coat+backpack",
+        "actual": "allLayer=True, stacked=True"
+      },
+      {
+        "name": "Special_BioferriteCarapaceSelfRepair",
+        "passed": true,
+        "expected": "HP increased",
+        "actual": "True"
+      },
+      {
+        "name": "Special_AngelRaimentReducesDemonDamage",
+        "passed": true,
+        "expected": "bare=20, armored=13 (-35%)",
+        "actual": "armored=13.0, bare=20.0"
+      },
+      {
+        "name": "ModernMilitary_All6DefsLoaded",
+        "passed": true,
+        "expected": "6",
+        "actual": "6"
+      },
+      {
+        "name": "ModernMilitary_Gun_AK74M",
+        "passed": true,
+        "expected": "spawned, texOk, proj=TMM_Bullet_545x39mm",
+        "actual": "texOk=True, projOk=True, label=автомат АК-74М"
+      },
+      {
+        "name": "ModernMilitary_Gun_M4A1",
+        "passed": true,
+        "expected": "spawned, texOk, proj=TMM_Bullet_556x45mm",
+        "actual": "texOk=True, projOk=True, label=карабин M4A1"
+      },
+      {
+        "name": "ModernMilitary_PlateCarrierTextures",
+        "passed": true,
+        "expected": "icon+5x3 worn textures",
+        "actual": "icon=True, worn5x3=True"
+      },
+      {
+        "name": "ModernMilitary_FastHelmetTextures",
+        "passed": true,
+        "expected": "icon+3 worn textures",
+        "actual": "icon=True, worn3=True"
+      },
+      {
+        "name": "ModernMilitary_EquipAndArmorStats",
+        "passed": true,
+        "expected": "wornBoth=true, carrier>=1.05, helmet>=0.90",
+        "actual": "wornBoth=True, carrier=1.08, helmet=0.92"
+      },
+      {
+        "name": "ModernArsenalTwo_All9DefsLoaded",
+        "passed": true,
+        "expected": "9",
+        "actual": "9"
+      },
+      {
+        "name": "ModernArsenalTwo_Gun_SVD",
+        "passed": true,
+        "expected": "spawned, texOk, proj=TMM_Bullet_762x54mmR",
+        "actual": "texOk=True, projOk=True, label=СВД Драгунова"
+      },
+      {
+        "name": "ModernArsenalTwo_Gun_PKM",
+        "passed": true,
+        "expected": "spawned, texOk, proj=TMM_Bullet_762x54mmR",
+        "actual": "texOk=True, projOk=True, label=пулемёт ПКМ"
+      },
+      {
+        "name": "ModernArsenalTwo_Gun_MP5",
+        "passed": true,
+        "expected": "spawned, texOk, proj=TMM_Bullet_9x19mm",
+        "actual": "texOk=True, projOk=True, label=пистолет-пулемёт MP5"
+      },
+      {
+        "name": "ModernArsenalTwo_Gun_BenelliMFour",
+        "passed": true,
+        "expected": "spawned, texOk, proj=TMM_Bullet_12Gauge",
+        "actual": "texOk=True, projOk=True, label=тактический дробовик Benelli M4"
+      },
+      {
+        "name": "ModernArsenalTwo_RipstopPantsTextureAndStats",
+        "passed": true,
+        "expected": "texOk, heatInsul>=15, move>=+0.04",
+        "actual": "texOk=True, heat=17.0, move=+0.05"
+      },
+      {
+        "name": "ModernArsenalTwo_SoftshellTextures",
+        "passed": true,
+        "expected": "icon+5x3 worn textures",
+        "actual": "icon=True, worn5x3=True"
+      },
+      {
+        "name": "ModernArsenalTwo_FullLayeredEquip",
+        "passed": true,
+        "expected": "pants+carrier+softshell+helmet worn together",
+        "actual": "fullLayered=True, count=4"
+      },
+      {
+        "name": "WorldMilitary82_All13DefsLoaded",
+        "passed": true,
+        "expected": "13",
+        "actual": "13"
+      },
+      {
+        "name": "WorldMilitary82_Gun_Makarov",
+        "passed": true,
+        "expected": "spawned, texOk, proj=TMM_Bullet_9x18mm",
+        "actual": "texOk=True, projOk=True, label=пистолет Макарова (ПМ)"
+      },
+      {
+        "name": "WorldMilitary82_Gun_Glock19",
+        "passed": true,
+        "expected": "spawned, texOk, proj=TMM_Bullet_9x19mm",
+        "actual": "texOk=True, projOk=True, label=пистолет Glock 19"
+      },
+      {
+        "name": "WorldMilitary82_Gun_ColtM1911",
+        "passed": true,
+        "expected": "spawned, texOk, proj=TMM_Bullet_45ACP",
+        "actual": "texOk=True, projOk=True, label=пистолет Colt M1911A1"
+      },
+      {
+        "name": "WorldMilitary82_Gun_DesertEagle",
+        "passed": true,
+        "expected": "spawned, texOk, proj=TMM_Bullet_50AE",
+        "actual": "texOk=True, projOk=True, label=пистолет Desert Eagle .50 AE"
+      },
+      {
+        "name": "WorldMilitary82_PantsTexturesAndStats",
+        "passed": true,
+        "expected": "bdu(tex,stealth>=0.05,carry>=5), gorka(tex,cold>=12,sharp>=0.22)",
+        "actual": "bdu(True,0.06,6), gorka(True,14.0,0.24)"
+      },
+      {
+        "name": "WorldMilitary82_HeadgearTextures",
+        "passed": true,
+        "expected": "4 icons + 4x3 worn textures",
+        "actual": "ok=True, checked=4"
+      },
+      {
+        "name": "WorldMilitary82_EquipAndStats",
+        "passed": true,
+        "expected": "altyn>=1.00, capSocial>=0.10, ushankaCold>=30, beretAim<=-0.04",
+        "actual": "altyn=1.04(worn=True), capSocial=+0.12(worn=True), ushankaCold=32.0, beretAim=-0.05"
+      },
+      {
+        "name": "SpecialistMilitary84_All4DefsLoaded",
+        "passed": true,
+        "expected": "4",
+        "actual": "4"
+      },
+      {
+        "name": "SpecialistMilitary84_CombatShirtTextures",
+        "passed": true,
+        "expected": "icon+5x3 worn textures",
+        "actual": "icon=True, worn5x3=True"
+      },
+      {
+        "name": "SpecialistMilitary84_PasgtTextures",
+        "passed": true,
+        "expected": "icon+3 worn textures, sharp>=0.75",
+        "actual": "icon=True, worn3=True, sharp=0.78"
+      },
+      {
+        "name": "SpecialistMilitary84_BackpacksAndStats",
+        "passed": true,
+        "expected": "medic(carry>=25,qual>=0.09,spd>=0.14,kg>=20) + sapper(carry>=45,constr>=0.11,work>=0.04,kg>=35)",
+        "actual": "tex=True, med(25,0.10,0.15,kg=20), sap(45,0.12,0.05,kg=35)"
+      },
+      {
+        "name": "SpecialistMilitary84_FiveLayerStacking",
+        "passed": true,
+        "expected": "shirt+carrier+softshell+pasgt+medicPack all worn",
+        "actual": "fiveLayers=True, wornCount=5"
+      },
+      {
+        "name": "EliteArsenal85_All9DefsLoaded",
+        "passed": true,
+        "expected": "9",
+        "actual": "9"
+      },
+      {
+        "name": "EliteArsenal85_Gun_VSS_Vintorez",
+        "passed": true,
+        "expected": "spawned, texOk, proj=TMM_Bullet_9x39mmSP",
+        "actual": "texOk=True, projOk=True, label=ВСС «Винторез»"
+      },
+      {
+        "name": "EliteArsenal85_Gun_FN_P90",
+        "passed": true,
+        "expected": "spawned, texOk, proj=TMM_Bullet_57x28mm",
+        "actual": "texOk=True, projOk=True, label=пистолет-пулемёт FN P90"
+      },
+      {
+        "name": "EliteArsenal85_Gun_SCAR_Heavy",
+        "passed": true,
+        "expected": "spawned, texOk, proj=TMM_Bullet_762x51mmNATO",
+        "actual": "texOk=True, projOk=True, label=штурмовая винтовка FN SCAR-H"
+      },
+      {
+        "name": "EliteArsenal85_Gun_Barrett",
+        "passed": true,
+        "expected": "spawned, texOk, proj=TMM_Bullet_50BMG",
+        "actual": "texOk=True, projOk=True, label=винтовка Barrett M82A1 (.50 BMG)"
+      },
+      {
+        "name": "EliteArsenal85_OfficerGreatcoatTextures",
+        "passed": true,
+        "expected": "icon+5x3 worn textures",
+        "actual": "icon=True, worn5x3=True"
+      },
+      {
+        "name": "EliteArsenal85_OfficerGreatcoatEquipAndStats",
+        "passed": true,
+        "expected": "worn3, social>=0.10, neg>=0.06, cold>=22, sharp>=0.40",
+        "actual": "worn3=True, social=0.12, neg=0.08, cold=24.0, sharp=0.42"
+      },
+      {
+        "name": "HeavySupport86_All9DefsLoaded",
+        "passed": true,
+        "expected": "9",
+        "actual": "9"
+      },
+      {
+        "name": "HeavySupport86_Gun_RPG7",
+        "passed": true,
+        "expected": "spawned, texOk, proj=TMM_Bullet_RPG7_Rocket",
+        "actual": "texOk=True, projOk=True, label=гранатомёт РПГ-7"
+      },
+      {
+        "name": "HeavySupport86_Gun_M249_SAW",
+        "passed": true,
+        "expected": "spawned, texOk, proj=TMM_Bullet_556x45mm_SAW",
+        "actual": "texOk=True, projOk=True, label=ручной пулемёт M249 SAW"
+      },
+      {
+        "name": "HeavySupport86_Gun_SPAS12",
+        "passed": true,
+        "expected": "spawned, texOk, proj=TMM_Bullet_12Gauge_Buckshot",
+        "actual": "texOk=True, projOk=True, label=дробовик Franchi SPAS-12"
+      },
+      {
+        "name": "HeavySupport86_Gun_AWM",
+        "passed": true,
+        "expected": "spawned, texOk, proj=TMM_Bullet_338Lapua",
+        "actual": "texOk=True, projOk=True, label=снайперская винтовка AWM (.338 Lapua)"
+      },
+      {
+        "name": "HeavySupport86_HeavyEodArmorTextures",
+        "passed": true,
+        "expected": "icon+5x3 worn textures",
+        "actual": "icon=True, worn5x3=True"
+      },
+      {
+        "name": "HeavySupport86_HeavyEodArmorEquipAndStats",
+        "passed": true,
+        "expected": "worn4, sharp>=1.05, blunt>=0.50, move<=-0.20, flame<=-0.20",
+        "actual": "worn4=True, sharp=1.08, blunt=0.56, move=-0.22, flame=-0.25"
+      },
+      {
+        "name": "MilitaryArmory87_All5DefsLoaded",
+        "passed": true,
+        "expected": "5",
+        "actual": "5"
+      },
+      {
+        "name": "MilitaryArmory87_MultiTexturesValid",
+        "passed": true,
+        "expected": "5x4 rot mats valid",
+        "actual": "True"
+      },
+      {
+        "name": "MilitaryArmory87_StorageSettingsValid",
+        "passed": true,
+        "expected": "rack=weapons, stand=apparel, crate=manufactured",
+        "actual": "rack=True, stand=True, crate=True"
+      },
+      {
+        "name": "MilitaryArmory87_BarricadeAndBriefingStats",
+        "passed": true,
+        "expected": "bar(fill>=0.65,hp>=450) & board(beauty>=8,res=MilGear)",
+        "actual": "bar=True, board=True"
+      }
+    ],
+    "errors": []
+  },
+  "passed": true
 }

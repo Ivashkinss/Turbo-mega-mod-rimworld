@@ -65,8 +65,10 @@ namespace TurboMegaMod
             }
 
             Text.Font = GameFont.Medium;
-            Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width, 34f), "TMM.Patrol.WindowTitle".Translate());
+            Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width - 200f, 34f), "TMM.Patrol.WindowTitle".Translate());
             Text.Font = GameFont.Small;
+            if (Widgets.ButtonText(new Rect(inRect.xMax - 190f, inRect.y + 2f, 190f, 28f), "TMM.Garrison.OpenGizmo".Translate()))
+                Find.WindowStack.Add(new Dialog_GarrisonConsole(map, GarrisonTab.Patrols));
 
             float contentTop = inRect.y + 42f;
             float contentHeight = inRect.height - 92f;

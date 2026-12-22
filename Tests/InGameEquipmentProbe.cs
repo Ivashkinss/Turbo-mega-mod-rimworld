@@ -1092,6 +1092,23 @@ namespace TurboMegaMod
             object originalHide = hide.GetValue(null);
             try
             {
+                var layerField = AccessTools.Field(typeof(ITab_TMM_Equipment), "torsoLayer");
+                var layerInput = new Harmony("turbomegamod.paperdoll.layerprobe");
+                MethodInfo layerButton = AccessTools.Method(typeof(Widgets), "ButtonText", new[]
+                {
+                    typeof(Rect), typeof(string), typeof(bool), typeof(bool), typeof(bool), typeof(TextAnchor?)
+                });
+                MethodInfo selectPower = AccessTools.Method(typeof(InGameEquipmentProbe), "SupplyPowerLayerClick");
+                layerInput.Patch(layerButton, prefix: new HarmonyMethod(selectPower));
+                try
+                {
+                    Event.current = original;
+                    tab.DebugDrawInOnGUI(new Rect(0f, 0f, 540f, 560f), wearer);
+                    AddCheck("PaperDoll_TorsoButtonsSelectPowerArmor", (string)layerField.GetValue(tab) == "powerarmor",
+                        "powerarmor", (string)layerField.GetValue(tab));
+                }
+                finally { layerInput.Unpatch(layerButton, selectPower); }
+
                 foreach (string key in new[] { "shell", "head" })
                 {
                     Thing item = key == "shell" ? wearer.apparel.WornApparel.FirstOrDefault(a => a.def.defName == "Apparel_Duster") : null;
@@ -1132,6 +1149,13 @@ namespace TurboMegaMod
                 hide.SetValue(null, originalHide);
                 foreach (var window in Find.WindowStack.Windows.OfType<Dialog_GearSlotPicker>().ToArray()) window.Close(false);
             }
+        }
+
+        private static bool SupplyPowerLayerClick(string __1, ref bool __result)
+        {
+            if (__1 != "TMM.GearLayers.Power".Translate().ToString()) return true;
+            __result = true;
+            return false;
         }
 
         private static bool SupplyPickerCheckboxResult(string __1, ref bool __2)

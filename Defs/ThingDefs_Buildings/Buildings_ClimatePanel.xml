@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>TMM_BuildingClimatePanel</defName>
+    <label>room climate panel</label>
+    <description>An electric thermostat with integrated heating and cooling. Install it inside an enclosed room. Power draw scales with room size and temperature difference.</description>
+    <thingClass>TurboMegaMod.Building_ClimatePanel</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Temperature/TMM_BuildingClimatePanel</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <uiIconPath>Things/Building/Temperature/TMM_BuildingClimatePanel</uiIconPath>
+    <designationCategory>Temperature</designationCategory>
+    <altitudeLayer>Building</altitudeLayer>
+    <tickerType>Rare</tickerType>
+    <passability>PassThroughOnly</passability>
+    <statBases>
+      <MaxHitPoints>125</MaxHitPoints>
+      <WorkToBuild>1400</WorkToBuild>
+      <Flammability>0.6</Flammability>
+    </statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <costList><Steel>75</Steel><ComponentIndustrial>3</ComponentIndustrial></costList>
+    <researchPrerequisites><li>AirConditioning</li></researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>18</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_TempControl"><energyPerSecond>21</energyPerSecond></li>
+    </comps>
+  </ThingDef>
+</Defs>

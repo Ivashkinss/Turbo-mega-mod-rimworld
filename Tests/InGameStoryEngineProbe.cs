@@ -157,7 +157,8 @@ public sealed class StoryEngineProbe : MapComponent
             StoryChoiceLetter letter = LetterFor(Signal, StoryChoiceLetter.KindChoice);
             C("ChoiceLetterInStack", letter != null && letter.gen == run.gen, "letter of current gen", letter == null ? "none" : letter.gen + "/" + run.gen);
             C("ColonyNameSubstituted", letter != null && !letter.Text.ToString().Contains("{COLONY}"), "no placeholder", "checked");
-            C("TwoChoices", letter != null && letter.Choices.Count() == 2, 2, letter == null ? 0 : letter.Choices.Count());
+            C("TwoChoices", letter != null && letter.Choices.Count() == (letter.quest == null ? 2 : 3),
+                "two answers and optional journal link", letter == null ? 0 : letter.Choices.Count());
             Action open = ActionOf(letter, 0);
             open(); // force the hatch open
             C("ChoiceFlagSet", s.GetFlag("story.anchorOpened") == "true", "true", s.GetFlag("story.anchorOpened"));
@@ -549,7 +550,8 @@ public sealed class StoryEngineProbe : MapComponent
             // A real save made before the hotel stages existed, with the old choice letter open.
             C("LegacyStageRemapped", run != null && run.status == StoryQuestStatus.Active && run.stageKey == "#0" && run.stage == 2 && run.pendingChoice, "Active #0 at index 2", run == null ? "none" : run.status + "/" + run.stageKey + "/" + run.stage);
             List<StoryChoiceLetter> old = Find.LetterStack.LettersListForReading.OfType<StoryChoiceLetter>().Where(l => l.storyQuest == Castiel && l.kind == StoryChoiceLetter.KindChoice).ToList();
-            C("LegacyOneLetterStillOpen", old.Count == 1 && old[0].stage == 2 && old[0].Choices.Count() == 2, "one live letter", old.Count);
+            C("LegacyOneLetterStillOpen", old.Count == 1 && old[0].stage == 2 &&
+                old[0].Choices.Count() == (old[0].quest == null ? 2 : 3), "one live letter", old.Count);
             C("LegacyNoHotelAsked", GoalLetters() == 0, 0, GoalLetters());
             int was = HeavenGoodwill, want15 = Heaven.CalculateAdjustedGoodwillChange(Faction.OfPlayer, 15);
             Action answer = ActionOf(old[0], 0);

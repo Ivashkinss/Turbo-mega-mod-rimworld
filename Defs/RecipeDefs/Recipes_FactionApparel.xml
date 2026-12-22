@@ -11,6 +11,7 @@
   <!-- 1. Infernal Operative Coat -->
   <RecipeDef>
     <defName>TMM_Make_demon_infernal_trenchcoat</defName>
+    <researchPrerequisite>TMM_OccultTailoring</researchPrerequisite>
     <label>craft infernal operative coat</label>
     <description>Tailor a flame-resistant charcoal leather trenchcoat stitched with crimson thread.</description>
     <jobString>Tailoring infernal operative coat.</jobString>
@@ -37,6 +38,7 @@
   <!-- 2. Celestial Host Vestment (angel_only) -->
   <RecipeDef>
     <defName>TMM_Make_angel_celestial_raiment</defName>
+    <researchPrerequisite>TMM_OccultTailoring</researchPrerequisite>
     <label>forge celestial host vestment</label>
     <description>Fabricate white-and-gold Enochian plate vestments cut for angelic wings.</description>
     <jobString>Forging celestial host vestment.</jobString>
@@ -64,6 +66,7 @@
   <!-- 3. T-60 Brotherhood Power Armor -->
   <RecipeDef>
     <defName>TMM_Make_bos_t60_power_armor</defName>
+    <researchPrerequisite>TMM_BrotherhoodGear</researchPrerequisite>
     <label>fabricate T-60 Brotherhood power armor</label>
     <description>Assemble a heavy T-60 Brotherhood power armor suit powered by uranium fuel cells.</description>
     <jobString>Fabricating T-60 power armor.</jobString>
@@ -74,7 +77,6 @@
     <soundWorking>Recipe_Machining</soundWorking>
     <skillRequirements><Crafting>9</Crafting></skillRequirements>
     <recipeUsers><li>FabricationBench</li></recipeUsers>
-    <!-- NOTE: Nuclear reactor researchPrerequisite can be added once that ResearchProjectDef exists. -->
     <ingredients>
       <li><filter><thingDefs><li>Plasteel</li></thingDefs></filter><count>110</count></li>
       <li><filter><thingDefs><li>Uranium</li></thingDefs></filter><count>25</count></li>
@@ -93,6 +95,7 @@
   <!-- 4. T-60 Power Armor Helmet -->
   <RecipeDef>
     <defName>TMM_Make_bos_t60_helmet</defName>
+    <researchPrerequisite>TMM_BrotherhoodGear</researchPrerequisite>
     <label>fabricate T-60 power armor helmet</label>
     <description>Assemble an armored T-60 helmet with integrated rebreather and tactical visor.</description>
     <jobString>Fabricating T-60 helmet.</jobString>
@@ -120,6 +123,7 @@
   <!-- 5. Outcast T-45d Power Armor -->
   <RecipeDef>
     <defName>TMM_Make_outcast_power_armor</defName>
+    <researchPrerequisite>TMM_BrotherhoodGear</researchPrerequisite>
     <label>fabricate Outcast T-45d power armor</label>
     <description>Assemble refurbished matte-black and crimson Outcast T-45d power armor.</description>
     <jobString>Fabricating Outcast power armor.</jobString>
@@ -148,6 +152,7 @@
   <!-- 6. Enclave X-01 Power Armor -->
   <RecipeDef>
     <defName>TMM_Make_enclave_x01_power_armor</defName>
+    <researchPrerequisite>TMM_BrotherhoodGear</researchPrerequisite>
     <label>fabricate Enclave X-01 power armor</label>
     <description>Assemble sloped composite Enclave X-01 power armor.</description>
     <jobString>Fabricating X-01 power armor.</jobString>
@@ -176,6 +181,7 @@
   <!-- 7. X-01 Insectoid Helmet -->
   <RecipeDef>
     <defName>TMM_Make_enclave_x01_helmet</defName>
+    <researchPrerequisite>TMM_BrotherhoodGear</researchPrerequisite>
     <label>fabricate X-01 insectoid helmet</label>
     <description>Assemble an Enclave X-01 power armor helmet with amber optical lenses.</description>
     <jobString>Fabricating X-01 helmet.</jobString>
@@ -203,6 +209,7 @@
   <!-- 8. Institute Courser Coat -->
   <RecipeDef>
     <defName>TMM_Make_institute_courser_uniform</defName>
+    <researchPrerequisite>TMM_InstituteTextiles</researchPrerequisite>
     <label>fabricate Institute Courser coat</label>
     <description>Craft a matte-black hyperweave and ceramic armored Courser coat.</description>
     <jobString>Fabricating Courser coat.</jobString>
@@ -230,6 +237,7 @@
   <!-- 9. Railroad Ballistic-Weave Heavy Coat -->
   <RecipeDef>
     <defName>TMM_Make_railroad_armored_coat</defName>
+    <researchPrerequisite>TMM_UndergroundElectronics</researchPrerequisite>
     <label>craft ballistic-weave heavy coat</label>
     <description>Line a heavy wasteland duster with Railroad ballistic weave fibers.</description>
     <jobString>Tailoring ballistic-weave coat.</jobString>
@@ -257,6 +265,7 @@
   <!-- 10. Minutemen Colonial Duster (Leathery category per balance fix) -->
   <RecipeDef>
     <defName>TMM_Make_minutemen_general_uniform</defName>
+    <researchPrerequisite>TMM_HuntersMilitiaCraft</researchPrerequisite>
     <label>craft Minutemen colonial duster</label>
     <description>Tailor a reinforced colonial general's duster with boiled leather shoulder guards.</description>
     <jobString>Tailoring Minutemen duster.</jobString>
@@ -284,6 +293,7 @@
   <!-- 11. London Black-Ops Trenchcoat -->
   <RecipeDef>
     <defName>TMM_Make_mol_covert_trenchcoat</defName>
+    <researchPrerequisite>TMM_UndergroundElectronics</researchPrerequisite>
     <label>craft London black-ops trenchcoat</label>
     <description>Assemble a kevlar-lined, ward-etched waterproof trenchcoat of the British Men of Letters.</description>
     <jobString>Tailoring London black-ops trenchcoat.</jobString>
@@ -312,6 +322,7 @@
   <!-- 12. Crimson Revolutionary Coat -->
   <RecipeDef>
     <defName>TMM_Make_ghoul_revolutionary_frockcoat</defName>
+    <researchPrerequisite>TMM_RadSurvivalGear</researchPrerequisite>
     <label>craft crimson revolutionary coat</label>
     <description>Tailor a weathered crimson frock coat in Goodneighbor's iconic style.</description>
     <jobString>Tailoring crimson revolutionary coat.</jobString>
@@ -338,6 +349,7 @@
   <!-- 13A. Living Bioferrite Carapace (Fallback without Anomaly DLC) -->
   <RecipeDef>
     <defName>TMM_Make_clan_bioferrite_carapace</defName>
+    <researchPrerequisite>TMM_ClanBioferriteCraft</researchPrerequisite>
     <label>grow living carapace armor</label>
     <description>Cultivate an organic self-repairing carapace from plasteel weave and devilstrand.</description>
     <jobString>Cultivating living carapace.</jobString>
@@ -366,6 +378,7 @@
   <!-- 13B. Living Bioferrite Carapace (Anomaly DLC version using BioferriteShaper + Bioferrite) -->
   <RecipeDef MayRequire="Ludeon.RimWorld.Anomaly">
     <defName>TMM_Make_clan_bioferrite_carapace_Anomaly</defName>
+    <researchPrerequisite>TMM_ClanBioferriteCraft</researchPrerequisite>
     <label>shape living bioferrite carapace</label>
     <description>Shape hardened bioferrite, plasteel, and devilstrand into a living self-repairing carapace.</description>
     <jobString>Shaping living bioferrite carapace.</jobString>

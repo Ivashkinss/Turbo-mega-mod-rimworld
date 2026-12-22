@@ -96,7 +96,7 @@ namespace TurboMegaMod
             options.Add(sell);
 
             DiaOption decline = new DiaOption("TMM.Event.Common.Decline".Translate());
-            decline.action = delegate { letter.CompleteAndRemove(); };
+            decline.action = delegate { letter.CompleteAndRemove(QuestEndOutcome.Fail); };
             decline.resolveTree = true;
             options.Add(decline);
         }
@@ -198,7 +198,7 @@ namespace TurboMegaMod
             options.Add(accept);
 
             DiaOption refuse = new DiaOption("TMM.Event.MolRecruitment.Refuse".Translate());
-            refuse.action = delegate { letter.CompleteAndRemove(); };
+            refuse.action = delegate { letter.CompleteAndRemove(QuestEndOutcome.Fail); };
             refuse.resolveTree = true;
             options.Add(refuse);
         }
@@ -285,7 +285,7 @@ namespace TurboMegaMod
             refuse.action = delegate
             {
                 FactionEventHelper.AdjustGoodwill(letter.faction, -5, letter.map);
-                letter.CompleteAndRemove();
+                letter.CompleteAndRemove(QuestEndOutcome.Fail);
             };
             refuse.resolveTree = true;
             options.Add(refuse);
@@ -438,7 +438,7 @@ namespace TurboMegaMod
             options.Add(sign);
 
             DiaOption refuse = new DiaOption("TMM.Event.HellCrossroadsDeal.Refuse".Translate());
-            refuse.action = delegate { letter.CompleteAndRemove(); };
+            refuse.action = delegate { letter.CompleteAndRemove(QuestEndOutcome.Fail); };
             refuse.resolveTree = true;
             options.Add(refuse);
         }
@@ -596,7 +596,7 @@ namespace TurboMegaMod
             refuse.action = delegate
             {
                 FactionEventHelper.AdjustGoodwill(letter.faction, -5, letter.map);
-                letter.CompleteAndRemove();
+                letter.CompleteAndRemove(QuestEndOutcome.Fail);
             };
             refuse.resolveTree = true;
             options.Add(refuse);
@@ -665,7 +665,7 @@ namespace TurboMegaMod
             options.Add(buy);
 
             DiaOption decline = new DiaOption("TMM.Event.Common.Decline".Translate());
-            decline.action = delegate { letter.CompleteAndRemove(); };
+            decline.action = delegate { letter.CompleteAndRemove(QuestEndOutcome.Fail); };
             decline.resolveTree = true;
             options.Add(decline);
         }
@@ -736,7 +736,7 @@ namespace TurboMegaMod
             options.Add(accept);
 
             DiaOption decline = new DiaOption("TMM.Event.Common.Decline".Translate());
-            decline.action = delegate { letter.CompleteAndRemove(); };
+            decline.action = delegate { letter.CompleteAndRemove(QuestEndOutcome.Fail); };
             decline.resolveTree = true;
             options.Add(decline);
         }
@@ -786,6 +786,7 @@ namespace TurboMegaMod
             DiaOption accept = new DiaOption("TMM.Event.FriendlyMutantHeal.Accept".Translate());
             accept.action = delegate
             {
+                DelayedFactionTask treatment = null;
                 if (letter.map != null && letter.faction != null)
                 {
                     Pawn injured = FactionEventHelper.GenerateFactionPawn(letter.faction, letter.map, "TMM_SuperMutant", null);
@@ -801,19 +802,20 @@ namespace TurboMegaMod
                         TMM_FactionEventsManager mgr = TMM_FactionEventsManager.Instance;
                         if (mgr != null)
                         {
-                            mgr.Schedule(new DelayedFactionTask
+                            treatment = new DelayedFactionTask
                             {
                                 kind = DelayedFactionTaskKind.WoundedMutantCheck,
                                 triggerTick = Find.TickManager.TicksGame + 60000 * 2, // 2 days
                                 map = letter.map,
                                 faction = letter.faction,
                                 pawn = injured
-                            });
+                            };
+                            mgr.Schedule(treatment);
                         }
                         Messages.Message("TMM.Event.FriendlyMutantHeal.AcceptMsg".Translate(injured.LabelShort), injured, MessageTypeDefOf.NeutralEvent);
                     }
                 }
-                letter.CompleteAndRemove();
+                letter.CompleteAndRemove(treatment == null ? QuestEndOutcome.Fail : QuestEndOutcome.Success, treatment);
             };
             accept.resolveTree = true;
             options.Add(accept);
@@ -822,7 +824,7 @@ namespace TurboMegaMod
             refuse.action = delegate
             {
                 FactionEventHelper.AdjustGoodwill(letter.faction, -5, letter.map);
-                letter.CompleteAndRemove();
+                letter.CompleteAndRemove(QuestEndOutcome.Fail);
             };
             refuse.resolveTree = true;
             options.Add(refuse);
@@ -960,7 +962,7 @@ namespace TurboMegaMod
                     letter.faction,
                     letter.threatPoints > 250f ? letter.threatPoints : 650f,
                     PawnsArrivalModeDefOf.EdgeWalkIn);
-                letter.CompleteAndRemove();
+                letter.CompleteAndRemove(QuestEndOutcome.Fail);
             };
             refuse.resolveTree = true;
             options.Add(refuse);

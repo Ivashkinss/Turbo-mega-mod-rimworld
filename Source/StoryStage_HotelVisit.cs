@@ -707,7 +707,8 @@ namespace TurboMegaMod
                 string title = StoryUtil.Format(!arrivalLabel.NullOrEmpty() ? arrivalLabel : !label.NullOrEmpty() ? label : (ctx.def != null ? ctx.def.label : "Hotel Guests Arrived"), ctx);
                 string body = StoryUtil.Format(!arrivalText.NullOrEmpty() ? arrivalText : !text.NullOrEmpty() ? text : Objective(ctx), ctx);
                 LookTargets target = (heroHandle != null && heroHandle.Pawn != null) ? new LookTargets(heroHandle.Pawn) : new LookTargets(finalGuests[0]);
-                Find.LetterStack.ReceiveLetter(title, body, LetterDefOf.NeutralEvent, target); // CHECK API
+                Find.LetterStack.ReceiveLetter(title, body, LetterDefOf.NeutralEvent, target,
+                    quest: QuestJournal.FindQuest(ctx.run.nativeQuestId));
             }
             catch (Exception ex)
             {
@@ -1467,7 +1468,8 @@ namespace TurboMegaMod
             string title = StoryUtil.Format(!label.NullOrEmpty() ? label : (ctx.def != null ? ctx.def.label : "TMM.Story.Hotel.ClosedTitle".Translate().ToString()), ctx);
             string body = "TMM.Story.Hotel.ClosedLetter".Translate(StoryUtil.Format("{COLONY}", ctx));
             LookTargets target = home != null ? new LookTargets(home.Center, home) : LookTargets.Invalid;
-            Find.LetterStack.ReceiveLetter(title, body, LetterDefOf.NeutralEvent, target); // CHECK API
+            Find.LetterStack.ReceiveLetter(title, body, LetterDefOf.NeutralEvent, target,
+                quest: QuestJournal.FindQuest(ctx.run.nativeQuestId));
         }
 
         private static IntVec3 FindGuestBedCell(Map map)

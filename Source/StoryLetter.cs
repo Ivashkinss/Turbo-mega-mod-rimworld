@@ -32,6 +32,7 @@ namespace TurboMegaMod
             let.stage = stage;
             let.gen = ctx.run.gen;
             let.kind = kind;
+            let.quest = QuestJournal.FindQuest(ctx.run.nativeQuestId);
             Find.LetterStack.ReceiveLetter(let);
         }
 
@@ -72,6 +73,7 @@ namespace TurboMegaMod
                     later.action = delegate { if (Current(run)) { Resolve(); s.Decline(run, gen); } };
                     later.resolveTree = true;
                     yield return later;
+                    if (quest != null) yield return Option_ViewInQuestsTab("TMM.Journal.Open", false);
                     yield break;
                 }
 
@@ -104,6 +106,7 @@ namespace TurboMegaMod
                     if (!StoryConditions.Holds(s, choice.requires, choice.anyOf)) opt.Disable("TMM.Story.ChoiceLocked".Translate());
                     yield return opt;
                 }
+                if (quest != null) yield return Option_ViewInQuestsTab("TMM.Journal.Open", false);
             }
         }
 
@@ -111,6 +114,14 @@ namespace TurboMegaMod
         {
             resolved = true; // before RemoveLetter: it calls Removed() synchronously
             if (InStack) Find.LetterStack.RemoveLetter(this);
+        }
+
+        internal static void RetireOffer(string storyDef, int generation)
+        {
+            if (Find.LetterStack == null) return;
+            var letters = Find.LetterStack.LettersListForReading.OfType<StoryChoiceLetter>()
+                .Where(l => l.storyQuest == storyDef && l.gen == generation && l.kind == KindOffer).ToArray();
+            foreach (var letter in letters) letter.Resolve();
         }
 
         /// Dismissed without an answer. Handled once and only for the current letter of the run.

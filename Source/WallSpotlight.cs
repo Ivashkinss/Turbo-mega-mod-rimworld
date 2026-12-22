@@ -21,7 +21,37 @@ namespace TurboMegaMod
     {
         private WallSpotlightMode mode = WallSpotlightMode.AlwaysOn;
         public WallSpotlightMode Mode { get { return mode; } }
+        public bool IsProjectingNow { get { return registeredGrid != null; } }
         private string ModeLabel { get { return ("TMM.Spotlight." + mode).Translate(); } }
+
+        public void SetMode(WallSpotlightMode newMode)
+        {
+            mode = newMode;
+            UpdateLight();
+        }
+
+        public static List<Building> CollectPlayerSpotlights(Map map)
+        {
+            var result = new List<Building>();
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("TMM_WallSpotlight");
+            if (map == null || map.listerThings == null || def == null) return result;
+            List<Thing> things = map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < things.Count; i++)
+            {
+                var b = things[i] as Building;
+                if (b != null && b.Spawned && b.Faction == Faction.OfPlayer && b.GetComp<CompWallSpotlight>() != null)
+                    result.Add(b);
+            }
+            return result;
+        }
+
+        public static int SetModeForAllOnMap(Map map, WallSpotlightMode newMode)
+        {
+            List<Building> spotlights = CollectPlayerSpotlights(map);
+            for (int i = 0; i < spotlights.Count; i++)
+                spotlights[i].GetComp<CompWallSpotlight>().SetMode(newMode);
+            return spotlights.Count;
+        }
 
         public override void PostExposeData()
         {
@@ -44,11 +74,48 @@ namespace TurboMegaMod
                     UpdateLight();
                 }
             };
+            yield return new Command_Action
+            {
+                defaultLabel = "TMM.Garrison.SpotlightAllGizmo".Translate(),
+                defaultDesc = "TMM.Garrison.SpotlightAllDesc".Translate(),
+                icon = parent.def.uiIcon,
+                action = delegate
+                {
+                    var options = new List<FloatMenuOption>();
+                    foreach (WallSpotlightMode targetMode in new[] { WallSpotlightMode.AlwaysOn, WallSpotlightMode.AutoNight, WallSpotlightMode.AlertOnly })
+                    {
+                        WallSpotlightMode chosen = targetMode;
+                        string modeName = ("TMM.Spotlight." + chosen).Translate().ToString();
+                        options.Add(new FloatMenuOption(modeName, delegate
+                        {
+                            int count = SetModeForAllOnMap(parent.Map, chosen);
+                            Messages.Message("TMM.Garrison.SpotlightAllApplied".Translate(count, modeName), MessageTypeDefOf.NeutralEvent, false);
+                        }));
+                    }
+                    Find.WindowStack.Add(new FloatMenu(options));
+                }
+            };
+            yield return new Command_Action
+            {
+                defaultLabel = "TMM.Garrison.OpenGizmo".Translate(),
+                defaultDesc = "TMM.Garrison.OpenDesc".Translate(),
+                icon = TexCommand.SquadAttack,
+                action = () => Find.WindowStack.Add(new Dialog_GarrisonConsole(parent.Map, GarrisonTab.Spotlights))
+            };
+        }
+
+        private string StatusSuffix()
+        {
+            Map map = parent.Map;
+            CompPowerTrader power = parent.GetComp<CompPowerTrader>();
+            if (map == null || !HasSupport(map) || power == null || !power.PowerOn || !FlickUtility.WantsToBeOn(parent))
+                return "TMM.Spotlight.StateOff".Translate();
+            return (ShouldProject(map) ? "TMM.Spotlight.StateActive" : "TMM.Spotlight.StateStandby").Translate();
         }
 
         public override string CompInspectStringExtra()
         {
-            return "TMM.Spotlight.Inspect".Translate(ModeLabel);
+            return "TMM.Spotlight.InspectWithState".Translate(ModeLabel, StatusSuffix());
         }
 
         private bool ShouldProject(Map map)

@@ -35,6 +35,7 @@
       <MoveSpeed>-0.05</MoveSpeed>
     </equippedStatOffsets>
     <recipeMaker>
+      <researchPrerequisite>TMM_FieldTextiles</researchPrerequisite>
       <skillRequirements>
         <Crafting>3</Crafting>
       </skillRequirements>
@@ -101,7 +102,7 @@
       <MoveSpeed>-0.10</MoveSpeed>
     </equippedStatOffsets>
     <recipeMaker>
-      <researchPrerequisite>ComplexClothing</researchPrerequisite>
+      <researchPrerequisite>TMM_FieldTextiles</researchPrerequisite>
       <skillRequirements>
         <Crafting>5</Crafting>
       </skillRequirements>

@@ -3,6 +3,167 @@
     "paused":  false,
     "tasks":  [
                   {
+                      "id":  "Codex_PromotionCeremonyArrivalFix",
+                      "state":  "accepted",
+                      "assignee":  "codex",
+                      "kind":  "implement",
+                      "taskFile":  "Delegation/Codex_PromotionCeremonyArrivalFix/TASK.md",
+                      "outputDir":  "Tools/Build/Codex_PromotionCeremonyArrivalFix",
+                      "expectedOutputs":  [
+                                              "REPORT.md"
+                                          ],
+                      "createdUtc":  "2026-12-13T11:25:00Z",
+                      "note":  "1/6 (accepted): Honoree physically walks to ceremony spot (RitualBehaviorWorker_PromotionCeremony.Tick). LivePromotionArrival PASS, ColonyRoles 46/46, GarrisonUx 28/28, SaveFixtures 4/4 on dfcefe5f."
+                  },
+                  {
+                      "id":  "Codex_BuildingClimatePanel",
+                      "state":  "accepted",
+                      "assignee":  "codex",
+                      "kind":  "implement",
+                      "afterTask":  "Codex_PromotionCeremonyArrivalFix",
+                      "taskFile":  "Delegation/Codex_BuildingClimatePanel/TASK.md",
+                      "outputDir":  "Tools/Build/Codex_BuildingClimatePanel",
+                      "expectedOutputs":  [
+                                              "REPORT.md"
+                                          ],
+                      "createdUtc":  "2026-12-13T11:25:00Z",
+                      "note":  "2/6 (accepted): Building_ClimatePanel with heating/cooling & room-scaled budget, zero lighting, PNG 256x256. LiveBuildingClimate 10+4, Farming 32/32, SaveFixtures 4/4 on 3ac999b1."
+                  },
+                  {
+                      "id":  "Codex_ConvertLetterQuestsToQuestsTab",
+                      "state":  "accepted",
+                      "assignee":  "codex",
+                      "kind":  "implement",
+                      "afterTask":  "Codex_BuildingClimatePanel",
+                      "taskFile":  "Delegation/Codex_ConvertLetterQuestsToQuestsTab/TASK.md",
+                      "outputDir":  "Tools/Build/Codex_ConvertLetterQuestsToQuestsTab",
+                      "expectedOutputs":  [
+                                              "REPORT.md"
+                                          ],
+                      "createdUtc":  "2026-12-13T11:25:00Z",
+                      "note":  "3/6 (accepted): Native Quests journal bridge for 158 StoryQuestDef & faction event letters. Code + 3061 refs built by Codex (c6ffa8db); Orchestrator completed blocked live runs: LiveQuestJournal 13/13, StoryEngine 54/54, FactionEvents PASS, SaveFixtures 4/4."
+                  },
+                  {
+                      "id":  "Codex_NuclearReactorAndUpgradeQuests",
+                      "state":  "accepted",
+                      "assignee":  "codex",
+                      "kind":  "implement",
+                      "afterTask":  "Codex_ConvertLetterQuestsToQuestsTab",
+                      "taskFile":  "Delegation/Codex_NuclearReactorAndUpgradeQuests/TASK.md",
+                      "outputDir":  "Tools/Build/Codex_NuclearReactorAndUpgradeQuests",
+                      "expectedOutputs":  [
+                                              "REPORT.md"
+                                          ],
+                      "createdUtc":  "2026-12-13T11:25:00Z",
+                      "note":  "4/6 (accepted): Unique Nuclear Reactor (max 1, 10800 W -> 36000 W via 3 Quests-tab upgrades). LiveReactor 27+8, SaveFixtures 4/4 on 939076b0."
+                  },
+                  {
+                      "id":  "Codex_WowStyleEquipmentUiAndCraftableGear",
+                      "state":  "accepted",
+                      "assignee":  "codex",
+                      "kind":  "implement",
+                      "afterTask":  "Codex_NuclearReactorAndUpgradeQuests",
+                      "taskFile":  "Delegation/Codex_WowStyleEquipmentUiAndCraftableGear/TASK.md",
+                      "outputDir":  "Tools/Build/Codex_WowStyleEquipmentUiAndCraftableGear",
+                      "expectedOutputs":  [
+                                              "REPORT.md"
+                                          ],
+                      "createdUtc":  "2026-12-13T11:25:00Z",
+                      "note":  "5/6 (accepted): WoW-style paperdoll & layer switcher + +/- replacement stat deltas + crafting recipes for all 77 serial gear items. Equipment 66/66, ColonyRoles 46/46, FactionApparel 266/266, GearUx 26/26, SaveFixtures 4/4 on e435ad20."
+                  },
+                  {
+                      "id":  "Codex_RoomCategorizedFurniturePack",
+                      "state":  "accepted",
+                      "assignee":  "codex",
+                      "kind":  "implement",
+                      "afterTask":  "Codex_WowStyleEquipmentUiAndCraftableGear",
+                      "taskFile":  "Delegation/Codex_RoomCategorizedFurniturePack/TASK.md",
+                      "outputDir":  "Tools/Build/Codex_RoomCategorizedFurniturePack",
+                      "expectedOutputs":  [
+                                              "REPORT.md"
+                                          ],
+                      "createdUtc":  "2026-12-13T11:25:00Z",
+                      "note":  "6/6 (accepted): 14 furniture items across 3 Architect tabs (Barracks, Living Room, Bedroom), 41 PNG textures. LiveRoomFurniture 97+96, SaveFixtures 4/4 on cc55edb9."
+                  },
+                  {
+                      "id":  "CodexGearUxAuditR3",
+                      "state":  "accepted",
+                      "assignee":  "codex",
+                      "kind":  "accept",
+                      "taskFile":  "Delegation/CodexGearUxAuditR3/TASK.md",
+                      "outputDir":  "Tools/Build/CodexGearUxAuditR3",
+                      "expectedOutputs":  [
+                                              "REPORT.md"
+                                          ],
+                      "createdUtc":  "2026-12-12T22:00:00Z",
+                      "note":  "Accepted by Codex (ПРИНЯТЬ) on unified DLL 9b478530f85e4f6004bd56f88451f63a8c718e928720d5f5713dc7d05360f7df: GearUx 20/20 (TargetCount CountProducts + pause thresholds + specific stockpile zones), Equipment 65/65, ColonyRoles 46/46, GarrisonUx 28/28, SaveFixtures 4/4."
+                  },
+                  {
+                      "id":  "CodexGearUxAuditR2",
+                      "state":  "rejected",
+                      "assignee":  "codex",
+                      "kind":  "accept",
+                      "taskFile":  "Delegation/CodexGearUxAuditR2/TASK.md",
+                      "outputDir":  "Tools/Build/CodexGearUxAuditR2",
+                      "expectedOutputs":  [
+                                              "REPORT.md"
+                                          ],
+                      "createdUtc":  "2026-12-12T21:28:00Z",
+                      "note":  "Rejected in R2: CountQueuedOnBenches subtracted map stock from targetCount in TargetCount mode instead of using bill.recipe.WorkerCounter.CountProducts(bill) and paused/unpauseWhenYouHave state. Fixed and queued as CodexGearUxAuditR3."
+                  },
+                  {
+                      "id":  "CodexGearUxAudit",
+                      "state":  "rejected",
+                      "assignee":  "codex",
+                      "kind":  "accept",
+                      "taskFile":  "Delegation/CodexGearUxAudit/TASK.md",
+                      "outputDir":  "Tools/Build/CodexGearUxAudit",
+                      "expectedOutputs":  [
+                                              "REPORT.md"
+                                          ],
+                      "createdUtc":  "2026-12-12T20:15:00Z",
+                      "note":  "Rejected in R1: (1) QueueMissingLoadoutBills passed flat apparel.Concat(weapons) without per-slot deduplication or queued-bill counting; (2) AvailabilityFilter only refreshed on rebuild and ignored bench bill saturation / map / stock changes; (3) Dialog_GearCompare omitted zero baseline on missing equippedStatOffsets. All 3 fixed in R2."
+                  },
+                  {
+                      "id":  "CodexGarrisonUxAuditR3",
+                      "state":  "accepted",
+                      "assignee":  "codex",
+                      "kind":  "accept",
+                      "taskFile":  "Delegation/CodexGarrisonUxAuditR3/TASK.md",
+                      "outputDir":  "Tools/Build/CodexGarrisonUxAuditR3",
+                      "expectedOutputs":  [
+                                              "REPORT.md"
+                                          ],
+                      "createdUtc":  "2026-12-12T19:42:00Z",
+                      "note":  "Accepted by Codex (ПРИНЯТЬ) on unified DLL 90c7f2492a6953173c6476f9726814b51f3b8eff7e28cb70449b2b259f4a8cf4: GarrisonUx 28/28, ColonyRoles 46/46, ColonyRanks passed, WallSpotlight 27+7, WatchtowerGuard 11+6, SaveFixtures 4/4."
+                  },
+                  {
+                      "id":  "CodexGarrisonUxAuditR2",
+                      "state":  "rejected",
+                      "assignee":  "codex",
+                      "kind":  "accept",
+                      "taskFile":  "Delegation/CodexGarrisonUxAuditR2/TASK.md",
+                      "outputDir":  "Tools/Build/CodexGarrisonUxAuditR2",
+                      "expectedOutputs":  [
+                                              "REPORT.md"
+                                          ],
+                      "createdUtc":  "2026-12-12T19:00:00Z",
+                      "note":  "Rejected in R2: Dialog_ColonyRanks / AssignRoleWithUniformDialog lacked IsFreeColonist check after arrest and rankIndex == 0 showed XML thresholds for doctor rank 0. Both fixed and queued as CodexGarrisonUxAuditR3."
+                  },
+                  {
+                      "id":  "CodexGarrisonUxAudit",
+                      "state":  "rejected",
+                      "assignee":  "codex",
+                      "kind":  "accept",
+                      "taskFile":  "Delegation/CodexGarrisonUxAudit/TASK.md",
+                      "outputDir":  "Tools/Build/CodexGarrisonUxAudit",
+                      "expectedOutputs":  [
+                                              "REPORT.md"
+                                          ],
+                      "createdUtc":  "2026-12-12T18:24:00Z",
+                      "note":  "Rejected in R1: ShiftAllApplied used {0:00}/{1:00} colon syntax unsupported by GrammarResolverSimple, and ColonyPromotion.Ready allocated MissingFor strings on alert recalculation. Both fixed and queued as CodexGarrisonUxAuditR2."
+                  },
+                  {
                       "id":  "CodexPreReleaseHighRiskAudit021",
                       "state":  "accepted",
                       "assignee":  "codex",

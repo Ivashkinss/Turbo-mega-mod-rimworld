@@ -192,13 +192,16 @@ namespace TurboMegaMod
             {
                 story.SetFlag("unlock.bos_t60_power_armor", "false"); // CHECK API
                 story.SetFlag("unlock.bos_t60_armor", "false");
+                if (!t60Recipe.researchPrerequisite.IsFinished)
+                    Find.ResearchManager.FinishProject(t60Recipe.researchPrerequisite, false, null, false);
                 bool lockedBefore = !t60Recipe.AvailableNow;
-
                 story.SetFlag("unlock.bos_t60_power_armor", "true"); // CHECK API
                 bool unlockedAfter = t60Recipe.AvailableNow;
 
                 story.SetFlag("unlock.demon_infernal_trenchcoat", "false");
                 story.SetFlag("unlock.hell_operative_coat", "false");
+                if (!coatRecipe.researchPrerequisite.IsFinished)
+                    Find.ResearchManager.FinishProject(coatRecipe.researchPrerequisite, false, null, false);
                 bool coatLockedBefore = !coatRecipe.AvailableNow;
                 story.SetFlag("unlock.demon_infernal_trenchcoat", "true");
                 bool coatUnlockedAfter = coatRecipe.AvailableNow;

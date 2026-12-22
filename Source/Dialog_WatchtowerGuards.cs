@@ -30,8 +30,18 @@ namespace TurboMegaMod
             }
             var roster = tower.Map.GetComponent<WatchtowerRoster>();
             Text.Font = GameFont.Medium;
-            Widgets.Label(new Rect(0, 0, rect.width - 40, 35), "TMM.Watchtower.GuardsGizmo".Translate());
+            Widgets.Label(new Rect(0, 0, rect.width - 400, 35), "TMM.Watchtower.GuardsGizmo".Translate());
             Text.Font = GameFont.Small;
+            if (Widgets.ButtonText(new Rect(rect.width - 392f, 2f, 152f, 30f), "TMM.Garrison.ShiftAllBtn".Translate()))
+            {
+                Find.WindowStack.Add(new FloatMenu(Dialog_GarrisonConsole.ShiftPresetOptions((start, end) =>
+                {
+                    int count = roster.SetShiftForTower(tower, start, end);
+                    Messages.Message(Dialog_GarrisonConsole.FormatShiftAppliedMessage(start, end, count), MessageTypeDefOf.NeutralEvent, false);
+                })));
+            }
+            if (Widgets.ButtonText(new Rect(rect.width - 232f, 2f, 190f, 30f), "TMM.Garrison.OpenGizmo".Translate()))
+                Find.WindowStack.Add(new Dialog_GarrisonConsole(tower.Map, GarrisonTab.Watchtowers));
             Widgets.Label(new Rect(0, 40, rect.width, 30), roster.Status(tower));
             var pawns = tower.Map.mapPawns.FreeColonistsSpawned.Where(ColonyPatrolRoute.IsEligiblePatroller)
                 .OrderBy(p => p.LabelShort).ToList();
@@ -62,14 +72,12 @@ namespace TurboMegaMod
                     : string.Format("{0:00}:00–{1:00}:00", shift.shiftStartHour, shift.shiftEndHour % 24);
                 if (Widgets.ButtonText(new Rect(195, y + 3, 140, 32), hours))
                 {
-                    Find.WindowStack.Add(new FloatMenu(new List<FloatMenuOption>
+                    Find.WindowStack.Add(new FloatMenu(Dialog_GarrisonConsole.ShiftPresetOptions((start, end) =>
                     {
-                        Preset(shift, "TMM.Patrol.ShiftPresetAllDay", 0, 24),
-                        Preset(shift, "TMM.Patrol.ShiftPresetDay", 6, 18),
-                        Preset(shift, "TMM.Patrol.ShiftPresetNight", 18, 6),
-                        Preset(shift, "TMM.Patrol.ShiftPresetMorning", 6, 14),
-                        Preset(shift, "TMM.Patrol.ShiftPresetEvening", 14, 22)
-                    }));
+                        shift.shiftStartHour = start;
+                        shift.shiftEndHour = end;
+                        shift.NormalizeShift();
+                    })));
                 }
                 string schedule = shift.allowDuringAnything ? "TMM.Patrol.ShiftModeAnything" : "TMM.Patrol.ShiftModeWorkOnly";
                 if (Widgets.ButtonText(new Rect(340, y + 3, 190, 32), schedule.Translate()))
@@ -88,16 +96,6 @@ namespace TurboMegaMod
                     Widgets.Label(new Rect(195, y + 36, list.width - 335, 26), "TMM.Watchtower.Sleep".Translate(sleep).Colorize(Color.yellow));
             }
             Widgets.EndScrollView();
-        }
-
-        private static FloatMenuOption Preset(PatrolAssignment shift, string key, int start, int end)
-        {
-            return new FloatMenuOption(key.Translate(), delegate
-            {
-                shift.shiftStartHour = start;
-                shift.shiftEndHour = end;
-                shift.NormalizeShift();
-            });
         }
     }
 }

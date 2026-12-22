@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TMM.GearUx.AvailAll>Availability: All</TMM.GearUx.AvailAll>
+  <TMM.GearUx.AvailStock>In colony stock</TMM.GearUx.AvailStock>
+  <TMM.GearUx.AvailCraftable>Craftable on bench</TMM.GearUx.AvailCraftable>
+  <TMM.GearUx.AvailResearched>Researched</TMM.GearUx.AvailResearched>
+
+  <TMM.GearUx.CompareBtn>Compare ({0}/2)</TMM.GearUx.CompareBtn>
+  <TMM.GearUx.CompareNeedTwo>Right-click any two items in the table to assign slots A and B for side-by-side comparison.</TMM.GearUx.CompareNeedTwo>
+  <TMM.GearUx.CompareTitle>Side-by-Side Gear Comparison</TMM.GearUx.CompareTitle>
+  <TMM.GearUx.CompareSetA>Compare: set as A</TMM.GearUx.CompareSetA>
+  <TMM.GearUx.CompareSetB>Compare: set as B</TMM.GearUx.CompareSetB>
+  <TMM.GearUx.CompareOpenNow>Open comparison (A vs B)</TMM.GearUx.CompareOpenNow>
+  <TMM.GearUx.CompareInfoCard>Open info card</TMM.GearUx.CompareInfoCard>
+  <TMM.GearUx.CompareColMetric>Property</TMM.GearUx.CompareColMetric>
+  <TMM.GearUx.CompareColDelta>Delta (A - B)</TMM.GearUx.CompareColDelta>
+  <TMM.GearUx.CompareCardBtn>Info</TMM.GearUx.CompareCardBtn>
+  <TMM.GearUx.CompareNoRows>No comparable numeric stats found for these two items.</TMM.GearUx.CompareNoRows>
+
+  <TMM.GearUx.OrderOneOnBench>Queue 1x craft bill on bench</TMM.GearUx.OrderOneOnBench>
+  <TMM.GearUx.OrderOneShort>Craft 1x</TMM.GearUx.OrderOneShort>
+  <TMM.GearUx.OrderOneSuccess>Queued craft bill for "{0}" on {1}.</TMM.GearUx.OrderOneSuccess>
+  <TMM.GearUx.OrderOneFail>No available workbench with an open bill slot (max 15) for "{0}".</TMM.GearUx.OrderOneFail>
+
+  <TMM.GearUx.StockHave>In stock: {0}</TMM.GearUx.StockHave>
+  <TMM.GearUx.StockMissing>Not in stock</TMM.GearUx.StockMissing>
+  <TMM.GearUx.PresetsBtn>Presets</TMM.GearUx.PresetsBtn>
+  <TMM.GearUx.PresetApplied>Applied preset "{0}".</TMM.GearUx.PresetApplied>
+  <TMM.GearUx.OrderMissingBtn>Craft missing</TMM.GearUx.OrderMissingBtn>
+  <TMM.GearUx.OrderMissingResult>Bills queued: {0} | Already worn/in stock: {1} | Unavailable on current benches: {2}.</TMM.GearUx.OrderMissingResult>
+
+  <TMM.GearUx.PresetAssault>Assault (SCAR-H + Plate Carrier)</TMM.GearUx.PresetAssault>
+  <TMM.GearUx.PresetSniper>Sniper (AWM + Tactical Softshell)</TMM.GearUx.PresetSniper>
+  <TMM.GearUx.PresetEod>EOD Sapper (M249 + Heavy EOD)</TMM.GearUx.PresetEod>
+  <TMM.GearUx.PresetOfficer>Officer (VSS + Greatcoat)</TMM.GearUx.PresetOfficer>
+  <TMM.GearUx.PresetMedic>Field Medic (P90 + Medic Pack)</TMM.GearUx.PresetMedic>
+</LanguageData>

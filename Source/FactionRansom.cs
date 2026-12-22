@@ -118,6 +118,7 @@ namespace TurboMegaMod
     {
         public List<FactionRansomEntry> entries = new List<FactionRansomEntry>();
         public int totalRansomIncome;
+        public IReadOnlyList<FactionRansomEntry> Entries { get { return entries; } }
 
         public FactionRansoms(Game game) { }
 

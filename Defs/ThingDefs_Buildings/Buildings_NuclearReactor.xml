@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>TMM_NuclearReactor</defName>
+    <label>nuclear reactor</label>
+    <description>A late-game power plant that starts at 10800 W. After construction, accept upgrades in Quests and install them at the reactor to reach 36000 W. Your colony can build a single reactor.</description>
+    <thingClass>Building</thingClass>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <blockWind>true</blockWind>
+    <blockLight>true</blockLight>
+    <canOverlapZones>false</canOverlapZones>
+    <size>(5,5)</size>
+    <rotatable>false</rotatable>
+    <bringAlongOnGravship>false</bringAlongOnGravship>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>Power</designationCategory>
+    <uiOrder>2115</uiOrder>
+    <graphicData>
+      <texPath>Things/Building/Power/TMM_NuclearReactor</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5,5)</drawSize>
+    </graphicData>
+    <uiIconPath>Things/Building/Power/TMM_NuclearReactor</uiIconPath>
+    <statBases>
+      <MaxHitPoints>900</MaxHitPoints>
+      <WorkToBuild>24000</WorkToBuild>
+      <Flammability>0.15</Flammability>
+      <Beauty>-24</Beauty>
+    </statBases>
+    <costList>
+      <Steel>680</Steel>
+      <Plasteel>160</Plasteel>
+      <ComponentIndustrial>24</ComponentIndustrial>
+      <ComponentSpacer>6</ComponentSpacer>
+    </costList>
+    <constructionSkillPrerequisite>12</constructionSkillPrerequisite>
+    <researchPrerequisites>
+      <li>TMM_ReactorEngineering</li>
+    </researchPrerequisites>
+    <placeWorkers>
+      <li>TurboMegaMod.PlaceWorker_UniqueReactor</li>
+    </placeWorkers>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>TurboMegaMod.CompPowerPlant_Reactor</compClass>
+        <basePowerConsumption>-10800</basePowerConsumption>
+        <transmitsPower>true</transmitsPower>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+    </comps>
+  </ThingDef>
+</Defs>

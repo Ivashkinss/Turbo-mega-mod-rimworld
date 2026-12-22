@@ -85,6 +85,7 @@ namespace TurboMegaMod
                 {
                     yield return built[i];
                 }
+                if (quest != null) yield return Option_ViewInQuestsTab("TMM.Journal.Open", false);
             }
         }
 
@@ -178,13 +179,38 @@ namespace TurboMegaMod
             return true;
         }
 
-        public void CompleteAndRemove()
+        internal void EnsureJournalEntry()
+        {
+            if (quest == null && !resolved && !ArchivedOnly)
+                quest = QuestJournal.Create(Label.ToString(), Text.ToString(), new QuestPart_TmmFactionDecision());
+        }
+
+        public void CompleteAndRemove(QuestEndOutcome outcome = QuestEndOutcome.Success, DelayedFactionTask followUp = null)
         {
             resolved = true;
+            if (quest != null)
+            {
+                if (quest.State == QuestState.NotYetAccepted && outcome == QuestEndOutcome.Success)
+                    quest.Accept(null);
+                if (followUp == null)
+                    QuestJournal.End(quest, outcome);
+                else
+                {
+                    followUp.journalQuestId = quest.id;
+                    var decision = quest.PartsListForReading.OfType<QuestPart_TmmFactionDecision>().FirstOrDefault();
+                    if (decision != null) decision.patient = followUp.pawn;
+                }
+            }
             if (Find.LetterStack != null)
             {
                 Find.LetterStack.RemoveLetter(this);
             }
+        }
+
+        public override void Removed()
+        {
+            base.Removed();
+            if (!resolved) QuestJournal.End(quest, QuestEndOutcome.Fail);
         }
 
         public override void ExposeData()
@@ -230,6 +256,7 @@ namespace TurboMegaMod
         public List<Pawn> pawns = new List<Pawn>();
         public float points;
         public bool completed;
+        public int journalQuestId = -1;
 
         public void ExposeData()
         {
@@ -241,6 +268,7 @@ namespace TurboMegaMod
             Scribe_Collections.Look(ref pawns, "pawns", LookMode.Reference);
             Scribe_Values.Look(ref points, "points", 0f);
             Scribe_Values.Look(ref completed, "completed", false);
+            Scribe_Values.Look(ref journalQuestId, "journalQuestId", -1);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && pawns == null)
             {
                 pawns = new List<Pawn>();
@@ -251,6 +279,7 @@ namespace TurboMegaMod
     public sealed class TMM_FactionEventsManager : GameComponent
     {
         private const int CheckIntervalTicks = 250;
+        private bool journalReconciled;
         public List<DelayedFactionTask> tasks = new List<DelayedFactionTask>();
 
         public TMM_FactionEventsManager(Game game) { }
@@ -268,6 +297,26 @@ namespace TurboMegaMod
 
         public override void GameComponentTick()
         {
+            if (!journalReconciled && Find.LetterStack != null)
+            {
+                journalReconciled = true;
+                var existing = Find.LetterStack.LettersListForReading.OfType<ChoiceLetter_TMMFactionEvent>().ToArray();
+                foreach (var letter in existing) letter.EnsureJournalEntry();
+                if (tasks != null)
+                {
+                    foreach (var task in tasks)
+                    {
+                        if (task == null || task.completed || task.kind != DelayedFactionTaskKind.WoundedMutantCheck ||
+                            QuestJournal.FindQuest(task.journalQuestId) != null) continue;
+                        var entry = QuestJournal.Create("TMM.Event.FriendlyMutantHeal.Title".Translate(),
+                            "TMM.Event.FriendlyMutantHeal.Text".Translate(task.faction == null ? "?" : task.faction.Name),
+                            new QuestPart_TmmFactionDecision { patient = task.pawn });
+                        if (entry == null) continue;
+                        task.journalQuestId = entry.id;
+                        entry.Accept(null);
+                    }
+                }
+            }
             if (tasks == null || tasks.Count == 0 || Find.TickManager == null) return;
             int now = Find.TickManager.TicksGame;
             if (now % CheckIntervalTicks != 0) return;
@@ -292,6 +341,7 @@ namespace TurboMegaMod
                     Log.Warning("[TMM] DelayedFactionTask failed (" + t.kind + "): " + ex.Message);
                 }
 
+                QuestJournal.End(QuestJournal.FindQuest(t.journalQuestId), QuestEndOutcome.Fail);
                 t.completed = true;
                 tasks.RemoveAt(i);
             }
@@ -400,7 +450,8 @@ namespace TurboMegaMod
                                 "TMM.Event.FriendlyMutantHeal.DoneTitle".Translate(),
                                 "TMM.Event.FriendlyMutantHeal.DoneText".Translate(t.pawn.LabelShort),
                                 LetterDefOf.PositiveEvent,
-                                new LookTargets(map.Parent));
+                                new LookTargets(map.Parent), QuestJournal.FindQuest(t.journalQuestId));
+                            QuestJournal.End(QuestJournal.FindQuest(t.journalQuestId), QuestEndOutcome.Success);
                         }
                         FactionEventHelper.SendPawnLeaving(t.pawn, map, t.faction);
                     }
@@ -492,14 +543,15 @@ namespace TurboMegaMod
             if (Find.LetterStack != null)
             {
                 Find.LetterStack.ReceiveLetter(letter);
+                letter.EnsureJournalEntry();
             }
             return letter;
         }
 
-        public static void SendSimpleLetter(string title, string text, LetterDef def, LookTargets targets)
+        public static void SendSimpleLetter(string title, string text, LetterDef def, LookTargets targets, Quest quest = null)
         {
             if (Find.LetterStack == null) return;
-            Find.LetterStack.ReceiveLetter(title, text, def != null ? def : LetterDefOf.NeutralEvent, targets);
+            Find.LetterStack.ReceiveLetter(title, text, def != null ? def : LetterDefOf.NeutralEvent, targets, quest: quest);
         }
 
         public static void AdjustGoodwill(Faction faction, int delta, Map map)
@@ -888,7 +940,7 @@ namespace TurboMegaMod
             {
                 FactionEventHelper.AdjustGoodwill(letter.faction, -20, letter.map);
                 Messages.Message("TMM.Event.BosTechDemand.RefuseMsg".Translate(letter.faction != null ? letter.faction.Name : "Brotherhood"), MessageTypeDefOf.NegativeEvent);
-                letter.CompleteAndRemove();
+                letter.CompleteAndRemove(QuestEndOutcome.Fail);
             };
             refuse.resolveTree = true;
             options.Add(refuse);
@@ -971,7 +1023,7 @@ namespace TurboMegaMod
             refuse.action = delegate
             {
                 FactionEventHelper.AdjustGoodwill(letter.faction, -5, letter.map);
-                letter.CompleteAndRemove();
+                letter.CompleteAndRemove(QuestEndOutcome.Fail);
             };
             refuse.resolveTree = true;
             options.Add(refuse);
@@ -1047,7 +1099,7 @@ namespace TurboMegaMod
             options.Add(trade);
 
             DiaOption decline = new DiaOption("TMM.Event.Common.Decline".Translate());
-            decline.action = delegate { letter.CompleteAndRemove(); };
+            decline.action = delegate { letter.CompleteAndRemove(QuestEndOutcome.Fail); };
             decline.resolveTree = true;
             options.Add(decline);
         }
@@ -1131,7 +1183,7 @@ namespace TurboMegaMod
                         }
                     }
                 }
-                letter.CompleteAndRemove();
+                letter.CompleteAndRemove(QuestEndOutcome.Fail);
             };
             fight.resolveTree = true;
             options.Add(fight);
@@ -1438,7 +1490,7 @@ namespace TurboMegaMod
             refuse.action = delegate
             {
                 FactionEventHelper.AdjustGoodwill(letter.faction, -5, letter.map);
-                letter.CompleteAndRemove();
+                letter.CompleteAndRemove(QuestEndOutcome.Fail);
             };
             refuse.resolveTree = true;
             options.Add(refuse);
@@ -1562,7 +1614,7 @@ namespace TurboMegaMod
             {
                 FactionEventHelper.AdjustGoodwill(letter.faction, -15, letter.map);
                 FactionEventHelper.TriggerEnemyRaid(letter.map, letter.faction, letter.threatPoints > 200f ? letter.threatPoints : 500f, PawnsArrivalModeDefOf.EdgeWalkIn);
-                letter.CompleteAndRemove();
+                letter.CompleteAndRemove(QuestEndOutcome.Fail);
             };
             refuse.resolveTree = true;
             options.Add(refuse);
@@ -1629,7 +1681,7 @@ namespace TurboMegaMod
             options.Add(hire);
 
             DiaOption decline = new DiaOption("TMM.Event.Common.Decline".Translate());
-            decline.action = delegate { letter.CompleteAndRemove(); };
+            decline.action = delegate { letter.CompleteAndRemove(QuestEndOutcome.Fail); };
             decline.resolveTree = true;
             options.Add(decline);
         }
@@ -1713,7 +1765,7 @@ namespace TurboMegaMod
             options.Add(accept);
 
             DiaOption decline = new DiaOption("TMM.Event.Common.Decline".Translate());
-            decline.action = delegate { letter.CompleteAndRemove(); };
+            decline.action = delegate { letter.CompleteAndRemove(QuestEndOutcome.Fail); };
             decline.resolveTree = true;
             options.Add(decline);
         }
@@ -1782,7 +1834,7 @@ namespace TurboMegaMod
             options.Add(buy);
 
             DiaOption decline = new DiaOption("TMM.Event.Common.Decline".Translate());
-            decline.action = delegate { letter.CompleteAndRemove(); };
+            decline.action = delegate { letter.CompleteAndRemove(QuestEndOutcome.Fail); };
             decline.resolveTree = true;
             options.Add(decline);
         }
@@ -1866,7 +1918,7 @@ namespace TurboMegaMod
             decline.action = delegate
             {
                 FactionEventHelper.AdjustGoodwill(letter.faction, -5, letter.map);
-                letter.CompleteAndRemove();
+                letter.CompleteAndRemove(QuestEndOutcome.Fail);
             };
             decline.resolveTree = true;
             options.Add(decline);

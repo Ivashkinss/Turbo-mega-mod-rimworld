@@ -1,0 +1,97 @@
+param([int]$TimeoutSeconds = 180)
+$ErrorActionPreference = 'Stop'
+$projectPath = Split-Path -Parent $PSScriptRoot
+$gamePath = Split-Path -Parent (Split-Path -Parent $projectPath)
+$compilerPath = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+$managedPath = Join-Path $PSScriptRoot 'Build\RimRef-1.6.4871\ref\net472'
+$harmonyPath = & (Join-Path $PSScriptRoot 'get_harmony_reference.ps1')
+$modDll = Join-Path $projectPath 'Assemblies\TurboMegaMod.dll'
+$installedProbe = Join-Path $projectPath 'Assemblies\TurboMegaMod.TestProbe.dll'
+$dllSha = (Get-FileHash -LiteralPath $modDll -Algorithm SHA256).Hash.ToLowerInvariant()
+
+if (Get-Process RimWorld* -ErrorAction SilentlyContinue) { throw 'Close RimWorld before running PromotionArrival probe.' }
+if (Test-Path -LiteralPath $installedProbe) { throw 'TurboMegaMod.TestProbe.dll already exists.' }
+
+$probeDll = Join-Path $PSScriptRoot 'Build\PromotionArrivalProbe.dll'
+$refs = @('mscorlib.dll','System.dll','System.Core.dll','netstandard.dll','UnityEngine.CoreModule.dll','UnityEngine.IMGUIModule.dll','Unity.Mathematics.dll','Assembly-CSharp.dll') |
+    ForEach-Object { '/reference:' + (Join-Path $managedPath $_) }
+$refs += '/reference:' + $harmonyPath
+$refs += '/reference:' + $modDll
+& $compilerPath /noconfig /nologo /target:library /optimize+ /nostdlib+ @refs ('/out:' + $probeDll) (Join-Path $projectPath 'Tests\InGamePromotionArrivalProbe.cs')
+if ($LASTEXITCODE -ne 0) { throw "Probe compile failed: $LASTEXITCODE" }
+
+$testRoot = Join-Path $projectPath ('TestRuns\LivePromotionArrival-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
+New-Item -ItemType Directory -Path (Join-Path $testRoot 'Config') -Force | Out-Null
+New-Item -ItemType Directory -Path (Join-Path $testRoot 'Saves') -Force | Out-Null
+$ids = @('ludeon.rimworld')
+foreach ($expansion in @('Royalty','Ideology','Biotech','Anomaly','Odyssey')) {
+    if (Test-Path -LiteralPath (Join-Path $gamePath ('Data\' + $expansion + '\About\About.xml'))) { $ids += 'ludeon.rimworld.' + $expansion.ToLowerInvariant() }
+}
+$ids += 'colonyproject.integrated'
+$modsXml = '<ModsConfigData><version>1.7.5000 rev1275</version><activeMods>' + (($ids | ForEach-Object { '<li>' + $_ + '</li>' }) -join '') + '</activeMods></ModsConfigData>'
+[IO.File]::WriteAllText((Join-Path $testRoot 'Config\ModsConfig.xml'), $modsXml)
+$ruLang = [regex]::Unescape('Russian (\u0420\u0443\u0441\u0441\u043a\u0438\u0439)')
+[IO.File]::WriteAllText((Join-Path $testRoot 'Config\Prefs.xml'), "<PrefsData><langFolderName>$ruLang</langFolderName><devMode>True</devMode><screenWidth>1280</screenWidth><screenHeight>800</screenHeight><fullscreen>False</fullscreen><runInBackground>True</runInBackground><volumeMaster>0</volumeMaster></PrefsData>")
+$existingColors = Join-Path $env:USERPROFILE 'AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Config\TrueTerrainColorsCache.xml'
+if (Test-Path -LiteralPath $existingColors) { Copy-Item -LiteralPath $existingColors -Destination (Join-Path $testRoot 'Config\TrueTerrainColorsCache.xml') -Force }
+
+$proc = $null
+$probeInstalled = $false
+try {
+    [IO.File]::Copy($probeDll, $installedProbe)
+    $probeInstalled = $true
+    $argsList = @(('"-savedatafolder=' + $testRoot + '"'), '-quicktest', '-tmm-promotion-arrival-fresh')
+    $stdoutPath = Join-Path $testRoot 'fresh-stdout.log'
+    $stderrPath = Join-Path $testRoot 'fresh-stderr.log'
+    $proc = Start-Process -FilePath (Join-Path $gamePath 'RimWorld.exe') -WorkingDirectory $gamePath -ArgumentList $argsList -WindowStyle Hidden -RedirectStandardOutput $stdoutPath -RedirectStandardError $stderrPath -PassThru
+    $null = $proc.Handle
+    $deadline = [DateTime]::UtcNow.AddSeconds($TimeoutSeconds)
+    $reportPath = Join-Path $testRoot 'PromotionArrivalProbe.json'
+    while (!(Test-Path -LiteralPath $reportPath)) {
+        if ($proc.WaitForExit(1000)) {
+            if (Test-Path -LiteralPath $reportPath) { break }
+            throw 'RimWorld exited before PromotionArrivalProbe.json was written.'
+        }
+        if ([DateTime]::UtcNow -gt $deadline) { throw 'Timed out waiting for PromotionArrivalProbe.json.' }
+    }
+    Start-Sleep -Seconds 2
+    if ($proc -and !$proc.HasExited) {
+        $proc.Kill()
+        if (!$proc.WaitForExit(10000)) { throw 'PromotionArrival test process did not exit.' }
+    }
+    $logText = [IO.File]::ReadAllText($stdoutPath, [Text.Encoding]::UTF8) + "`n" + [IO.File]::ReadAllText($stderrPath, [Text.Encoding]::UTF8)
+    $runtimeErrors = @([regex]::Matches($logText, '(?m)^\d+:\d+:\d+\s+(ERROR|CRIT)')).Count
+    $unresolvedReferences = @([regex]::Matches($logText, 'Could not resolve (cross-)?reference|Could not find think node with key|Could not find class|missing reference|Failed to load reference|Could not load reference')).Count
+    $gpuLost = $logText.Contains('VK_ERROR_DEVICE_LOST')
+    $probe = [IO.File]::ReadAllText($reportPath, [Text.Encoding]::UTF8) | ConvertFrom-Json
+    $passed = [bool]($probe.passed -and $runtimeErrors -eq 0 -and $unresolvedReferences -eq 0 -and !$gpuLost)
+    $summary = [ordered]@{
+        dllSha256 = $dllSha
+        profile = $testRoot
+        passed = $passed
+        fresh = [ordered]@{
+            probe = $probe
+            runtimeErrors = $runtimeErrors
+            unresolvedReferences = $unresolvedReferences
+            gpuLost = $gpuLost
+            log = $stdoutPath
+        }
+    }
+    $jsonOut = $summary | ConvertTo-Json -Depth 8
+    [IO.File]::WriteAllText((Join-Path $projectPath 'TestRuns\LivePromotionArrivalSummary.json'), $jsonOut, [Text.Encoding]::UTF8)
+    [IO.File]::WriteAllText((Join-Path $testRoot 'Summary.json'), $jsonOut, [Text.Encoding]::UTF8)
+    $jsonOut
+    if ((Get-FileHash -LiteralPath $modDll -Algorithm SHA256).Hash -ne $dllSha) { throw 'Production DLL changed during PromotionArrival tests.' }
+    if (!$passed) { throw "PromotionArrival verification failed. See $testRoot." }
+} finally {
+    try {
+        if ($proc -and !$proc.HasExited) {
+            $proc.Kill()
+            if (!$proc.WaitForExit(10000)) { throw 'PromotionArrival test process did not exit.' }
+        }
+    } finally {
+        if ($probeInstalled -and (Test-Path -LiteralPath $installedProbe)) {
+            Remove-Item -LiteralPath $installedProbe -Force
+        }
+    }
+}

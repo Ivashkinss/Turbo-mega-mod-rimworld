@@ -14,6 +14,7 @@ namespace TurboMegaMod
     public sealed class StoryQuestRun : IExposable
     {
         public string quest;
+        public int nativeQuestId = -1;
         public StoryQuestStatus status;
         public int stage = -1;
         public string stageKey;          // stable key of the current stage (StoryStage.key or its index); survives reordered XML
@@ -34,6 +35,7 @@ namespace TurboMegaMod
         public void ExposeData()
         {
             Scribe_Values.Look(ref quest, "quest");
+            Scribe_Values.Look(ref nativeQuestId, "TMM_nativeQuestId", -1);
             Scribe_Values.Look(ref status, "status", StoryQuestStatus.Offered);
             Scribe_Values.Look(ref stage, "stage", -1);
             Scribe_Values.Look(ref stageKey, "stageKey");
@@ -119,6 +121,8 @@ namespace TurboMegaMod
             r.offeredTick = Find.TickManager.TicksGame;
             r.needsLetter = false;
             lastOfferTick = r.offeredTick;
+            r.nativeQuestId = -1;
+            QuestJournal.SyncStory(Context(r));
             StoryChoiceLetter.Send(Context(r), -1, StoryChoiceLetter.KindOffer);
             return r;
         }
@@ -128,6 +132,7 @@ namespace TurboMegaMod
         {
             if (r == null || r.status != StoryQuestStatus.Offered || r.gen != letterGen || r.Def == null) return false;
             r.status = StoryQuestStatus.Active;
+            StoryChoiceLetter.RetireOffer(r.quest, letterGen);
             StartStage(r, 0);
             return true;
         }
@@ -139,6 +144,7 @@ namespace TurboMegaMod
             r.status = StoryQuestStatus.Declined;
             r.gen++;
             r.cooldownUntilTick = Find.TickManager.TicksGame + (int)((d == null ? 3f : d.offerCooldownDays) * GenDate.TicksPerDay);
+            QuestJournal.SyncStory(Context(r));
             return true;
         }
 
@@ -186,6 +192,7 @@ namespace TurboMegaMod
             r.vars.Clear();
             StoryStage st = d.stages[index];
             lastMechanic = st.Mechanic;
+            QuestJournal.SyncStory(Context(r));
             st.Start(Context(r));
         }
 
@@ -263,6 +270,7 @@ namespace TurboMegaMod
             r.finishedTick = Find.TickManager.TicksGame;
             StoryRelationRestorer.CheckOrphansIfPresent();
             SetFlag("q." + r.quest, r.outcome ?? (status == StoryQuestStatus.Failed ? "failed" : "done"));
+            QuestJournal.SyncStory(Context(r));
             if (d != null && status == StoryQuestStatus.Completed)
                 foreach (StoryEffect e in d.onComplete) ApplySafe(e, Context(r));
         }
@@ -278,6 +286,7 @@ namespace TurboMegaMod
             r.gen++;
             r.finishedTick = Find.TickManager.TicksGame;
             r.history.Add("disabled:" + why);
+            QuestJournal.End(QuestJournal.FindQuest(r.nativeQuestId), QuestEndOutcome.Fail);
             StoryRelationRestorer.CheckOrphansIfPresent();
         }
 
@@ -287,6 +296,8 @@ namespace TurboMegaMod
         {
             reconciled = true;
             var live = Find.LetterStack == null ? new List<StoryChoiceLetter>() : Find.LetterStack.LettersListForReading.OfType<StoryChoiceLetter>().ToList();
+            var liveDeliveries = Find.LetterStack == null ? new List<ChoiceLetter_StoryDeliver>() :
+                Find.LetterStack.LettersListForReading.OfType<ChoiceLetter_StoryDeliver>().ToList();
             foreach (StoryQuestRun r in runs.ToList())
             {
                 if (r.status != StoryQuestStatus.Offered && r.status != StoryQuestStatus.Active) continue;
@@ -303,6 +314,11 @@ namespace TurboMegaMod
                     if (r.pendingChoice && !live.Any(l => l.storyQuest == r.quest && l.gen == r.gen)) r.needsLetter = true;
                 }
                 else if (!live.Any(l => l.storyQuest == r.quest && l.gen == r.gen)) r.needsLetter = true;
+                Quest entry = QuestJournal.SyncStory(Context(r));
+                foreach (StoryChoiceLetter l in live)
+                    if (l.storyQuest == r.quest && l.gen == r.gen) l.quest = entry;
+                foreach (ChoiceLetter_StoryDeliver l in liveDeliveries)
+                    if (l.questDefName == r.quest && l.runGen == r.gen) l.quest = entry;
             }
             StoryRelationRestorer.CheckOrphansIfPresent();
         }

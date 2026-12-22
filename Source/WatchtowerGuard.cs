@@ -105,17 +105,60 @@ namespace TurboMegaMod
             duties.RemoveAll(d => d.tower == tower);
         }
 
-        public string Status(Building tower)
+        public IReadOnlyList<GuardDuty> Duties { get { return duties; } }
+
+        public int AssignedCount(Building tower)
         {
+            if (tower == null) return 0;
             int assigned = 0;
+            foreach (var duty in duties)
+                if (duty.tower == tower) assigned++;
+            return assigned;
+        }
+
+        public int ActiveShiftCount(Building tower)
+        {
+            if (tower == null) return 0;
             int active = 0;
+            foreach (var duty in duties)
+                if (duty.tower == tower && duty.shift.IsOnShift()) active++;
+            return active;
+        }
+
+        public int SetShiftForTower(Building tower, int startHour, int endHour)
+        {
+            if (tower == null) return 0;
+            int updated = 0;
             foreach (var duty in duties)
             {
                 if (duty.tower != tower) continue;
-                assigned++;
-                if (duty.shift.IsOnShift()) active++;
+                duty.shift.shiftStartHour = startHour;
+                duty.shift.shiftEndHour = endHour;
+                duty.shift.NormalizeShift();
+                updated++;
             }
-            return "TMM.Watchtower.GuardStatus".Translate(assigned, active, tower.GetComp<CompWatchtower>().Props.maxOccupants);
+            return updated;
+        }
+
+        public int CopyShiftToTower(Building tower, PatrolAssignment source)
+        {
+            if (tower == null || source == null) return 0;
+            int updated = 0;
+            foreach (var duty in duties)
+            {
+                if (duty.tower != tower) continue;
+                duty.shift.CopyFrom(source);
+                updated++;
+            }
+            return updated;
+        }
+
+        public string Status(Building tower)
+        {
+            return "TMM.Watchtower.GuardStatus".Translate(
+                AssignedCount(tower),
+                ActiveShiftCount(tower),
+                tower.GetComp<CompWatchtower>().Props.maxOccupants);
         }
 
         public IntVec3 FindPost(Pawn pawn, Building tower)

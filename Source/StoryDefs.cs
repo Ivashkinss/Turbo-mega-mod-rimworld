@@ -241,7 +241,8 @@ namespace TurboMegaMod
         {
             if (Find.TickManager.TicksGame < ctx.run.stageUntilTick) return null;
             if (!text.NullOrEmpty())
-                Find.LetterStack.ReceiveLetter(StoryUtil.Format(label, ctx), StoryUtil.Format(text, ctx), LetterDefOf.NeutralEvent);
+                Find.LetterStack.ReceiveLetter(StoryUtil.Format(label, ctx), StoryUtil.Format(text, ctx),
+                    LetterDefOf.NeutralEvent, LookTargets.Invalid, quest: QuestJournal.FindQuest(ctx.run.nativeQuestId));
             return "done";
         }
 
@@ -262,7 +263,8 @@ namespace TurboMegaMod
         public override void Start(StoryContext ctx)
         {
             if (StoryHotelGate.ReadyHome(false) != null || text.NullOrEmpty()) return;
-            Find.LetterStack.ReceiveLetter(StoryUtil.Format(label, ctx), StoryUtil.Format(text, ctx), LetterDefOf.NeutralEvent);
+            Find.LetterStack.ReceiveLetter(StoryUtil.Format(label, ctx), StoryUtil.Format(text, ctx),
+                LetterDefOf.NeutralEvent, LookTargets.Invalid, quest: QuestJournal.FindQuest(ctx.run.nativeQuestId));
         }
 
         public override string Tick(StoryContext ctx) { return StoryHotelGate.ReadyHome(false) != null ? "ready" : null; }

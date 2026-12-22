@@ -136,6 +136,7 @@ namespace TurboMegaMod
 
                 yield return deliver;
                 yield return Option_Postpone; // CHECK API
+                if (quest != null) yield return Option_ViewInQuestsTab("TMM.Journal.Open", false);
             }
         }
 
@@ -313,7 +314,8 @@ namespace TurboMegaMod
 
                 string title = StoryUtil.Format(!label.NullOrEmpty() ? label : (ctx.def != null ? ctx.def.label : "TMM.Story.Deliver.CaravanTitle".Translate().ToString()), ctx);
                 string body = BuildSettlementLetterText(ctx, target);
-                Find.LetterStack.ReceiveLetter(title, body, LetterDefOf.NeutralEvent, new LookTargets(target)); // CHECK API
+                Find.LetterStack.ReceiveLetter(title, body, LetterDefOf.NeutralEvent, new LookTargets(target),
+                    quest: QuestJournal.FindQuest(ctx.run.nativeQuestId));
             }
         }
 
@@ -792,6 +794,7 @@ namespace TurboMegaMod
             letter.requiredCount = displayCount;
             letter.deadlineTick = deadline;
             letter.lookTargets = new LookTargets(pinnedMap.Center, pinnedMap);
+            letter.quest = QuestJournal.FindQuest(ctx.run.nativeQuestId);
 
             Find.LetterStack.ReceiveLetter(letter); // CHECK API
         }

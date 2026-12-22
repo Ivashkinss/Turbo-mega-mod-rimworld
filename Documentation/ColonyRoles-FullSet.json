@@ -1,259 +1,323 @@
-﻿{
-    "component":  "ColonyRoles",
-    "originalComponentActive":  false,
-    "fullUserModSet":  true,
-    "gameVersion":  "1.7.5000 rev1275",
-    "localization":  {
-                         "keyed":  3455,
-                         "scalarFields":  4160,
-                         "grammarLines":  94,
-                         "displayPatches":  12,
-                         "passed":  true,
-                         "errors":  [
-
-                                    ]
-                     },
-    "mapActivity":  {
-                        "mapLoaded":  true,
-                        "observedActiveSeconds":  30,
-                        "framesAdvanced":  4161,
-                        "ticksAdvanced":  1741,
-                        "newsWindowsDismissedInTest":  0
-                    },
-    "settingsUi":  {
-                       "passed":  true,
-                       "visualLayoutInspected":  false
-                   },
-    "odysseyGrammar":  {
-                           "passed":  true,
-                           "odysseyActive":  true,
-                           "checks":  252,
-                           "errors":  [
-
-                                      ]
-                       },
-    "runtimeErrors":  0,
-    "knownExternalRuntimeErrors":  0,
-    "unexpectedRuntimeErrors":  0,
-    "knownExternalMessages":  [
-
-                              ],
-    "gpuLost":  false,
-    "visualUiVerified":  false,
-    "stoppedByTest":  true,
-    "productionAssemblySha256":  "23e829bc6999d5992b43eaa4d6ca63414565f5b9a3077498c335d27bffa7a9a9",
-    "colonyRoles":  {
-                        "passed":  true,
-                        "checksCount":  34,
-                        "checks":  [
-                                       {
-                                           "name":  "ComponentExists",
-                                           "passed":  true,
-                                           "expected":  "True",
-                                           "actual":  "True"
-                                       },
-                                       {
-                                           "name":  "SevenRoles",
-                                           "passed":  true,
-                                           "expected":  "7",
-                                           "actual":  "7"
-                                       },
-                                       {
-                                           "name":  "TwentyFourRanks",
-                                           "passed":  true,
-                                           "expected":  "24",
-                                           "actual":  "24"
-                                       },
-                                       {
-                                           "name":  "TrooperHasSixRanks",
-                                           "passed":  true,
-                                           "expected":  "6",
-                                           "actual":  "6"
-                                       },
-                                       {
-                                           "name":  "LieutenantHasAura",
-                                           "passed":  true,
-                                           "expected":  "aura",
-                                           "actual":  "9"
-                                       },
-                                       {
-                                           "name":  "ChefLabelTranslated",
-                                           "passed":  true,
-                                           "expected":  "label",
-                                           "actual":  "С€РµС„-РїРѕРІР°СЂ"
-                                       },
-                                       {
-                                           "name":  "CookingToPriority1",
-                                           "passed":  true,
-                                           "expected":  "1",
-                                           "actual":  "1"
-                                       },
-                                       {
-                                           "name":  "OtherTopWorkDropsTo2",
-                                           "passed":  true,
-                                           "expected":  "2",
-                                           "actual":  "2"
-                                       },
-                                       {
-                                           "name":  "ManualPrioritiesEnabled",
-                                           "passed":  true,
-                                           "expected":  "True",
-                                           "actual":  "True"
-                                       },
-                                       {
-                                           "name":  "CookRankZero",
-                                           "passed":  true,
-                                           "expected":  "rank 0",
-                                           "actual":  "0"
-                                       },
-                                       {
-                                           "name":  "HuntingToPriority1",
-                                           "passed":  true,
-                                           "expected":  "1",
-                                           "actual":  "1"
-                                       },
-                                       {
-                                           "name":  "ClearRemovesRole",
-                                           "passed":  true,
-                                           "expected":  "none",
-                                           "actual":  "none"
-                                       },
-                                       {
-                                           "name":  "CivilGroupOnlyCivil",
-                                           "passed":  true,
-                                           "expected":  "cook+farmer",
-                                           "actual":  "2"
-                                       },
-                                       {
-                                           "name":  "CivilSortedByRank",
-                                           "passed":  true,
-                                           "expected":  "chef first",
-                                           "actual":  "Thatch"
-                                       },
-                                       {
-                                           "name":  "MilitaryGroupOnlyTrooper",
-                                           "passed":  true,
-                                           "expected":  "trooper",
-                                           "actual":  "1"
-                                       },
-                                       {
-                                           "name":  "GroupedWithoutSelectionHidesPortraits",
-                                           "passed":  true,
-                                           "expected":  "0",
-                                           "actual":  "0"
-                                       },
-                                       {
-                                           "name":  "ShowAllRestores",
-                                           "passed":  true,
-                                           "expected":  "3",
-                                           "actual":  "3"
-                                       },
-                                       {
-                                           "name":  "DiagCookPartRegistered",
-                                           "passed":  true,
-                                           "expected":  "True",
-                                           "actual":  "StatPart_ColonyRank"
-                                       },
-                                       {
-                                           "name":  "DiagRankStat",
-                                           "passed":  true,
-                                           "expected":  "stats",
-                                           "actual":  "CookSpeed=0.05"
-                                       },
-                                       {
-                                           "name":  "DiagExplanation",
-                                           "passed":  true,
-                                           "expected":  "",
-                                           "actual":  "Р¤Р°РєС‚РѕСЂС‹ РЅР°РІС‹РєРѕРІ |     РљСѓР»РёРЅР°СЂРёСЏ (0): +0.0 | Р¤Р°РєС‚РѕСЂС‹ Р·РґРѕСЂРѕРІСЊСЏ |     Р Р°Р±РѕС‚Р°: +0.0 (100%, РІР»РёСЏРЅРёРµ 16x, РјР°РєСЃРёРјР°Р»СЊРЅРѕ 150%) |     Р—СЂРµРЅРёРµ: +0.0 (100%, РІР»РёСЏРЅРёРµ 4x, РјР°РєСЃРёРјР°Р»СЊРЅРѕ 150%) |  | Р—РІР°РЅРёРµ: +5% | РџРѕСЃС‚РѕР±СЂР°Р±РѕС‚РєР°: 0.0 =\u003e 40% | РџРѕСЃС‚РѕР±СЂР°Р±РѕС‚РєР°В вЂ” РґСЂСѓРіРёРµ С„Р°РєС‚РѕСЂС‹ |     РћР±С‰Р°СЏ СЃРєРѕСЂРѕСЃС‚СЊ СЂР°Р±РѕС‚С‹: x120% |  | РС‚РѕРіРѕ: 53%"
-                                       },
-                                       {
-                                           "name":  "RankAddsCookSpeed",
-                                           "passed":  true,
-                                           "expected":  "+0.05",
-                                           "actual":  "0.05000001"
-                                       },
-                                       {
-                                           "name":  "PrideThoughtActive",
-                                           "passed":  true,
-                                           "expected":  "True",
-                                           "actual":  "checked"
-                                       },
-                                       {
-                                           "name":  "AuraCoversNearbyTrooper",
-                                           "passed":  true,
-                                           "expected":  "aura",
-                                           "actual":  "aura"
-                                       },
-                                       {
-                                           "name":  "AuraAddsAccuracy",
-                                           "passed":  true,
-                                           "expected":  "+0.03",
-                                           "actual":  "0.03000003"
-                                       },
-                                       {
-                                           "name":  "CommanderThoughtActive",
-                                           "passed":  true,
-                                           "expected":  "True",
-                                           "actual":  "checked"
-                                       },
-                                       {
-                                           "name":  "NoAuraForCommanderHimself",
-                                           "passed":  true,
-                                           "expected":  "none",
-                                           "actual":  "none"
-                                       },
-                                       {
-                                           "name":  "PromoteGizmoDisabledWhenNotReady",
-                                           "passed":  true,
-                                           "expected":  "disabled",
-                                           "actual":  "True"
-                                       },
-                                       {
-                                           "name":  "ReadyWhenRequirementsMet",
-                                           "passed":  true,
-                                           "expected":  "True",
-                                           "actual":  "ready"
-                                       },
-                                       {
-                                           "name":  "PromoteGizmoEnabledWhenReady",
-                                           "passed":  true,
-                                           "expected":  "enabled",
-                                           "actual":  "False"
-                                       },
-                                       {
-                                           "name":  "PromotedToRank1",
-                                           "passed":  true,
-                                           "expected":  "1",
-                                           "actual":  "1"
-                                       },
-                                       {
-                                           "name":  "PromotedThoughtGained",
-                                           "passed":  true,
-                                           "expected":  "memory",
-                                           "actual":  "checked"
-                                       },
-                                       {
-                                           "name":  "WitnessThoughtGained",
-                                           "passed":  true,
-                                           "expected":  "memory",
-                                           "actual":  "checked"
-                                       },
-                                       {
-                                           "name":  "RoleGizmoShowsRole",
-                                           "passed":  true,
-                                           "expected":  "gizmo with role label",
-                                           "actual":  "Р РѕР»СЊ: РџРѕРІР°СЂ вЂ” РџРѕРјРѕС‰РЅРёРє РїРѕРІР°СЂР°"
-                                       },
-                                       {
-                                           "name":  "SaveWritten",
-                                           "passed":  true,
-                                           "expected":  "True",
-                                           "actual":  "checked"
-                                       }
-                                   ],
-                        "errors":  [
-
-                                   ]
-                    },
-    "passed":  true
+{
+  "component": "ColonyRoles",
+  "originalComponentActive": false,
+  "fullUserModSet": true,
+  "gameVersion": "1.7.5000 rev1275",
+  "localization": {
+    "keyed": 4043,
+    "scalarFields": 4582,
+    "grammarLines": 94,
+    "displayPatches": 12,
+    "passed": true,
+    "errors": []
+  },
+  "mapActivity": {
+    "mapLoaded": true,
+    "observedActiveSeconds": 30,
+    "framesAdvanced": 4097,
+    "ticksAdvanced": 1735,
+    "newsWindowsDismissedInTest": 0
+  },
+  "settingsUi": {
+    "passed": true,
+    "visualLayoutInspected": false
+  },
+  "odysseyGrammar": {
+    "passed": true,
+    "odysseyActive": true,
+    "checks": 252,
+    "errors": []
+  },
+  "runtimeErrors": 0,
+  "knownExternalRuntimeErrors": 0,
+  "unexpectedRuntimeErrors": 0,
+  "knownExternalMessages": [],
+  "gpuLost": false,
+  "visualUiVerified": false,
+  "stoppedByTest": true,
+  "productionAssemblySha256": "e435ad205d6cdab425b48f9e8bfa9296ea0b5308822469aac5e7703f4a594035",
+  "colonyRoles": {
+    "passed": true,
+    "checksCount": 46,
+    "checks": [
+      {
+        "name": "ComponentExists",
+        "passed": true,
+        "expected": "True",
+        "actual": "True"
+      },
+      {
+        "name": "SevenRoles",
+        "passed": true,
+        "expected": "7",
+        "actual": "7"
+      },
+      {
+        "name": "TwentyFourRanks",
+        "passed": true,
+        "expected": "24",
+        "actual": "24"
+      },
+      {
+        "name": "TrooperHasSixRanks",
+        "passed": true,
+        "expected": "6",
+        "actual": "6"
+      },
+      {
+        "name": "LieutenantHasAura",
+        "passed": true,
+        "expected": "aura",
+        "actual": "9"
+      },
+      {
+        "name": "ChefLabelTranslated",
+        "passed": true,
+        "expected": "label",
+        "actual": "шеф-повар"
+      },
+      {
+        "name": "CookingToPriority1",
+        "passed": true,
+        "expected": "1",
+        "actual": "1"
+      },
+      {
+        "name": "OtherTopWorkDropsTo2",
+        "passed": true,
+        "expected": "2",
+        "actual": "2"
+      },
+      {
+        "name": "ManualPrioritiesEnabled",
+        "passed": true,
+        "expected": "True",
+        "actual": "True"
+      },
+      {
+        "name": "CookRankZero",
+        "passed": true,
+        "expected": "rank 0",
+        "actual": "0"
+      },
+      {
+        "name": "HuntingToPriority1",
+        "passed": true,
+        "expected": "1",
+        "actual": "1"
+      },
+      {
+        "name": "ClearRemovesRole",
+        "passed": true,
+        "expected": "none",
+        "actual": "none"
+      },
+      {
+        "name": "CivilGroupOnlyCivil",
+        "passed": true,
+        "expected": "cook+farmer",
+        "actual": "2"
+      },
+      {
+        "name": "CivilSortedByRank",
+        "passed": true,
+        "expected": "chef first",
+        "actual": "Isabel"
+      },
+      {
+        "name": "MilitaryGroupOnlyTrooper",
+        "passed": true,
+        "expected": "trooper",
+        "actual": "1"
+      },
+      {
+        "name": "GroupedWithoutSelectionHidesPortraits",
+        "passed": true,
+        "expected": "0",
+        "actual": "0"
+      },
+      {
+        "name": "ShowAllRestores",
+        "passed": true,
+        "expected": "4",
+        "actual": "4"
+      },
+      {
+        "name": "DiagCookPartRegistered",
+        "passed": true,
+        "expected": "True",
+        "actual": "StatPart_ColonyRank"
+      },
+      {
+        "name": "DiagRankStat",
+        "passed": true,
+        "expected": "stats",
+        "actual": "CookSpeed=0.05"
+      },
+      {
+        "name": "DiagExplanation",
+        "passed": true,
+        "expected": "",
+        "actual": "Факторы навыков |     Кулинария (4): +4.0 | Факторы здоровья |     Работа: +0.0 (100%, влияние 16x, максимально 150%) |     Зрение: +0.0 (100%, влияние 4x, максимально 150%) |  | Звание: +5% | Постобработка: 4.0 => 64% | Постобработка — другие факторы |     Общая скорость работы: x100% |  | Итого: 69%"
+      },
+      {
+        "name": "RankAddsCookSpeed",
+        "passed": true,
+        "expected": "+0.05",
+        "actual": "0.05000001"
+      },
+      {
+        "name": "PrideThoughtActive",
+        "passed": true,
+        "expected": "True",
+        "actual": "checked"
+      },
+      {
+        "name": "AuraCoversNearbyTrooper",
+        "passed": true,
+        "expected": "aura",
+        "actual": "aura"
+      },
+      {
+        "name": "AuraAddsAccuracy",
+        "passed": true,
+        "expected": "+0.03",
+        "actual": "0.03000003"
+      },
+      {
+        "name": "CommanderThoughtActive",
+        "passed": true,
+        "expected": "True",
+        "actual": "checked"
+      },
+      {
+        "name": "NoAuraForCommanderHimself",
+        "passed": true,
+        "expected": "none",
+        "actual": "none"
+      },
+      {
+        "name": "PromoteGizmoDisabledWhenNotReady",
+        "passed": true,
+        "expected": "disabled",
+        "actual": "True"
+      },
+      {
+        "name": "ReadyWhenRequirementsMet",
+        "passed": true,
+        "expected": "True",
+        "actual": "ready"
+      },
+      {
+        "name": "PromoteGizmoEnabledWhenReady",
+        "passed": true,
+        "expected": "enabled",
+        "actual": "False"
+      },
+      {
+        "name": "PromotedToRank1",
+        "passed": true,
+        "expected": "1",
+        "actual": "1"
+      },
+      {
+        "name": "PromotedThoughtGained",
+        "passed": true,
+        "expected": "memory",
+        "actual": "checked"
+      },
+      {
+        "name": "WitnessThoughtGained",
+        "passed": true,
+        "expected": "memory",
+        "actual": "checked"
+      },
+      {
+        "name": "RoleGizmoShowsRole",
+        "passed": true,
+        "expected": "gizmo with role label",
+        "actual": "Роль: Повар — Помощник повара"
+      },
+      {
+        "name": "UniformPolicyAppliedFromDefault",
+        "passed": true,
+        "expected": "rank policy",
+        "actual": "Штурмовик: Рядовой"
+      },
+      {
+        "name": "UniformPolicyForbidsBoth",
+        "passed": true,
+        "expected": "not allowed by the list",
+        "actual": "checked"
+      },
+      {
+        "name": "NothingIsTakenOffWithoutUniformPiece",
+        "passed": true,
+        "expected": "no RemoveApparel",
+        "actual": "no job"
+      },
+      {
+        "name": "OrdinaryHelmetGivesWayToUniform",
+        "passed": true,
+        "expected": "helmet off or uniform helmet on",
+        "actual": "RemoveApparel Apparel_AdvancedHelmet score=0.775 reach=True danger=Some storage=True forbidden=False traits=Undergrounder/Beauty quality=Normal ideo=Рогийская Вера lent=False"
+      },
+      {
+        "name": "UniformHelmetIsChosen",
+        "passed": true,
+        "expected": "Wear simple helmet",
+        "actual": "Wear Apparel_SimpleHelmet"
+      },
+      {
+        "name": "SignatureStaysOnAfterChange",
+        "passed": true,
+        "expected": "costume worn, no RemoveApparel",
+        "actual": "no job"
+      },
+      {
+        "name": "OtherColonistDoesNotTakeIt",
+        "passed": true,
+        "expected": "not the costume",
+        "actual": "no job"
+      },
+      {
+        "name": "PlayersOwnPolicyWorksAsVanilla",
+        "passed": true,
+        "expected": "RemoveApparel",
+        "actual": "RemoveApparel Apparel_SimpleHelmet"
+      },
+      {
+        "name": "PromotionKeepsOwnPolicy",
+        "passed": true,
+        "expected": "TMM probe strict",
+        "actual": "TMM probe strict"
+      },
+      {
+        "name": "PromotionKeepsReturnToDefault",
+        "passed": true,
+        "expected": "Что угодно",
+        "actual": "Что угодно"
+      },
+      {
+        "name": "PromotionMovesRankPolicy",
+        "passed": true,
+        "expected": "next rank policy",
+        "actual": "Штурмовик: Сержант"
+      },
+      {
+        "name": "PolicyEditSurvivesResync",
+        "passed": true,
+        "expected": "hat allowed, vest forbidden",
+        "actual": "checked"
+      },
+      {
+        "name": "SaveWritten",
+        "passed": true,
+        "expected": "True",
+        "actual": "checked"
+      }
+    ],
+    "errors": []
+  },
+  "passed": true
 }

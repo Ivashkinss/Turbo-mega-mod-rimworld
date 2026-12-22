@@ -1674,6 +1674,8 @@ namespace TurboMegaMod
         private static readonly Color SlotBorderColor = new Color(0.45f, 0.48f, 0.52f, 1.0f);
         private static readonly Color MiniModBg = new Color(0.15f, 0.16f, 0.18f, 0.95f);
 
+        private string torsoLayer = "shell";
+
         public ITab_TMM_Equipment()
         {
             size = new Vector2(540f, 560f);
@@ -1722,71 +1724,54 @@ namespace TurboMegaMod
             Text.Font = GameFont.Small;
 
             float topY = rect.y + 34f;
-            float slotSize = 62f;
-            float rowStep = 70f;
+            const float slotSize = 62f;
+            const float rowStep = 82f;
 
-            // Classify worn apparel into paperdoll slots
-            Apparel head = FindSlotApparel(pawn, "head");
-            Apparel eyes = FindSlotApparel(pawn, "eyes");
-            Apparel skinTorso = FindSlotApparel(pawn, "skin");
-            Apparel midTorso = FindSlotApparel(pawn, "middle");
-            Apparel shellTorso = FindSlotApparel(pawn, "shell");
-            Apparel legs = FindSlotApparel(pawn, "legs");
-            Apparel belt = FindSlotApparel(pawn, "belt");
-            Apparel backpack = FindSlotApparel(pawn, "backpack");
-            Apparel powerArmor = FindSlotApparel(pawn, "powerarmor");
+            float leftX = rect.x + 10f;
+            DrawEquipmentSlot(new Rect(leftX, topY + 18f, slotSize, slotSize),
+                FindSlotApparel(pawn, "head"), EquipmentPaperDoll.SlotLabel("head"), pawn, true, "head");
+            DrawEquipmentSlot(new Rect(leftX, topY + 18f + rowStep, slotSize, slotSize),
+                FindSlotApparel(pawn, "eyes"), EquipmentPaperDoll.SlotLabel("eyes"), pawn, true, "eyes");
+            DrawEquipmentSlot(new Rect(leftX, topY + 18f + rowStep * 2f, slotSize, slotSize),
+                FindSlotApparel(pawn, "legs"), EquipmentPaperDoll.SlotLabel("legs"), pawn, true, "legs");
 
-            // LEFT COLUMN: Head, Eyes, Torso (Skin, Middle, Shell + Mod)
-            float leftX = rect.x + 8f;
-            DrawEquipmentSlot(new Rect(leftX, topY + rowStep * 0f, slotSize, slotSize), head, "TMM_Slot_Head".Translate(), pawn, true, "head");
-            DrawEquipmentSlot(new Rect(leftX, topY + rowStep * 1f, slotSize, slotSize), eyes, "TMM_Slot_Eyes".Translate(), pawn, true, "eyes");
-            DrawEquipmentSlot(new Rect(leftX, topY + rowStep * 2f, slotSize, slotSize), skinTorso, "TMM_Slot_Skin".Translate(), pawn, true, "skin");
-            DrawEquipmentSlot(new Rect(leftX, topY + rowStep * 3f, slotSize, slotSize), midTorso, "TMM_Slot_Middle".Translate(), pawn, true, "middle");
-            DrawEquipmentSlot(new Rect(leftX, topY + rowStep * 4f, slotSize, slotSize), shellTorso, "TMM_Slot_Shell".Translate(), pawn, true, "shell");
+            float rightX = rect.xMax - slotSize - 10f;
+            DrawEquipmentSlot(new Rect(rightX, topY + 18f, slotSize, slotSize),
+                FindSlotApparel(pawn, "backpack"), EquipmentPaperDoll.SlotLabel("backpack"), pawn, true, "backpack");
+            DrawEquipmentSlot(new Rect(rightX, topY + 18f + rowStep, slotSize, slotSize),
+                FindSlotApparel(pawn, "belt"), EquipmentPaperDoll.SlotLabel("belt"), pawn, true, "belt");
 
-            // Apparel Mod mini-slot next to Shell
-            DrawApparelModSlot(new Rect(leftX + slotSize + 8f, topY + rowStep * 4f + 15f, 32f, 32f), shellTorso, pawn);
+            float centerX = rect.x + 89f;
+            float centerWidth = rect.width - 178f;
+            EquipmentPaperDoll.DrawPortrait(new Rect(centerX, topY + 4f, centerWidth, 134f), pawn);
+            torsoLayer = EquipmentPaperDoll.DrawLayers(new Rect(centerX, topY + 142f, centerWidth, 30f), torsoLayer);
 
-            // CENTER PAPERDOLL PORTRAIT & STATS
-            float centerW = 210f;
-            float centerX = rect.x + (rect.width - centerW) * 0.5f;
-            Rect portraitBox = new Rect(centerX + 35f, topY + 12f, 140f, 175f);
-            Widgets.DrawBoxSolid(portraitBox, new Color(0.12f, 0.13f, 0.15f, 0.9f));
-            GUI.color = SlotBorderColor;
-            Widgets.DrawBox(portraitBox, 1);
-            GUI.color = Color.white;
-
-            RenderTexture portrait = PortraitsCache.Get(pawn, new Vector2(portraitBox.width, portraitBox.height), Rot4.South, default(Vector3), 1.15f); // CHECK API
-            if (portrait != null)
-            {
-                GUI.DrawTexture(portraitBox.ContractedBy(4f), portrait, ScaleMode.ScaleToFit);
-            }
-
-            // Stats summary box under portrait
-            Rect statsBox = new Rect(centerX - 14f, topY + 188f, centerW + 28f, 155f);
-            Widgets.DrawBoxSolid(statsBox, new Color(0.14f, 0.15f, 0.17f, 0.85f));
-            GUI.color = SlotBorderColor;
-            Widgets.DrawBox(statsBox, 1);
-            GUI.color = Color.white;
-
-            Rect st = statsBox.ContractedBy(8f);
+            Apparel selected = FindSlotApparel(pawn, torsoLayer);
+            string label = EquipmentPaperDoll.SlotLabel(torsoLayer);
+            Rect torso = new Rect(centerX + 6f, topY + 177f, slotSize, slotSize);
+            DrawEquipmentSlot(torso, selected, label, pawn, true, torsoLayer);
             Text.Font = GameFont.Tiny;
-            float moveSpd = pawn.GetStatValue(StatDefOf.MoveSpeed);
+            float torsoTextWidth = centerWidth - torso.width - 61f;
+            Widgets.Label(new Rect(torso.xMax + 8f, torso.y + 5f, torsoTextWidth, 20f), label);
+            if (selected != null)
+                Widgets.Label(new Rect(torso.xMax + 8f, torso.y + 25f, torsoTextWidth, 21f),
+                    selected.LabelCap.ToString().Truncate(torsoTextWidth));
+            Text.Font = GameFont.Small;
+            if (torsoLayer == "shell")
+                DrawApparelModSlot(new Rect(centerX + centerWidth - 37f, torso.y + 15f, 32f, 32f), selected, pawn);
 
-            DrawCaravanLoad(new Rect(st.x, st.y, st.width, 20f), pawn);
-            Widgets.Label(new Rect(st.x, st.y + 20f, st.width, 20f), string.Format("{0}: {1}", "TMM_Stat_Move".Translate(), StatDefOf.MoveSpeed.ValueToString(moveSpd)));
-            EquipmentLoadoutStats.WornBy(pawn).Draw(new Rect(st.x, st.y + 40f, st.width, st.height - 40f));
+            Rect statsBox = new Rect(centerX, topY + 243f, centerWidth, 129f);
+            Widgets.DrawBoxSolid(statsBox, new Color(0.13f, 0.16f, 0.17f, 0.95f));
+            Rect st = statsBox.ContractedBy(7f);
+            Text.Font = GameFont.Tiny;
+            DrawCaravanLoad(new Rect(st.x, st.y, st.width, 16f), pawn);
+            float moveSpd = pawn.GetStatValue(StatDefOf.MoveSpeed);
+            Widgets.Label(new Rect(st.x, st.y + 16f, st.width, 16f),
+                string.Format("{0}: {1}", "TMM_Stat_Move".Translate(), StatDefOf.MoveSpeed.ValueToString(moveSpd)));
+            EquipmentLoadoutStats.WornBy(pawn).Draw(new Rect(st.x, st.y + 32f, st.width, st.height - 32f));
             Text.Font = GameFont.Small;
 
-            // RIGHT COLUMN: Legs, Belt, Backpack, Power Armor
-            float rightX = rect.xMax - slotSize - 8f;
-            DrawEquipmentSlot(new Rect(rightX, topY + rowStep * 0f, slotSize, slotSize), legs, "TMM_Slot_Legs".Translate(), pawn, true, "legs");
-            DrawEquipmentSlot(new Rect(rightX, topY + rowStep * 1f, slotSize, slotSize), belt, "TMM_Slot_Belt".Translate(), pawn, true, "belt");
-            DrawEquipmentSlot(new Rect(rightX, topY + rowStep * 2f, slotSize, slotSize), backpack, "TMM_Slot_Backpack".Translate(), pawn, true, "backpack");
-            DrawEquipmentSlot(new Rect(rightX, topY + rowStep * 3f, slotSize, slotSize), powerArmor, "TMM_Slot_PowerArmor".Translate(), pawn, true, "powerarmor");
-
-            // BOTTOM WEAPONS & MOD SLOTS PANEL
-            float weaponsY = topY + rowStep * 5f + 6f;
+            float weaponsY = topY + 377f;
             Rect weaponsBox = new Rect(rect.x, weaponsY, rect.width, rect.yMax - weaponsY);
             Widgets.DrawBoxSolid(weaponsBox, new Color(0.13f, 0.14f, 0.16f, 0.90f));
             GUI.color = SlotBorderColor;

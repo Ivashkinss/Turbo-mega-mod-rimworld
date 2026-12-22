@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using Verse;
+using Verse.AI;
+using Verse.AI.Group;
 
 namespace TurboMegaMod
 {
@@ -430,6 +432,39 @@ namespace TurboMegaMod
         public RitualBehaviorWorker_PromotionCeremony() { }
 
         public RitualBehaviorWorker_PromotionCeremony(RitualBehaviorDef def) : base(def) { }
+
+        public override void Tick(LordJob_Ritual ritual)
+        {
+            base.Tick(ritual);
+            Pawn pawn = ritual.PawnWithRole(ColonyRankCeremony.HonoreeRoleId);
+            if (pawn == null || !pawn.Spawned || !pawn.IsHashIntervalTick(60) || pawn.Downed ||
+                pawn.Drafted || pawn.InMentalState || pawn.GetLord() != ritual.lord ||
+                !pawn.health.capacities.CapableOf(PawnCapacityDefOf.Moving)) return;
+
+            PawnDuty duty = pawn.mindState.duty;
+            if (duty == null || !duty.focus.IsValid || duty.def.defName != "StandOnCell") return;
+            // Keep the existing DutyDef and its saved think-node keys.
+            if (pawn.CurJob != null && pawn.CurJobDef != JobDefOf.Wait &&
+                pawn.CurJobDef != JobDefOf.Wait_MaintainPosture) return;
+            if (pawn.CurJob != null && pawn.CurJob.playerForced) return;
+            Map map = pawn.Map;
+            IntVec3 focus = duty.focus.Cell;
+            if (!focus.InBounds(map) || pawn.Position == focus) return;
+
+            foreach (IntVec3 cell in GenRadial.RadialCellsAround(focus, 3f, true))
+            {
+                if (!cell.InBounds(map) || !cell.Standable(map) || cell.Fogged(map) ||
+                    !ForbidUtility.InAllowedArea(cell, pawn) ||
+                    !pawn.CanReserveAndReach(cell, PathEndMode.OnCell, Danger.Some)) continue;
+                if (pawn.Position != cell)
+                {
+                    Job job = JobMaker.MakeJob(JobDefOf.Goto, cell);
+                    job.locomotionUrgency = LocomotionUrgency.Walk;
+                    pawn.jobs.StartJob(job, JobCondition.InterruptOptional);
+                }
+                return;
+            }
+        }
 
         public override string CanStartRitualNow(
             TargetInfo target,

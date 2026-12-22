@@ -222,6 +222,13 @@ namespace TurboMegaMod
                 icon = TexCommand.Draft,
                 action = () => Find.WindowStack.Add(new Dialog_WatchtowerGuards((Building)parent))
             };
+            yield return new Command_Action
+            {
+                defaultLabel = "TMM.Garrison.OpenGizmo".Translate(),
+                defaultDesc = "TMM.Garrison.OpenDesc".Translate(),
+                icon = TexCommand.SquadAttack,
+                action = () => Find.WindowStack.Add(new Dialog_GarrisonConsole(parent.Map, GarrisonTab.Watchtowers))
+            };
         }
 
         public override string CompInspectStringExtra()

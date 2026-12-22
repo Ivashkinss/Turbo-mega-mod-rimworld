@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TMM.Reactor.OnePerColony>Your colony can have only one reactor, including blueprints and unfinished reactors.</TMM.Reactor.OnePerColony>
+  <TMM.Reactor.Upgrade1>Reactor upgrade — distribution rack</TMM.Reactor.Upgrade1>
+  <TMM.Reactor.Upgrade2>Reactor upgrade — reserve bank</TMM.Reactor.Upgrade2>
+  <TMM.Reactor.Upgrade3>Reactor upgrade — colony grid link</TMM.Reactor.Upgrade3>
+  <TMM.Reactor.UpgradeDescription>Store {0} in colony stockpiles on the reactor's map, then select Install upgrade on the running reactor. Rated output after installation is {1} W.</TMM.Reactor.UpgradeDescription>
+  <TMM.Reactor.AcceptFirst>Accept this upgrade in Quests to begin.</TMM.Reactor.AcceptFirst>
+  <TMM.Reactor.PowerFirst>Switch on the reactor and repair any breakdown before installing the upgrade.</TMM.Reactor.PowerFirst>
+  <TMM.Reactor.NeedsStock>Required local stockpile supplies: {0}.</TMM.Reactor.NeedsStock>
+  <TMM.Reactor.Install>Install upgrade</TMM.Reactor.Install>
+  <TMM.Reactor.InstallDesc>Use {0} from local stockpiles to complete this reactor upgrade quest.</TMM.Reactor.InstallDesc>
+  <TMM.Reactor.PaymentChanged>The upgrade could not be installed. Check the stockpiles and reactor.</TMM.Reactor.PaymentChanged>
+  <TMM.Reactor.LevelPower>Reactor level {0}/{1} · rated output {2} W</TMM.Reactor.LevelPower>
+</LanguageData>

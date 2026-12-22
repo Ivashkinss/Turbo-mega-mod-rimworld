@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ResearchProjectDef>
+    <defName>TMM_ReactorEngineering</defName>
+    <label>reactor engineering</label>
+    <description>Unlock a unique late-game power plant and its three upgrade projects.</description>
+    <baseCost>5000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <prerequisites>
+      <li>GeothermalPower</li>
+      <li>Fabrication</li>
+    </prerequisites>
+    <researchViewX>8.5</researchViewX>
+    <researchViewY>3.2</researchViewY>
+    <tab>TMM_Wasteland</tab>
+  </ResearchProjectDef>
+</Defs>

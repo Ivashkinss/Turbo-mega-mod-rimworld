@@ -41,6 +41,14 @@ namespace TurboMegaMod
             NonCraftable
         }
 
+        private enum AvailabilityFilter
+        {
+            All,
+            InColonyStock,
+            CraftableNow,
+            Researched
+        }
+
         private enum SortColumnKind
         {
             Label,
@@ -88,6 +96,9 @@ namespace TurboMegaMod
         private SourceFilter sourceFilter = SourceFilter.All;
         private WeaponTypeFilter weaponTypeFilter = WeaponTypeFilter.All;
         private CraftabilityFilter craftFilter = CraftabilityFilter.All;
+        private AvailabilityFilter availabilityFilter = AvailabilityFilter.All;
+        private ThingDef compareA;
+        private ThingDef compareB;
         private TechLevel? techLevelFilter = null;
         private ApparelLayerDef layerFilter = null;
         private BodyPartGroupDef bodyPartFilter = null;
@@ -107,6 +118,9 @@ namespace TurboMegaMod
         private readonly List<ApparelLayerDef> availableLayers = new List<ApparelLayerDef>();
         private readonly List<BodyPartGroupDef> availableBodyParts = new List<BodyPartGroupDef>();
         private bool cacheDirty = true;
+        private Map lastAvailabilityMap;
+        private int lastAvailabilityRefreshTick = -1;
+        private float lastAvailabilityRealtime = -10f;
 
         private const float TopBarHeight = 36f;
         private const float FilterBarHeight = 32f;
@@ -127,6 +141,9 @@ namespace TurboMegaMod
         {
             base.PreOpen();
             cacheDirty = true;
+            lastAvailabilityMap = null;
+            lastAvailabilityRefreshTick = -1;
+            lastAvailabilityRealtime = -10f;
             EnsureCache();
         }
 
@@ -139,6 +156,7 @@ namespace TurboMegaMod
             try
             {
                 EnsureCache();
+                RefreshAvailabilityIfNeeded(false);
                 Text.Font = GameFont.Small;
 
                 float y = 0f;
@@ -345,10 +363,26 @@ namespace TurboMegaMod
                 ResetFilters();
             }
 
+            int compareCount = (compareA != null ? 1 : 0) + (compareB != null ? 1 : 0);
+            Rect compareBtn = new Rect(resetBtn.xMax + 8f, rect.y, 150f, 30f);
+            if (Widgets.ButtonText(compareBtn, "TMM.GearUx.CompareBtn".Translate(compareCount)))
+            {
+                if (compareA != null && compareB != null)
+                    Find.WindowStack.Add(new Dialog_GearCompare(compareA, compareB));
+                else
+                    Messages.Message("TMM.GearUx.CompareNeedTwo".Translate(), MessageTypeDefOf.NeutralEvent, false);
+            }
+            if (Event.current.type == EventType.MouseDown && Event.current.button == 1 && Mouse.IsOver(compareBtn))
+            {
+                Event.current.Use();
+                compareA = null;
+                compareB = null;
+            }
+
             string countLabel = "TMM_GearRef_Count".Translate(filteredRows.Count, allRows.Count);
             Text.Anchor = TextAnchor.MiddleRight;
             GUI.color = new Color(0.8f, 0.8f, 0.8f);
-            Widgets.Label(new Rect(resetBtn.xMax + 12f, rect.y, rect.width - (resetBtn.xMax + 12f), 30f), countLabel);
+            Widgets.Label(new Rect(compareBtn.xMax + 12f, rect.y, rect.width - (compareBtn.xMax + 12f), 30f), countLabel);
             GUI.color = Color.white;
             Text.Anchor = TextAnchor.UpperLeft;
         }
@@ -364,6 +398,8 @@ namespace TurboMegaMod
             layerFilter = null;
             bodyPartFilter = null;
             requiredStatFilter = null;
+            compareA = null;
+            compareB = null;
             cacheDirty = true;
             tableScroll = Vector2.zero;
         }
@@ -374,6 +410,7 @@ namespace TurboMegaMod
                 || sourceFilter != SourceFilter.All
                 || weaponTypeFilter != WeaponTypeFilter.All
                 || craftFilter != CraftabilityFilter.All
+                || availabilityFilter != AvailabilityFilter.All
                 || techLevelFilter.HasValue
                 || layerFilter != null
                 || bodyPartFilter != null
@@ -386,6 +423,7 @@ namespace TurboMegaMod
             sourceFilter = SourceFilter.All;
             weaponTypeFilter = WeaponTypeFilter.All;
             craftFilter = CraftabilityFilter.All;
+            availabilityFilter = AvailabilityFilter.All;
             techLevelFilter = null;
             layerFilter = null;
             bodyPartFilter = null;
@@ -437,7 +475,24 @@ namespace TurboMegaMod
             x = DrawSourceFilterButton(new Rect(x, rect.y + 2f, filterBtnW, 26f), "TMM_GearRef_SrcAll".Translate(), SourceFilter.All);
             x = DrawSourceFilterButton(new Rect(x + 6f, rect.y + 2f, filterBtnW, 26f), "TMM_GearRef_SrcCore".Translate(), SourceFilter.CoreAndDlc);
             x = DrawSourceFilterButton(new Rect(x + 6f, rect.y + 2f, filterBtnW + 16f, 26f), "TMM_GearRef_SrcMod".Translate(), SourceFilter.TurboMegaMod);
-            DrawSourceFilterButton(new Rect(x + 6f, rect.y + 2f, filterBtnW, 26f), "TMM_GearRef_SrcOther".Translate(), SourceFilter.OtherMods);
+            x = DrawSourceFilterButton(new Rect(x + 6f, rect.y + 2f, filterBtnW, 26f), "TMM_GearRef_SrcOther".Translate(), SourceFilter.OtherMods);
+
+            float availW = Mathf.Min(210f, Mathf.Max(140f, rect.xMax - (x + 10f)));
+            string availLabel = AvailabilityLabel(availabilityFilter);
+            if (Widgets.ButtonText(new Rect(x + 10f, rect.y + 2f, availW, 26f), availLabel.Truncate(availW - 12f)))
+            {
+                var opts = new List<FloatMenuOption>();
+                foreach (AvailabilityFilter targetAvail in new[] { AvailabilityFilter.All, AvailabilityFilter.InColonyStock, AvailabilityFilter.CraftableNow, AvailabilityFilter.Researched })
+                {
+                    AvailabilityFilter chosen = targetAvail;
+                    opts.Add(new FloatMenuOption(AvailabilityLabel(chosen), delegate
+                    {
+                        availabilityFilter = chosen;
+                        RebuildFilteredAndSorted();
+                    }));
+                }
+                Find.WindowStack.Add(new FloatMenu(opts));
+            }
         }
 
         private void DrawAttributeFilterBar(Rect rect)
@@ -743,8 +798,14 @@ namespace TurboMegaMod
             {
                 Text.Font = GameFont.Small;
                 Text.Anchor = TextAnchor.MiddleLeft;
+                string prefix = row.Def == compareA ? "[A] " : (row.Def == compareB ? "[B] " : string.Empty);
                 Rect labelRect = new Rect(x + 4f, rect.y, LabelColWidth - 8f, rect.height);
-                Widgets.Label(labelRect, row.Label);
+                if (!string.IsNullOrEmpty(prefix))
+                {
+                    GUI.color = new Color(0.65f, 0.92f, 1f);
+                }
+                Widgets.Label(labelRect, (prefix + row.Label).Truncate(LabelColWidth - 8f));
+                GUI.color = Color.white;
                 x += LabelColWidth;
             }
 
@@ -783,10 +844,103 @@ namespace TurboMegaMod
             Text.Anchor = TextAnchor.UpperLeft;
             Text.Font = GameFont.Small;
 
+            if (Event.current.type == EventType.MouseDown && Event.current.button == 1 && rect.Contains(Event.current.mousePosition))
+            {
+                Event.current.Use();
+                OpenRowContextMenu(row);
+            }
+
             if (Widgets.ButtonInvisible(rect))
             {
                 Find.WindowStack.Add(new Dialog_InfoCard(row.Def, row.DefaultStuff));
             }
+        }
+
+        private static string AvailabilityLabel(AvailabilityFilter filter)
+        {
+            switch (filter)
+            {
+                case AvailabilityFilter.InColonyStock:
+                    return "TMM.GearUx.AvailStock".Translate().ToString();
+                case AvailabilityFilter.CraftableNow:
+                    return "TMM.GearUx.AvailCraftable".Translate().ToString();
+                case AvailabilityFilter.Researched:
+                    return "TMM.GearUx.AvailResearched".Translate().ToString();
+                default:
+                    return "TMM.GearUx.AvailAll".Translate().ToString();
+            }
+        }
+
+        private void OpenRowContextMenu(GearRow row)
+        {
+            if (row == null || row.Def == null) return;
+            var opts = new List<FloatMenuOption>
+            {
+                new FloatMenuOption("TMM.GearUx.CompareSetA".Translate(), delegate { compareA = row.Def; }),
+                new FloatMenuOption("TMM.GearUx.CompareSetB".Translate(), delegate { compareB = row.Def; })
+            };
+            if (compareA != null && compareB != null)
+            {
+                opts.Add(new FloatMenuOption("TMM.GearUx.CompareOpenNow".Translate(),
+                    delegate { Find.WindowStack.Add(new Dialog_GearCompare(compareA, compareB)); }));
+            }
+            Map curMap = Find.CurrentMap;
+            if (curMap != null && GearCraftUtility.IsCraftableNow(curMap, row.Def))
+            {
+                ThingDef targetDef = row.Def;
+                opts.Add(new FloatMenuOption("TMM.GearUx.OrderOneOnBench".Translate(), delegate
+                {
+                    Building_WorkTable bench;
+                    bool ok = GearCraftUtility.TryQueueCraftBill(curMap, targetDef, 1, out bench);
+                    if (ok) RefreshAvailabilityIfNeeded(true);
+                    Messages.Message(ok
+                        ? "TMM.GearUx.OrderOneSuccess".Translate(targetDef.LabelCap, bench.LabelCap)
+                        : "TMM.GearUx.OrderOneFail".Translate(targetDef.LabelCap), MessageTypeDefOf.NeutralEvent, false);
+                }));
+            }
+            opts.Add(new FloatMenuOption("TMM.GearUx.CompareInfoCard".Translate(),
+                delegate { Find.WindowStack.Add(new Dialog_InfoCard(row.Def, row.DefaultStuff)); }));
+            Find.WindowStack.Add(new FloatMenu(opts));
+        }
+
+        public int FilteredCount { get { return filteredRows.Count; } }
+
+        public bool ContainsFilteredDef(ThingDef def)
+        {
+            if (def == null) return false;
+            for (int i = 0; i < filteredRows.Count; i++)
+            {
+                if (filteredRows[i] != null && filteredRows[i].Def == def) return true;
+            }
+            return false;
+        }
+
+        public void RefreshAvailabilityIfNeeded(bool force = false)
+        {
+            if (availabilityFilter == AvailabilityFilter.All) return;
+            EnsureCache();
+            Map curMap = Find.CurrentMap;
+            int curTick = Find.TickManager != null ? Find.TickManager.TicksGame : -1;
+            float now = Time.realtimeSinceStartup;
+            if (force || curMap != lastAvailabilityMap || lastAvailabilityRefreshTick < 0 ||
+                curTick < lastAvailabilityRefreshTick || curTick - lastAvailabilityRefreshTick >= 60 ||
+                now - lastAvailabilityRealtime >= 1.0f)
+            {
+                RebuildFilteredAndSorted();
+            }
+        }
+
+        public void SetAvailabilityFilter(int mode)
+        {
+            EnsureCache();
+            availabilityFilter = (AvailabilityFilter)Mathf.Clamp(mode, 0, 3);
+            RebuildFilteredAndSorted();
+        }
+
+        public void SetCompareSlots(ThingDef a, ThingDef b)
+        {
+            compareA = a;
+            compareB = b;
         }
 
         private void EnsureCache()
@@ -1030,6 +1184,10 @@ namespace TurboMegaMod
         {
             filteredRows.Clear();
             string q = (searchQuery ?? string.Empty).Trim();
+            Map curMap = Find.CurrentMap;
+            lastAvailabilityMap = curMap;
+            lastAvailabilityRefreshTick = Find.TickManager != null ? Find.TickManager.TicksGame : -1;
+            lastAvailabilityRealtime = Time.realtimeSinceStartup;
 
             for (int i = 0; i < allRows.Count; i++)
             {
@@ -1047,6 +1205,18 @@ namespace TurboMegaMod
                     continue;
                 }
                 if (craftFilter == CraftabilityFilter.NonCraftable && row.Craftable)
+                {
+                    continue;
+                }
+                if (availabilityFilter == AvailabilityFilter.InColonyStock && GearCraftUtility.CountInColonyStock(curMap, row.Def) <= 0)
+                {
+                    continue;
+                }
+                if (availabilityFilter == AvailabilityFilter.CraftableNow && !GearCraftUtility.IsCraftableNow(curMap, row.Def))
+                {
+                    continue;
+                }
+                if (availabilityFilter == AvailabilityFilter.Researched && !GearCraftUtility.IsResearchedForCraft(row.Def))
                 {
                     continue;
                 }

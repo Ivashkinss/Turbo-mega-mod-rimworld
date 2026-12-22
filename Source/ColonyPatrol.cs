@@ -103,6 +103,16 @@ namespace TurboMegaMod
             return IsHourInShift(GenLocalDate.HourOfDay(pawn.Map));
         }
 
+        public void CopyFrom(PatrolAssignment source)
+        {
+            if (source == null) return;
+            shiftStartHour = source.shiftStartHour;
+            shiftEndHour = source.shiftEndHour;
+            allowDuringAnything = source.allowDuringAnything;
+            threatMode = source.threatMode;
+            NormalizeShift();
+        }
+
         public int CountSleepHoursInShift(Pawn p)
         {
             if (p == null || p.timetable == null)
@@ -506,6 +516,60 @@ namespace TurboMegaMod
                 return false;
             PatrolAssignment a = GetAssignment(pawn);
             return a != null && a.IsOnShift();
+        }
+
+        public int AssignedCountForRoute(int routeId)
+        {
+            int count = 0;
+            for (int i = 0; i < assignments.Count; i++)
+            {
+                PatrolAssignment a = assignments[i];
+                if (a != null && a.routeId == routeId)
+                    count++;
+            }
+            return count;
+        }
+
+        public int ActiveShiftCountForRoute(int routeId)
+        {
+            int count = 0;
+            for (int i = 0; i < assignments.Count; i++)
+            {
+                PatrolAssignment a = assignments[i];
+                if (a != null && a.routeId == routeId && a.IsOnShift())
+                    count++;
+            }
+            return count;
+        }
+
+        public int SetShiftForRoute(int routeId, int startHour, int endHour)
+        {
+            if (routeId <= 0) return 0;
+            int updated = 0;
+            for (int i = 0; i < assignments.Count; i++)
+            {
+                PatrolAssignment a = assignments[i];
+                if (a == null || a.routeId != routeId) continue;
+                a.shiftStartHour = startHour;
+                a.shiftEndHour = endHour;
+                a.NormalizeShift();
+                updated++;
+            }
+            return updated;
+        }
+
+        public int CopyShiftToRoute(int routeId, PatrolAssignment source)
+        {
+            if (routeId <= 0 || source == null) return 0;
+            int updated = 0;
+            for (int i = 0; i < assignments.Count; i++)
+            {
+                PatrolAssignment a = assignments[i];
+                if (a == null || a.routeId != routeId) continue;
+                a.CopyFrom(source);
+                updated++;
+            }
+            return updated;
         }
 
         public void UnassignPawn(Pawn pawn)

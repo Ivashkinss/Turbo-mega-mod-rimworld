@@ -40,9 +40,18 @@ namespace TurboMegaMod
             return lines.Count == 0 ? null : string.Join("\n", lines.ToArray());
         }
 
+        public static bool MeetsRequirements(Pawn p, ColonyRoleAssignment a, ColonyRank next)
+        {
+            if (p == null || a == null || a.role == null || next == null) return false;
+            if (SkillLevel(p, a.role) < next.skillMin) return false;
+            if (next.record != null && RecordValue(p, next.record) < next.recordMin) return false;
+            return true;
+        }
+
         public static bool Ready(Pawn p, ColonyRoleAssignment a)
         {
-            return NextRank(a) != null && MissingFor(p, a) == null;
+            ColonyRank next = NextRank(a);
+            return next != null && MeetsRequirements(p, a, next);
         }
 
         public static void Promote(Pawn p, ColonyRoleAssignment a)
@@ -124,6 +133,11 @@ namespace TurboMegaMod
                 : "TMM.Roles.PromoteButton".Translate(next.label).ToString();
 
             string desc = "TMM.Roles.NextRank".Translate(next.label) + "\n" + next.description;
+            string nextBonuses = ColonyRankFormatting.FormatRankBonuses(next);
+            if (!string.IsNullOrEmpty(nextBonuses))
+            {
+                desc += "\n\n" + "TMM.Ranks.NextBonusesHeader".Translate() + "\n" + nextBonuses;
+            }
             if (useCeremony)
             {
                 desc += "\n\n" + "TMM.Roles.Ceremony.GizmoHint".Translate();
