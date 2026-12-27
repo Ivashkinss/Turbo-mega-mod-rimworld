@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <SoundDef>
+    <defName>Waves_Surf</defName>
+    <sustain>True</sustain>
+    <context>MapOnly</context>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <sustainFadeoutTime>1.5</sustainFadeoutTime>
+    <subSounds>
+      <li>
+        <onCamera>True</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Waves/Surf</clipPath>
+          </li>
+        </grains>
+        <volumeRange>20</volumeRange>
+        <paramMappings>
+          <li>
+            <inParam Class="SoundParamSource_External">
+              <inParamName>WavesVolume</inParamName>
+              <defaultValue>0</defaultValue>
+            </inParam>
+            <outParam Class="SoundParamTarget_Volume" />
+            <paramUpdateMode>Constant</paramUpdateMode>
+            <curve>
+              <points>
+                <li>(0,0)</li>
+                <li>(2,2)</li>
+              </points>
+            </curve>
+          </li>
+        </paramMappings>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>Waves_Gull</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <onCamera>True</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip"><clipPath>Waves/Gull_1</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>Waves/Gull_2</clipPath></li>
+          <li Class="AudioGrain_Clip"><clipPath>Waves/Gull_3</clipPath></li>
+        </grains>
+        <volumeRange>7~11</volumeRange>
+        <pitchRange>0.94~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+</Defs>

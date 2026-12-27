@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Waves_SetSwimming>Schwimmen</Waves_SetSwimming>
+  <Waves_SetSwimmingTip>Die eigenen Kolonisten, Tiere und Mechs können tiefes Wasser durchqueren, und Dinge im Meer treiben ans Ufer. Alle anderen bleiben an Land wie im Grundspiel. Aus: Tiefes Wasser versperrt allen den Weg.</Waves_SetSwimmingTip>
+  <Waves_SetLimits>Kälte und Erschöpfung</Waves_SetLimits>
+  <Waves_SetLimitsTip>Schwimmen in tiefem Wasser ermüdet und kühlt in kaltem Wasser aus. Wer dort draußen untergeht, kann ertrinken.</Waves_SetLimitsTip>
+  <Waves_SetRaids>Feinde schwimmen</Waves_SetRaids>
+  <Waves_SetRaidsTip>Aus: Feinde bleiben an Land wie alle, die nicht zur Kolonie gehören. An: Sie schwimmen, wo es ihr einziger Weg ist, Inseln sind dann erreichbar.</Waves_SetRaidsTip>
+  <Waves_SetAtHome>Im Wasser zu Hause …</Waves_SetAtHome>
+  <Waves_SetAtHomeChosen>{0} gewählt</Waves_SetAtHomeChosen>
+  <Waves_SetAtHomeTip>Rassen und Xenotypen, die im Wasser leben, etwa Meervolk, ermüden, frieren und ertrinken im tiefen Wasser nicht und behalten dort ihr eigenes Tempo. Manche erkennt die Mod selbst, jede andere lässt sich hier ankreuzen.</Waves_SetAtHomeTip>
+  <Waves_AtHomeTitle>Im Wasser zu Hause</Waves_AtHomeTitle>
+  <Waves_AtHomeExplain>Wer hier angekreuzt ist, ermüdet, friert und ertrinkt im tiefen Wasser nicht und behält dort das eigene Tempo, wie eine Robbe. Gedacht für Rassen und Xenotypen anderer Mods, die im Wasser leben. Graue Haken erkennt die Mod selbst: Tiere, die im Wasser zu Hause sind, und Rassen, Xenotypen oder Gene, deren Mod es so angibt.</Waves_AtHomeExplain>
+  <Waves_AtHomeSearch>Suche</Waves_AtHomeSearch>
+  <Waves_AtHomeXenotypes>Xenotypen</Waves_AtHomeXenotypes>
+  <Waves_AtHomePeople>Menschliche Rassen</Waves_AtHomePeople>
+  <Waves_AtHomeOthers>Tiere und andere Wesen</Waves_AtHomeOthers>
+  <Waves_AtHomeAutomatic>Von selbst erkannt.</Waves_AtHomeAutomatic>
+  <Waves_SetGulls>Möwen</Waves_SetGulls>
+  <Waves_SetGullsTip>Ab und zu fliegen Möwen über die Küste, rufen und kreisen über Fischschwärmen.</Waves_SetGullsTip>
+  <Waves_SetSeaLife>Meeresleben</Waves_SetSeaLife>
+  <Waves_SetSeaLifeTip>Dunkle Schatten schwimmen unter dem Wasser: Fische, Rochen, Schildkröten, Tintenfische, Haie, Delfine, Orcas und ab und zu ein Wal. Durch warme Meere treiben helle Quallen. In seltenen Nächten leuchtet das Ufer blau auf, sobald etwas das Wasser bewegt. Nur ein Bild, es ändert nichts im Spiel.</Waves_SetSeaLifeTip>
+  <Waves_SetPlankton>Leuchtplankton</Waves_SetPlankton>
+  <Waves_SetPlanktonTip>In seltenen Nächten leuchtet das Ufer blau auf, sobald etwas das Wasser bewegt. Wie oft, hängt vom Meeresleben ab. In kalten Meeren gibt es kein Plankton.</Waves_SetPlanktonTip>
+  <Waves_SeaLife0>aus</Waves_SeaLife0>
+  <Waves_SeaLife1>wenig</Waves_SeaLife1>
+  <Waves_SeaLife2>mittel</Waves_SeaLife2>
+  <Waves_SeaLife3>viel</Waves_SeaLife3>
+  <Waves_SetVolume>Lautstärke der Brandung</Waves_SetVolume>
+  <Waves_SetFoam>Schaum</Waves_SetFoam>
+  <Waves_SetReach>Schaum auf dem offenen Meer</Waves_SetReach>
+  <Waves_SetReachTip>Wie weit vom Ufer Schaum gezeichnet wird. Auf langsameren Rechnern niedriger stellen.</Waves_SetReachTip>
+  <Waves_SetReachAll>überall</Waves_SetReachAll>
+  <Waves_SetReachCells>bis {0} Zellen vom Ufer</Waves_SetReachCells>
+  <Waves_Exhausted>{0} ist erschöpft und geht im tiefen Wasser unter.</Waves_Exhausted>
+  <Waves_Drowned>{0} ist ertrunken.</Waves_Drowned>
+  <Waves_AlertDrowning>Ertrinkt</Waves_AlertDrowning>
+  <Waves_AlertDrowningDesc>Im tiefen Wasser untergegangen. Ohne Hilfe ertrinken sie, wenn das Meer sie nicht vorher ins Flache treibt. Schicke jemanden, der sie holt:\n\n{0}</Waves_AlertDrowningDesc>
+</LanguageData>

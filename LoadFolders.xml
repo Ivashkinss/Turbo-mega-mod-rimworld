@@ -57,6 +57,13 @@
     <li IfModNotActive="smashphil.vehicleframework" IfModActive="ludeon.rimworld.ideology">Components/VehicleFramework/1.6/Compatibility/Ideology</li>
     <li IfModNotActive="smashphil.vehicleframework" IfModActive="ludeon.rimworld.biotech">Components/VehicleFramework/1.6/Compatibility/Biotech</li>
     <li IfModNotActive="smashphil.vehicleframework" IfModActive="ludeon.rimworld.odyssey">Components/VehicleFramework/1.6/Compatibility/Odyssey</li>
+    <li IfModNotActive="patrickschwarzer.rivers">Components/LivingWaters</li>
+    <li IfModNotActive="patrickschwarzer.rivers">Components/LivingWaters/Common</li>
+    <li IfModNotActive="patrickschwarzer.rivers">Components/LivingWaters/1.6</li>
+    <li IfModNotActive="patrickschwarzer.waves">Components/Waves</li>
+    <li IfModNotActive="patrickschwarzer.waves">Components/Waves/Common</li>
+    <li IfModNotActive="patrickschwarzer.waves">Components/Waves/1.6</li>
+    <li IfModNotActive="choco.quietwonders">Components/QuietWonders</li>
   </v1.6>
   <v1.7>
     <li IfModNotActive="brrainz.harmony">Components/Harmony</li>
@@ -115,5 +122,15 @@
     <li IfModNotActive="smashphil.vehicleframework" IfModActive="ludeon.rimworld.ideology">Components/VehicleFramework/1.6/Compatibility/Ideology</li>
     <li IfModNotActive="smashphil.vehicleframework" IfModActive="ludeon.rimworld.biotech">Components/VehicleFramework/1.6/Compatibility/Biotech</li>
     <li IfModNotActive="smashphil.vehicleframework" IfModActive="ludeon.rimworld.odyssey">Components/VehicleFramework/1.6/Compatibility/Odyssey</li>
+    <li IfModNotActive="evileyeguy.weatherreimagined">Components/WeatherReimagined</li>
+    <li IfModNotActive="evileyeguy.weatherreimagined">Components/WeatherReimagined/1.7</li>
+    <li IfModNotActive="evileyeguy.weatherreimagined" IfModActive="peren.isorim17">Components/WeatherReimagined/IsoRim</li>
+    <li IfModNotActive="patrickschwarzer.rivers">Components/LivingWaters</li>
+    <li IfModNotActive="patrickschwarzer.rivers">Components/LivingWaters/Common</li>
+    <li IfModNotActive="patrickschwarzer.rivers">Components/LivingWaters/1.7</li>
+    <li IfModNotActive="patrickschwarzer.waves">Components/Waves</li>
+    <li IfModNotActive="patrickschwarzer.waves">Components/Waves/Common</li>
+    <li IfModNotActive="patrickschwarzer.waves">Components/Waves/1.7</li>
+    <li IfModNotActive="choco.quietwonders">Components/QuietWonders</li>
   </v1.7>
 </loadFolders>

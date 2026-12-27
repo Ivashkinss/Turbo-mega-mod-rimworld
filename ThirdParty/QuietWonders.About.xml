@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Quiet Wonders</name>
+  <author>choco</author>
+  <packageId>choco.quietwonders</packageId>
+  <modVersion>1.1.16</modVersion>
+  <supportedVersions><li>1.6</li><li>1.7</li></supportedVersions>
+  <modDependencies>
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077</steamWorkshopUrl></li>
+  </modDependencies>
+  <loadAfter><li>brrainz.harmony</li></loadAfter>
+  <description>Small moments of weather and season around your colony, with optional quiet sound effects.
+
+Rain leaves puddles that dry in the sun and drips from the eaves. Frost lingers in the shade of walls on cold mornings, and breath shows in freezing air. Fireflies gather by the water on warm nights, moonlight glitters on open water, and snow shines in lamplight. Autumn leaves fall and drift downriver, and a tree you cut down tips over and settles before it fades. Effects respond to the weather, season, temperature, time of day and life in your colony.
+
+63 effects in 8 groups, each with its own switch and an off/on preview in the settings. An Amount slider (25-200%) sets how many particles the particle effects show (butterflies, snowflakes, leaves, mist and the like), and each of these effects also has its own Amount; the two multiply. Effects tied to a place or an event, such as cloud shadows, puddles and falling trees, stay as they are. A few effects make quiet sounds that follow the game's sound effect volume.
+
+No new items, jobs, needs or events, and the effects preserve the game's random-number state. Safe to add to an existing save. If Simple FX: Smoke, Simple FX: Vapor...Revaporized, FirefliesTwo, Show Me Your Tools, Nature's Pretty Sweet or ReGrowth 2 is active, the matching effects start switched off.
+
+Requires Harmony.</description>
+</ModMetaData>

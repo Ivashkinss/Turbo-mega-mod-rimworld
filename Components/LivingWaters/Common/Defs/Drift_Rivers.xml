@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+<RimWorldRivers.RiverDriftDef>
+    <defName>Rivers_Leaf</defName>
+    <label>leaf</label>
+    <texPath>Rivers/Drift/Leaf</texPath>
+    <variants>3</variants>
+    <size>0.28~0.42</size>
+    <commonality>6</commonality>
+    <commonalityAutumn>120</commonalityAutumn>
+    <spin>-45~45</spin>
+    <tints>
+      <li>(0.44, 0.58, 0.26)</li>
+      <li>(0.36, 0.5, 0.24)</li>
+      <li>(0.62, 0.6, 0.26)</li>
+    </tints>
+    <tintsAutumn>
+      <li>(0.78, 0.66, 0.22)</li>
+      <li>(0.76, 0.42, 0.14)</li>
+      <li>(0.46, 0.3, 0.14)</li>
+    </tintsAutumn>
+    <life>40~90</life>
+  </RimWorldRivers.RiverDriftDef>
+
+  <RimWorldRivers.RiverDriftDef>
+    <defName>Rivers_Twig</defName>
+    <label>twig</label>
+    <texPath>Rivers/Drift/Twig</texPath>
+    <variants>4</variants>
+    <size>0.5~0.9</size>
+    <commonality>30</commonality>
+    <spin>-12~12</spin>
+    <alignsWithFlow>true</alignsWithFlow>
+  </RimWorldRivers.RiverDriftDef>
+
+  <RimWorldRivers.RiverDriftDef>
+    <defName>Rivers_Branch</defName>
+    <label>branch</label>
+    <texPath>Rivers/Drift/Branch</texPath>
+    <variants>2</variants>
+    <size>0.9~1.5</size>
+    <commonality>10</commonality>
+    <spin>-8~8</spin>
+    <alignsWithFlow>true</alignsWithFlow>
+    <speed>0.9</speed>
+  </RimWorldRivers.RiverDriftDef>
+
+  <RimWorldRivers.RiverDriftDef>
+    <defName>Rivers_Log</defName>
+    <label>log</label>
+    <texPath>Rivers/Drift/Log</texPath>
+    <size>1.4~2.4</size>
+    <commonality>5</commonality>
+    <cooldown>60</cooldown>
+    <spin>-5~5</spin>
+    <alignsWithFlow>true</alignsWithFlow>
+    <speed>0.8</speed>
+    <life>60~120</life>
+  </RimWorldRivers.RiverDriftDef>
+
+  <RimWorldRivers.RiverDriftDef>
+    <defName>Rivers_Feather</defName>
+    <label>feather</label>
+    <texPath>Rivers/Drift/Feather</texPath>
+    <size>0.3~0.45</size>
+    <commonality>8</commonality>
+    <spin>-30~30</spin>
+    <tints>
+      <li>(0.96, 0.96, 0.94)</li>
+      <li>(0.62, 0.62, 0.6)</li>
+      <li>(0.5, 0.38, 0.26)</li>
+    </tints>
+  </RimWorldRivers.RiverDriftDef>
+
+  <RimWorldRivers.RiverDriftDef>
+    <defName>Rivers_Cone</defName>
+    <label>pine cone</label>
+    <texPath>Rivers/Drift/Cone</texPath>
+    <size>0.3~0.4</size>
+    <commonality>6</commonality>
+    <climates>
+      <li>Cold</li>
+      <li>Temperate</li>
+    </climates>
+    <spin>-25~25</spin>
+  </RimWorldRivers.RiverDriftDef>
+
+  <RimWorldRivers.RiverDriftDef>
+    <defName>Rivers_DeadFish</defName>
+    <label>dead fish</label>
+    <texPath>Rivers/Drift/DeadFish</texPath>
+    <size>0.6~0.9</size>
+    <commonality>2</commonality>
+    <cooldown>120</cooldown>
+    <spin>-6~6</spin>
+    <alignsWithFlow>true</alignsWithFlow>
+  </RimWorldRivers.RiverDriftDef>
+
+  <RimWorldRivers.RiverDriftDef>
+    <defName>Rivers_Bottle</defName>
+    <label>bottle</label>
+    <texPath>Rivers/Drift/Bottle</texPath>
+    <size>0.4~0.5</size>
+    <commonality>1.2</commonality>
+    <cooldown>300</cooldown>
+    <spin>-10~10</spin>
+    <alignsWithFlow>true</alignsWithFlow>
+    <noteworthy>true</noteworthy>
+  </RimWorldRivers.RiverDriftDef>
+
+  <RimWorldRivers.RiverDriftDef>
+    <defName>Rivers_Boot</defName>
+    <label>boot</label>
+    <texPath>Rivers/Drift/Boot</texPath>
+    <size>0.45~0.55</size>
+    <commonality>1</commonality>
+    <cooldown>400</cooldown>
+    <spin>-15~15</spin>
+    <noteworthy>true</noteworthy>
+  </RimWorldRivers.RiverDriftDef>
+
+  <RimWorldRivers.RiverDriftDef>
+    <defName>Rivers_Hat</defName>
+    <label>hat</label>
+    <texPath>Rivers/Drift/Hat</texPath>
+    <size>0.5~0.6</size>
+    <commonality>0.8</commonality>
+    <cooldown>500</cooldown>
+    <spin>-20~20</spin>
+    <noteworthy>true</noteworthy>
+  </RimWorldRivers.RiverDriftDef>
+
+  <RimWorldRivers.RiverDriftDef>
+    <defName>Rivers_Barrel</defName>
+    <label>barrel</label>
+    <texPath>Rivers/Drift/Barrel</texPath>
+    <size>0.8~1</size>
+    <commonality>1</commonality>
+    <cooldown>400</cooldown>
+    <spin>-8~8</spin>
+    <alignsWithFlow>true</alignsWithFlow>
+    <speed>0.85</speed>
+    <noteworthy>true</noteworthy>
+  </RimWorldRivers.RiverDriftDef>
+
+  <RimWorldRivers.RiverDriftDef>
+    <defName>Rivers_Duck</defName>
+    <label>rubber duck</label>
+    <texPath>Rivers/Drift/Duck</texPath>
+    <size>0.35~0.4</size>
+    <commonality>0.3</commonality>
+    <cooldown>1200</cooldown>
+    <spin>-30~30</spin>
+    <noteworthy>true</noteworthy>
+  </RimWorldRivers.RiverDriftDef>
+
+  <RimWorldRivers.RiverDriftDef>
+    <defName>Rivers_Skull</defName>
+    <label>skull</label>
+    <texPath>Rivers/Drift/Skull</texPath>
+    <size>0.4~0.45</size>
+    <commonality>0.4</commonality>
+    <cooldown>900</cooldown>
+    <spin>-20~20</spin>
+    <noteworthy>true</noteworthy>
+  </RimWorldRivers.RiverDriftDef>
+
+  <RimWorldRivers.RiverDriftDef>
+    <defName>Rivers_Skeleton</defName>
+    <label>skeleton</label>
+    <texPath>Rivers/Drift/Skeleton</texPath>
+    <size>1.6~1.8</size>
+    <commonality>0.25</commonality>
+    <cooldown>1800</cooldown>
+    <spin>-4~4</spin>
+    <alignsWithFlow>true</alignsWithFlow>
+    <speed>0.85</speed>
+    <life>60~120</life>
+    <noteworthy>true</noteworthy>
+  </RimWorldRivers.RiverDriftDef>
+
+  <RimWorldRivers.RiverDriftDef>
+    <defName>Rivers_Crystal</defName>
+    <label>crystal</label>
+    <texPath>Rivers/Drift/Crystal</texPath>
+    <size>0.7~0.8</size>
+    <commonality>0.3</commonality>
+    <cooldown>1500</cooldown>
+    <spin>-20~20</spin>
+    <tints>
+      <li>(0.72, 0.5, 0.96)</li>
+    </tints>
+    <speed>0.9</speed>
+    <life>60~120</life>
+    <glow>(0.7, 0.4, 1)</glow>
+    <noteworthy>true</noteworthy>
+  </RimWorldRivers.RiverDriftDef>
+
+</Defs>

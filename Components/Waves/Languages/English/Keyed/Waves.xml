@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Waves_SetSwimming>Swimming</Waves_SetSwimming>
+  <Waves_SetSwimmingTip>Your colonists, animals and mechs can cross deep water, and things in the sea drift ashore. Everyone else keeps to land as in the base game. Off, deep water blocks the way for all.</Waves_SetSwimmingTip>
+  <Waves_SetLimits>Cold and exhaustion</Waves_SetLimits>
+  <Waves_SetLimitsTip>Swimming in deep water tires pawns and chills them in cold water. Whoever goes under out there can drown.</Waves_SetLimitsTip>
+  <Waves_SetRaids>Enemies swim</Waves_SetRaids>
+  <Waves_SetRaidsTip>Off, enemies keep to land like everyone who is not yours. On, they swim where it is their only way, so islands can be reached.</Waves_SetRaidsTip>
+  <Waves_SetAtHome>At home in the water...</Waves_SetAtHome>
+  <Waves_SetAtHomeChosen>{0} chosen</Waves_SetAtHomeChosen>
+  <Waves_SetAtHomeTip>Races and xenotypes that live in the water, such as merfolk, neither tire, chill nor drown in deep water and keep their own pace there. Some are recognized on their own, any other can be ticked here.</Waves_SetAtHomeTip>
+  <Waves_AtHomeTitle>At home in the water</Waves_AtHomeTitle>
+  <Waves_AtHomeExplain>Who is ticked here neither tires, chills nor drowns in deep water and keeps their own pace there, as seals do. Meant for races and xenotypes of other mods that live in the water. Greyed ticks are recognized on their own: animals at home in the water, and races, xenotypes or genes whose mod says so.</Waves_AtHomeExplain>
+  <Waves_AtHomeSearch>Search</Waves_AtHomeSearch>
+  <Waves_AtHomeXenotypes>Xenotypes</Waves_AtHomeXenotypes>
+  <Waves_AtHomePeople>Races of people</Waves_AtHomePeople>
+  <Waves_AtHomeOthers>Animals and other creatures</Waves_AtHomeOthers>
+  <Waves_AtHomeAutomatic>Recognized on its own.</Waves_AtHomeAutomatic>
+  <Waves_SetGulls>Gulls</Waves_SetGulls>
+  <Waves_SetGullsTip>Gulls now and then cross the coast, call, and circle over shoals of fish.</Waves_SetGullsTip>
+  <Waves_SetSeaLife>Sea life</Waves_SetSeaLife>
+  <Waves_SetSeaLifeTip>Dark shapes swim under the water: fish, rays, turtles, squid, sharks, dolphins, orcas and now and then a whale. Pale jellyfish drift through warm seas. On rare nights the shore lights up blue wherever something moves the water. Only a picture, it changes nothing in the game.</Waves_SetSeaLifeTip>
+  <Waves_SetPlankton>Glowing plankton</Waves_SetPlankton>
+  <Waves_SetPlanktonTip>On rare nights the shore lights up blue wherever something moves the water. How often depends on the sea life setting. Cold seas have no plankton.</Waves_SetPlanktonTip>
+  <Waves_SeaLife0>off</Waves_SeaLife0>
+  <Waves_SeaLife1>a little</Waves_SeaLife1>
+  <Waves_SeaLife2>medium</Waves_SeaLife2>
+  <Waves_SeaLife3>a lot</Waves_SeaLife3>
+  <Waves_SetVolume>Surf volume</Waves_SetVolume>
+  <Waves_SetFoam>Foam</Waves_SetFoam>
+  <Waves_SetReach>Foam on the open sea</Waves_SetReach>
+  <Waves_SetReachTip>How far from the shore foam is drawn. Lower it on slower computers.</Waves_SetReachTip>
+  <Waves_SetReachAll>everywhere</Waves_SetReachAll>
+  <Waves_SetReachCells>up to {0} cells from the shore</Waves_SetReachCells>
+  <Waves_Exhausted>{0} is exhausted and going under in deep water.</Waves_Exhausted>
+  <Waves_Drowned>{0} has drowned.</Waves_Drowned>
+  <Waves_AlertDrowning>Drowning</Waves_AlertDrowning>
+  <Waves_AlertDrowningDesc>Going under in deep water. Without help they drown, unless the sea carries them into the shallows first. Send someone to fetch them:\n\n{0}</Waves_AlertDrowningDesc>
+</LanguageData>

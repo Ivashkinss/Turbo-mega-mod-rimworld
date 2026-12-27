@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Waves_SetSwimming>Плавание</Waves_SetSwimming>
+  <Waves_SetSwimmingTip>Ваши колонисты, животные и мехи могут пересекать глубокую воду, а предметы в море прибивает к берегу. Остальные держатся суши, как в базовой игре. Если выключить, глубокая вода закрыта для всех.</Waves_SetSwimmingTip>
+  <Waves_SetLimits>Холод и усталость</Waves_SetLimits>
+  <Waves_SetLimitsTip>Плавание на глубине утомляет пешек и охлаждает их в холодной воде. Тот, кто выбьется из сил, может утонуть.</Waves_SetLimitsTip>
+  <Waves_SetRaids>Враги умеют плавать</Waves_SetRaids>
+  <Waves_SetRaidsTip>Выкл.: враги держатся суши. Вкл.: они плывут там, где это единственный путь, чтобы можно было добраться до островов.</Waves_SetRaidsTip>
+  <Waves_SetAtHome>В своей стихии в воде...</Waves_SetAtHome>
+  <Waves_SetAtHomeChosen>выбрано: {0}</Waves_SetAtHomeChosen>
+  <Waves_SetAtHomeTip>Расы и ксенотипы, живущие в воде, не устают, не мёрзнут и не тонут на глубине и сохраняют там свою скорость. Часть распознаётся автоматически, остальные можно отметить здесь.</Waves_SetAtHomeTip>
+  <Waves_AtHomeTitle>В своей стихии в воде</Waves_AtHomeTitle>
+  <Waves_AtHomeExplain>Отмеченные здесь существа не устают, не мёрзнут и не тонут на глубине и сохраняют полную скорость, как тюлени. Серые галочки определяются автоматически: водные животные, а также расы, ксенотипы и гены с соответствующей меткой.</Waves_AtHomeExplain>
+  <Waves_AtHomeSearch>Поиск</Waves_AtHomeSearch>
+  <Waves_AtHomeXenotypes>Ксенотипы</Waves_AtHomeXenotypes>
+  <Waves_AtHomePeople>Расы людей</Waves_AtHomePeople>
+  <Waves_AtHomeOthers>Животные и прочие существа</Waves_AtHomeOthers>
+  <Waves_AtHomeAutomatic>Распознано автоматически.</Waves_AtHomeAutomatic>
+  <Waves_SetGulls>Чайки</Waves_SetGulls>
+  <Waves_SetGullsTip>Чайки время от времени пролетают над побережьем, кричат и кружат над косяками рыб.</Waves_SetGullsTip>
+  <Waves_SetSeaLife>Морская жизнь</Waves_SetSeaLife>
+  <Waves_SetSeaLifeTip>Под водой проплывают тёмные силуэты: рыбы, скаты, черепахи, кальмары, акулы, дельфины, косатки и изредка киты. В тёплых морях дрейфуют медузы. Редкими ночами берег светится синим везде, где что-то тревожит воду. Только визуальный эффект.</Waves_SetSeaLifeTip>
+  <Waves_SetPlankton>Светящийся планктон</Waves_SetPlankton>
+  <Waves_SetPlanktonTip>Редкими ночами берег светится синим от движения воды. Частота зависит от настройки «Морская жизнь». В холодных морях планктона нет.</Waves_SetPlanktonTip>
+  <Waves_SeaLife0>выкл.</Waves_SeaLife0>
+  <Waves_SeaLife1>немного</Waves_SeaLife1>
+  <Waves_SeaLife2>средне</Waves_SeaLife2>
+  <Waves_SeaLife3>много</Waves_SeaLife3>
+  <Waves_SetVolume>Громкость прибоя</Waves_SetVolume>
+  <Waves_SetFoam>Пена</Waves_SetFoam>
+  <Waves_SetReach>Пена в открытом море</Waves_SetReach>
+  <Waves_SetReachTip>На каком расстоянии от берега рисуется пена. Уменьшите на слабых компьютерах.</Waves_SetReachTip>
+  <Waves_SetReachAll>везде</Waves_SetReachAll>
+  <Waves_SetReachCells>до {0} кл. от берега</Waves_SetReachCells>
+  <Waves_Exhausted>{0} выбивается из сил и тонет на глубине.</Waves_Exhausted>
+  <Waves_Drowned>{0} утонул(а).</Waves_Drowned>
+  <Waves_AlertDrowning>Утопает</Waves_AlertDrowning>
+  <Waves_AlertDrowningDesc>Идёт ко дну на глубине. Без помощи утонет, если течение не вынесет на мелководье раньше. Пошлите кого-нибудь на спасение:\n\n{0}</Waves_AlertDrowningDesc>
+</LanguageData>

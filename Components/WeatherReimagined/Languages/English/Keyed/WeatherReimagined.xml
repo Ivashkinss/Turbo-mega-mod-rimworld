@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <WR_TabGeneral>General</WR_TabGeneral>
+  <WR_TabFire>Fire</WR_TabFire>
+  <WR_TabSnow>Snow</WR_TabSnow>
+  <WR_TabWeather>Weather</WR_TabWeather>
+  <WR_TabShadows>Shadows</WR_TabShadows>
+  <WR_TabCompat>Compatibility</WR_TabCompat>
+  <WR_CompatTitle>Effects that other mods draw as well</WR_CompatTitle>
+  <WR_CompatDesc>Listed are the effects that an active mod draws as well. By default both are shown. Without the tick at Weather Reimagined, the original weather of the game is drawn instead. Without the tick at the other mod, its effect is switched off during this weather.</WR_CompatDesc>
+  <WR_CompatNone>No active mod draws the same weather effects.</WR_CompatNone>
+  <WR_CompatOwn>Weather Reimagined</WR_CompatOwn>
+  <WR_CompatOther>{0}: {1}</WR_CompatOther>
+  <WR_CompatRainSplash>Raindrop splashes</WR_CompatRainSplash>
+  <WR_CompatSnowflakes>Snowflakes</WR_CompatSnowflakes>
+  <WR_CompatFogBanks>Pooling fog</WR_CompatFogBanks>
+  <WR_CompatLightning>Lightning effects</WR_CompatLightning>
+  <WR_CompatShadows>Shadows</WR_CompatShadows>
+  <WR_CompatShadowsDesc>Weather Reimagined and {0} both draw shadows. Only the chosen mod draws the shadows of buildings, trees, plants and pawns. The position of the sun and the light of {0} are kept either way.</WR_CompatShadowsDesc>
+  <WR_ShadowsHandedOver>The shadows are drawn by {0}. The settings on this page take effect again when Weather Reimagined is chosen for the shadows on the Compatibility page.</WR_ShadowsHandedOver>
+  <WR_Low>Low</WR_Low>
+  <WR_Medium>Medium</WR_Medium>
+  <WR_High>High</WR_High>
+  <WR_Quality>Quality</WR_Quality>
+  <WR_SnowQuality>Snow quality</WR_SnowQuality>
+  <WR_SnowQualityDesc>Sharpness of snow and eaves. Snow on a tree: 256, 512 or 1024 pixels, on smaller things 128, 256 or 512. Each level up needs about four times the video memory.</WR_SnowQualityDesc>
+  <WR_SnowLowLater>Snow has no low setting yet.</WR_SnowLowLater>
+  <WR_FlameQuality>Flame quality</WR_FlameQuality>
+  <WR_FlameQualityDesc>Low: one simple flame, scaled to the size of the object. Medium: own flame shape for trees and walls. High: own flame shape for everything, uses the most memory. Hearths and torches are not affected.</WR_FlameQualityDesc>
+  <WR_Graphics>Graphics</WR_Graphics>
+  <WR_GraphicsDesc>Sets snow quality, flame resolution, flame quality and fire animation together. Custom: the values below match no level. Processing power, weather density and the on/off switches are not changed.</WR_GraphicsDesc>
+  <WR_Custom>Custom</WR_Custom>
+  <WR_FlameResolution>Flame resolution</WR_FlameResolution>
+  <WR_FlameResolutionDesc>Sharpness of the flames. A burning tree is drawn at about 64, 128 or 256 pixels. Each level up needs about four times the memory.</WR_FlameResolutionDesc>
+  <WR_Animation>Fire animation</WR_Animation>
+  <WR_AnimationDesc>Frames per flame: 8, 12 or 16. Fewer frames flicker more coarsely and need less memory.</WR_AnimationDesc>
+  <WR_Workers>Processing power</WR_Workers>
+  <WR_WorkersDesc>Background threads for snow and eaves. On this PC: {0}, {1} or {2}. More threads finish the snow faster.</WR_WorkersDesc>
+  <WR_ChangeRebuilds>A change recalculates snow and flames. This can take a few seconds.</WR_ChangeRebuilds>
+  <WR_Cache>Cache</WR_Cache>
+  <WR_CacheDesc>Finished textures are kept on disk and load faster on the next start.</WR_CacheDesc>
+  <WR_CacheSize>Cache: {0} MB</WR_CacheSize>
+  <WR_CacheClear>Clear cache</WR_CacheClear>
+  <WR_PreviewDesc>The preview shows real flames from the game. Click a picture to choose the style.</WR_PreviewDesc>
+  <WR_FlameFrames>Animation length</WR_FlameFrames>
+  <WR_FlameFramesDesc>Frames per flame. 12 frames repeat every 0.7 s, 24 every 1.4 s, 48 every 2.7 s. More frames need more memory, and after a change all flames are prepared again, which takes noticeably longer at the next start.</WR_FlameFramesDesc>
+  <WR_FlamesWhere>Where flames are redrawn</WR_FlamesWhere>
+  <WR_BurningPawns>Burning pawns</WR_BurningPawns>
+  <WR_Torches>Torches, stoves and fireplaces</WR_Torches>
+  <WR_FlamesOffDesc>Off means these flames look like vanilla again. Fires on the ground, on trees and on buildings stay new.</WR_FlamesOffDesc>
+  <WR_Flames3D>WR flames in the IsoRim 3D view</WR_Flames3D>
+  <WR_Flames3DDesc>Off: in the 3D view IsoRim draws the fire. On: WR draws its flames there too. They are flat sprites and lie on the ground in 3D.</WR_Flames3DDesc>
+  <WR_SnowOn>Snow lies on</WR_SnowOn>
+  <WR_SnowTrees>Trees</WR_SnowTrees>
+  <WR_SnowBushes>Bushes and flowers</WR_SnowBushes>
+  <WR_SnowBuildings>Furniture and buildings</WR_SnowBuildings>
+  <WR_SnowItems>Items on the ground</WR_SnowItems>
+  <WR_SnowEaves>Eaves</WR_SnowEaves>
+  <WR_SnowWalls>Ground snow up to walls</WR_SnowWalls>
+  <WR_SnowOffDesc>Off means snow looks like vanilla there again. How much snow falls and stays never changes.</WR_SnowOffDesc>
+  <WR_SnowShader>Snow on trees via shader (faster)</WR_SnowShader>
+  <WR_Weathers>Redrawn weather</WR_Weathers>
+  <WR_GroupRain>Rain</WR_GroupRain>
+  <WR_GroupSnow>Snow</WR_GroupSnow>
+  <WR_GroupFog>Fog and haze</WR_GroupFog>
+  <WR_GroupStorm>Thunderstorm</WR_GroupStorm>
+  <WR_Rain>Rain</WR_Rain>
+  <WR_TorrentialRain>Torrential rain</WR_TorrentialRain>
+  <WR_BloodRain>Blood rain</WR_BloodRain>
+  <WR_ToxRain>Toxic rain</WR_ToxRain>
+  <WR_SnowGentle>Light snow</WR_SnowGentle>
+  <WR_SnowHard>Heavy snow</WR_SnowHard>
+  <WR_Blizzard>Blizzard</WR_Blizzard>
+  <WR_Fog>Fog</WR_Fog>
+  <WR_OtherHaze>Other hazes</WR_OtherHaze>
+  <WR_OtherHazeDesc>Blood fog, death pall, ash pall, blind fog, sandstorm</WR_OtherHazeDesc>
+  <WR_Lightning>Lightning</WR_Lightning>
+  <WR_GroupSky>Sky</WR_GroupSky>
+  <WR_Aurora>Aurora</WR_Aurora>
+  <WR_FogDensity>Fog density</WR_FogDensity>
+  <WR_FogNote>Under RimWorld 1.7, vanilla shows nothing for fog and hazes. Switched off, no fog is visible there at all.</WR_FogNote>
+  <WR_ResetTab>Reset to default</WR_ResetTab>
+  <WR_Pregen>Pregenerate textures</WR_Pregen>
+  <WR_PregenDesc>Generates the snow and flames for all plants now. Takes about a minute and keeps running when the window is closed. You can cancel at any time: missing textures are then created in game when they are needed.</WR_PregenDesc>
+  <WR_PregenProgress>{0} / {1}</WR_PregenProgress>
+  <WR_PregenCancel>Cancel</WR_PregenCancel>
+  <WR_StrengthDesc>The slider sets how dense the weather is drawn: 25 to 200 %. Above 100 % a second layer is added. Gameplay does not change.</WR_StrengthDesc>
+  <WR_WeatherGameSpeed>Weather follows game speed</WR_WeatherGameSpeed>
+  <WR_WeatherGameSpeedDesc>On: rain, snow, fog, hazes, the aurora and the flames move faster at higher game speeds: twice as fast at fast speed, three times as fast at superfast speed and above. Off: they always move in real time. When paused, the weather and the flames stand still either way.</WR_WeatherGameSpeedDesc>
+  <WR_CacheLimit>At most</WR_CacheLimit>
+  <WR_CacheLimitUnit>MB</WR_CacheLimitUnit>
+  <WR_CacheLimitDesc>If the cache grows larger, the oldest textures are dropped. At least 64 MB. After a complete pregeneration the limit is raised so that everything is kept.</WR_CacheLimitDesc>
+  <WR_FreezingWater>Freezing water</WR_FreezingWater>
+  <WR_FreezingWaterDesc>In frost, lakes and shallow and deep water freeze from the shore, rivers and the sea only in places along the shore. Ice can be walked on. Under Orders it can be removed with "Break ice", with Medieval Overhaul this yields ice blocks. Off means no new ice forms, existing ice thaws normally.</WR_FreezingWaterDesc>
+  <WR_RemoveIce>Remove ice now</WR_RemoveIce>
+  <WR_RemoveIceDesc>Turns all ice made by this mod back into water on every map. Use this before removing the mod, otherwise the ice turns into soil.</WR_RemoveIceDesc>
+  <WR_SoftShadows>Soft shadows</WR_SoftShadows>
+  <WR_ShadowTrees>Trees cast shadows</WR_ShadowTrees>
+  <WR_ShadowBushes>Bushes cast shadows</WR_ShadowBushes>
+  <WR_ShadowObjects>Objects cast shadows</WR_ShadowObjects>
+  <WR_ShadowItems>Items cast shadows</WR_ShadowItems>
+  <WR_ShadowTorches>Torches cast shadows at night</WR_ShadowTorches>
+  <WR_ShadowPawns>Pawns cast shadows</WR_ShadowPawns>
+  <WR_ShadowAnimals>Animals cast shadows</WR_ShadowAnimals>
+  <WR_ShadowIndoors>Pawns and animals cast shadows indoors</WR_ShadowIndoors>
+  <WR_NewsTitle>Weather Reimagined: News</WR_NewsTitle>
+  <WR_NewsSettings>Open mod settings</WR_NewsSettings>
+  <WR_NewsClose>Got it</WR_NewsClose>
+  <WR_NewsShow>Show latest news</WR_NewsShow>
+  <WR_News_1>Shadows under a roof
+Pawns and animals now cast shadows under a roof as well. Indoors the shadow comes from the nearest light source and is weaker than outdoors. Furniture and buildings cast no shadow indoors.
+The option "Pawns and animals cast shadows indoors" is switched on by default and can be switched off in the mod settings.
+
+Fog
+During fog no shadows are drawn, also not around light sources.
+
+Shadow settings
+Shadows have their own tab "Shadows" in the mod settings. There it can be set separately what casts a shadow: trees, bushes, objects, items, pawns, animals and torches at night. The length of tree shadows can be set with a slider.
+
+Combat Extended
+Snow on plants is now compatible with Combat Extended. The error that kept pawns from moving on snowy maps is fixed.</WR_News_1>
+  <WR_News_2>Shadows in IsoRim's 3D view
+IsoRim now draws its own sun shadows in the 3D view (Options > Mod settings > IsoRim > Graphics > "Screen-space shadows", on by default). Weather Reimagined no longer draws its own 3D shadows on top of them, so shadows are no longer doubled.
+If "Screen-space shadows" is switched off in IsoRim, Weather Reimagined draws its own 3D shadows again.
+The option "Soft shadows" (Options > Mod settings > Weather Reimagined > Shadows) now also switches off Weather Reimagined's shadows in the 3D view.</WR_News_2>
+  <WR_NewsWeatherSettings>Open weather settings</WR_NewsWeatherSettings>
+  <WR_News_3>Weather under roofs and mountains
+Rain, snow, fog and all other weather effects are now hidden under built roofs, eaves and mountain roofs by default.
+This update switched both options on once for everyone, also if they were off before.
+To show the weather there again: Options > Mod settings > Weather Reimagined > Weather > "Hide weather under roofs" and "Also under mountains". The button below opens this tab directly.</WR_News_3>
+  <WR_TreeShadowLength>Tree shadow length</WR_TreeShadowLength>
+  <WR_SnowStages>Snow stages</WR_SnowStages>
+  <WR_SnowStagesTrees>Trees</WR_SnowStagesTrees>
+  <WR_SnowStagesEaves>Eaves</WR_SnowStagesEaves>
+  <WR_SnowStagesValue>{0} stages</WR_SnowStagesValue>
+  <WR_SnowStagesDesc>How many steps the snow has until it lies fully: 2 to 5. The stages follow the game's snow display; with 5 stages: trace, thin, medium, thick, full, at 10 %, 33 %, 55 %, 78 % and 100 % snow. Only for trees and eaves, not for bushes, furniture or items. More stages make the transition finer. For trees they cost cache and pregeneration time, 5 stages are about 1.7 times as many tree images as 3. Eaves cost no cache. New stages are created in game when needed.</WR_SnowStagesDesc>
+  <WR_HideIndoorWeather>Hide weather under roofs</WR_HideIndoorWeather>
+  <WR_HideWeatherMountains>Also under mountains</WR_HideWeatherMountains>
+  <WR_HideWeatherMountainsDesc>On: the weather is also hidden under mountain roofs, for example in bases dug into a mountain.</WR_HideWeatherMountainsDesc>
+  <WR_HideIndoorWeatherDesc>On: rain, snow and fog no longer show under built roofs and eaves. Off: the weather shows everywhere. Under mountains only with the option below.</WR_HideIndoorWeatherDesc>
+  <WR_SnowRefresh>Snow refresh</WR_SnowRefresh>
+  <WR_SnowRefreshVanilla>Vanilla (instant)</WR_SnowRefreshVanilla>
+  <WR_SnowRefreshValue>every {0} s</WR_SnowRefreshValue>
+  <WR_SnowRefreshDesc>How often snow on plants, things and eaves visibly adjusts while it snows or thaws. Vanilla updates constantly. Higher values save a lot of FPS while thawing and in large colonies, but the snow changes in small steps. Ground snow stays smooth.</WR_SnowRefreshDesc>
+  <WR_Busy>Weather Reimagined: {0}</WR_Busy>
+  <WR_Busy_Snow>preparing snow for plants</WR_Busy_Snow>
+  <WR_Busy_Flames>preparing flames</WR_Busy_Flames>
+  <WR_Busy_Shadows>preparing shadows</WR_Busy_Shadows>
+  <WR_ProgressBar>Progress bar</WR_ProgressBar>
+  <WR_ProgressBarShow>Show progress bar</WR_ProgressBarShow>
+  <WR_StatusLine>WR {0} / {1}</WR_StatusLine>
+  <WR_StatusLineShow>Show status line</WR_StatusLineShow>
+  <WR_StatusLineDesc>Shows a short line "WR x / y" at the bottom right, above the date and weather readout, while Weather Reimagined prepares snow, flames or shadows in the background. The colour tells what is being prepared, hover over it for details.</WR_StatusLineDesc>
+  <WR_ProgressBarDesc>Shows a small bar at the top of the screen while Weather Reimagined prepares snow, flames or shadows in the background. The game keeps running either way.</WR_ProgressBarDesc>
+  <WR_PreparingMap>Weather Reimagined: preparing the map</WR_PreparingMap>
+  <WR_PreparingMapProgress>Weather Reimagined: preparing snow and shadows on the map ({0} / {1})</WR_PreparingMapProgress>
+  <WR_PrepareMap>Prepare the map while loading</WR_PrepareMap>
+  <WR_PrepareMapDesc>After loading a save or when a new map is generated (caravans, quest and event maps), the loading screen stays up until snow on trees, bushes, items and eaves and the shadow shapes are ready, so nothing pops in afterwards. Takes a few seconds on large snowy maps.</WR_PrepareMapDesc>
+</LanguageData>

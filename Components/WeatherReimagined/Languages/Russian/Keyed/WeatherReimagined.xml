@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <WR_TabGeneral>Общее</WR_TabGeneral>
+  <WR_TabFire>Огонь</WR_TabFire>
+  <WR_TabSnow>Снег</WR_TabSnow>
+  <WR_TabWeather>Погода</WR_TabWeather>
+  <WR_TabShadows>Тени</WR_TabShadows>
+  <WR_TabCompat>Совместимость</WR_TabCompat>
+  <WR_CompatTitle>Эффекты, которые также рисуют другие моды</WR_CompatTitle>
+  <WR_CompatDesc>Здесь показаны эффекты, которые дублируются другими активными модами. По умолчанию включены оба. Без галочки у Weather Reimagined вместо него рисуется оригинальная погода игры. Без галочки у другого мода его эффект отключается на время этой погоды.</WR_CompatDesc>
+  <WR_CompatNone>Ни один активный мод не рисует похожие погодные эффекты.</WR_CompatNone>
+  <WR_CompatOwn>Weather Reimagined</WR_CompatOwn>
+  <WR_CompatOther>{0}: {1}</WR_CompatOther>
+  <WR_CompatRainSplash>Брызги от дождя</WR_CompatRainSplash>
+  <WR_CompatSnowflakes>Снежинки</WR_CompatSnowflakes>
+  <WR_CompatFogBanks>Стелющийся туман</WR_CompatFogBanks>
+  <WR_CompatLightning>Эффекты молний</WR_CompatLightning>
+  <WR_CompatShadows>Тени</WR_CompatShadows>
+  <WR_CompatShadowsDesc>Weather Reimagined и {0} оба рисуют тени. Тени зданий, деревьев, растений и пешек будет рисовать только выбранный мод. Положение солнца и освещение от {0} сохраняются в любом случае.</WR_CompatShadowsDesc>
+  <WR_ShadowsHandedOver>Тени рисует {0}. Настройки на этой вкладке снова вступят в силу, когда на вкладке «Совместимость» для теней будет выбран Weather Reimagined.</WR_ShadowsHandedOver>
+  <WR_Low>Низкое</WR_Low>
+  <WR_Medium>Среднее</WR_Medium>
+  <WR_High>Высокое</WR_High>
+  <WR_Quality>Качество</WR_Quality>
+  <WR_SnowQuality>Качество снега</WR_SnowQuality>
+  <WR_SnowQualityDesc>Чёткость снега и карнизов. Снег на дереве: 256, 512 или 1024 пикселя, на мелких объектах — 128, 256 или 512. Каждый следующий уровень требует примерно в четыре раза больше видеопамяти.</WR_SnowQualityDesc>
+  <WR_SnowLowLater>Для снега низкий уровень пока недоступен.</WR_SnowLowLater>
+  <WR_FlameQuality>Качество пламени</WR_FlameQuality>
+  <WR_FlameQualityDesc>Низкое: одно простое пламя, масштабируемое под размер объекта. Среднее: своя форма пламени для деревьев и стен. Высокое: своя форма пламени для всего, требует больше всего памяти. На очаги и факелы не влияет.</WR_FlameQualityDesc>
+  <WR_Graphics>Графика</WR_Graphics>
+  <WR_GraphicsDesc>Задаёт одновременно качество снега, разрешение и качество пламени, а также анимацию огня. «Свой»: значения ниже не совпадают ни с одним пресетом. Вычислительная мощность, плотность погоды и переключатели вкл/выкл не меняются.</WR_GraphicsDesc>
+  <WR_Custom>Свой</WR_Custom>
+  <WR_FlameResolution>Разрешение пламени</WR_FlameResolution>
+  <WR_FlameResolutionDesc>Чёткость пламени. Горящее дерево рисуется примерно в 64, 128 или 256 пикселей. Каждый следующий уровень требует примерно в четыре раза больше памяти.</WR_FlameResolutionDesc>
+  <WR_Animation>Анимация огня</WR_Animation>
+  <WR_AnimationDesc>Кадров на пламя: 8, 12 или 16. Меньше кадров — более грубое мерцание и меньше потребление памяти.</WR_AnimationDesc>
+  <WR_Workers>Вычислительная мощность</WR_Workers>
+  <WR_WorkersDesc>Фоновые потоки для расчёта снега и карнизов. На этом ПК: {0}, {1} или {2}. Чем больше потоков, тем быстрее подготавливается снег.</WR_WorkersDesc>
+  <WR_ChangeRebuilds>Изменение пересчитает снег и пламя. Это может занять несколько секунд.</WR_ChangeRebuilds>
+  <WR_Cache>Кэш</WR_Cache>
+  <WR_CacheDesc>Готовые текстуры хранятся на диске и быстрее загружаются при следующем запуске.</WR_CacheDesc>
+  <WR_CacheSize>Кэш: {0} МБ</WR_CacheSize>
+  <WR_CacheClear>Очистить кэш</WR_CacheClear>
+  <WR_PreviewDesc>Предпросмотр показывает настоящее пламя из игры. Нажмите на картинку, чтобы выбрать стиль.</WR_PreviewDesc>
+  <WR_FlameFrames>Длина анимации</WR_FlameFrames>
+  <WR_FlameFramesDesc>Число кадров на пламя. 12 кадров повторяются каждые 0,7 с, 24 — каждые 1,4 с, 48 — каждые 2,7 с. Больше кадров — выше расход памяти, а после изменения все текстуры пламени готовятся заново.</WR_FlameFramesDesc>
+  <WR_FlamesWhere>Где перерисовывается пламя</WR_FlamesWhere>
+  <WR_BurningPawns>Горящие пешки</WR_BurningPawns>
+  <WR_Torches>Факелы, печи и камины</WR_Torches>
+  <WR_FlamesOffDesc>Если выключено, эти языки пламени выглядят как в оригинале. Пожары на земле, деревьях и зданиях остаются обновлёнными.</WR_FlamesOffDesc>
+  <WR_Flames3D>Пламя WR в 3D-режиме IsoRim</WR_Flames3D>
+  <WR_Flames3DDesc>Выкл.: в 3D-режиме огонь рисует IsoRim. Вкл.: WR тоже рисует там своё пламя, но в 3D это плоские спрайты на земле.</WR_Flames3DDesc>
+  <WR_SnowOn>Снег ложится на</WR_SnowOn>
+  <WR_SnowTrees>Деревья</WR_SnowTrees>
+  <WR_SnowBushes>Кусты и цветы</WR_SnowBushes>
+  <WR_SnowBuildings>Мебель и здания</WR_SnowBuildings>
+  <WR_SnowItems>Предметы на земле</WR_SnowItems>
+  <WR_SnowEaves>Карнизы крыш</WR_SnowEaves>
+  <WR_SnowWalls>Снег на земле вплотную к стенам</WR_SnowWalls>
+  <WR_SnowOffDesc>Если выключено, снег в этом месте выглядит как в оригинале. Объём выпадающего снега никогда не меняется.</WR_SnowOffDesc>
+  <WR_SnowShader>Снег на деревьях через шейдер (быстрее)</WR_SnowShader>
+  <WR_Weathers>Перерисованная погода</WR_Weathers>
+  <WR_GroupRain>Дождь</WR_GroupRain>
+  <WR_GroupSnow>Снег</WR_GroupSnow>
+  <WR_GroupFog>Туман и дымка</WR_GroupFog>
+  <WR_GroupStorm>Гроза</WR_GroupStorm>
+  <WR_Rain>Дождь</WR_Rain>
+  <WR_TorrentialRain>Ливень</WR_TorrentialRain>
+  <WR_BloodRain>Кровавый дождь</WR_BloodRain>
+  <WR_ToxRain>Токсичный дождь</WR_ToxRain>
+  <WR_SnowGentle>Лёгкий снег</WR_SnowGentle>
+  <WR_SnowHard>Сильный снег</WR_SnowHard>
+  <WR_Blizzard>Метель</WR_Blizzard>
+  <WR_Fog>Туман</WR_Fog>
+  <WR_OtherHaze>Прочая дымка</WR_OtherHaze>
+  <WR_OtherHazeDesc>Кровавый туман, пелена смерти, пепельная пелена, слепящий туман, песчаная буря</WR_OtherHazeDesc>
+  <WR_Lightning>Молнии</WR_Lightning>
+  <WR_GroupSky>Небо</WR_GroupSky>
+  <WR_Aurora>Северное сияние</WR_Aurora>
+  <WR_FogDensity>Плотность тумана</WR_FogDensity>
+  <WR_FogNote>В RimWorld 1.7 оригинал не рисует визуальный туман и дымку. Если выключить, туман не будет виден вообще.</WR_FogNote>
+  <WR_ResetTab>Сбросить по умолчанию</WR_ResetTab>
+  <WR_Pregen>Предгенерация текстур</WR_Pregen>
+  <WR_PregenDesc>Создаёт снег и пламя для всех растений прямо сейчас. Занимает около минуты и продолжается при закрытом окне. Можно отменить в любой момент: недостающие текстуры создадутся в игре по мере надобности.</WR_PregenDesc>
+  <WR_PregenProgress>{0} / {1}</WR_PregenProgress>
+  <WR_PregenCancel>Отмена</WR_PregenCancel>
+  <WR_StrengthDesc>Ползунок задаёт плотность отображения погоды: от 25 до 200 %. Выше 100 % добавляется второй слой. На геймплей не влияет.</WR_StrengthDesc>
+  <WR_WeatherGameSpeed>Скорость погоды следует за скоростью игры</WR_WeatherGameSpeed>
+  <WR_WeatherGameSpeedDesc>Вкл.: дождь, снег, туман, дымка, сияние и пламя ускоряются вместе с игрой (×2 на быстрой, ×3 на сверхбыстрой и выше). Выкл.: всегда движутся в реальном времени. На паузе замирают в любом случае.</WR_WeatherGameSpeedDesc>
+  <WR_CacheLimit>Не более</WR_CacheLimit>
+  <WR_CacheLimitUnit>МБ</WR_CacheLimitUnit>
+  <WR_CacheLimitDesc>Если кэш превышает лимит, самые старые текстуры удаляются. Минимум 64 МБ. После полной предгенерации лимит повышается, чтобы сохранить всё.</WR_CacheLimitDesc>
+  <WR_FreezingWater>Замерзание воды</WR_FreezingWater>
+  <WR_FreezingWaterDesc>В мороз озёра, а также мелкая и глубокая вода замерзают от берега; реки и море — лишь местами вдоль берега. По льду можно ходить. В меню «Приказы» его можно убрать командой «Разбить лёд» (с Medieval Overhaul выпадают ледяные блоки). Если выключить, новый лёд не образуется, а старый тает как обычно.</WR_FreezingWaterDesc>
+  <WR_RemoveIce>Убрать лёд сейчас</WR_RemoveIce>
+  <WR_RemoveIceDesc>Превращает весь лёд, созданный этим модом, обратно в воду на всех картах. Используйте перед удалением мода, иначе лёд превратится в почву.</WR_RemoveIceDesc>
+  <WR_SoftShadows>Мягкие тени</WR_SoftShadows>
+  <WR_ShadowTrees>Тени от деревьев</WR_ShadowTrees>
+  <WR_ShadowBushes>Тени от кустов</WR_ShadowBushes>
+  <WR_ShadowObjects>Тени от объектов</WR_ShadowObjects>
+  <WR_ShadowItems>Тени от предметов</WR_ShadowItems>
+  <WR_ShadowTorches>Факелы отбрасывают тени ночью</WR_ShadowTorches>
+  <WR_ShadowPawns>Тени от пешек</WR_ShadowPawns>
+  <WR_ShadowAnimals>Тени от животных</WR_ShadowAnimals>
+  <WR_ShadowIndoors>Тени от пешек и животных в помещениях</WR_ShadowIndoors>
+  <WR_NewsTitle>Weather Reimagined: новости</WR_NewsTitle>
+  <WR_NewsSettings>Открыть настройки мода</WR_NewsSettings>
+  <WR_NewsClose>Понятно</WR_NewsClose>
+  <WR_NewsShow>Показать последние новости</WR_NewsShow>
+  <WR_News_1>Тени под крышей
+Пешки и животные теперь отбрасывают тени и под крышей. В помещении тень падает от ближайшего источника света и слабее, чем на улице. Мебель и здания внутри тени не отбрасывают.
+Настройка «Тени от пешек и животных в помещениях» включена по умолчанию и отключается в настройках мода.
+
+Туман
+Во время тумана тени не рисуются, в том числе вокруг источников света.
+
+Настройки теней
+У теней появилась отдельная вкладка «Тени» в настройках мода. Там можно отдельно выбрать, что отбрасывает тень: деревья, кусты, объекты, предметы, пешки, животные и факелы ночью, а также настроить длину теней деревьев.
+
+Combat Extended
+Снег на растениях теперь совместим с Combat Extended. Исправлена ошибка, мешавшая пешкам двигаться по заснеженным картам.</WR_News_1>
+  <WR_News_2>Тени в 3D-режиме IsoRim
+IsoRim теперь рисует собственные тени от солнца в 3D-режиме (Настройки &gt; Настройки модов &gt; IsoRim &gt; Графика &gt; «Screen-space shadows», включено по умолчанию). Weather Reimagined больше не рисует свои 3D-тени поверх них, чтобы тени не двоились.
+Если отключить «Screen-space shadows» в IsoRim, Weather Reimagined снова будет рисовать свои 3D-тени.
+Опция «Мягкие тени» в Weather Reimagined также отключает его тени в 3D-режиме.</WR_News_2>
+  <WR_NewsWeatherSettings>Открыть настройки погоды</WR_NewsWeatherSettings>
+  <WR_News_3>Погода под крышами и горами
+Дождь, снег, туман и все остальные погодные эффекты теперь по умолчанию скрыты под построенными крышами, карнизами и горными сводами.
+Это обновление один раз включило обе опции для всех, даже если раньше они были выключены.
+Чтобы снова показывать погоду под крышей: Настройки &gt; Настройки модов &gt; Weather Reimagined &gt; Погода &gt; «Скрывать погоду под крышами» и «Также под горами». Кнопка ниже откроет эту вкладку напрямую.</WR_News_3>
+  <WR_TreeShadowLength>Длина теней деревьев</WR_TreeShadowLength>
+  <WR_SnowStages>Стадии снега</WR_SnowStages>
+  <WR_SnowStagesTrees>Деревья</WR_SnowStagesTrees>
+  <WR_SnowStagesEaves>Карнизы</WR_SnowStagesEaves>
+  <WR_SnowStagesValue>{0} ст.</WR_SnowStagesValue>
+  <WR_SnowStagesDesc>Сколько шагов проходит снег до полного покрытия: от 2 до 5. Стадии следуют игровому отображению снега; при 5 стадиях это 10 %, 33 %, 55 %, 78 % и 100 %. Действует только для деревьев и карнизов. Больше стадий — плавнее переход, но выше расход кэша и время предгенерации (для карнизов кэш не требуется).</WR_SnowStagesDesc>
+  <WR_HideIndoorWeather>Скрывать погоду под крышами</WR_HideIndoorWeather>
+  <WR_HideWeatherMountains>Также под горами</WR_HideWeatherMountains>
+  <WR_HideWeatherMountainsDesc>Вкл.: погода также скрыта под горными сводами, например в подземных базах.</WR_HideWeatherMountainsDesc>
+  <WR_HideIndoorWeatherDesc>Вкл.: дождь, снег и туман больше не видны под построенными крышами и карнизами. Выкл.: погода отображается везде. Под горами — только с опцией ниже.</WR_HideIndoorWeatherDesc>
+  <WR_SnowRefresh>Обновление снега</WR_SnowRefresh>
+  <WR_SnowRefreshVanilla>Оригинал (мгновенно)</WR_SnowRefreshVanilla>
+  <WR_SnowRefreshValue>каждые {0} с</WR_SnowRefreshValue>
+  <WR_SnowRefreshDesc>Как часто обновляется снег на растениях, предметах и карнизах при снегопаде или оттепели. Оригинал обновляет постоянно. Большие значения сильно экономят FPS при таянии снега и в крупных колониях, но снег меняется небольшими шагами. Снег на земле остаётся плавным.</WR_SnowRefreshDesc>
+  <WR_Busy>Weather Reimagined: {0}</WR_Busy>
+  <WR_Busy_Snow>подготовка снега для растений</WR_Busy_Snow>
+  <WR_Busy_Flames>подготовка пламени</WR_Busy_Flames>
+  <WR_Busy_Shadows>подготовка теней</WR_Busy_Shadows>
+  <WR_ProgressBar>Полоса прогресса</WR_ProgressBar>
+  <WR_ProgressBarShow>Показывать полосу прогресса</WR_ProgressBarShow>
+  <WR_StatusLine>WR {0} / {1}</WR_StatusLine>
+  <WR_StatusLineShow>Показывать строку состояния</WR_StatusLineShow>
+  <WR_StatusLineDesc>Показывает короткую строку «WR x / y» справа внизу, над датой и погодой, пока Weather Reimagined готовит снег, пламя или тени в фоне. Цвет указывает тип задачи; наведите курсор для подробностей.</WR_StatusLineDesc>
+  <WR_ProgressBarDesc>Показывает небольшую полосу в верхней части экрана, пока Weather Reimagined готовит снег, пламя или тени в фоне. Игра при этом продолжает идти.</WR_ProgressBarDesc>
+  <WR_PreparingMap>Weather Reimagined: подготовка карты</WR_PreparingMap>
+  <WR_PreparingMapProgress>Weather Reimagined: подготовка снега и теней на карте ({0} / {1})</WR_PreparingMapProgress>
+  <WR_PrepareMap>Подготавливать карту при загрузке</WR_PrepareMap>
+  <WR_PrepareMapDesc>После загрузки сохранения или создания новой карты (караваны, квесты, события) экран загрузки задерживается, пока не будут готовы снег на деревьях, кустах, предметах и карнизах и формы теней — чтобы ничего не подгружалось рывками после старта.</WR_PrepareMapDesc>
+</LanguageData>

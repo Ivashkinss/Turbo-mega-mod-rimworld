@@ -1,0 +1,525 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <FleckDef Abstract="True" Name="QW_FleckBase">
+    <fleckSystemClass>QuietWonders.QWFleckSystem</fleckSystemClass>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.6</fadeInTime>
+    <solidTime>8</solidTime>
+    <fadeOutTime>1.2</fadeOutTime>
+    <graphicData>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>Mote</shaderType>
+      <!-- 같은 그림·셰이더 입자를 한 번에 묶어 그린다(끄면 입자마다 따로 그려 프레임이 무거워진다). 입자별 색·투명도는 묶음에서도 _Color 배열로 따로 간다. 모든 QW 입자가 이 부모를 물려받는다 -->
+      <renderInstanced>true</renderInstanced>
+    </graphicData>
+  </FleckDef>
+
+  <!-- 나비: 종류마다 정의 하나(코드가 무작위로 고른다) -->
+  <FleckDef Abstract="True" Name="QW_ButterflyBase" ParentName="QW_FleckBase">
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Flutter</kind><flapHz>4</flapHz><speed>0.55</speed><shadow>true</shadow></li></modExtensions>
+  </FleckDef>
+  <FleckDef ParentName="QW_ButterflyBase"><defName>QW_Butterfly</defName><graphicData><texPath>QuietWonders/ButterflyMonarch</texPath></graphicData></FleckDef>
+  <FleckDef ParentName="QW_ButterflyBase"><defName>QW_ButterflySwallowtail</defName><graphicData><texPath>QuietWonders/ButterflySwallowtail</texPath></graphicData></FleckDef>
+  <FleckDef ParentName="QW_ButterflyBase"><defName>QW_ButterflyWhite</defName><graphicData><texPath>QuietWonders/ButterflyWhite</texPath></graphicData></FleckDef>
+  <FleckDef ParentName="QW_ButterflyBase"><defName>QW_ButterflyBlue</defName><graphicData><texPath>QuietWonders/ButterflyBlue</texPath></graphicData></FleckDef>
+
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Bee</defName>
+    <graphicData><texPath>QuietWonders/Bee</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Dart</kind><speed>1.6</speed><shadow>true</shadow></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Moth</defName>
+    <graphicData><texPath>QuietWonders/Moth</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Orbit</kind><flapHz>5</flapHz></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Pollen</defName>
+    <fadeInTime>1</fadeInTime>
+    <fadeOutTime>1.5</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Pollen</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Drift</kind><bob>0.15</bob></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Seed</defName>
+    <fadeInTime>1</fadeInTime>
+    <fadeOutTime>1.5</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Seed</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Drift</kind><bob>0.22</bob><shadow>true</shadow></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Leaf</defName>
+    <fadeInTime>0.4</fadeInTime>
+    <fadeOutTime>2</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Leaf</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Fall</kind><speed>0.42</speed><flapHz>0.9</flapHz><shadow>true</shadow></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Breath</defName>
+    <fadeInTime>0.12</fadeInTime>
+    <fadeOutTime>1.1</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Breath</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Puff</kind><growth>0.9</growth></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Mist</defName>
+    <fadeInTime>4</fadeInTime>
+    <fadeOutTime>6</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Mist</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Mist</kind><growth>0.05</growth><high>true</high><keepVel>true</keepVel></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Shadow</defName>
+    <altitudeLayer>Shadows</altitudeLayer>
+    <graphicData><texPath>QuietWonders/Shadow</texPath></graphicData>
+  </FleckDef>
+  <!-- 둘째 묶음: 물·빛 -->
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Glow</defName>
+    <altitudeLayer>MoteLow</altitudeLayer>
+    <fadeInTime>0.6</fadeInTime>
+    <fadeOutTime>1.4</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Glow</texPath><shaderType>MoteGlow</shaderType></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Glint</kind></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Glint</defName>
+    <fadeInTime>0.1</fadeInTime>
+    <fadeOutTime>0.3</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Glint</texPath><shaderType>MoteGlow</shaderType></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Glint</kind><twinkle>9</twinkle></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Wisp</defName>
+    <fadeInTime>2</fadeInTime>
+    <fadeOutTime>1.5</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Wisp</texPath><shaderType>MoteGlow</shaderType></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Wisp</kind><speed>0.25</speed><twinkle>1.3</twinkle></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Bubble</defName>
+    <fadeInTime>0.1</fadeInTime>
+    <fadeOutTime>0.25</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Ring</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Puff</kind><growth>0.8</growth></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef Abstract="True" Name="QW_FloatBase" ParentName="QW_FleckBase">
+    <fadeInTime>0.8</fadeInTime>
+    <fadeOutTime>1.2</fadeOutTime>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FloatBase">
+    <defName>QW_Petal</defName>
+    <graphicData><texPath>QuietWonders/Petal</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Float</kind><speed>0.32</speed></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FloatBase">
+    <defName>QW_FloatLeaf</defName>
+    <graphicData><texPath>QuietWonders/Leaf</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Float</kind><speed>0.32</speed></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FloatBase">
+    <defName>QW_Ice</defName>
+    <graphicData><texPath>QuietWonders/Ice</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Float</kind><speed>0.32</speed></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Dust</defName>
+    <fadeInTime>0.6</fadeInTime>
+    <fadeOutTime>0.8</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Pollen</texPath><shaderType>MoteGlow</shaderType></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Glint</kind><bob>0.08</bob><twinkle>2.5</twinkle></li></modExtensions>
+  </FleckDef>
+  <!-- 셋째 묶음: 정착지 생활·시설 -->
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Sparkle</defName>
+    <fadeInTime>0.3</fadeInTime>
+    <fadeOutTime>0.8</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Glint</texPath><shaderType>MoteGlow</shaderType></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Glint</kind><twinkle>5</twinkle></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Memory</defName>
+    <fadeInTime>1.2</fadeInTime>
+    <fadeOutTime>1.8</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Glow</texPath><shaderType>MoteGlow</shaderType></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Glint</kind><bob>0.06</bob><twinkle>1.4</twinkle></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Steam</defName>
+    <fadeInTime>0.2</fadeInTime>
+    <fadeOutTime>1</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Breath</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Puff</kind><growth>0.7</growth></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Ember</defName>
+    <fadeInTime>0.15</fadeInTime>
+    <fadeOutTime>0.35</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Glow</texPath><shaderType>MoteGlow</shaderType></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Glint</kind><twinkle>7</twinkle></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_SmokeThread</defName>
+    <fadeInTime>0.3</fadeInTime>
+    <fadeOutTime>1.4</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Breath</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Puff</kind><growth>0.5</growth></li></modExtensions>
+  </FleckDef>
+  <!-- 넷째 묶음: 사건 날씨·회오리·열 아지랑이·메뚜기 -->
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Swirl</defName>
+    <fadeInTime>0.3</fadeInTime>
+    <fadeOutTime>0.9</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Breath</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Swirl</kind><speed>6</speed><bob>0.75</bob><growth>0.35</growth></li></modExtensions>
+  </FleckDef>
+
+  <!-- 메뚜기: 옆모습. 오른쪽으로 뛰는 것과 왼쪽으로 뛰는 것(L). 갈색은 낙엽처럼 보여 초록만 -->
+  <FleckDef Abstract="True" Name="QW_HopperBase" ParentName="QW_FleckBase">
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>1</solidTime>
+    <fadeOutTime>0.3</fadeOutTime>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Hop</kind><speed>3</speed><shadow>true</shadow></li></modExtensions>
+  </FleckDef>
+  <FleckDef ParentName="QW_HopperBase"><defName>QW_Hopper</defName><graphicData><texPath>QuietWonders/GrasshopperR</texPath></graphicData></FleckDef>
+  <FleckDef ParentName="QW_HopperBase"><defName>QW_HopperL</defName><graphicData><texPath>QuietWonders/GrasshopperL</texPath></graphicData></FleckDef>
+
+  <!-- 다시 만든 것: 야광 파도 빛 물결, 강물 잔물결, 온천 김 -->
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_GlowRing</defName>
+    <altitudeLayer>MoteLow</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <fadeOutTime>0.9</fadeOutTime>
+    <graphicData><texPath>QuietWonders/SoftRing</texPath><shaderType>MoteGlow</shaderType></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Puff</kind><growth>1.8</growth></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Ripple</defName>
+    <fadeInTime>0.1</fadeInTime>
+    <fadeOutTime>1</fadeOutTime>
+    <graphicData><texPath>QuietWonders/SoftRing</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Puff</kind><growth>1.3</growth><ground>true</ground></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_SpringSteam</defName>
+    <fadeInTime>0.8</fadeInTime>
+    <fadeOutTime>1.8</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Breath</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Puff</kind><growth>0.45</growth></li></modExtensions>
+  </FleckDef>
+  <!-- 다섯째 묶음: 다른 분위기 모드가 하던 효과를 새로 만든 것 -->
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Spark</defName>
+    <fadeInTime>0.05</fadeInTime>
+    <fadeOutTime>0.4</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Glow</texPath><shaderType>MoteGlow</shaderType></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Rise</kind><speed>0.9</speed><bob>0.25</bob><twinkle>14</twinkle><growth>-0.3</growth></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Smoke</defName>
+    <fadeInTime>0.4</fadeInTime>
+    <fadeOutTime>1.2</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Smoke</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Rise</kind><speed>0.45</speed><growth>0.35</growth></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Vapor</defName>
+    <altitudeLayer>MoteLow</altitudeLayer>
+    <fadeInTime>0.8</fadeInTime>
+    <fadeOutTime>1.5</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Mist</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Mist</kind><growth>0.12</growth><high>true</high><stir>true</stir></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Drip</defName>
+    <fadeInTime>0.05</fadeInTime>
+    <fadeOutTime>0.15</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Streak</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Drop</kind><speed>5</speed></li></modExtensions>
+  </FleckDef>
+
+  <!-- 지붕 구멍으로 새는 빗물: 게임 비 방향으로 기울어 떨어지고 바닥에 닿으면 동그랗게 튄다(QW_Drip 과 같은 떨어짐, 2026-11-14) -->
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Leak</defName>
+    <fadeInTime>0.05</fadeInTime>
+    <fadeOutTime>0.15</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Streak</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Drop</kind><speed>5</speed><landSplash>true</landSplash></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Splash</defName>
+    <altitudeLayer>MoteLow</altitudeLayer>
+    <fadeInTime>0.02</fadeInTime>
+    <fadeOutTime>0.08</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Splash</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Puff</kind><growth>2.5</growth></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_SnowNear</defName>
+    <fadeInTime>0.3</fadeInTime>
+    <fadeOutTime>0.4</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Snowflake</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Fall</kind><speed>1.1</speed><gust>1</gust></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_SnowFar</defName>
+    <fadeInTime>0.4</fadeInTime>
+    <fadeOutTime>0.4</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Snowflake</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Fall</kind><speed>0.6</speed><gust>0.8</gust></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_SnowBokeh</defName>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.4</fadeInTime>
+    <fadeOutTime>0.6</fadeOutTime>
+    <graphicData><texPath>QuietWonders/SnowBokeh</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Drift</kind><gust>1.3</gust></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Firefly</defName>
+    <fadeInTime>0.5</fadeInTime>
+    <fadeOutTime>1</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Glow</texPath><shaderType>MoteGlow</shaderType></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Firefly</kind><speed>0.6</speed></li></modExtensions>
+  </FleckDef>
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_RainRing</defName>
+    <fadeInTime>0.03</fadeInTime>
+    <fadeOutTime>0.45</fadeOutTime>
+    <graphicData><texPath>QuietWonders/RainRing</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Puff</kind><growth>2.6</growth><ground>true</ground></li></modExtensions>
+  </FleckDef>
+
+  <!-- 40 땅을 쓰는 바람: 땅에 붙은 가늘고 긴 줄기(그림 가로 = 바람 방향). 눈 돌풍(QWGust)에 함께 쓸린다 -->
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Drift</defName>
+    <fadeInTime>0.3</fadeInTime>
+    <fadeOutTime>0.6</fadeOutTime>
+    <graphicData><texPath>QuietWonders/DriftStreak</texPath><drawSize>(1.8,0.45)</drawSize></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Drift</kind><gust>1.2</gust><ground>true</ground></li></modExtensions>
+  </FleckDef>
+
+  <!-- 41 파도 거품: 물가와 나란한 거품 줄. 그림 위쪽(진한 앞 가장자리)이 땅 쪽 -->
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Surf</defName>
+    <fadeInTime>0.6</fadeInTime>
+    <fadeOutTime>1.2</fadeOutTime>
+    <graphicData><texPath>QuietWonders/SurfFoam</texPath><drawSize>(1.3,0.55)</drawSize></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Surf</kind><growth>0.06</growth><ground>true</ground></li></modExtensions>
+  </FleckDef>
+
+  <!-- 41 젖은 자국: 파도가 빠진 모래가 잠깐 어두웠다 마른다 -->
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_WetSand</defName>
+    <fadeInTime>0.4</fadeInTime>
+    <fadeOutTime>3</fadeOutTime>
+    <graphicData><texPath>QuietWonders/WetMark</texPath><drawSize>(1.3,0.8)</drawSize></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Puff</kind><ground>true</ground></li></modExtensions>
+  </FleckDef>
+
+  <!-- 45 불빛 속 빗줄기·눈송이: 빛나게 그린다(MoteGlow) -->
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_LitRain</defName>
+    <fadeInTime>0.03</fadeInTime>
+    <fadeOutTime>0.08</fadeOutTime>
+    <!-- 세로로 긴 빗줄기 그림을 가늘고 긴 판에(정사각형 판이면 짧고 굵은 막대가 된다 — 플레이테스트 P11) -->
+    <graphicData><texPath>QuietWonders/Streak</texPath><shaderType>MoteGlow</shaderType><drawSize>(0.3,1.6)</drawSize></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Drop</kind><speed>7</speed></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_LitSplash</defName>
+    <altitudeLayer>MoteLow</altitudeLayer>
+    <fadeInTime>0.02</fadeInTime>
+    <fadeOutTime>0.08</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Splash</texPath><shaderType>MoteGlow</shaderType></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Puff</kind><growth>2.5</growth></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_LitFlake</defName>
+    <fadeInTime>0.3</fadeInTime>
+    <fadeOutTime>0.4</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Snowflake</texPath><shaderType>MoteGlow</shaderType></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Fall</kind><speed>0.9</speed><gust>1</gust></li></modExtensions>
+  </FleckDef>
+
+  <!-- 46·47 발자국: 땅에 그린다. 그림 위쪽이 발끝 -->
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Footprint</defName>
+    <fadeInTime>0.1</fadeInTime>
+    <fadeOutTime>8</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Footprint</texPath><drawSize>(0.32,0.46)</drawSize></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Puff</kind><ground>true</ground></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_FootprintShore</defName>
+    <fadeInTime>0.1</fadeInTime>
+    <fadeOutTime>3</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Footprint</texPath><drawSize>(0.32,0.46)</drawSize></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Puff</kind><ground>true</ground></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_FootprintWet</defName>
+    <fadeInTime>0.1</fadeInTime>
+    <fadeOutTime>10</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Footprint</texPath><drawSize>(0.32,0.46)</drawSize></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Puff</kind><ground>true</ground></li></modExtensions>
+  </FleckDef>
+
+  <!-- 48 겨울 문틈 김: 식탁 김(30)과 같은 그림·퍼짐, 따로 센다 -->
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_DoorSteam</defName>
+    <fadeInTime>0.2</fadeInTime>
+    <fadeOutTime>1</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Breath</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Puff</kind><growth>0.7</growth></li></modExtensions>
+  </FleckDef>
+
+  <!-- 49 물가 잠자리: 멈췄다가 휙 옮긴다(Hover) -->
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Dragonfly</defName>
+    <graphicData><texPath>QuietWonders/Dragonfly</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Hover</kind><speed>3</speed><shadow>true</shadow></li></modExtensions>
+  </FleckDef>
+
+  <!-- 50 눈 그친 뒤: 나무에서 떨어지는 눈덩이와 땅에서 흩어지는 가루 -->
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_SnowClump</defName>
+    <fadeInTime>0.05</fadeInTime>
+    <fadeOutTime>0.15</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Pollen</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Drop</kind><speed>4</speed></li></modExtensions>
+  </FleckDef>
+
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_SnowPuff</defName>
+    <altitudeLayer>MoteLow</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <fadeOutTime>0.4</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Breath</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Puff</kind><growth>1.5</growth></li></modExtensions>
+  </FleckDef>
+
+  <!-- 54 공사 마무리 먼지 · 55 부스러기가 닿은 자리 먼지: 흙빛 퍼짐(기본 높이 — 땅 높이면 새 벽 그림 밑에 가려진다) -->
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_BuildDust</defName>
+    <fadeInTime>0.1</fadeInTime>
+    <fadeOutTime>0.8</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Breath</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Puff</kind><growth>0.9</growth></li></modExtensions>
+  </FleckDef>
+
+  <!-- 55 낡은 벽 부스러기: 곧게 떨어진다 -->
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Crumb</defName>
+    <fadeInTime>0.02</fadeInTime>
+    <fadeOutTime>0.2</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Pollen</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Drop</kind><speed>2</speed></li></modExtensions>
+  </FleckDef>
+
+  <!-- 57 물고기 뛰어오름: 머리가 오른쪽·왼쪽인 그림 둘(수명 전체가 포물선 한 번) -->
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_FishJump</defName>
+    <fadeInTime>0.03</fadeInTime>
+    <fadeOutTime>0.03</fadeOutTime>
+    <graphicData><texPath>QuietWonders/FishJumpR</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Leap</kind></li></modExtensions>
+  </FleckDef>
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_FishJumpL</defName>
+    <fadeInTime>0.03</fadeInTime>
+    <fadeOutTime>0.03</fadeOutTime>
+    <graphicData><texPath>QuietWonders/FishJumpL</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Leap</kind><faceLeft>true</faceLeft></li></modExtensions>
+  </FleckDef>
+
+  <!-- 58 시체 위 파리: 작은 검은 점이 붕붕 -->
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Fly</defName>
+    <fadeInTime>0.1</fadeInTime>
+    <fadeOutTime>0.1</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Pollen</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Buzz</kind><speed>2</speed></li></modExtensions>
+  </FleckDef>
+
+  <!-- 63 여름밤 개구리: 위에서 본 모습(머리가 위 — 코드가 뛰는 쪽으로 돌린다). 물가에서 물로 한 번 뛰어들고 물에 닿으면 바로 사라진다(물 튐은 코드가) -->
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Frog</defName>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>1</solidTime>
+    <fadeOutTime>0.08</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Frog</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Hop</kind><speed>2.2</speed><shadow>true</shadow><sink>true</sink></li></modExtensions>
+  </FleckDef>
+
+  <!-- 62 달릴 때 흙먼지: 연기 그림(불규칙한 모양)을 작게 띄워 빨리 퍼지며 흩어지게(둥근 그림은 솜뭉치처럼 보였다) -->
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_RunDust</defName>
+    <altitudeLayer>MoteLow</altitudeLayer>   <!-- 달리는 사람 발 뒤: 사람 아래 -->
+    <fadeInTime>0.04</fadeInTime>
+    <fadeOutTime>0.45</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Smoke</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Puff</kind><growth>2.4</growth></li></modExtensions>
+  </FleckDef>
+
+  <!-- 64 봄 털갈이: 솜털이 몸 높이에서 바람 따라 둥실 떠가다 공중에서 사라진다 — 땅에 내려앉으면 동물 곁의 배설물처럼 보였다(코드가 털 색을 입힌다) -->
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_FurTuft</defName>
+    <fadeInTime>0.4</fadeInTime>
+    <fadeOutTime>1.4</fadeOutTime>
+    <graphicData><texPath>QuietWonders/FurTuft</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Drift</kind><bob>0.12</bob><shadow>true</shadow></li></modExtensions>
+  </FleckDef>
+  <!-- 66 놀라 날아오르는 새: 위에서 본 모습(머리 위). 날갯짓 = 가로 폭이 줄었다 늘었다. 나무에서 날아올라 다른 나무로 내려앉거나 높이 올라 사라진다 -->
+  <FleckDef Abstract="True" Name="QW_BirdBase" ParentName="QW_FleckBase">
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>2</solidTime>
+    <fadeOutTime>0.35</fadeOutTime>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Flee</kind><flapHz>7</flapHz><shadow>true</shadow></li></modExtensions>
+  </FleckDef>
+  <FleckDef ParentName="QW_BirdBase"><defName>QW_BirdBrown</defName><graphicData><texPath>QuietWonders/BirdBrown</texPath></graphicData></FleckDef>
+  <FleckDef ParentName="QW_BirdBase"><defName>QW_BirdGrey</defName><graphicData><texPath>QuietWonders/BirdGrey</texPath></graphicData></FleckDef>
+  <!-- 65 비 갠 숲: 수관 끝에 맺혀 커지는 물방울(작고 둥근 밝은 점, 0.45초 동안 부풀었다가 떨어지는 물방울로 바뀐다) -->
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_Bead</defName>
+    <fadeInTime>0.25</fadeInTime>
+    <solidTime>0.15</solidTime>
+    <fadeOutTime>0.05</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Pollen</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Puff</kind><growth>0.9</growth></li></modExtensions>
+  </FleckDef>
+</Defs>

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 효과음 8종(Sounds/QuietWonders, 출처·라이선스 Licenses/SoundCredits.txt). 코드(QWSound)가 시각 효과가 나는 순간 그 칸에서 한 번 낸다.
+       MapOnly = 게임 '효과음' 음량을 따른다. distRange = 카메라와의 거리(칸): 이보다 가까우면 그대로, 멀어질수록 줄어 끝에서 안 들린다 —
+       바닐라 카메라 높이는 가장 가까이 15, 가장 멀리 65라 확대했을 때만 들린다. volumeRange 는 소리마다 크기를 맞춘 값(발소리 모드 수준) -->
+  <SoundDef>
+    <defName>QW_PuddleStep</defName>
+    <context>MapOnly</context>
+    <maxVoices>3</maxVoices>
+    <maxSimultaneous>1</maxSimultaneous>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>QuietWonders/PuddleStep_FS02</clipPath></li></grains>
+        <volumeRange>7~9</volumeRange>
+        <pitchRange>0.93~1.07</pitchRange>
+        <distRange>10~28</distRange>
+        <muteWhenPaused>True</muteWhenPaused>
+        <sustainLoop>False</sustainLoop>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>QW_EaveDrip</defName>
+    <context>MapOnly</context>
+    <maxVoices>3</maxVoices>
+    <maxSimultaneous>1</maxSimultaneous>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>QuietWonders/QW_Dry_E2</clipPath></li></grains>
+        <volumeRange>17~21</volumeRange>
+        <pitchRange>0.92~1.08</pitchRange>
+        <distRange>10~26</distRange>
+        <muteWhenPaused>True</muteWhenPaused>
+        <sustainLoop>False</sustainLoop>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>QW_FishSplash</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <maxSimultaneous>1</maxSimultaneous>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>QuietWonders/FishSplash_03</clipPath></li></grains>
+        <volumeRange>12~14</volumeRange>
+        <pitchRange>0.95~1.08</pitchRange>
+        <distRange>10~30</distRange>
+        <muteWhenPaused>True</muteWhenPaused>
+        <sustainLoop>False</sustainLoop>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>QW_SurfWash</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <maxSimultaneous>1</maxSimultaneous>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>QuietWonders/SurfWash_01</clipPath></li></grains>
+        <volumeRange>10~12</volumeRange>
+        <pitchRange>0.97~1.03</pitchRange>
+        <distRange>14~38</distRange>
+        <muteWhenPaused>True</muteWhenPaused>
+        <sustainLoop>False</sustainLoop>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>QW_CaveDrip</defName>
+    <context>MapOnly</context>
+    <maxVoices>3</maxVoices>
+    <maxSimultaneous>1</maxSimultaneous>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>QuietWonders/CaveDrip_01</clipPath></li></grains>
+        <volumeRange>18~22</volumeRange>
+        <pitchRange>0.92~1.06</pitchRange>
+        <distRange>10~28</distRange>
+        <muteWhenPaused>True</muteWhenPaused>
+        <sustainLoop>False</sustainLoop>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>QW_RockCrumble</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <maxSimultaneous>1</maxSimultaneous>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>QuietWonders/RockCrumble_03</clipPath></li></grains>
+        <volumeRange>14~16</volumeRange>
+        <pitchRange>0.94~1.06</pitchRange>
+        <distRange>12~34</distRange>
+        <muteWhenPaused>True</muteWhenPaused>
+        <sustainLoop>False</sustainLoop>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>QW_WallCrumbs</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <maxSimultaneous>1</maxSimultaneous>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>QuietWonders/WallCrumbs_01</clipPath></li></grains>
+        <volumeRange>6~8</volumeRange>
+        <pitchRange>0.92~1.08</pitchRange>
+        <distRange>10~26</distRange>
+        <muteWhenPaused>True</muteWhenPaused>
+        <sustainLoop>False</sustainLoop>
+      </li>
+    </subSounds>
+  </SoundDef>
+  <SoundDef>
+    <defName>QW_MarshBubble</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <maxSimultaneous>1</maxSimultaneous>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>QuietWonders/MarshBubble_02</clipPath></li></grains>
+        <volumeRange>2.3~2.9</volumeRange>
+        <pitchRange>0.88~1.12</pitchRange>
+        <distRange>10~26</distRange>
+        <muteWhenPaused>True</muteWhenPaused>
+        <sustainLoop>False</sustainLoop>
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Duck"]</xpath>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThingDef[defName="Duck"]/modExtensions</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="Duck"]/modExtensions</xpath>
+        <value><li Class="RimWorldRivers.WaterRester" /></value>
+      </match>
+      <nomatch Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="Duck"]</xpath>
+        <value><modExtensions><li Class="RimWorldRivers.WaterRester" /></modExtensions></value>
+      </nomatch>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Heron"]</xpath>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThingDef[defName="Heron"]/modExtensions</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="Heron"]/modExtensions</xpath>
+        <value><li Class="RimWorldRivers.WaterRester" /></value>
+      </match>
+      <nomatch Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="Heron"]</xpath>
+        <value><modExtensions><li Class="RimWorldRivers.WaterRester" /></modExtensions></value>
+      </nomatch>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Swan"]</xpath>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThingDef[defName="Swan"]/modExtensions</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="Swan"]/modExtensions</xpath>
+        <value><li Class="RimWorldRivers.WaterRester" /></value>
+      </match>
+      <nomatch Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="Swan"]</xpath>
+        <value><modExtensions><li Class="RimWorldRivers.WaterRester" /></modExtensions></value>
+      </nomatch>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Flamingo"]</xpath>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThingDef[defName="Flamingo"]/modExtensions</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="Flamingo"]/modExtensions</xpath>
+        <value><li Class="RimWorldRivers.WaterRester" /></value>
+      </match>
+      <nomatch Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="Flamingo"]</xpath>
+        <value><modExtensions><li Class="RimWorldRivers.WaterRester" /></modExtensions></value>
+      </nomatch>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Bullfrog"]</xpath>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThingDef[defName="Bullfrog"]/modExtensions</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="Bullfrog"]/modExtensions</xpath>
+        <value><li Class="RimWorldRivers.WaterRester" /></value>
+      </match>
+      <nomatch Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="Bullfrog"]</xpath>
+        <value><modExtensions><li Class="RimWorldRivers.WaterRester" /></modExtensions></value>
+      </nomatch>
+    </match>
+  </Operation>
+
+</Patch>
