@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <packageId>EvilEyeGuy.WeatherReimagined</packageId>
+  <name>Weather Reimagined</name>
+  <author>EvilEyeGuy</author>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>Owlchemist.ScatteredFlames</li>
+    <li>Peren.IsoRim17</li>
+  </loadAfter>
+  <incompatibleWith>
+    <li>EvilEyeGuy.LivingFire</li>
+    <li>EvilEyeGuy.SnowOnTrees</li>
+    <li>EvilEyeGuy.LivingWeather</li>
+  </incompatibleWith>
+  <description>A visual reskin of fire, snow, weather and shadows for RimWorld 1.7. Fire spread, damage, light, snowfall and weather effects stay vanilla. The only gameplay addition is freezing water, which can be turned off.
+
+Fire: animated, layered flames follow the shape of whatever burns. Trees burn down to the trunk, pawns and animals burn along their outline, and torches, stoves and fireplaces get their own flames. Realistic, simple or vanilla flame style in the mod settings.
+
+Snow: snow settles on trees, bushes, furniture and eaves. It is generated from each object's own graphic, so modded objects work without extra textures.
+
+Weather: rain, snow, blizzards, fog and lightning are drawn anew, including torrential, blood and toxic rain. Rain and snow stop at roofs, eaves and doors. Optionally, weather is hidden under roofs and mountains.
+
+Shadows: trees, bushes, buildings, items, pawns and animals cast shadows that follow the sun. At night and in overcast, foggy or rainy weather, only torches and lamps cast shadows. Indoors no shadows are drawn. Each group can be turned off.
+
+Freezing water: in frost, lakes and shallow and deep water freeze from the shore. Ice can be walked on and removed with "Break ice". With Medieval Overhaul this yields ice blocks.</description>
+</ModMetaData>

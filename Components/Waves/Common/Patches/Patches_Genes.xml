@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>Defs/GeneDef[waterCellCost and number(waterCellCost) &lt;= 2 and statOffsets and not(statOffsets/Waves_SwimStamina)]/statOffsets</xpath>
+    <value>
+      <Waves_SwimStamina>1</Waves_SwimStamina>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>Defs/GeneDef[waterCellCost and number(waterCellCost) &lt;= 2 and not(statOffsets)]</xpath>
+    <value>
+      <statOffsets>
+        <Waves_SwimStamina>1</Waves_SwimStamina>
+      </statOffsets>
+    </value>
+  </Operation>
+
+</Patch>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 59 채광 부스러기: 바위가 부서질 때 튀었다 떨어지는 각진 돌 조각(그림 셋, tools/make-mining-textures.py). 흰 그림이라 코드가 그 바위의 돌 색을 입힌다 -->
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_RockChip</defName>
+    <fadeInTime>0.02</fadeInTime>
+    <fadeOutTime>0.35</fadeOutTime>
+    <graphicData><texPath>QuietWonders/RockChip</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Chip</kind><shadow>true</shadow></li></modExtensions>
+  </FleckDef>
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_RockChipB</defName>
+    <fadeInTime>0.02</fadeInTime>
+    <fadeOutTime>0.35</fadeOutTime>
+    <graphicData><texPath>QuietWonders/RockChipB</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Chip</kind><shadow>true</shadow></li></modExtensions>
+  </FleckDef>
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_RockChipC</defName>
+    <fadeInTime>0.02</fadeInTime>
+    <fadeOutTime>0.35</fadeOutTime>
+    <graphicData><texPath>QuietWonders/RockChipC</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Chip</kind><shadow>true</shadow></li></modExtensions>
+  </FleckDef>
+
+  <!-- 59 채광 부스러기 먼지: 퍼지며 옅어진다(입김 그림 재사용) -->
+  <FleckDef ParentName="QW_FleckBase">
+    <defName>QW_MiningDust</defName>
+    <fadeInTime>0.1</fadeInTime>
+    <fadeOutTime>0.9</fadeOutTime>
+    <graphicData><texPath>QuietWonders/Breath</texPath></graphicData>
+    <modExtensions><li Class="QuietWonders.QWFleckProps"><kind>Puff</kind><growth>0.8</growth></li></modExtensions>
+  </FleckDef>
+</Defs>

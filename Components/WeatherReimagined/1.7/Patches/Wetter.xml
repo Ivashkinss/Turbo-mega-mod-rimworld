@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationReplace">
+    <success>Always</success>
+    <xpath>Defs/WeatherDef/overlayClasses/li[text()="WeatherOverlay_Rain"]</xpath>
+    <value>
+      <li>LivingWeather.Ueberlagerung_Regen</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <success>Always</success>
+    <xpath>Defs/WeatherDef/overlayClasses/li[text()="WeatherOverlay_SnowGentle"]</xpath>
+    <value>
+      <li>LivingWeather.Ueberlagerung_SchneeLeicht</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <success>Always</success>
+    <xpath>Defs/WeatherDef/overlayClasses/li[text()="WeatherOverlay_SnowHard"]</xpath>
+    <value>
+      <li>LivingWeather.Ueberlagerung_SchneeDicht</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <success>Always</success>
+    <xpath>Defs/WeatherDef/overlayClasses/li[text()="WeatherOverlay_SnowBlizzard"]</xpath>
+    <value>
+      <li>LivingWeather.Ueberlagerung_Schneesturm</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <success>Always</success>
+    <xpath>Defs/WeatherDef/overlayClasses/li[text()="WeatherOverlay_TorrentialRain"]</xpath>
+    <value>
+      <li>LivingWeather.Ueberlagerung_Sturzregen</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <success>Always</success>
+    <xpath>Defs/WeatherDef/overlayClasses/li[text()="WeatherOverlay_BloodRain"]</xpath>
+    <value>
+      <li>LivingWeather.Ueberlagerung_Blutregen</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <success>Always</success>
+    <xpath>Defs/WeatherDef/overlayClasses/li[text()="WeatherOverlay_ToxRain"]</xpath>
+    <value>
+      <li>LivingWeather.Ueberlagerung_Giftregen</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>Defs/WeatherDef[defName="VEE_Whiteout"]/overlayClasses</xpath>
+    <value>
+      <li>LivingWeather.Ueberlagerung_Whiteout</li>
+    </value>
+  </Operation>
+</Patch>

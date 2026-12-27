@@ -4,8 +4,8 @@
     "fullUserModSet":  true,
     "gameVersion":  "1.7.5000 rev1275",
     "localization":  {
-                         "keyed":  3292,
-                         "scalarFields":  1408,
+                         "keyed":  4084,
+                         "scalarFields":  4613,
                          "grammarLines":  94,
                          "displayPatches":  12,
                          "passed":  true,
@@ -16,8 +16,8 @@
     "mapActivity":  {
                         "mapLoaded":  true,
                         "observedActiveSeconds":  30,
-                        "framesAdvanced":  4249,
-                        "ticksAdvanced":  1785,
+                        "framesAdvanced":  4261,
+                        "ticksAdvanced":  1788,
                         "newsWindowsDismissedInTest":  0
                     },
     "settingsUi":  {
@@ -42,36 +42,37 @@
     "gpuLost":  false,
     "visualUiVerified":  false,
     "stoppedByTest":  true,
-    "productionAssemblySha256":  "a36725fa8f6ee580003a0657fdd0033bfa2f047ee983693dda3222d16858c13c",
+    "productionAssemblySha256":  "ae38b857842cffcfe14405aee9677cbf6aab66d9c2017dbe47d1bb9a7a04e911",
     "componentErrorsSweep":  {
                                  "passed":  true,
                                  "checksCount":  24,
                                  "facts":  [
                                                "VEF Blueprints: HasJobOnThing=False, JobOnThing=null",
                                                "PUAH testJob.count adjusted from 0 to 75",
-                                               "Faction Р“РёР»СЊРґРёСЏ Р­РІРµРёСЃС‚Р°РЅ (OutlanderCivil): 13 settlements",
-                                               "Faction РћСЂР°РЅР¶РµРІРѕРµ РџР»РµРјСЏ (TribeCivil): 10 settlements",
-                                               "Faction Р”РѕРјРёРЅРёРѕРЅ Р‘РѕРіР° (Empire): 5 settlements",
-                                               "Faction Р‘Сѓ\u0027СЃСѓР»РІСѓ (TribeRoughNeanderthal): 9 settlements",
-                                               "Faction РљРёРЅРІРѕ (PirateYttakin): 5 settlements",
-                                               "Faction Р›РёРіР° Р¦СЂРµ (TribeSavageImpid): 10 settlements",
-                                               "Faction РљРѕСЂРїРѕСЂР°С†РёСЏ РњРѕР»РјРµ-Р›РѕРј (OutlanderRoughPig): 5 settlements",
-                                               "Faction РЈРґСѓС€Р»РёРІС‹Рµ Р”СѓС€РёС‚РµР»Рё (PirateWaster): 7 settlements",
-                                               "Faction Р‘СЂР°С‚СЃС‚РІРѕ РЎС‚Р°Р»Рё (TMM_BrotherhoodFaction): 6 settlements",
-                                               "Faction РђРЅРєР»Р°РІ (TMM_EnclaveFaction): 2 settlements",
-                                               "Faction Р”СЂСѓР¶РµР»СЋР±РЅС‹Рµ СЃСѓРїРµСЂРјСѓС‚Р°РЅС‚С‹ (TMM_FriendlyMutantsFaction): 4 settlements",
-                                               "Faction Р Р°Р·СѓРјРЅС‹Рµ РіСѓР»Рё (TMM_GhoulsFaction): 2 settlements",
+                                               "Faction РЎРѕРІРµС‚ РҐРёСЃРѕСѓР»С…РµРЅР»РёРѕСЂ (OutlanderCivil): 6 settlements",
+                                               "Faction Р’РѕСЃС‚РѕС‡РЅРѕРµ РџР»РµРјСЏ (TribeCivil): 8 settlements",
+                                               "Faction РЎРїР°СЃС‘РЅРЅС‹Р№ РРјРїРµСЂРёСѓРј (Empire): 8 settlements",
+                                               "Faction РџР»РµРјСЏ РЎРѕРґРєРёРє (TribeRoughNeanderthal): 5 settlements",
+                                               "Faction Р С‹РєРѕРєР»Р°РЅ Р‘Р°СЂР№Р° (PirateYttakin): 5 settlements",
+                                               "Faction Р—РµС…Р°РєРѕР· (TribeSavageImpid): 7 settlements",
+                                               "Faction РњРѕРІРїР°РіС…СЂСЋРє (OutlanderRoughPig): 6 settlements",
+                                               "Faction РЇРґРѕРІРёС‚С‹Рµ РџСЃРёС…РµСЂС‹ (PirateWaster): 2 settlements",
+                                               "Faction Р‘СЂР°С‚СЃС‚РІРѕ РЎС‚Р°Р»Рё (TMM_BrotherhoodFaction): 2 settlements",
+                                               "Faction РђРЅРєР»Р°РІ (TMM_EnclaveFaction): 3 settlements",
+                                               "Faction Р”СЂСѓР¶РµР»СЋР±РЅС‹Рµ СЃСѓРїРµСЂРјСѓС‚Р°РЅС‚С‹ (TMM_FriendlyMutantsFaction): 3 settlements",
+                                               "Faction Р Р°Р·СѓРјРЅС‹Рµ РіСѓР»Рё (TMM_GhoulsFaction): 4 settlements",
                                                "Faction РЎС‚СЂРµР»РєРё (TMM_GunnersFaction): 2 settlements",
-                                               "Faction Р’РѕРёРЅСЃС‚РІРѕ РќРµР±РµСЃ (TMM_HeavenFaction): 2 settlements",
-                                               "Faction Р”РµРјРѕРЅС‹ РђРґР° (TMM_HellFaction): 2 settlements",
-                                               "Faction РРЅСЃС‚РёС‚СѓС‚ (TMM_InstituteFaction): 3 settlements",
-                                               "Faction Р‘СЂРёС‚Р°РЅСЃРєРёРµ РџСЂРѕСЃРІРµС‰С‘РЅРЅС‹Рµ (TMM_MenOfLettersFaction): 5 settlements",
-                                               "Faction РљРѕРЅРІРµРЅС†РёСЏ РўС…РІР°СЃСѓСЏ (TMM_MinutemenHuntersFaction): 4 settlements",
-                                               "Faction РљР»Р°РЅС‹ РЅРµС‡РёСЃС‚Рё (TMM_MonsterClansFaction): 2 settlements",
+                                               "Faction Р’РѕРёРЅСЃС‚РІРѕ РќРµР±РµСЃ (TMM_HeavenFaction): 3 settlements",
+                                               "Faction Р”РµРјРѕРЅС‹ РђРґР° (TMM_HellFaction): 6 settlements",
+                                               "Faction РРЅСЃС‚РёС‚СѓС‚ (TMM_InstituteFaction): 4 settlements",
+                                               "Faction Р‘СЂРёС‚Р°РЅСЃРєРёРµ РџСЂРѕСЃРІРµС‰С‘РЅРЅС‹Рµ (TMM_MenOfLettersFaction): 3 settlements",
+                                               "Faction РњРёРЅРёС‚РјРµРЅС‹ Рё РѕС…РѕС‚РЅРёРєРё (TMM_MinutemenHuntersFaction): 7 settlements",
+                                               "Faction РљР»Р°РЅС‹ РЅРµС‡РёСЃС‚Рё (TMM_MonsterClansFaction): 4 settlements",
+                                               "Faction РР·РіРѕРё Р‘СЂР°С‚СЃС‚РІР° (TMM_OutcastsFaction): 4 settlements",
                                                "Faction РџРѕРґР·РµРјРєР° (TMM_RailroadFaction): 2 settlements",
-                                               "Faction Р’РѕР»С‚-РўРµРє (TMM_VaultTecFaction): 3 settlements",
+                                               "Faction Р’РѕР»С‚-РўРµРє (TMM_VaultTecFaction): 2 settlements",
                                                "Faction Р”РёРєРёРµ СЃСѓРїРµСЂРјСѓС‚Р°РЅС‚С‹ (TMM_WildMutantsFaction): 3 settlements",
-                                               "RegionalWorld: 106 settlements total, 22 capitals across 22 factions"
+                                               "RegionalWorld: 99 settlements total, 23 capitals across 23 factions"
                                            ],
                                  "checks":  [
                                                 {
@@ -198,7 +199,7 @@
                                                     "name":  "VisibleFactions_Present",
                                                     "passed":  true,
                                                     "expected":  "\u003e=5",
-                                                    "actual":  "22"
+                                                    "actual":  "23"
                                                 },
                                                 {
                                                     "name":  "AllVisibleFactions_Min2Settlements",
@@ -215,8 +216,8 @@
                                                 {
                                                     "name":  "CapitalsCount_MatchesFactions",
                                                     "passed":  true,
-                                                    "expected":  "22",
-                                                    "actual":  "22"
+                                                    "expected":  "23",
+                                                    "actual":  "23"
                                                 }
                                             ],
                                  "errors":  [

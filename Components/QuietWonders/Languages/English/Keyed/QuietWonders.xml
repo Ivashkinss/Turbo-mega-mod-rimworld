@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <QW_Butterflies>Butterflies and bees</QW_Butterflies>
+  <QW_ButterfliesDesc>On clear days at 12°C or warmer (any season), around flowers, crops and grass — more the warmer it is. Not in fog, ash or dust.</QW_ButterfliesDesc>
+  <QW_Moths>Moths around outdoor lights</QW_Moths>
+  <QW_MothsDesc>On warm nights, around lit outdoor lights. You can leave out kinds of lights in the settings.</QW_MothsDesc>
+  <QW_MothsLights>Lights moths gather around</QW_MothsLights>
+  <QW_MothsLightsNone>Open this in a game to list the kinds of lights on the current map.</QW_MothsLightsNone>
+  <QW_Pollen>Spring pollen and dandelion seeds</QW_Pollen>
+  <QW_PollenDesc>For about a week once spring passes 8°C, from grass, flowers and trees, drifting more on windy days. Dandelion seeds blow from real dandelions in late spring. In places that stay warm all year, a little drifts all year round.</QW_PollenDesc>
+  <QW_Leaves>Falling leaves</QW_Leaves>
+  <QW_LeavesDesc>From trees that turn in autumn: a few as they begin to colour, most when fully coloured, then tapering off over four days. Not from evergreens, palms or stumps.</QW_LeavesDesc>
+  <QW_Breath>Breath in freezing air</QW_Breath>
+  <QW_BreathDesc>Wherever it is below zero, indoors or out.</QW_BreathDesc>
+  <QW_Mist>Dawn mist over water</QW_Mist>
+  <QW_MistDesc>Settles over water and shores on clear mornings and lifts as the sun rises.</QW_MistDesc>
+  <QW_Puddles>Puddles after rain</QW_Puddles>
+  <QW_PuddlesDesc>Form on open ground in the rain and dry in sun and warmth.</QW_PuddlesDesc>
+  <QW_GlowTide>Glowing surf</QW_GlowTide>
+  <QW_GlowTideDesc>On warm nights, soft blue light ebbs along shorelines, and rings of light spread around the feet of anyone wading.</QW_GlowTideDesc>
+  <QW_MoonPath>Moonlit path on water</QW_MoonPath>
+  <QW_MoonPathDesc>On clear nights, a band of silver sparkles lies across open water. Brighter near the full moon.</QW_MoonPathDesc>
+  <QW_Rainbow>Hot spring steam and rare rainbows</QW_Rainbow>
+  <QW_RainbowDesc>Hot springs steam gently. Once in a while, when the sun is low, a faint rainbow stands over one of them for about an hour.</QW_RainbowDesc>
+  <QW_Wisps>Marsh lights and bubbles</QW_Wisps>
+  <QW_WispsDesc>Pale lights drift over marsh at night and fade when someone comes close. Bubbles rise there by day.</QW_WispsDesc>
+  <QW_River>Things floating downriver</QW_River>
+  <QW_RiverDesc>Autumn leaves while the trees drop them, a few petals for a week in spring and ice below 1°C (the amount set every half day by the cold) follow the current. When seasons overlap they mix — the colder it is, the more ice.</QW_RiverDesc>
+  <QW_Frost>Frost that lingers in shade</QW_Frost>
+  <QW_FrostDesc>Before dawn on cold days, frost settles in patches on bare ground and grass (wider the colder it is, never on floors or roads). It melts where the sun reaches first and stays longer in the shadow of walls and trees.</QW_FrostDesc>
+  <QW_Shafts>Light through roof gaps</QW_Shafts>
+  <QW_ShaftsDesc>By day, sunlight falls through gaps in a roof with dust glinting in it.</QW_ShaftsDesc>
+  <QW_Masterwork>Afterglow of masterworks</QW_Masterwork>
+  <QW_MasterworkDesc>Golden motes rise around a masterwork or legendary piece on the day it is finished, and while someone admires it.</QW_MasterworkDesc>
+  <QW_Memories>Places of memory</QW_Memories>
+  <QW_MemoriesDesc>Pale lights rise over a colonist's grave on the anniversary of their death and over marriage spots on a wedding anniversary, from dusk, and while someone visits the grave.</QW_MemoriesDesc>
+  <QW_MealSteam>Steam over meals</QW_MealSteam>
+  <QW_MealSteamDesc>Steam rises from meals being eaten and from meals just set on a table.</QW_MealSteamDesc>
+  <QW_SleepDim>Bedrooms dim when asleep</QW_SleepDim>
+  <QW_SleepDimDesc>When everyone in a bedroom is asleep, the room slowly darkens. Visual only; light levels and moods are unchanged.</QW_SleepDimDesc>
+  <QW_Embers>Embers after a fire</QW_Embers>
+  <QW_EmbersDesc>Where a fire went out, embers flicker and cool while a thin thread of smoke rises.</QW_EmbersDesc>
+  <QW_DustDevils>Dust devils</QW_DustDevils>
+  <QW_DustDevilsDesc>On hot, dry, calm afternoons a small whirl of dust now and then wanders across open ground.</QW_DustDevilsDesc>
+  <QW_GrassPart>Grass parting</QW_GrassPart>
+  <QW_GrassPartDesc>Grass bends aside around the feet of anyone walking through it and springs back.</QW_GrassPartDesc>
+  <QW_GrassHoppers>Grasshoppers in the grass</QW_GrassHoppers>
+  <QW_GrassHoppersDesc>On warm days, grasshoppers spring up in front of anyone walking through grass.</QW_GrassHoppersDesc>
+  <QW_PocketMaps>Also in pocket maps</QW_PocketMaps>
+  <QW_PocketMapsDesc>Underground and other pocket maps are skipped unless this is on. On space maps, only effects inside rooms with air are shown.</QW_PocketMapsDesc>
+  <QW_Density>Amount: {0}</QW_Density>
+  <QW_DensityDesc>How many particles the effects below show at once. 100% is the default; lower it to see fewer and ease the load on your PC a little. Each of these also has its own Amount when you open its row below; the two multiply.\n\nApplies to: butterflies and bees, moths around outdoor lights, fireflies, spring shedding, dragonflies, frogs on summer nights, spring pollen and dandelion seeds, falling leaves, drifting snow and sand, footprints in sand and mud, wet footprints, dust from running feet, dawn mist over water, morning dew, snowflakes, raindrop splashes, rain rings, rain and snow in lamplight, things floating downriver, moonlit path on water, glowing surf, marsh lights and bubbles, smoke, sparks, embers after a fire, light through roof gaps (only the dust in the light), afterglow of masterworks, places of memory, steam over meals, freezer chill.\nSurf only gets thinner below 100%.\n\nThe other effects, such as cloud shadows, lightning, puddles after rain, frost and falling trees, are tied to a place or an event and are not affected.</QW_DensityDesc>
+  <QW_EffectAmountDesc>How much of this effect shows at once. It multiplies with the overall Amount at the top: 50% here and 50% at the top give 25%. 100% is the default.</QW_EffectAmountDesc>
+  <QW_AmountMax>(max {0})</QW_AmountMax>
+  <QW_EffectAmountFinal>Final: {0} (overall {1} × this effect {2})</QW_EffectAmountFinal>
+  <QW_Sounds>Sound effects</QW_Sounds>
+  <QW_SoundsDesc>Quiet sounds for puddle steps, eave drips, jumping fish, surf, cave drips, mining, crumbling walls and marsh bubbles. Heard only when zoomed in, and follows the game's volume settings. Turning an effect off also silences its sound. To silence just one effect, click the speaker on its row in the list.</QW_SoundsDesc>
+  <QW_SoundVolume>Sound effect volume: {0}</QW_SoundVolume>
+  <QW_EffectSound>Play this effect's sound</QW_EffectSound>
+  <QW_EffectSoundDesc>Turn off to keep the effect but silence its sound. The "Sound effects" switch at the top silences all of them.</QW_EffectSoundDesc>
+  <QW_EffectSoundOnTip>This effect's sound: on. Click to silence the sound and keep the effect.</QW_EffectSoundOnTip>
+  <QW_EffectSoundOffTip>This effect's sound: off. Click to turn it back on.</QW_EffectSoundOffTip>
+  <QW_EffectSoundAllOff>The "Sound effects" switch at the top is off, so no sounds play right now.</QW_EffectSoundAllOff>
+  <QW_TreeFallLeaves>Shed leaves while falling</QW_TreeFallLeaves>
+  <QW_TreeFallLeavesDesc>Turn off to keep the falling tree, the dust and the snow but drop the leaves, for example when another mod already scatters leaves when a tree is cut.</QW_TreeFallLeavesDesc>
+  <QW_GrassPartAll>Part every kind of plant</QW_GrassPartAll>
+  <QW_GrassPartAllDesc>Off: cacti, mushrooms, moss and lily pads stay still when someone walks through, and only grass-like plants part. On: they part too, including similar plants from other mods.</QW_GrassPartAllDesc>
+  <QW_GrassPartAllList>Plants this adds in your game: {0}</QW_GrassPartAllList>
+  <QW_GrassPartLow>Draw at plant height</QW_GrassPartLow>
+  <QW_GrassPartLowDesc>Off: blades in front of someone's feet hide their legs a little as they walk through. On: the blades are drawn at normal plant height, behind people, animals and trees.</QW_GrassPartLowDesc>
+  <QW_FogBanksPart>Part around people walking</QW_FogBanksPart>
+  <QW_FogBanksPartDesc>On: the fog thins around people and animals as they walk through it. Off: it stays as thick around them as anywhere else.</QW_FogBanksPartDesc>
+  <QW_ShaftsSkylights>Also under Dubs Skylights</QW_ShaftsSkylights>
+  <QW_ShaftsSkylightsDesc>Off: light only falls where the roof is actually open. On: it also falls under skylights from Dubs Skylights, which keep the roof but let daylight through.</QW_ShaftsSkylightsDesc>
+  <QW_RainSplashVanilla>Game rain in roof gaps</QW_RainSplashVanilla>
+  <QW_RainSplashVanillaDesc>On: the game's own falling rain shows in gaps in a room's roof, as usual. Off: it is hidden in those gaps (the game's snow and fog there too), leaving this mod's leaking rain and splashes.</QW_RainSplashVanillaDesc>
+  <QW_RainSplashLeak>Rain leaking through roof gaps</QW_RainSplashLeak>
+  <QW_RainSplashLeakDesc>On: inside a room, rain pours through any gap in the roof and splashes on the floor. Off: those gaps show only the game's own rain and the ground splashes.</QW_RainSplashLeakDesc>
+  <QW_RainSplashGround>Splashes on the ground</QW_RainSplashGround>
+  <QW_RainSplashGroundDesc>On: raindrops splash on open ground, more crisply on floors and stone. Off: only the rain leaking through roof gaps stays.</QW_RainSplashGroundDesc>
+  <QW_FreezerDripsOff>Drip even when the cooler is off</QW_FreezerDripsOff>
+  <QW_FreezerDripsOffDesc>Off: if you switch the cooler off, the dripping stops about 6 hours after the room was last below freezing. On: it keeps dripping as long as the room is above 0°C. A cooler that is switched on but has lost power or can't keep up always keeps dripping, as a warning.</QW_FreezerDripsOffDesc>
+  <QW_CobwebsAlways>Always show cobwebs</QW_CobwebsAlways>
+  <QW_CobwebsAlwaysDesc>Off: a cobweb shows only for a moment, when light slides along its threads or a spider lowers itself. On: every cobweb stays faintly visible all the time (still only when zoomed in close), and the glints and spiders still happen on top.</QW_CobwebsAlwaysDesc>
+  <QW_OverlapShort>overlaps {0}</QW_OverlapShort>
+  <QW_OverlapDesc>{0} is active and makes the same effect, so this starts off to avoid showing it twice. You can turn it back on.</QW_OverlapDesc>
+  <QW_OverlapLeavesDesc>{0} also scatters leaves when a tree is cut, so "Shed leaves while falling" inside this item starts off. The tree still falls.</QW_OverlapLeavesDesc>
+  <QW_FreezerVapor>Freezer chill</QW_FreezerVapor>
+  <QW_FreezerVaporDesc>In rooms kept below freezing by a cooler, cold vapour lies low on the floor and spills out of an open door. If the room warms above 0°C while the cooler aims below freezing, water starts dripping from the ceiling instead.</QW_FreezerVaporDesc>
+  <QW_Smoke>Smoke</QW_Smoke>
+  <QW_SmokeDesc>Rises from campfires, braziers, torches, running fuel generators and fuelled workbenches while they work. Wood smoke is grey, chemfuel smoke dark. Under a roof it thins out quickly.</QW_SmokeDesc>
+  <QW_Sparks>Sparks</QW_Sparks>
+  <QW_SparksDesc>Sparks drift up from fires, campfires and torches, now and then bursting all at once as the wood cracks.</QW_SparksDesc>
+  <QW_RainSplash>Raindrop splashes</QW_RainSplash>
+  <QW_RainSplashDesc>Rain splashes on open ground, more crisply on floors and stone. Inside a room, rain pours through any gap in the roof.</QW_RainSplashDesc>
+  <QW_RainRings>Rain rings</QW_RainRings>
+  <QW_RainRingsDesc>Rain draws rings on water and on puddles.</QW_RainRingsDesc>
+  <QW_Snowflakes>Snowflakes</QW_Snowflakes>
+  <QW_SnowflakesDesc>Small far flakes drift down slowly and large near ones faster, and now and then a big soft flake passes right in front of the view. Gusts sometimes sweep the falling snow sideways all at once. Flakes melt right above fires.</QW_SnowflakesDesc>
+  <QW_FogBanks>Pooling fog</QW_FogBanks>
+  <QW_FogBanksDesc>In foggy weather, a thin fog lies over everything while thicker banks drift through with the wind. It is a little denser by water and in woods, clears around lights, and parts around people walking through.</QW_FogBanksDesc>
+  <QW_Fireflies>Fireflies</QW_Fireflies>
+  <QW_FirefliesDesc>On warm (15°C+) clear nights fireflies gather in meadows by water. They fly about and swoop upward as they flash; each swarm flashes together in a wave spreading from one spot, like synchronous fireflies, and a few blink on their own. None near bright lights.</QW_FirefliesDesc>
+  <QW_CloudShadows>Cloud shadows</QW_CloudShadows>
+  <QW_CloudShadowsDesc>On sunny days a few large cloud shadows drift over with the wind, with sunlit gaps between them. More and paler on overcast or rainy days, none in fog, never indoors.</QW_CloudShadowsDesc>
+  <QW_Lightning>Lightning</QW_Lightning>
+  <QW_LightningDesc>When lightning strikes off-screen, that edge of the view flickers. Where it strikes on-screen, embers glow and smoke rises for a few seconds.</QW_LightningDesc>
+  <QW_CaveDrips>Cave drips</QW_CaveDrips>
+  <QW_CaveDripsDesc>Under natural rock ceilings, water drips now and then from the same few spots, and small rings spread where it lands. More often during and after rain, none where it is freezing.</QW_CaveDripsDesc>
+  <QW_GroundDrift>Drifting snow and sand</QW_GroundDrift>
+  <QW_GroundDriftDesc>In strong wind, thin streaks of snow (where it lies ankle-deep) or sand stream low over the ground with the wind, even after the snow has stopped. Wet sand stays put, and there are none in sandstorms, which already blow sand everywhere.</QW_GroundDriftDesc>
+  <QW_Surf>Surf</QW_Surf>
+  <QW_SurfDesc>Every 8 to 10 seconds a line of foam washes up along the sea shore and slides back, leaving the sand dark for a moment. Bigger on windy days, faint at night. Only on shores facing open sea, so not on lakes, rivers or small enclosed bays, and none when the sea is frozen.</QW_SurfDesc>
+  <QW_EaveDrips>Dripping eaves</QW_EaveDrips>
+  <QW_EaveDripsDesc>While it rains and for about two hours after, water drips from the edges of built roofs and small rings spread where it lands, fewer and fewer the longer it has been dry. None when it is freezing. On a warm, sunny day after snow, meltwater drips too (with After the snow on).</QW_EaveDripsDesc>
+  <QW_PuddleSteps>Splashing through puddles</QW_PuddleSteps>
+  <QW_PuddleStepsDesc>Anyone walking through a puddle sends up small splashes and ripples at their feet. Needs puddles to be on.</QW_PuddleStepsDesc>
+  <QW_Dew>Morning dew</QW_Dew>
+  <QW_DewDesc>After a mostly clear, calm night, dew on the grass glints here and there from sunrise until about half past nine. Not below 2°C (that is frost), and not on rainy mornings.</QW_DewDesc>
+  <QW_LitWeather>Rain and snow in lamplight</QW_LitWeather>
+  <QW_LitWeatherDesc>On rainy or snowy nights, raindrops and snowflakes shine only where a lamp, torch or campfire lights them, a little tinted by the light, and fade into the dark beyond it.</QW_LitWeatherDesc>
+  <QW_Footprints>Footprints in sand and mud</QW_Footprints>
+  <QW_FootprintsDesc>People and animals leave footprints on sand, mud and riverbanks that slowly fade, and on plain soil while the ground is wet after rain. They wash away quickly at the edge of the sea. Footprints in snow are the game's own.</QW_FootprintsDesc>
+  <QW_WetFootprints>Wet footprints</QW_WetFootprints>
+  <QW_WetFootprintsDesc>Someone who has waded through water, stepped in a puddle or walked in the rain leaves a few wet footprints on dry floors, darkest first, which dry after a few seconds.</QW_WetFootprintsDesc>
+  <QW_DoorSteam>Warm air at doors</QW_DoorSteam>
+  <QW_DoorSteamDesc>When it is freezing outside and the door of a heated room opens, warm steam billows out of the doorway and spreads, thicker the bigger the difference between the room and the outdoors.</QW_DoorSteamDesc>
+  <QW_Dragonflies>Dragonflies</QW_Dragonflies>
+  <QW_DragonfliesDesc>On warm (18°C and up), clear days, dragonflies hover over the edges of ponds, rivers and marshes and dart from spot to spot. Not over the sea.</QW_DragonfliesDesc>
+  <QW_SnowAfter>After the snow</QW_SnowAfter>
+  <QW_SnowAfterDesc>For a few hours after snow stops, clumps of snow drop from snowy trees and scatter as powder, more often in wind or sun. On a warm, sunny day within two days of snow, meltwater drips from roof edges (needs dripping eaves on).</QW_SnowAfterDesc>
+  <QW_WetFloors>Rain-wet outdoor floors</QW_WetFloors>
+  <QW_WetFloorsDesc>While it rains and as the ground dries afterwards, outdoor laid floors and smoothed stone look darker and wet in patches. Carpets stay dry-looking.</QW_WetFloorsDesc>
+  <QW_FloorShine>Lamplight on smooth floors</QW_FloorShine>
+  <QW_FloorShineDesc>Smooth floors (tiles, smoothed stone, metal plates) and wet outdoor floors show a soft reflection of a lit lamp just below it, stronger in the dark.</QW_FloorShineDesc>
+  <QW_FireFlicker>Flickering firelight</QW_FireFlicker>
+  <QW_FireFlickerDesc>Around campfires, torches, braziers and other open flames, the ground brightens and dims with the flames. Only the picture changes; real light levels stay the same.</QW_FireFlickerDesc>
+  <QW_BuildDust>Dust from finished work</QW_BuildDust>
+  <QW_BuildDustDesc>When a wall, building or floor is finished, dust puffs out around it and settles, and a new floor glints for a moment. Not for cancelled work.</QW_BuildDustDesc>
+  <QW_WallCrumbs>Crumbling walls</QW_WallCrumbs>
+  <QW_WallCrumbsDesc>Walls and buildings below half their hit points now and then drop small crumbs and a little dust, more often the more damaged they are.</QW_WallCrumbsDesc>
+  <QW_ShootingStars>Shooting stars</QW_ShootingStars>
+  <QW_ShootingStarsDesc>On clear nights, now and then a thin streak of light crosses the sky and fades. Not under a mountain roof.</QW_ShootingStarsDesc>
+  <QW_FishJumps>Leaping fish</QW_FishJumps>
+  <QW_FishJumpsDesc>By day, when it is not cold or pouring, a fish now and then leaps out of water that has fish and splashes back, leaving a ripple. More often over large waters.</QW_FishJumpsDesc>
+  <QW_Flies>Flies on corpses</QW_Flies>
+  <QW_FliesDesc>Small flies buzz over rotting corpses where it is at least 10°C. None on fresh or dried-out bodies, or in the cold.</QW_FliesDesc>
+  <QW_Mining>Mining debris</QW_Mining>
+  <QW_MiningDesc>When a rock is mined out and breaks, small chips in the color of its stone fly out and fall, and a little dust spreads. While mining, a small chip now and then flies off a pick strike.</QW_MiningDesc>
+  <QW_UIHint>Click ▶ or a name to see what it looks like (off / on).</QW_UIHint>
+  <QW_CollapseAll>Collapse all</QW_CollapseAll>
+  <QW_PreviewOff>Off</QW_PreviewOff>
+  <QW_PreviewOn>On</QW_PreviewOn>
+  <QW_PreviewNone>(no preview)</QW_PreviewNone>
+  <QW_GroupSky>Sky and weather</QW_GroupSky>
+  <QW_GroupAfter>After rain and snow</QW_GroupAfter>
+  <QW_GroupCold>Dawn and cold</QW_GroupCold>
+  <QW_GroupWater>By the water</QW_GroupWater>
+  <QW_GroupLife>Small creatures</QW_GroupLife>
+  <QW_GroupGround>Seasons and ground</QW_GroupGround>
+  <QW_GroupFire>Fire and light</QW_GroupFire>
+  <QW_GroupColony>Colony life</QW_GroupColony>
+  <QW_TreeFall>Falling trees</QW_TreeFall>
+  <QW_TreeFallDesc>A tree that is cut down no longer just vanishes: it tips over from its base, settles on the ground and fades away. Leaves scatter from its crown as it falls and lands, more of them on the side it falls (green in summer, the day's autumn colours in fall, dark needles from evergreens, a few dry leaves from bare winter trees), dust rises where it hits, and clumps of snow drop if snow lay on it.</QW_TreeFallDesc>
+  <QW_Icicles>Icicles on eaves</QW_Icicles>
+  <QW_IciclesDesc>Below freezing, after snow or rain or while snow lies on the ground, icicles grow along the lower edge of roofed walls (about half a day to full length). Above freezing they shrink and disappear, faster the warmer it is.</QW_IciclesDesc>
+  <QW_RunDust>Dust from running feet</QW_RunDust>
+  <QW_RunDustDesc>People and animals moving fast (sprinting, or quick animals at a run) kick up small puffs of dust on dry soil, sand and gravel. None on wet ground, in rain, on snow or in tall grass.</QW_RunDustDesc>
+  <QW_Frogs>Frogs on summer nights</QW_Frogs>
+  <QW_FrogsDesc>From dusk through the night when it is warm (15°C or more), a frog now and then hops from the bank of a pond, river or marsh into the water with a small splash and ripple. Not at the sea, and not in the snow.</QW_FrogsDesc>
+  <QW_Shedding>Spring shedding</QW_Shedding>
+  <QW_SheddingDesc>In spring, furry animals outdoors (ones you can shear, and cold-hardy ones) now and then lose a tuft of fur in their own colour that drifts on the wind and settles on the ground. More often while they move.</QW_SheddingDesc>
+  <QW_TreeDrips>Dripping trees after rain</QW_TreeDrips>
+  <QW_TreeDripsDesc>For about two hours after rain stops, drops now and then fall from leafy trees and leave small rings on the ground. A passing gust shakes a few trees at once. None below freezing or under a roof.</QW_TreeDripsDesc>
+  <QW_Birds>Startled birds</QW_Birds>
+  <QW_BirdsDesc>By day, when someone walks past a tree that birds live in (about one tree in four), two or three small birds burst out and fly away from them, settling in another tree nearby or climbing out of sight. A tree that has just emptied stays quiet for a day. Fewer in freezing weather, none in heavy rain or snow.</QW_BirdsDesc>
+  <QW_Tumbleweeds>Tumbleweeds</QW_Tumbleweeds>
+  <QW_TumbleweedsDesc>In arid shrubland and deserts, on dry windy days, now and then a tumbleweed rolls across the view with the wind. It catches on rocks, walls and trees, slips aside and rolls on, and finally breaks apart into twigs.</QW_TumbleweedsDesc>
+  <QW_PageTurns>Turning pages</QW_PageTurns>
+  <QW_PageTurnsDesc>Someone reading a book turns a page every so often. Shown only when zoomed in close.</QW_PageTurnsDesc>
+  <QW_Cobwebs>Cobwebs in corners</QW_Cobwebs>
+  <QW_CobwebsDesc>Corners of storerooms, tombs, barns and old ruins hide cobwebs you normally can't see. Now and then light slides along the threads and they show for a moment, and in dark corners a small spider sometimes lowers itself on a thread. Shown only when zoomed in close.</QW_CobwebsDesc>
+  <QW_GroupOther>Other</QW_GroupOther>
+  <QW_GroupDebug>Debugging</QW_GroupDebug>
+  <QW_Ledger>Keep a ledger of seen effects</QW_Ledger>
+  <QW_LedgerDesc>For testing. Counts how often each effect actually appears on screen (it counts again after an hour-long break) and the first and last in-game date. Written outside your save, to the RimWorld save-data folder under QuietWonders/ (ledger.tsv summary, events.tsv one line per appearance). Does not change the game.</QW_LedgerDesc>
+  <QW_LedgerOpen>Open ledger folder</QW_LedgerOpen>
+  <QW_LedgerReset>Clear ledger</QW_LedgerReset>
+  <QW_LedgerResetConfirm>Clear all ledger counts and delete the ledger files?</QW_LedgerResetConfirm>
+  <QW_LedgerLine>Seen {0} times · {1} per game day · last {2}</QW_LedgerLine>
+  <QW_LedgerNever>Not seen yet ({0} game days recorded)</QW_LedgerNever>
+  <QW_LedgerCount>{0}×</QW_LedgerCount>
+  <QW_MothsLightsHead>Lights that draw moths ({0} kinds, {1} excluded)</QW_MothsLightsHead>
+  <QW_MothsSearch>Search by name</QW_MothsSearch>
+  <QW_MothsNoMatch>No light matches.</QW_MothsNoMatch>
+</LanguageData>

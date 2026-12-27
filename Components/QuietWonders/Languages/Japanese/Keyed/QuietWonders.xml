@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <QW_Butterflies>蝶とミツバチ</QW_Butterflies>
+  <QW_ButterfliesDesc>12°C以上の晴れた日中(季節を問わず),花,作物,草の周りに現れ,暖かいほど多くなります.霧,降灰,砂ぼこりのときは現れません.</QW_ButterfliesDesc>
+  <QW_Moths>屋外の明かりに集まる蛾</QW_Moths>
+  <QW_MothsDesc>暖かい夜,点灯している屋外の明かりの周りを飛び回ります.設定で明かりの種類ごとに除外できます.</QW_MothsDesc>
+  <QW_MothsLights>蛾が集まる明かり</QW_MothsLights>
+  <QW_MothsLightsNone>ゲーム中にここを開くと,現在のマップにある明かりの種類が表示されます.</QW_MothsLightsNone>
+  <QW_Pollen>春の花粉とタンポポの綿毛</QW_Pollen>
+  <QW_PollenDesc>春に気温が8°Cを超えてから約1週間,草,花,木から舞い,風の強い日ほど多く飛びます.タンポポの綿毛は晩春に,実際に生えているタンポポから飛びます.一年中暖かい地域では,一年中少しずつ舞います.</QW_PollenDesc>
+  <QW_Leaves>落ち葉</QW_Leaves>
+  <QW_LeavesDesc>秋に色づく木から落ちます.色づき始めは少し,色づききると最も多く,その後4日かけて減っていきます.常緑樹,ヤシ,切り株からは落ちません.</QW_LeavesDesc>
+  <QW_Breath>氷点下の白い息</QW_Breath>
+  <QW_BreathDesc>屋内でも屋外でも,氷点下の場所なら現れます.</QW_BreathDesc>
+  <QW_Mist>水面の朝もや</QW_Mist>
+  <QW_MistDesc>晴れた朝,水面や岸辺に立ちこめ,日が昇るにつれて晴れていきます.</QW_MistDesc>
+  <QW_Puddles>雨上がりの水たまり</QW_Puddles>
+  <QW_PuddlesDesc>雨が降ると屋外の地面にでき,日差しと暖かさで乾きます.</QW_PuddlesDesc>
+  <QW_GlowTide>光る波</QW_GlowTide>
+  <QW_GlowTideDesc>暖かい夜,柔らかな青い光が岸辺に沿って寄せては引き,水の中を歩く人の足元には光の輪が広がります.</QW_GlowTideDesc>
+  <QW_MoonPath>水面に映る月の道</QW_MoonPath>
+  <QW_MoonPathDesc>晴れた夜,開けた水面に銀色のきらめきが帯のように伸びます.満月に近いほど明るくなります.</QW_MoonPathDesc>
+  <QW_Rainbow>温泉の湯気とまれな虹</QW_Rainbow>
+  <QW_RainbowDesc>温泉からは湯気がゆるやかに立ちのぼります.ときおり日が低い時間帯に,そのうち1か所の上に淡い虹が1時間ほどかかります.</QW_RainbowDesc>
+  <QW_Wisps>沼の鬼火と泡</QW_Wisps>
+  <QW_WispsDesc>夜には淡い光が沼の上を漂い,誰かが近づくと消えていきます.昼間はそこから泡が浮かび上がります.</QW_WispsDesc>
+  <QW_River>川を流れていくもの</QW_River>
+  <QW_RiverDesc>木々が葉を落とす間は紅葉,春の1週間は少しの花びら,1°C未満では氷(量は半日ごとに寒さに応じて決まります)が流れに乗って流れていきます.季節が重なると混ざり合い,寒いほど氷が多くなります.</QW_RiverDesc>
+  <QW_Frost>日陰に残る霜</QW_Frost>
+  <QW_FrostDesc>寒い日の夜明け前,むき出しの地面や草にまだらに霜が降ります(寒いほど広く,床や道には降りません).日が先に当たる所から溶け,壁や木の陰には長く残ります.</QW_FrostDesc>
+  <QW_Shafts>屋根の隙間から差す光</QW_Shafts>
+  <QW_ShaftsDesc>日中,屋根の隙間から日の光が差し込み,その中でほこりがきらめきます.</QW_ShaftsDesc>
+  <QW_Masterwork>傑作の残光</QW_Masterwork>
+  <QW_MasterworkDesc>名品または幻の一品が完成した日と,誰かが鑑賞している間,その周りに金色の光の粒が立ちのぼります.</QW_MasterworkDesc>
+  <QW_Memories>思い出の場所</QW_Memories>
+  <QW_MemoriesDesc>入植者の命日にはその墓の上に,結婚記念日には結婚を誓う場の上に,夕暮れから淡い光が立ちのぼります.誰かが墓を訪れている間も立ちのぼります.</QW_MemoriesDesc>
+  <QW_MealSteam>食事の湯気</QW_MealSteam>
+  <QW_MealSteamDesc>食べている最中の食事や,テーブルに置かれたばかりの食事から湯気が立ちのぼります.</QW_MealSteamDesc>
+  <QW_SleepDim>就寝時に寝室が暗くなる</QW_SleepDim>
+  <QW_SleepDimDesc>寝室にいる全員が眠ると,部屋がゆっくり暗くなります.見た目だけの効果で,実際の明るさや気分は変わりません.</QW_SleepDimDesc>
+  <QW_Embers>火が消えた後の残り火</QW_Embers>
+  <QW_EmbersDesc>火が消えた場所で,残り火がちらつきながら冷えていき,細い煙が一筋立ちのぼります.</QW_EmbersDesc>
+  <QW_DustDevils>つむじ風</QW_DustDevils>
+  <QW_DustDevilsDesc>暑く乾いた風のない午後,ときおり小さな砂ぼこりの渦が開けた地面をさまよいます.</QW_DustDevilsDesc>
+  <QW_GrassPart>草をかき分ける</QW_GrassPart>
+  <QW_GrassPartDesc>草の中を歩く人の足元で草が左右によけ,また起き上がります.</QW_GrassPartDesc>
+  <QW_GrassHoppers>草むらのバッタ</QW_GrassHoppers>
+  <QW_GrassHoppersDesc>暖かい日,草の中を歩く人の前からバッタが跳ね上がります.</QW_GrassHoppersDesc>
+  <QW_PocketMaps>小さなマップでも表示</QW_PocketMaps>
+  <QW_PocketMapsDesc>これをオンにしない限り,地底などの小さなマップでは表示されません.宇宙のマップでは空気のある部屋の中だけで表示されます.</QW_PocketMapsDesc>
+  <QW_Density>効果の量: {0}</QW_Density>
+  <QW_DensityDesc>以下の効果が一度に表示する粒子の数です.100%が初期値で,下げると表示が減り,PCの負荷を少し軽くできます.下の各効果の行を開くと,効果ごとに効果の量も決められます.2つは掛け合わされます.\n\n対象:蝶とミツバチ,屋外の明かりに集まる蛾,ホタル,春の換毛,トンボ,夏の夜のカエル,春の花粉とタンポポの綿毛,落ち葉,地面を流れる雪と砂,砂と泥の足跡,濡れた足跡,走ると舞う土ぼこり,水面の朝もや,朝露,舞い落ちる雪,雨粒のしぶき,雨の波紋,明かりに照らされる雨と雪,川を流れていくもの,水面に映る月の道,光る波,沼の鬼火と泡,煙,火の粉,火が消えた後の残り火,屋根の隙間から差す光(光の中のほこりのみ),傑作の残光,思い出の場所,食事の湯気,冷凍庫の冷気.\n「打ち寄せる波」は,100%未満にしたときだけ薄くなります.\n\n雲の影,稲妻,雨上がりの水たまり,日陰に残る霜,倒れる木など,その他の効果は場所や出来事に結びついているため,影響を受けません.</QW_DensityDesc>
+  <QW_EffectAmountDesc>この効果が一度にどれだけ出るかです.上の全体の効果の量と掛け合わされます(ここで50%,上で50%なら25%).初期値は100%です.</QW_EffectAmountDesc>
+  <QW_AmountMax>(最大 {0})</QW_AmountMax>
+  <QW_EffectAmountFinal>最終: {0} (全体 {1} × この効果 {2})</QW_EffectAmountFinal>
+  <QW_Sounds>効果音</QW_Sounds>
+  <QW_SoundsDesc>水たまりを踏む音,軒先のしずく,跳ねる魚,打ち寄せる波,洞窟のしずく,採掘,崩れかけた壁,沼の泡に静かな音をつけます.ズームインしたときだけ聞こえ,ゲーム設定の「効果音」の音量に従います.効果をオフにすると,その音も鳴らなくなります.1つの効果の音だけを消すには,一覧のその効果の行にあるスピーカーをクリックしてください.</QW_SoundsDesc>
+  <QW_SoundVolume>効果音の音量: {0}</QW_SoundVolume>
+  <QW_EffectSound>この効果の音を鳴らす</QW_EffectSound>
+  <QW_EffectSoundDesc>オフにすると,効果はそのままで音だけを消します.上部の「効果音」スイッチで,すべての音を消せます.</QW_EffectSoundDesc>
+  <QW_EffectSoundOnTip>この効果の音: オン.クリックすると,効果はそのままで音を消します.</QW_EffectSoundOnTip>
+  <QW_EffectSoundOffTip>この効果の音: オフ.クリックすると再びオンにします.</QW_EffectSoundOffTip>
+  <QW_EffectSoundAllOff>上部の「効果音」スイッチがオフのため,現在は音が鳴りません.</QW_EffectSoundAllOff>
+  <QW_TreeFallLeaves>倒れるときに葉を散らす</QW_TreeFallLeaves>
+  <QW_TreeFallLeavesDesc>オフにすると,倒れる木やほこり,雪はそのままで,葉だけが散らなくなります.例えば,他のMODがすでに伐採時に葉を散らしている場合に使います.</QW_TreeFallLeavesDesc>
+  <QW_GrassPartAll>すべての植物をかき分ける</QW_GrassPartAll>
+  <QW_GrassPartAllDesc>オフ: サボテン,キノコ,コケ,スイレンは人が通っても動かず,草の仲間だけがかき分けられます.オン: これらもかき分けられます(ほかのMODの似た植物も含む).</QW_GrassPartAllDesc>
+  <QW_GrassPartAllList>このゲームで追加される植物: {0}</QW_GrassPartAllList>
+  <QW_GrassPartLow>植物の高さで描く</QW_GrassPartLow>
+  <QW_GrassPartLowDesc>オフ: 足の前の草が,歩く人の脚を少し隠します.オン: 草を普通の植物の高さで描き,人,動物,木の後ろに見えます.</QW_GrassPartLowDesc>
+  <QW_FogBanksPart>歩く人のまわりで霧が分かれる</QW_FogBanksPart>
+  <QW_FogBanksPartDesc>オン: 霧の中を歩く人や動物のまわりで霧が薄くなります.オフ: そのまわりもほかと同じ濃さのままです.</QW_FogBanksPartDesc>
+  <QW_ShaftsSkylights>Dubs Skylightsの天窓の下にも</QW_ShaftsSkylights>
+  <QW_ShaftsSkylightsDesc>オフ: 屋根が実際に開いている所にだけ光が差します.オン: Dubs Skylightsの天窓(屋根はそのままで日の光だけを通す)の下にも差します.</QW_ShaftsSkylightsDesc>
+  <QW_RainSplashVanilla>屋根のすき間にゲーム本来の雨を表示</QW_RainSplashVanilla>
+  <QW_RainSplashVanillaDesc>オン: 部屋の屋根のすき間にも, いつもどおりゲーム本来の雨が降ります.オフ: そのすき間ではゲーム本来の雨(そこの雪と霧も)を隠し, このMODの雨漏りと雨粒のしぶきだけを残します.</QW_RainSplashVanillaDesc>
+  <QW_RainSplashLeak>屋根のすき間からの雨漏り</QW_RainSplashLeak>
+  <QW_RainSplashLeakDesc>オン: 部屋の中で屋根のすき間から雨が漏れ, 床にはねます.オフ: そのすき間にはゲーム本来の雨と雨粒のしぶきだけが残ります.</QW_RainSplashLeakDesc>
+  <QW_RainSplashGround>地面ではねる雨粒</QW_RainSplashGround>
+  <QW_RainSplashGroundDesc>オン: 屋根のない地面に雨粒がはねます(敷いた床や石の上ではよりはっきりと).オフ: 屋根のすき間からの雨漏りだけが残ります.</QW_RainSplashGroundDesc>
+  <QW_FreezerDripsOff>クーラーを切っても水滴</QW_FreezerDripsOff>
+  <QW_FreezerDripsOffDesc>オフ: クーラーのスイッチを切ると,部屋が最後に氷点下だったときから約6時間で水滴が止まります.オン: 部屋が0°Cを超えている間はしたたり続けます.スイッチが入っているのに停電したり冷やしきれないクーラーは,警告として常にしたたり続けます.</QW_FreezerDripsOffDesc>
+  <QW_CobwebsAlways>クモの巣を常に表示</QW_CobwebsAlways>
+  <QW_CobwebsAlwaysDesc>オフ: 光が糸をなぞるときやクモが下りてくるときだけ,一瞬見えます.オン: クモの巣が常にうっすら見え(かなり拡大したときだけなのは同じです),光とクモはその上にこれまでどおり現れます.</QW_CobwebsAlwaysDesc>
+  <QW_OverlapShort>{0}と重複</QW_OverlapShort>
+  <QW_OverlapDesc>{0}が有効で同じ効果を出すため,二重に表示されないよう,この項目は最初はオフになっています.オンに戻すこともできます.</QW_OverlapDesc>
+  <QW_OverlapLeavesDesc>{0}も伐採時に葉を散らすため,この項目内の「倒れるときに葉を散らす」は最初はオフになっています.木が倒れる効果はそのままです.</QW_OverlapLeavesDesc>
+  <QW_FreezerVapor>冷凍庫の冷気</QW_FreezerVapor>
+  <QW_FreezerVaporDesc>クーラーで氷点下に保たれた部屋では,床すれすれに冷たいもやが漂い,開いたドアからあふれ出します.クーラーの目標温度が氷点下なのに部屋が0°Cを超えて暖まると,代わりに天井から水がしたたり始めます.</QW_FreezerVaporDesc>
+  <QW_Smoke>煙</QW_Smoke>
+  <QW_SmokeDesc>焚き火,火鉢,トーチランプ,稼働中の燃料式発電機,作業中の燃料式作業台から煙が立ちのぼります.薪の煙は灰色,バイオ液化燃料の煙は黒っぽい色です.屋根の下ではすぐに薄れます.</QW_SmokeDesc>
+  <QW_Sparks>火の粉</QW_Sparks>
+  <QW_SparksDesc>燃える火,焚き火,トーチランプから火の粉が舞い上がり,ときおり薪がはぜて一斉に飛び散ります.</QW_SparksDesc>
+  <QW_RainSplash>雨粒のしぶき</QW_RainSplash>
+  <QW_RainSplashDesc>雨粒が屋外の地面ではね,床や石の上ではよりくっきりとはねます.部屋の中でも,屋根の隙間からは雨が降り込みます.</QW_RainSplashDesc>
+  <QW_RainRings>雨の波紋</QW_RainRings>
+  <QW_RainRingsDesc>雨が水面や水たまりに波紋を描きます.</QW_RainRingsDesc>
+  <QW_Snowflakes>舞い落ちる雪</QW_Snowflakes>
+  <QW_SnowflakesDesc>遠くの小さな雪はゆっくりと,近くの大きな雪は速く舞い落ち,ときおり大きくやわらかな雪片が画面のすぐ前を横切ります.突風が吹くと,降る雪が一斉に横へ流されることがあります.火の真上では雪が溶けます.</QW_SnowflakesDesc>
+  <QW_FogBanks>立ちこめる霧</QW_FogBanks>
+  <QW_FogBanksDesc>霧の日には,薄い霧があたり一面を覆い,濃い霧のかたまりが風に乗って流れていきます.水辺や林の中では少し濃く,明かりの周りでは晴れ,歩いて通り抜ける人の周りでは分かれます.</QW_FogBanksDesc>
+  <QW_Fireflies>ホタル</QW_Fireflies>
+  <QW_FirefliesDesc>暖かい(15°C以上)晴れた夜,水辺の草地にホタルが集まります.飛び回りながら光るときに上へすっと舞い上がり,群れごとに,シンクロするホタルのように一点から波のように広がって一斉に光ります.単独で点滅するものも少しいます.明るい照明の近くにはいません.</QW_FirefliesDesc>
+  <QW_CloudShadows>雲の影</QW_CloudShadows>
+  <QW_CloudShadowsDesc>晴れた日には,大きな雲の影がいくつか風に乗って流れ,その間には日の当たる隙間があります.曇りや雨の日は数が多く薄くなり,霧の日は出ず,屋内には決して出ません.</QW_CloudShadowsDesc>
+  <QW_Lightning>稲妻</QW_Lightning>
+  <QW_LightningDesc>画面外に落雷すると,その方向の画面の端がちらつきます.画面内に落雷すると,その場所で数秒間,残り火が光り煙が立ちのぼります.</QW_LightningDesc>
+  <QW_CaveDrips>洞窟のしずく</QW_CaveDrips>
+  <QW_CaveDripsDesc>天然の岩の天井の下で,決まった数か所からときおり水がしたたり,落ちた所に小さな波紋が広がります.雨の間と雨のあとは頻度が上がり,氷点下の場所では落ちません.</QW_CaveDripsDesc>
+  <QW_GroundDrift>地面を流れる雪と砂</QW_GroundDrift>
+  <QW_GroundDriftDesc>強風のとき,細い筋になった雪(くるぶしほど積もった所)や砂が,風に乗って地面すれすれを流れます.雪がやんだ後でも見られます.濡れた砂は動かず,砂嵐の間は出ません(砂嵐ですでに砂が一面に舞っているため).</QW_GroundDriftDesc>
+  <QW_Surf>打ち寄せる波</QW_Surf>
+  <QW_SurfDesc>8秒から10秒ごとに,泡の筋が海岸に打ち寄せては引き,砂が一瞬暗く濡れます.風の強い日は大きく,夜は淡くなります.外海に面した岸だけに現れるため,湖,川,周りを囲まれた小さな入り江には出ず,海が凍っているときも出ません.</QW_SurfDesc>
+  <QW_EaveDrips>軒先のしずく</QW_EaveDrips>
+  <QW_EaveDripsDesc>雨の間と雨がやんでから約2時間,建てた屋根の縁から水がしたたり,落ちた所に小さな波紋が広がります.乾いている時間が長いほど少なくなります.氷点下では落ちません.雪のあとの暖かく晴れた日には,雪解け水もしたたります(「雪のあと」がオンのとき).</QW_EaveDripsDesc>
+  <QW_PuddleSteps>水たまりを踏む</QW_PuddleSteps>
+  <QW_PuddleStepsDesc>水たまりを歩く人の足元に,小さなしぶきと波紋が立ちます.「雨上がりの水たまり」がオンである必要があります.</QW_PuddleStepsDesc>
+  <QW_Dew>朝露</QW_Dew>
+  <QW_DewDesc>おおむね晴れて風の穏やかな夜のあと,日の出から9時半ごろまで,草の上の露があちこちできらめきます.2°C未満では出ず(それは霜になります),雨の朝にも出ません.</QW_DewDesc>
+  <QW_LitWeather>明かりに照らされる雨と雪</QW_LitWeather>
+  <QW_LitWeatherDesc>雨や雪の夜,ランプ,トーチランプ,焚き火に照らされた所でだけ雨粒や雪が光り,光の色をわずかに帯びて,その先の暗闇へ消えていきます.</QW_LitWeatherDesc>
+  <QW_Footprints>砂と泥の足跡</QW_Footprints>
+  <QW_FootprintsDesc>人や動物は,砂地,泥,川岸に,ゆっくり消えていく足跡を残します.雨のあと地面が濡れている間は,普通の土にも残ります.波打ち際ではすぐに消えます.雪の上の足跡はゲーム本来のものです.</QW_FootprintsDesc>
+  <QW_WetFootprints>濡れた足跡</QW_WetFootprints>
+  <QW_WetFootprintsDesc>水の中を歩いたり,水たまりを踏んだり,雨の中を歩いたりした人は,乾いた床にいくつか濡れた足跡を残します.最初の足跡ほど濃く,数秒で乾きます.</QW_WetFootprintsDesc>
+  <QW_DoorSteam>ドアから漏れる暖気</QW_DoorSteam>
+  <QW_DoorSteamDesc>外が氷点下のとき,暖房の効いた部屋のドアが開くと,暖かい湯気が戸口からもくもくとあふれて広がります.部屋と屋外の温度差が大きいほど濃くなります.</QW_DoorSteamDesc>
+  <QW_Dragonflies>トンボ</QW_Dragonflies>
+  <QW_DragonfliesDesc>暖かい(18°C以上)晴れた日中,池,川,沼の縁の上でトンボがホバリングし,あちこちへすばやく飛び移ります.海の上には現れません.</QW_DragonfliesDesc>
+  <QW_SnowAfter>雪のあと</QW_SnowAfter>
+  <QW_SnowAfterDesc>雪がやんでから数時間,雪の積もった木から雪のかたまりが落ちて粉雪となって散ります.風や日差しがあると頻度が上がります.雪から2日以内の暖かく晴れた日には,屋根の縁から雪解け水がしたたります(「軒先のしずく」がオンである必要があります).</QW_SnowAfterDesc>
+  <QW_WetFloors>雨に濡れた屋外の床</QW_WetFloors>
+  <QW_WetFloorsDesc>雨の間と,そのあと地面が乾くまでの間,屋外に敷いた床や磨かれた石がまだらに暗く濡れて見えます.絨毯は乾いたように見えたままです.</QW_WetFloorsDesc>
+  <QW_FloorShine>なめらかな床に映る明かり</QW_FloorShine>
+  <QW_FloorShineDesc>なめらかな床(タイル,磨かれた石,金属板)や濡れた屋外の床には,点灯した明かりのすぐ下にやわらかな反射が映ります.暗いほど強くなります.</QW_FloorShineDesc>
+  <QW_FireFlicker>揺らめく炎の光</QW_FireFlicker>
+  <QW_FireFlickerDesc>焚き火,トーチランプ,火鉢などの裸火の周りでは,地面が炎に合わせて明るくなったり暗くなったりします.変わるのは見た目だけで,実際の明るさは変わりません.</QW_FireFlickerDesc>
+  <QW_BuildDust>完成時に舞うほこり</QW_BuildDust>
+  <QW_BuildDustDesc>壁,建物,床が完成すると,周りにほこりがふわっと舞って落ち着き,新しい床が一瞬きらめきます.取り消した工事では出ません.</QW_BuildDustDesc>
+  <QW_WallCrumbs>崩れかけた壁</QW_WallCrumbs>
+  <QW_WallCrumbsDesc>ヒットポイントが半分を下回った壁や建物から,ときおり小さなかけらと少しのほこりが落ちます.損傷がひどいほど頻度が上がります.</QW_WallCrumbsDesc>
+  <QW_ShootingStars>流れ星</QW_ShootingStars>
+  <QW_ShootingStarsDesc>晴れた夜,ときおり細い光の筋が空を横切って消えていきます.岩天井の下では見えません.</QW_ShootingStarsDesc>
+  <QW_FishJumps>跳ねる魚</QW_FishJumps>
+  <QW_FishJumpsDesc>日中,寒くなく大雨でもないとき,魚のいる水から魚がときおり跳ね上がって水に落ち,波紋を残します.広い水域ほど頻度が上がります.</QW_FishJumpsDesc>
+  <QW_Flies>死体にたかるハエ</QW_Flies>
+  <QW_FliesDesc>10°C以上の場所では,腐敗中の死体の上を小さなハエが飛び回ります.新しい死体や干乾びた死体,寒い場所には現れません.</QW_FliesDesc>
+  <QW_Mining>採掘の破片</QW_Mining>
+  <QW_MiningDesc>岩を掘りきって崩れるとき,その石の色をした小さなかけらが飛び散って落ち,少しほこりが広がります.採掘中も,つるはしで打つたびにときおり小さなかけらが飛びます.</QW_MiningDesc>
+  <QW_UIHint>▶ または名前をクリックすると,見た目(オフ / オン)を確認できます.</QW_UIHint>
+  <QW_CollapseAll>全て折りたたむ</QW_CollapseAll>
+  <QW_PreviewOff>オフ</QW_PreviewOff>
+  <QW_PreviewOn>オン</QW_PreviewOn>
+  <QW_PreviewNone>(プレビューなし)</QW_PreviewNone>
+  <QW_GroupSky>空と天気</QW_GroupSky>
+  <QW_GroupAfter>雨と雪のあと</QW_GroupAfter>
+  <QW_GroupCold>夜明けと寒さ</QW_GroupCold>
+  <QW_GroupWater>水辺</QW_GroupWater>
+  <QW_GroupLife>小さな生き物</QW_GroupLife>
+  <QW_GroupGround>季節と大地</QW_GroupGround>
+  <QW_GroupFire>火と光</QW_GroupFire>
+  <QW_GroupColony>コロニーの暮らし</QW_GroupColony>
+  <QW_TreeFall>倒れる木</QW_TreeFall>
+  <QW_TreeFallDesc>伐採された木は,すぐに消えるのではなく,根元から倒れて地面に横たわり,やがて消えます.倒れるときと着地するとき,樹冠から葉が散り,倒れる側に多く散ります(夏は緑,秋はその日の紅葉の色,常緑樹は濃い色の針葉,冬の裸の木は数枚の枯れ葉).倒れた所ではほこりが舞い,雪が積もっていれば雪のかたまりが落ちます.</QW_TreeFallDesc>
+  <QW_Icicles>軒先のつらら</QW_Icicles>
+  <QW_IciclesDesc>氷点下で,雪や雨のあと,または地面に雪が積もっている間,屋根のある壁の下の縁に沿ってつららが伸びます(約半日で最大の長さになります).氷点を上回ると縮んで消え,暖かいほど早く消えます.</QW_IciclesDesc>
+  <QW_RunDust>走ると舞う土ぼこり</QW_RunDust>
+  <QW_RunDustDesc>速く動く人や動物(全力で走る人や,走っている足の速い動物)は,乾いた土,砂地,砂利の上で小さな土ぼこりを巻き上げます.濡れた地面,雨の中,雪の上,背の高い草の中では出ません.</QW_RunDustDesc>
+  <QW_Frogs>夏の夜のカエル</QW_Frogs>
+  <QW_FrogsDesc>夕暮れから夜にかけて,暖かい(15°C以上)とき,ときおりカエルが池,川,沼の岸から水へ跳び込み,小さなしぶきと波紋を立てます.海辺や雪の中では出ません.</QW_FrogsDesc>
+  <QW_Shedding>春の換毛</QW_Shedding>
+  <QW_SheddingDesc>春になると,屋外にいる毛の多い動物(毛刈りできる動物や寒さに強い動物)から,ときおりその毛色の毛のかたまりが抜け,風に乗って漂い地面に落ちます.動いているときほど頻度が上がります.</QW_SheddingDesc>
+  <QW_TreeDrips>雨上がりの木のしずく</QW_TreeDrips>
+  <QW_TreeDripsDesc>雨がやんでから2時間ほど、葉のある木からときどきしずくが落ち、地面に小さな波紋を残します。風が吹き抜けると数本の木がいっせいにしずくを払います。氷点下や屋根の下では起きません。</QW_TreeDripsDesc>
+  <QW_Birds>驚いて飛び立つ鳥</QW_Birds>
+  <QW_BirdsDesc>昼間、鳥のすむ木（4本に1本ほど）のそばを誰かが通ると、小鳥が2、3羽ぱっと飛び立ってその人から離れる方へ飛び、近くの別の木にとまるか見えなくなります。飛び去ったばかりの木は1日静かです。氷点下では少なく、大雨や大雪のときはいません。</QW_BirdsDesc>
+  <QW_Tumbleweeds>タンブルウィード</QW_Tumbleweeds>
+  <QW_TumbleweedsDesc>サバンナや砂漠で、乾いた風の強い日に、ときどき枯れ草の玉が風に乗って画面を転がっていきます。岩や壁や木に引っかかると少し止まり、横へそれてまた転がり、最後は小枝になってばらばらになります。</QW_TumbleweedsDesc>
+  <QW_PageTurns>ページめくり</QW_PageTurns>
+  <QW_PageTurnsDesc>本を読んでいる人がときどきページを1枚めくります。かなり拡大したときだけ表示されます。</QW_PageTurnsDesc>
+  <QW_Cobwebs>隅のクモの巣</QW_Cobwebs>
+  <QW_CobwebsDesc>倉庫、墓、家畜小屋、古い遺跡の隅には、ふだんは見えないクモの巣があります。ときどき光が糸をなぞるように走って一瞬浮かび上がり、暗い隅では小さなクモが糸を伝って下りてくることがあります。かなり拡大したときだけ表示されます。</QW_CobwebsDesc>
+  <QW_GroupOther>その他</QW_GroupOther>
+  <QW_GroupDebug>デバッグ</QW_GroupDebug>
+  <QW_Ledger>表示された効果を記録する</QW_Ledger>
+  <QW_LedgerDesc>テスト用です.各効果が実際に画面に表示された回数(1時間以上途切れたあとに再び表示されると,もう1回数えます)と,最初と最後のゲーム内の日付を数えます.セーブデータとは別に,RimWorldのセーブデータフォルダ内のQuietWonders/に書き込みます(ledger.tsvは集計,events.tsvは表示1回につき1行).ゲームには影響しません.</QW_LedgerDesc>
+  <QW_LedgerOpen>記録フォルダを開く</QW_LedgerOpen>
+  <QW_LedgerReset>記録を消去</QW_LedgerReset>
+  <QW_LedgerResetConfirm>記録の回数をすべて消去し,記録ファイルを削除しますか?</QW_LedgerResetConfirm>
+  <QW_LedgerLine>{0}回表示 · ゲーム内1日あたり{1}回 · 最後: {2}</QW_LedgerLine>
+  <QW_LedgerNever>まだ表示なし(ゲーム内{0}日分を記録)</QW_LedgerNever>
+  <QW_LedgerCount>{0}回</QW_LedgerCount>
+  <QW_MothsLightsHead>蛾を引き寄せる明かり({0}種類,除外{1}種類)</QW_MothsLightsHead>
+  <QW_MothsSearch>名前で検索</QW_MothsSearch>
+  <QW_MothsNoMatch>一致する明かりがありません.</QW_MothsNoMatch>
+</LanguageData>

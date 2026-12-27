@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>Waves_Spray</defName>
+    <graphicData>
+      <texPath>Waves/Spray</texPath>
+      <renderInstanced>true</renderInstanced>
+    </graphicData>
+    <altitudeLayer>MoteLow</altitudeLayer>
+    <fadeInTime>0.06</fadeInTime>
+    <solidTime>0.16</solidTime>
+    <fadeOutTime>0.75</fadeOutTime>
+    <growthRate>0.8</growthRate>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>Waves_Mist</defName>
+    <graphicData>
+      <texPath>Waves/Mist</texPath>
+      <renderInstanced>true</renderInstanced>
+    </graphicData>
+    <altitudeLayer>MoteLow</altitudeLayer>
+    <fadeInTime>0.25</fadeInTime>
+    <solidTime>0.2</solidTime>
+    <fadeOutTime>1.6</fadeOutTime>
+    <growthRate>0.6</growthRate>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>Waves_GlowFlare</defName>
+    <graphicData>
+      <texPath>Waves/GlowFlare</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <renderInstanced>true</renderInstanced>
+    </graphicData>
+    <altitudeLayer>TerrainScatter</altitudeLayer>
+    <fadeInTime>0.1</fadeInTime>
+    <solidTime>0.12</solidTime>
+    <fadeOutTime>1.3</fadeOutTime>
+    <growthRate>0.5</growthRate>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>Waves_GlowSpark</defName>
+    <graphicData>
+      <texPath>Waves/GlowSpark</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <renderInstanced>true</renderInstanced>
+    </graphicData>
+    <altitudeLayer>TerrainScatter</altitudeLayer>
+    <fadeInTime>0.04</fadeInTime>
+    <solidTime>0.35</solidTime>
+    <fadeOutTime>1.5</fadeOutTime>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>Waves_GlowRing</defName>
+    <graphicData>
+      <texPath>Waves/GlowRing</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <renderInstanced>true</renderInstanced>
+    </graphicData>
+    <altitudeLayer>TerrainScatter</altitudeLayer>
+    <fadeInTime>0.08</fadeInTime>
+    <solidTime>0.2</solidTime>
+    <fadeOutTime>1.5</fadeOutTime>
+    <growthRate>2.2</growthRate>
+  </FleckDef>
+
+</Defs>

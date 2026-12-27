@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <WR_TabGeneral>Allgemein</WR_TabGeneral>
+  <WR_TabFire>Feuer</WR_TabFire>
+  <WR_TabSnow>Schnee</WR_TabSnow>
+  <WR_TabWeather>Wetter</WR_TabWeather>
+  <WR_TabShadows>Schatten</WR_TabShadows>
+  <WR_TabCompat>Kompatibilität</WR_TabCompat>
+  <WR_CompatTitle>Effekte, die auch andere Mods zeichnen</WR_CompatTitle>
+  <WR_CompatDesc>Aufgelistet sind die Effekte, die auch ein aktiver Mod zeichnet. Standardmäßig wird beides gezeigt. Ohne Haken bei Weather Reimagined wird stattdessen das ursprüngliche Wetter des Spiels gezeichnet. Ohne Haken beim anderen Mod wird dessen Effekt bei diesem Wetter abgeschaltet.</WR_CompatDesc>
+  <WR_CompatNone>Kein aktiver Mod zeichnet dieselben Wettereffekte.</WR_CompatNone>
+  <WR_CompatOwn>Weather Reimagined</WR_CompatOwn>
+  <WR_CompatOther>{0}: {1}</WR_CompatOther>
+  <WR_CompatRainSplash>Regenspritzer</WR_CompatRainSplash>
+  <WR_CompatSnowflakes>Schneeflocken</WR_CompatSnowflakes>
+  <WR_CompatFogBanks>Nebelbänke</WR_CompatFogBanks>
+  <WR_CompatLightning>Blitzeffekte</WR_CompatLightning>
+  <WR_CompatShadows>Schatten</WR_CompatShadows>
+  <WR_CompatShadowsDesc>Weather Reimagined und {0} zeichnen beide Schatten. Die Schatten von Gebäuden, Bäumen, Pflanzen und Figuren zeichnet nur der gewählte Mod. Sonnenstand und Licht von {0} bleiben in beiden Fällen erhalten.</WR_CompatShadowsDesc>
+  <WR_ShadowsHandedOver>Die Schatten zeichnet {0}. Die Einstellungen auf dieser Seite wirken wieder, wenn im Reiter Kompatibilität Weather Reimagined für die Schatten gewählt ist.</WR_ShadowsHandedOver>
+  <WR_Low>Niedrig</WR_Low>
+  <WR_Medium>Mittel</WR_Medium>
+  <WR_High>Hoch</WR_High>
+  <WR_Quality>Qualität</WR_Quality>
+  <WR_SnowQuality>Schneequalität</WR_SnowQuality>
+  <WR_SnowQualityDesc>Schärfe von Schnee und Traufen. Schnee auf einem Baum: 256, 512 oder 1024 Pixel, auf Kleinerem 128, 256 oder 512. Jede Stufe höher braucht etwa viermal so viel Grafikspeicher.</WR_SnowQualityDesc>
+  <WR_SnowLowLater>Für Schnee gibt es Niedrig noch nicht.</WR_SnowLowLater>
+  <WR_FlameQuality>Flammenqualität</WR_FlameQuality>
+  <WR_FlameQualityDesc>Niedrig: eine einfache Flamme, an die Größe des Objekts angepasst. Mittel: eigene Flammenform für Bäume und Mauern. Hoch: eigene Flammenform für alles, braucht am meisten Speicher. Kamine und Fackeln sind nicht betroffen.</WR_FlameQualityDesc>
+  <WR_Graphics>Grafik</WR_Graphics>
+  <WR_GraphicsDesc>Stellt Schneequalität, Flammenauflösung, Flammenqualität und Feuer-Animation gemeinsam ein. Benutzerdefiniert: Die Werte darunter passen zu keiner Stufe. Rechenleistung, Wetterdichte und die An/Aus-Schalter bleiben unverändert.</WR_GraphicsDesc>
+  <WR_Custom>Benutzerdefiniert</WR_Custom>
+  <WR_FlameResolution>Flammenauflösung</WR_FlameResolution>
+  <WR_FlameResolutionDesc>Schärfe der Flammen. Ein brennender Baum wird mit etwa 64, 128 oder 256 Pixeln gezeichnet. Jede Stufe höher braucht etwa viermal so viel Speicher.</WR_FlameResolutionDesc>
+  <WR_Animation>Feuer-Animation</WR_Animation>
+  <WR_AnimationDesc>Bilder pro Flamme: 8, 12 oder 16. Weniger Bilder flackern gröber und brauchen weniger Speicher.</WR_AnimationDesc>
+  <WR_Workers>Rechenleistung</WR_Workers>
+  <WR_WorkersDesc>Hintergrund-Threads für Schnee und Traufen. Auf diesem PC: {0}, {1} oder {2}. Mehr Threads machen den Schnee schneller fertig.</WR_WorkersDesc>
+  <WR_ChangeRebuilds>Ein Wechsel berechnet Schnee und Flammen neu. Das kann ein paar Sekunden dauern.</WR_ChangeRebuilds>
+  <WR_Cache>Zwischenspeicher</WR_Cache>
+  <WR_CacheDesc>Fertig berechnete Texturen liegen auf der Festplatte und laden beim nächsten Start schneller.</WR_CacheDesc>
+  <WR_CacheSize>Cache: {0} MB</WR_CacheSize>
+  <WR_CacheClear>Cache löschen</WR_CacheClear>
+  <WR_PreviewDesc>Die Vorschau zeigt echte Flammen aus dem Spiel. Ein Klick auf ein Bild wählt den Stil.</WR_PreviewDesc>
+  <WR_FlameFrames>Länge der Animation</WR_FlameFrames>
+  <WR_FlameFramesDesc>Bilder je Flamme. 12 Bilder wiederholen sich alle 0,7 s, 24 alle 1,4 s, 48 alle 2,7 s. Mehr Bilder brauchen mehr Speicher, und nach einer Änderung werden alle Flammen neu vorbereitet, das dauert beim nächsten Start spürbar länger.</WR_FlameFramesDesc>
+  <WR_FlamesWhere>Wo Flammen neu gezeichnet werden</WR_FlamesWhere>
+  <WR_BurningPawns>Brennende Figuren</WR_BurningPawns>
+  <WR_Torches>Fackeln, Öfen und Kamine</WR_Torches>
+  <WR_FlamesOffDesc>Aus heißt: Diese Flammen sehen wieder aus wie in Vanilla. Brände am Boden, an Bäumen und an Gebäuden bleiben neu.</WR_FlamesOffDesc>
+  <WR_Flames3D>WR-Flammen in der 3D-Ansicht von IsoRim</WR_Flames3D>
+  <WR_Flames3DDesc>Aus: In der 3D-Ansicht zeichnet IsoRim das Feuer. Ein: WR zeichnet seine Flammen auch dort. Sie sind flache Bilder und liegen in 3D am Boden.</WR_Flames3DDesc>
+  <WR_SnowOn>Schnee liegt auf</WR_SnowOn>
+  <WR_SnowTrees>Bäumen</WR_SnowTrees>
+  <WR_SnowBushes>Büschen und Blumen</WR_SnowBushes>
+  <WR_SnowBuildings>Möbeln und Gebäuden</WR_SnowBuildings>
+  <WR_SnowItems>Gegenständen am Boden</WR_SnowItems>
+  <WR_SnowEaves>Traufen an Dachkanten</WR_SnowEaves>
+  <WR_SnowWalls>Bodenschnee bis an Mauern</WR_SnowWalls>
+  <WR_SnowOffDesc>Aus heißt: Dort sieht Schnee wieder aus wie in Vanilla. Wie viel Schnee fällt und liegt, ändert sich nie.</WR_SnowOffDesc>
+  <WR_SnowShader>Baumschnee per Shader (schneller)</WR_SnowShader>
+  <WR_Weathers>Neu gezeichnete Wetter</WR_Weathers>
+  <WR_GroupRain>Regen</WR_GroupRain>
+  <WR_GroupSnow>Schnee</WR_GroupSnow>
+  <WR_GroupFog>Nebel und Schleier</WR_GroupFog>
+  <WR_GroupStorm>Gewitter</WR_GroupStorm>
+  <WR_Rain>Regen</WR_Rain>
+  <WR_TorrentialRain>Sturzregen</WR_TorrentialRain>
+  <WR_BloodRain>Blutregen</WR_BloodRain>
+  <WR_ToxRain>Giftregen</WR_ToxRain>
+  <WR_SnowGentle>Leichter Schnee</WR_SnowGentle>
+  <WR_SnowHard>Starker Schnee</WR_SnowHard>
+  <WR_Blizzard>Schneesturm</WR_Blizzard>
+  <WR_Fog>Nebel</WR_Fog>
+  <WR_OtherHaze>Andere Schleier</WR_OtherHaze>
+  <WR_OtherHazeDesc>Blutnebel, Todesschleier, Ascheschleier, Blindnebel, Sandsturm</WR_OtherHazeDesc>
+  <WR_Lightning>Blitze</WR_Lightning>
+  <WR_GroupSky>Himmel</WR_GroupSky>
+  <WR_Aurora>Polarlicht</WR_Aurora>
+  <WR_FogDensity>Nebeldichte</WR_FogDensity>
+  <WR_FogNote>Unter RimWorld 1.7 zeigt Vanilla bei Nebel und Schleiern nichts an. Ausgeschaltet ist dort also gar kein Nebel zu sehen.</WR_FogNote>
+  <WR_ResetTab>Auf Standard zurücksetzen</WR_ResetTab>
+  <WR_Pregen>Texturen vorab erzeugen</WR_Pregen>
+  <WR_PregenDesc>Erzeugt jetzt Schnee und Flammen für alle Pflanzen. Dauert etwa eine Minute und läuft auch bei geschlossenem Fenster weiter. Abbrechen geht jederzeit: Fehlende Texturen entstehen dann im Spiel, sobald sie gebraucht werden.</WR_PregenDesc>
+  <WR_PregenProgress>{0} / {1}</WR_PregenProgress>
+  <WR_PregenCancel>Abbrechen</WR_PregenCancel>
+  <WR_StrengthDesc>Der Regler stellt ein, wie dicht das Wetter gezeichnet wird: 25 bis 200 %. Über 100 % kommt eine zweite Lage dazu. Am Spiel ändert sich nichts.</WR_StrengthDesc>
+  <WR_WeatherGameSpeed>Wetter folgt dem Spieltempo</WR_WeatherGameSpeed>
+  <WR_WeatherGameSpeedDesc>An: Regen, Schnee, Nebel, Schleier, Polarlicht und Flammen bewegen sich bei höherem Spieltempo schneller: bei Schnell doppelt so schnell, ab Superschnell dreimal so schnell. Aus: Sie bewegen sich immer in Echtzeit. In der Pause stehen Wetter und Flammen in beiden Fällen still.</WR_WeatherGameSpeedDesc>
+  <WR_CacheLimit>Höchstens</WR_CacheLimit>
+  <WR_CacheLimitUnit>MB</WR_CacheLimitUnit>
+  <WR_CacheLimitDesc>Wird der Cache größer, fallen die ältesten Texturen weg. Mindestens 64 MB. Nach einer vollständigen Vorberechnung wird die Grenze so angehoben, dass alles erhalten bleibt.</WR_CacheLimitDesc>
+  <WR_FreezingWater>Gefrierendes Wasser</WR_FreezingWater>
+  <WR_FreezingWaterDesc>Bei Frost frieren Seen sowie seichtes und tiefes Wasser vom Ufer her zu, Flüsse und Meer nur stellenweise am Ufer. Über Eis kann man gehen. Unter Befehle lässt es sich mit „Eis aufbrechen“ entfernen, mit Medieval Overhaul gibt das Eisblöcke. Aus heißt: Es entsteht kein neues Eis, vorhandenes taut normal.</WR_FreezingWaterDesc>
+  <WR_RemoveIce>Eis jetzt entfernen</WR_RemoveIce>
+  <WR_RemoveIceDesc>Verwandelt alles Eis dieses Mods auf allen Karten zurück in Wasser. Vor dem Entfernen des Mods benutzen, sonst wird das Eis zu Erde.</WR_RemoveIceDesc>
+  <WR_SoftShadows>Weiche Schatten</WR_SoftShadows>
+  <WR_ShadowTrees>Bäume werfen Schatten</WR_ShadowTrees>
+  <WR_ShadowBushes>Büsche werfen Schatten</WR_ShadowBushes>
+  <WR_ShadowObjects>Objekte werfen Schatten</WR_ShadowObjects>
+  <WR_ShadowItems>Gegenstände werfen Schatten</WR_ShadowItems>
+  <WR_ShadowTorches>Fackeln werfen nachts Schatten</WR_ShadowTorches>
+  <WR_ShadowPawns>Pawns werfen Schatten</WR_ShadowPawns>
+  <WR_ShadowAnimals>Tiere werfen Schatten</WR_ShadowAnimals>
+  <WR_ShadowIndoors>Pawns und Tiere werfen drinnen Schatten</WR_ShadowIndoors>
+  <WR_NewsTitle>Weather Reimagined: Neuigkeiten</WR_NewsTitle>
+  <WR_NewsSettings>Mod-Einstellungen öffnen</WR_NewsSettings>
+  <WR_NewsClose>Verstanden</WR_NewsClose>
+  <WR_NewsShow>Letzte Neuigkeiten anzeigen</WR_NewsShow>
+  <WR_News_1>Schatten unter einem Dach
+Pawns und Tiere werfen jetzt auch unter einem Dach Schatten. Drinnen kommt der Schatten von der nächsten Lichtquelle und ist schwächer als im Freien. Möbel und Gebäude werfen drinnen keinen Schatten.
+Die Option "Pawns und Tiere werfen drinnen Schatten" ist standardmäßig an und lässt sich in den Mod-Einstellungen abschalten.
+
+Nebel
+Bei Nebel werden keine Schatten gezeichnet, auch nicht um Lichtquellen.
+
+Schatten-Einstellungen
+Die Schatten haben in den Mod-Einstellungen einen eigenen Reiter "Schatten". Dort lässt sich einzeln einstellen, was Schatten wirft: Bäume, Büsche, Objekte, Gegenstände, Pawns, Tiere und Fackeln bei Nacht. Die Länge der Baumschatten ist über einen Regler einstellbar.
+
+Combat Extended
+Schnee auf Pflanzen ist jetzt mit Combat Extended kompatibel. Der Fehler, durch den Pawns auf verschneiten Karten stehen blieben, ist behoben.</WR_News_1>
+  <WR_News_2>Schatten in der 3D-Ansicht von IsoRim
+IsoRim zeichnet in der 3D-Ansicht jetzt eigene Sonnenschatten (Optionen > Mod-Einstellungen > IsoRim > Graphics > "Screen-space shadows", standardmäßig an). Weather Reimagined zeichnet seine 3D-Schatten nicht mehr zusätzlich darüber, Schatten erscheinen also nicht mehr doppelt.
+Ist "Screen-space shadows" in IsoRim ausgeschaltet, zeichnet Weather Reimagined wieder eigene 3D-Schatten.
+Die Option "Weiche Schatten" (Optionen > Mod-Einstellungen > Weather Reimagined > Schatten) schaltet jetzt auch die Schatten von Weather Reimagined in der 3D-Ansicht aus.</WR_News_2>
+  <WR_NewsWeatherSettings>Wettereinstellungen öffnen</WR_NewsWeatherSettings>
+  <WR_News_3>Wetter unter Dächern und Bergen
+Regen, Schnee, Nebel und alle anderen Wettereffekte werden jetzt standardmäßig unter gebauten Dächern, Traufen und Bergdächern ausgeblendet.
+Dieses Update hat beide Optionen einmalig für alle eingeschaltet, auch wenn sie vorher aus waren.
+Wieder anzeigen: Optionen > Mod-Einstellungen > Weather Reimagined > Wetter > "Wetter unter Dächern ausblenden" und "Auch unter Bergen". Der Knopf unten öffnet diesen Reiter direkt.</WR_News_3>
+  <WR_TreeShadowLength>Länge der Baumschatten</WR_TreeShadowLength>
+  <WR_SnowStages>Schneestufen</WR_SnowStages>
+  <WR_SnowStagesTrees>Bäume</WR_SnowStagesTrees>
+  <WR_SnowStagesEaves>Traufen</WR_SnowStagesEaves>
+  <WR_SnowStagesValue>{0} Stufen</WR_SnowStagesValue>
+  <WR_SnowStagesDesc>Wie viele Zwischenstufen der Schnee hat, bis er voll liegt: 2 bis 5. Die Stufen folgen der Schneeanzeige des Spiels, bei 5 Stufen: Hauch, dünn, mittel, dick, voll, mit 10 %, 33 %, 55 %, 78 % und 100 % Schnee. Gilt nur für Bäume und Traufen, nicht für Büsche, Möbel oder Gegenstände. Mehr Stufen machen den Übergang feiner. Bei Bäumen kosten sie Cache und Vorberechnungszeit, 5 Stufen sind etwa 1,7-mal so viele Baumbilder wie 3. Traufen kosten keinen Cache. Neue Stufen entstehen im Spiel bei Bedarf.</WR_SnowStagesDesc>
+  <WR_HideIndoorWeather>Wetter unter Dächern ausblenden</WR_HideIndoorWeather>
+  <WR_HideWeatherMountains>Auch unter Bergen</WR_HideWeatherMountains>
+  <WR_HideWeatherMountainsDesc>An: Das Wetter wird auch unter Bergdächern ausgeblendet, etwa in Basen, die in einen Berg gegraben sind.</WR_HideWeatherMountainsDesc>
+  <WR_HideIndoorWeatherDesc>An: Regen, Schnee und Nebel sind unter gebauten Dächern und Traufen nicht mehr zu sehen. Aus: Das Wetter ist überall zu sehen. Unter Bergen nur mit der Option darunter.</WR_HideIndoorWeatherDesc>
+  <WR_SnowRefresh>Schnee-Aktualisierung</WR_SnowRefresh>
+  <WR_SnowRefreshVanilla>Vanilla (sofort)</WR_SnowRefreshVanilla>
+  <WR_SnowRefreshValue>alle {0} s</WR_SnowRefreshValue>
+  <WR_SnowRefreshDesc>Wie oft sich Schnee auf Pflanzen, Dingen und Traufen beim Schneien und Tauen sichtbar anpasst. Vanilla aktualisiert ständig. Größere Werte sparen beim Tauen und in großen Kolonien deutlich FPS, der Schnee springt dafür in kleinen Schritten. Der Bodenschnee bleibt flüssig.</WR_SnowRefreshDesc>
+  <WR_Busy>Weather Reimagined: {0}</WR_Busy>
+  <WR_Busy_Snow>Schnee für Pflanzen wird vorbereitet</WR_Busy_Snow>
+  <WR_Busy_Flames>Flammen werden vorbereitet</WR_Busy_Flames>
+  <WR_Busy_Shadows>Schatten werden vorbereitet</WR_Busy_Shadows>
+  <WR_ProgressBar>Fortschrittsbalken</WR_ProgressBar>
+  <WR_ProgressBarShow>Fortschrittsbalken anzeigen</WR_ProgressBarShow>
+  <WR_StatusLine>WR {0} / {1}</WR_StatusLine>
+  <WR_StatusLineShow>Statuszeile anzeigen</WR_StatusLineShow>
+  <WR_StatusLineDesc>Zeigt rechts unten über der Anzeige von Datum und Wetter eine kurze Zeile "WR x / y", während Weather Reimagined im Hintergrund Schnee, Flammen oder Schatten vorbereitet. Die Farbe zeigt, was vorbereitet wird, beim Draufzeigen steht es im Text.</WR_StatusLineDesc>
+  <WR_ProgressBarDesc>Zeigt oben einen kleinen Balken, während Weather Reimagined im Hintergrund Schnee, Flammen oder Schatten vorbereitet. Das Spiel läuft in beiden Fällen weiter.</WR_ProgressBarDesc>
+  <WR_PreparingMap>Weather Reimagined: Karte wird vorbereitet</WR_PreparingMap>
+  <WR_PreparingMapProgress>Weather Reimagined: Schnee und Schatten auf der Karte werden vorbereitet ({0} / {1})</WR_PreparingMapProgress>
+  <WR_PrepareMap>Karte beim Laden vorbereiten</WR_PrepareMap>
+  <WR_PrepareMapDesc>Nach dem Laden eines Spielstands oder wenn eine neue Karte entsteht (Karawanen, Quest- und Ereigniskarten), bleibt der Ladebildschirm stehen, bis der Schnee auf Bäumen, Büschen, Gegenständen und Traufen und die Schattenformen fertig sind, damit danach nichts nachgeladen wird. Dauert auf großen verschneiten Karten ein paar Sekunden.</WR_PrepareMapDesc>
+</LanguageData>

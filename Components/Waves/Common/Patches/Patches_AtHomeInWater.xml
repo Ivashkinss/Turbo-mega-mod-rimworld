@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <Operation Class="PatchOperationSequence">
+    <success>Always</success>
+    <operations>
+      <li Class="PatchOperationAddModExtension" MayRequire="arquebus.stagzmerfolk">
+        <success>Always</success>
+        <xpath>Defs/GeneDef[defName="Stagz_Aquatic" and not(modExtensions/li[@Class="RimWorldWaves.WavesAtHomeInWater"])]</xpath>
+        <value>
+          <li Class="RimWorldWaves.WavesAtHomeInWater" />
+        </value>
+      </li>
+    </operations>
+  </Operation>
+
+</Patch>

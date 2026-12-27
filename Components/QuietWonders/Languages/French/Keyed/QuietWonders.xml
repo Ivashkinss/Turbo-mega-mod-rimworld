@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <QW_Butterflies>Papillons et abeilles</QW_Butterflies>
+  <QW_ButterfliesDesc>Les jours clairs, à partir de 12°C (en toute saison), autour des fleurs, des cultures et de l'herbe ; plus il fait chaud, plus il y en a. Pas par brouillard, cendres ou poussière.</QW_ButterfliesDesc>
+  <QW_Moths>Phalènes aux lumières extérieures</QW_Moths>
+  <QW_MothsDesc>Les nuits chaudes, autour des lumières extérieures allumées. Vous pouvez exclure certains types de lumières dans les paramètres.</QW_MothsDesc>
+  <QW_MothsLights>Lumières où se rassemblent les phalènes</QW_MothsLights>
+  <QW_MothsLightsNone>Ouvrez ceci en cours de partie pour lister les types de lumières de la carte actuelle.</QW_MothsLightsNone>
+  <QW_Pollen>Pollen et pissenlits au printemps</QW_Pollen>
+  <QW_PollenDesc>Pendant environ une semaine, dès que le printemps dépasse 8°C, depuis l'herbe, les fleurs et les arbres, davantage les jours de vent. Les aigrettes de pissenlit s'envolent des vrais pissenlits à la fin du printemps. Là où il fait chaud toute l'année, un peu de pollen vole toute l'année.</QW_PollenDesc>
+  <QW_Leaves>Chute des feuilles</QW_Leaves>
+  <QW_LeavesDesc>Des arbres qui changent de couleur en automne : quelques-unes quand ils commencent à se colorer, la plupart quand ils sont entièrement colorés, puis de moins en moins sur quatre jours. Pas des arbres à feuillage persistant, des palmiers ni des souches.</QW_LeavesDesc>
+  <QW_Breath>Haleine dans l'air glacial</QW_Breath>
+  <QW_BreathDesc>Partout où la température est sous zéro, à l'intérieur comme à l'extérieur.</QW_BreathDesc>
+  <QW_Mist>Brume de l'aube sur l'eau</QW_Mist>
+  <QW_MistDesc>Se pose sur l'eau et les rives les matins clairs et se dissipe à mesure que le soleil se lève.</QW_MistDesc>
+  <QW_Puddles>Flaques après la pluie</QW_Puddles>
+  <QW_PuddlesDesc>Se forment sur le sol à découvert sous la pluie et sèchent au soleil et à la chaleur.</QW_PuddlesDesc>
+  <QW_GlowTide>Ressac lumineux</QW_GlowTide>
+  <QW_GlowTideDesc>Les nuits chaudes, une douce lumière bleue va et vient le long des rivages, et des anneaux de lumière s'étendent autour des pieds de quiconque marche dans l'eau.</QW_GlowTideDesc>
+  <QW_MoonPath>Chemin de lune sur l'eau</QW_MoonPath>
+  <QW_MoonPathDesc>Les nuits claires, une bande de reflets argentés s'étend sur les étendues d'eau dégagées. Plus brillante à l'approche de la pleine lune.</QW_MoonPathDesc>
+  <QW_Rainbow>Vapeur thermale, rares arcs-en-ciel</QW_Rainbow>
+  <QW_RainbowDesc>Les sources chaudes fument doucement. De temps en temps, quand le soleil est bas, un pâle arc-en-ciel se dresse au-dessus de l'une d'elles pendant environ une heure.</QW_RainbowDesc>
+  <QW_Wisps>Feux follets et bulles des marais</QW_Wisps>
+  <QW_WispsDesc>La nuit, de pâles lumières flottent au-dessus des marais et s'estompent quand quelqu'un approche. Le jour, des bulles y remontent.</QW_WispsDesc>
+  <QW_River>Ce que charrie la rivière</QW_River>
+  <QW_RiverDesc>Les feuilles d'automne tant que les arbres les perdent, quelques pétales pendant une semaine au printemps et de la glace sous 1°C (la quantité est fixée chaque demi-journée selon le froid) suivent le courant. Quand les saisons se chevauchent, tout se mélange : plus il fait froid, plus il y a de glace.</QW_RiverDesc>
+  <QW_Frost>Givre qui persiste à l'ombre</QW_Frost>
+  <QW_FrostDesc>Avant l'aube, les jours froids, le givre se dépose par plaques sur le sol nu et l'herbe (plus largement s'il fait plus froid, jamais sur les sols construits ni les routes). Il fond d'abord là où le soleil arrive et reste plus longtemps à l'ombre des murs et des arbres.</QW_FrostDesc>
+  <QW_Shafts>Lumière par les trous du toit</QW_Shafts>
+  <QW_ShaftsDesc>Le jour, la lumière du soleil passe par les trous d'un toit et la poussière y scintille.</QW_ShaftsDesc>
+  <QW_Masterwork>Lueur des chefs-d'œuvre</QW_Masterwork>
+  <QW_MasterworkDesc>Des particules dorées s'élèvent autour d'un objet de qualité merveille ou légendaire le jour où il est terminé, et pendant que quelqu'un l'admire.</QW_MasterworkDesc>
+  <QW_Memories>Lieux de mémoire</QW_Memories>
+  <QW_MemoriesDesc>À partir du crépuscule, de pâles lumières s'élèvent au-dessus de la tombe d'un colon à l'anniversaire de sa mort et au-dessus des zones de mariage à un anniversaire de mariage, ainsi que pendant que quelqu'un visite la tombe.</QW_MemoriesDesc>
+  <QW_MealSteam>Vapeur des plats</QW_MealSteam>
+  <QW_MealSteamDesc>De la vapeur s'élève des plats en train d'être mangés et des plats tout juste posés sur une table.</QW_MealSteamDesc>
+  <QW_SleepDim>Pénombre des chambres endormies</QW_SleepDim>
+  <QW_SleepDimDesc>Quand tous les occupants d'une chambre dorment, la pièce s'assombrit lentement. Purement visuel ; la luminosité et l'humeur ne changent pas.</QW_SleepDimDesc>
+  <QW_Embers>Braises après un feu</QW_Embers>
+  <QW_EmbersDesc>Là où un feu s'est éteint, des braises vacillent et refroidissent tandis qu'un mince filet de fumée s'élève.</QW_EmbersDesc>
+  <QW_DustDevils>Tourbillons de poussière</QW_DustDevils>
+  <QW_DustDevilsDesc>Les après-midi chauds, secs et sans vent, un petit tourbillon de poussière traverse de temps en temps le terrain dégagé.</QW_DustDevilsDesc>
+  <QW_GrassPart>Herbe qui s'écarte</QW_GrassPart>
+  <QW_GrassPartDesc>L'herbe s'écarte autour des pieds de quiconque la traverse, puis se redresse.</QW_GrassPartDesc>
+  <QW_GrassHoppers>Sauterelles dans l'herbe</QW_GrassHoppers>
+  <QW_GrassHoppersDesc>Les jours chauds, des sauterelles bondissent devant quiconque marche dans l'herbe.</QW_GrassHoppersDesc>
+  <QW_PocketMaps>Aussi dans les cartes de poche</QW_PocketMaps>
+  <QW_PocketMapsDesc>Les cartes souterraines et autres cartes de poche sont ignorées sauf si cette option est activée. Dans l'espace, seuls les effets à l'intérieur des pièces avec de l'air sont affichés.</QW_PocketMapsDesc>
+  <QW_Density>Quantité : {0}</QW_Density>
+  <QW_DensityDesc>Nombre de particules que les effets ci-dessous affichent en même temps. 100% est la valeur par défaut ; baissez-la pour en voir moins et alléger un peu la charge de votre PC. Chaque effet a aussi sa propre Quantité quand vous dépliez sa ligne ci-dessous ; les deux se multiplient.\n\nS'applique à : papillons et abeilles, phalènes aux lumières extérieures, lucioles, mue de printemps, libellules, grenouilles des nuits d'été, pollen et pissenlits au printemps, chute des feuilles, neige et sable soufflés, empreintes sur sable et boue, empreintes mouillées, poussière soulevée en courant, brume de l'aube sur l'eau, rosée du matin, flocons de neige, éclaboussures de pluie, ronds de pluie, pluie et neige sous les lampes, ce que charrie la rivière, chemin de lune sur l'eau, ressac lumineux, feux follets et bulles des marais, fumée, étincelles, braises après un feu, lumière par les trous du toit (seulement la poussière dans la lumière), lueur des chefs-d'œuvre, lieux de mémoire, vapeur des plats, brume de chambre froide.\nLe ressac ne s'affine qu'en dessous de 100%.\n\nLes autres effets, comme les ombres des nuages, les éclairs, les flaques après la pluie, le givre et la chute des arbres, sont liés à un lieu ou à un événement et ne sont pas concernés.</QW_DensityDesc>
+  <QW_EffectAmountDesc>Quantité de cet effet affichée en même temps. Elle se multiplie avec la Quantité générale en haut : 50% ici et 50% en haut donnent 25%. 100% par défaut.</QW_EffectAmountDesc>
+  <QW_AmountMax>(max. {0})</QW_AmountMax>
+  <QW_EffectAmountFinal>Résultat : {0} (global {1} × cet effet {2})</QW_EffectAmountFinal>
+  <QW_Sounds>Effets sonores</QW_Sounds>
+  <QW_SoundsDesc>Des sons discrets pour les pas dans les flaques, les gouttes des avant-toits, les poissons qui sautent, le ressac, les gouttes dans les grottes, le minage, les murs qui s'effritent et les bulles des marais. Ils ne s'entendent qu'en zoomant de près et suivent le volume du jeu. Désactiver un effet coupe aussi son son. Pour couper le son d'un seul effet, cliquez sur le haut-parleur de sa ligne dans la liste.</QW_SoundsDesc>
+  <QW_SoundVolume>Volume des effets sonores : {0}</QW_SoundVolume>
+  <QW_EffectSound>Jouer le son de cet effet</QW_EffectSound>
+  <QW_EffectSoundDesc>Désactivez pour garder l'effet mais le rendre silencieux. L'option « Effets sonores » en haut les rend tous silencieux.</QW_EffectSoundDesc>
+  <QW_EffectSoundOnTip>Son de cet effet : activé. Cliquez pour couper le son et garder l'effet.</QW_EffectSoundOnTip>
+  <QW_EffectSoundOffTip>Son de cet effet : désactivé. Cliquez pour le réactiver.</QW_EffectSoundOffTip>
+  <QW_EffectSoundAllOff>L'option « Effets sonores » en haut est désactivée, donc aucun son n'est joué pour le moment.</QW_EffectSoundAllOff>
+  <QW_TreeFallLeaves>Feuilles pendant la chute</QW_TreeFallLeaves>
+  <QW_TreeFallLeavesDesc>Désactivez pour garder la chute de l'arbre, la poussière et la neige mais sans les feuilles, par exemple si un autre mod disperse déjà des feuilles quand un arbre est coupé.</QW_TreeFallLeavesDesc>
+  <QW_GrassPartAll>Écarter toutes les plantes</QW_GrassPartAll>
+  <QW_GrassPartAllDesc>Désactivé : les cactus, champignons, mousses et nénuphars restent immobiles quand quelqu'un passe, seules les plantes herbeuses s'écartent. Activé : elles s'écartent aussi (y compris les plantes semblables d'autres mods).</QW_GrassPartAllDesc>
+  <QW_GrassPartAllList>Plantes ajoutées dans votre partie : {0}</QW_GrassPartAllList>
+  <QW_GrassPartLow>Dessiner à hauteur des plantes</QW_GrassPartLow>
+  <QW_GrassPartLowDesc>Désactivé : les brins devant les pieds cachent un peu les jambes de celui qui passe. Activé : l'herbe est dessinée à la hauteur normale des plantes, derrière les personnes, les animaux et les arbres.</QW_GrassPartLowDesc>
+  <QW_FogBanksPart>S'écarte autour des marcheurs</QW_FogBanksPart>
+  <QW_FogBanksPartDesc>Activé : le brouillard s'éclaircit autour des personnes et des animaux qui le traversent. Désactivé : il reste aussi épais autour d'eux qu'ailleurs.</QW_FogBanksPartDesc>
+  <QW_ShaftsSkylights>Aussi sous les verrières de Dubs Skylights</QW_ShaftsSkylights>
+  <QW_ShaftsSkylightsDesc>Désactivé : la lumière ne passe que là où le toit est vraiment ouvert. Activé : elle passe aussi sous les verrières de Dubs Skylights, qui gardent le toit mais laissent entrer le jour.</QW_ShaftsSkylightsDesc>
+  <QW_RainSplashVanilla>Pluie du jeu dans les trous du toit</QW_RainSplashVanilla>
+  <QW_RainSplashVanillaDesc>Activé : la pluie du jeu tombe comme d'habitude dans les trous du toit d'une pièce. Désactivé : elle y est masquée (avec la neige et le brouillard du jeu), il ne reste que la pluie qui fuit et les éclaboussures de ce mod.</QW_RainSplashVanillaDesc>
+  <QW_RainSplashLeak>Pluie qui fuit par le toit</QW_RainSplashLeak>
+  <QW_RainSplashLeakDesc>Activé : dans une pièce, la pluie coule par les trous du toit et éclabousse le sol. Désactivé : dans ces trous, il ne reste que la pluie du jeu et les éclaboussures.</QW_RainSplashLeakDesc>
+  <QW_RainSplashGround>Éclaboussures au sol</QW_RainSplashGround>
+  <QW_RainSplashGroundDesc>Activé : les gouttes éclaboussent le sol à découvert, plus nettement sur les planchers et la pierre. Désactivé : seule la pluie qui fuit par le toit reste.</QW_RainSplashGroundDesc>
+  <QW_FreezerDripsOff>Gouttes même climatiseur éteint</QW_FreezerDripsOff>
+  <QW_FreezerDripsOffDesc>Désactivé : si vous éteignez le climatiseur, les gouttes s'arrêtent environ 6 heures après que la pièce est passée pour la dernière fois sous zéro. Activé : elles continuent tant que la pièce est au-dessus de 0°C. Un climatiseur allumé mais privé de courant ou dépassé continue toujours de goutter, en guise d'alerte.</QW_FreezerDripsOffDesc>
+  <QW_CobwebsAlways>Toujours afficher les toiles</QW_CobwebsAlways>
+  <QW_CobwebsAlwaysDesc>Désactivé : une toile n'apparaît qu'un instant, quand la lumière glisse le long des fils ou qu'une araignée descend. Activé : chaque toile reste légèrement visible en permanence (toujours seulement en zoom rapproché), et les reflets et les araignées apparaissent comme avant.</QW_CobwebsAlwaysDesc>
+  <QW_OverlapShort>chevauche {0}</QW_OverlapShort>
+  <QW_OverlapDesc>Le mod {0} est actif et produit le même effet ; celui-ci est donc désactivé au départ pour ne pas l'afficher deux fois. Vous pouvez le réactiver.</QW_OverlapDesc>
+  <QW_OverlapLeavesDesc>Le mod {0} disperse aussi des feuilles quand un arbre est coupé, donc « Feuilles pendant la chute » est désactivé au départ dans cet élément. L'arbre tombe quand même.</QW_OverlapLeavesDesc>
+  <QW_FreezerVapor>Brume de chambre froide</QW_FreezerVapor>
+  <QW_FreezerVaporDesc>Dans les pièces maintenues sous zéro par un climatiseur, une vapeur froide stagne au ras du sol et s'échappe par une porte ouverte. Si la pièce dépasse 0°C alors que le climatiseur vise une température négative, de l'eau se met plutôt à goutter du plafond.</QW_FreezerVaporDesc>
+  <QW_Smoke>Fumée</QW_Smoke>
+  <QW_SmokeDesc>S'élève des feux de camp, braseros, torches, générateurs à combustible en marche et établis à combustible pendant qu'ils fonctionnent. La fumée de bois est grise, celle du chemfuel est sombre. Sous un toit, elle se dissipe vite.</QW_SmokeDesc>
+  <QW_Sparks>Étincelles</QW_Sparks>
+  <QW_SparksDesc>Des étincelles montent des feux, des feux de camp et des torches, jaillissant parfois toutes à la fois quand le bois craque.</QW_SparksDesc>
+  <QW_RainSplash>Éclaboussures de pluie</QW_RainSplash>
+  <QW_RainSplashDesc>La pluie éclabousse le sol à découvert, plus nettement sur les sols construits et la pierre. Dans une pièce, la pluie tombe par chaque trou du toit.</QW_RainSplashDesc>
+  <QW_RainRings>Ronds de pluie</QW_RainRings>
+  <QW_RainRingsDesc>La pluie dessine des ronds sur l'eau et sur les flaques.</QW_RainRingsDesc>
+  <QW_Snowflakes>Flocons de neige</QW_Snowflakes>
+  <QW_SnowflakesDesc>Les petits flocons lointains descendent lentement et les gros flocons proches plus vite, et de temps en temps un gros flocon flou passe juste devant la vue. Des rafales balaient parfois d'un coup la neige qui tombe sur le côté. Les flocons fondent juste au-dessus des feux.</QW_SnowflakesDesc>
+  <QW_FogBanks>Brouillard qui s'amasse</QW_FogBanks>
+  <QW_FogBanksDesc>Par temps de brouillard, une fine brume recouvre tout tandis que des bancs plus épais passent avec le vent. Il est un peu plus dense près de l'eau et dans les bois, se dissipe autour des lumières et s'écarte autour des personnes qui le traversent.</QW_FogBanksDesc>
+  <QW_Fireflies>Lucioles</QW_Fireflies>
+  <QW_FirefliesDesc>Les nuits chaudes (15°C+) et claires, les lucioles se rassemblent dans les prairies au bord de l'eau. Elles volettent et remontent en flèche en s'allumant ; chaque essaim clignote ensemble en une vague partant d'un point, comme les lucioles synchrones, et quelques-unes clignotent seules. Aucune près des lumières vives.</QW_FirefliesDesc>
+  <QW_CloudShadows>Ombres des nuages</QW_CloudShadows>
+  <QW_CloudShadowsDesc>Les jours ensoleillés, quelques grandes ombres de nuages passent avec le vent, séparées par des trouées de soleil. Plus nombreuses et plus pâles par temps couvert ou pluvieux, aucune par brouillard, jamais à l'intérieur.</QW_CloudShadowsDesc>
+  <QW_Lightning>Éclairs</QW_Lightning>
+  <QW_LightningDesc>Quand la foudre tombe hors de l'écran, ce bord de la vue scintille. Là où elle tombe à l'écran, des braises rougeoient et de la fumée s'élève pendant quelques secondes.</QW_LightningDesc>
+  <QW_CaveDrips>Gouttes dans les grottes</QW_CaveDrips>
+  <QW_CaveDripsDesc>Sous les plafonds de roche naturelle, de l'eau goutte de temps en temps aux mêmes quelques endroits, et de petits ronds s'étendent là où elle tombe. Plus souvent pendant et après la pluie, aucune là où il gèle.</QW_CaveDripsDesc>
+  <QW_GroundDrift>Neige et sable soufflés</QW_GroundDrift>
+  <QW_GroundDriftDesc>Par vent fort, de fines traînées de neige (là où elle atteint les chevilles) ou de sable filent au ras du sol avec le vent, même après la fin de la neige. Le sable mouillé ne bouge pas, et il n'y en a pas pendant les tempêtes de sable, qui soufflent déjà du sable partout.</QW_GroundDriftDesc>
+  <QW_Surf>Ressac</QW_Surf>
+  <QW_SurfDesc>Toutes les 8 à 10 secondes, une ligne d'écume monte le long du rivage marin et redescend, laissant le sable sombre un instant. Plus grande les jours de vent, faible la nuit. Seulement sur les côtes face au large, donc pas sur les lacs, les rivières ni les petites baies fermées, et aucune quand la mer est gelée.</QW_SurfDesc>
+  <QW_EaveDrips>Avant-toits qui gouttent</QW_EaveDrips>
+  <QW_EaveDripsDesc>Pendant la pluie et environ deux heures après, de l'eau goutte du bord des toits construits et de petits ronds s'étendent là où elle tombe, de moins en moins à mesure que le temps sec dure. Aucune quand il gèle. Par une journée chaude et ensoleillée après la neige, l'eau de fonte goutte aussi (avec « Après la neige » activé).</QW_EaveDripsDesc>
+  <QW_PuddleSteps>Pas dans les flaques</QW_PuddleSteps>
+  <QW_PuddleStepsDesc>Quiconque traverse une flaque fait jaillir à ses pieds de petites éclaboussures et des ondulations. Nécessite que les flaques soient activées.</QW_PuddleStepsDesc>
+  <QW_Dew>Rosée du matin</QW_Dew>
+  <QW_DewDesc>Après une nuit plutôt claire et calme, la rosée scintille çà et là sur l'herbe du lever du soleil jusque vers neuf heures et demie. Pas sous 2°C (c'est alors du givre), ni les matins de pluie.</QW_DewDesc>
+  <QW_LitWeather>Pluie et neige sous les lampes</QW_LitWeather>
+  <QW_LitWeatherDesc>Les nuits de pluie ou de neige, les gouttes et les flocons ne brillent que là où une lampe, une torche ou un feu de camp les éclaire, légèrement teintés par la lumière, et se fondent dans l'obscurité au-delà.</QW_LitWeatherDesc>
+  <QW_Footprints>Empreintes sur sable et boue</QW_Footprints>
+  <QW_FootprintsDesc>Les personnes et les animaux laissent sur le sable, la boue et les rives des empreintes qui s'effacent lentement, et sur la terre ordinaire tant que le sol est mouillé après la pluie. Elles disparaissent vite au bord de la mer. Les empreintes dans la neige sont celles du jeu.</QW_FootprintsDesc>
+  <QW_WetFootprints>Empreintes mouillées</QW_WetFootprints>
+  <QW_WetFootprintsDesc>Quelqu'un qui a pataugé dans l'eau, marché dans une flaque ou sous la pluie laisse quelques empreintes mouillées sur les sols secs, les premières plus sombres, qui sèchent après quelques secondes.</QW_WetFootprintsDesc>
+  <QW_DoorSteam>Air chaud aux portes</QW_DoorSteam>
+  <QW_DoorSteamDesc>Quand il gèle dehors et que la porte d'une pièce chauffée s'ouvre, de la vapeur chaude s'échappe en volutes par l'embrasure et se répand, d'autant plus épaisse que l'écart entre la pièce et l'extérieur est grand.</QW_DoorSteamDesc>
+  <QW_Dragonflies>Libellules</QW_Dragonflies>
+  <QW_DragonfliesDesc>Les jours chauds (18°C et plus) et clairs, les libellules planent au-dessus des bords des étangs, des rivières et des marais et filent d'un point à l'autre. Pas au-dessus de la mer.</QW_DragonfliesDesc>
+  <QW_SnowAfter>Après la neige</QW_SnowAfter>
+  <QW_SnowAfterDesc>Pendant quelques heures après la fin de la neige, des paquets de neige tombent des arbres enneigés et se dispersent en poudre, plus souvent avec du vent ou du soleil. Par une journée chaude et ensoleillée dans les deux jours suivant la neige, l'eau de fonte goutte du bord des toits (nécessite « Avant-toits qui gouttent » activé).</QW_SnowAfterDesc>
+  <QW_WetFloors>Sols extérieurs mouillés</QW_WetFloors>
+  <QW_WetFloorsDesc>Pendant la pluie et tant que le sol sèche ensuite, les sols posés en extérieur et la pierre polie paraissent plus sombres et mouillés par endroits. Les moquettes gardent un aspect sec.</QW_WetFloorsDesc>
+  <QW_FloorShine>Reflets des lampes sur sols lisses</QW_FloorShine>
+  <QW_FloorShineDesc>Les sols lisses (carrelage, pierre polie, plaques de métal) et les sols extérieurs mouillés montrent un doux reflet d'une lampe allumée juste en dessous d'elle, plus marqué dans l'obscurité.</QW_FloorShineDesc>
+  <QW_FireFlicker>Lueur vacillante du feu</QW_FireFlicker>
+  <QW_FireFlickerDesc>Autour des feux de camp, torches, braseros et autres flammes nues, le sol s'éclaire et s'assombrit au rythme des flammes. Seule l'image change ; la luminosité réelle reste la même.</QW_FireFlickerDesc>
+  <QW_BuildDust>Poussière de fin de chantier</QW_BuildDust>
+  <QW_BuildDustDesc>Quand un mur, un bâtiment ou un sol est terminé, de la poussière jaillit autour puis retombe, et un nouveau sol brille un instant. Pas pour les travaux annulés.</QW_BuildDustDesc>
+  <QW_WallCrumbs>Murs qui s'effritent</QW_WallCrumbs>
+  <QW_WallCrumbsDesc>Les murs et bâtiments sous la moitié de leurs points de vie perdent de temps en temps de petits fragments et un peu de poussière, d'autant plus souvent qu'ils sont endommagés.</QW_WallCrumbsDesc>
+  <QW_ShootingStars>Étoiles filantes</QW_ShootingStars>
+  <QW_ShootingStarsDesc>Les nuits claires, de temps en temps, une fine traînée de lumière traverse le ciel et s'efface. Pas sous un toit rocheux.</QW_ShootingStarsDesc>
+  <QW_FishJumps>Poissons qui sautent</QW_FishJumps>
+  <QW_FishJumpsDesc>Le jour, quand il ne fait pas froid et qu'il ne pleut pas à verse, un poisson saute de temps en temps hors d'une eau où vivent des poissons et retombe en éclaboussant, laissant une ondulation. Plus souvent sur les grandes étendues d'eau.</QW_FishJumpsDesc>
+  <QW_Flies>Mouches sur les cadavres</QW_Flies>
+  <QW_FliesDesc>De petites mouches bourdonnent au-dessus des cadavres en décomposition là où il fait au moins 10°C. Aucune sur les corps frais ou desséchés, ni dans le froid.</QW_FliesDesc>
+  <QW_Mining>Débris de minage</QW_Mining>
+  <QW_MiningDesc>Quand une roche est entièrement minée et se brise, de petits éclats de la couleur de sa pierre jaillissent et retombent, et un peu de poussière se répand. Pendant le minage, un petit éclat s'envole de temps en temps sous un coup de pioche.</QW_MiningDesc>
+  <QW_UIHint>Cliquez sur ▶ ou un nom pour un aperçu (désactivé / activé).</QW_UIHint>
+  <QW_CollapseAll>Tout réduire</QW_CollapseAll>
+  <QW_PreviewOff>Désactivé</QW_PreviewOff>
+  <QW_PreviewOn>Activé</QW_PreviewOn>
+  <QW_PreviewNone>(pas d'aperçu)</QW_PreviewNone>
+  <QW_GroupSky>Ciel et météo</QW_GroupSky>
+  <QW_GroupAfter>Après la pluie et la neige</QW_GroupAfter>
+  <QW_GroupCold>Aube et froid</QW_GroupCold>
+  <QW_GroupWater>Au bord de l'eau</QW_GroupWater>
+  <QW_GroupLife>Petites bêtes</QW_GroupLife>
+  <QW_GroupGround>Saisons et sol</QW_GroupGround>
+  <QW_GroupFire>Feu et lumière</QW_GroupFire>
+  <QW_GroupColony>Vie de la colonie</QW_GroupColony>
+  <QW_TreeFall>Chute des arbres</QW_TreeFall>
+  <QW_TreeFallDesc>Un arbre abattu ne disparaît plus simplement : il bascule depuis sa base, se pose au sol et s'efface. Des feuilles s'échappent de sa cime pendant la chute et à l'impact, davantage du côté où il tombe (vertes en été, aux couleurs d'automne du jour en automne, aiguilles sombres pour les arbres persistants, quelques feuilles sèches pour les arbres nus en hiver), de la poussière s'élève là où il frappe le sol, et des paquets de neige tombent s'il était enneigé.</QW_TreeFallDesc>
+  <QW_Icicles>Glaçons aux avant-toits</QW_Icicles>
+  <QW_IciclesDesc>Sous zéro, après de la neige ou de la pluie ou tant que la neige recouvre le sol, des glaçons poussent le long du bord inférieur des murs couverts d'un toit (environ une demi-journée pour atteindre leur longueur maximale). Au-dessus de zéro, ils rétrécissent et disparaissent, d'autant plus vite qu'il fait chaud.</QW_IciclesDesc>
+  <QW_RunDust>Poussière soulevée en courant</QW_RunDust>
+  <QW_RunDustDesc>Les personnes et les animaux qui se déplacent vite (en sprintant, ou les animaux rapides lancés à la course) soulèvent de petits nuages de poussière sur la terre sèche, le sable et le gravier. Aucun sur un sol mouillé, sous la pluie, sur la neige ou dans les hautes herbes.</QW_RunDustDesc>
+  <QW_Frogs>Grenouilles des nuits d'été</QW_Frogs>
+  <QW_FrogsDesc>Du crépuscule jusqu'au bout de la nuit, quand il fait chaud (15°C ou plus), une grenouille saute de temps en temps de la rive d'un étang, d'une rivière ou d'un marais dans l'eau avec une petite éclaboussure et une ondulation. Pas au bord de la mer, ni dans la neige.</QW_FrogsDesc>
+  <QW_Shedding>Mue de printemps</QW_Shedding>
+  <QW_SheddingDesc>Au printemps, les animaux à fourrure en extérieur (ceux qu'on peut tondre et ceux qui résistent au froid) perdent de temps en temps une touffe de poils de leur propre couleur qui flotte au vent et se pose au sol. Plus souvent quand ils bougent.</QW_SheddingDesc>
+  <QW_TreeDrips>Gouttes des arbres après la pluie</QW_TreeDrips>
+  <QW_TreeDripsDesc>Pendant environ deux heures après la pluie, des gouttes tombent de temps en temps des arbres feuillus et laissent de petits cercles au sol. Un coup de vent en secoue plusieurs à la fois. Pas en dessous de zéro ni sous un toit.</QW_TreeDripsDesc>
+  <QW_Birds>Oiseaux effarouchés</QW_Birds>
+  <QW_BirdsDesc>Le jour, quand quelqu'un passe près d'un arbre où vivent des oiseaux (environ un sur quatre), deux ou trois petits oiseaux s'envolent et s'éloignent, se posant sur un autre arbre proche ou disparaissant au loin. Un arbre qui vient de se vider reste calme pendant une journée. Moins souvent par temps de gel, jamais sous une forte pluie ou neige.</QW_BirdsDesc>
+  <QW_Tumbleweeds>Virevoltants</QW_Tumbleweeds>
+  <QW_TumbleweedsDesc>En terre aride et dans les déserts, par temps sec et venteux, un virevoltant traverse de temps en temps l'écran au gré du vent. Il s'accroche aux rochers, aux murs et aux arbres, s'écarte et repart, puis finit par se défaire en brindilles.</QW_TumbleweedsDesc>
+  <QW_PageTurns>Pages tournées</QW_PageTurns>
+  <QW_PageTurnsDesc>Quelqu'un qui lit un livre tourne une page de temps en temps. Visible seulement de très près.</QW_PageTurnsDesc>
+  <QW_Cobwebs>Toiles d'araignée dans les coins</QW_Cobwebs>
+  <QW_CobwebsDesc>Les coins des salles de stockage, des cryptes, des granges et des vieilles ruines cachent des toiles d'araignée qu'on ne voit pas d'habitude. De temps en temps, la lumière glisse le long des fils et elles apparaissent un instant ; dans les coins sombres, une petite araignée descend parfois au bout de son fil. Visible seulement de très près.</QW_CobwebsDesc>
+  <QW_GroupOther>Autres</QW_GroupOther>
+  <QW_GroupDebug>Débogage</QW_GroupDebug>
+  <QW_Ledger>Tenir un registre des effets vus</QW_Ledger>
+  <QW_LedgerDesc>Pour les tests. Compte combien de fois chaque effet apparaît réellement à l'écran (il recompte après une pause d'une heure) ainsi que la première et la dernière date dans le jeu. Écrit en dehors de votre sauvegarde, dans le dossier de données enregistrées de RimWorld, sous QuietWonders/ (ledger.tsv : résumé, events.tsv : une ligne par apparition). Ne modifie pas le jeu.</QW_LedgerDesc>
+  <QW_LedgerOpen>Ouvrir le dossier du registre</QW_LedgerOpen>
+  <QW_LedgerReset>Vider le registre</QW_LedgerReset>
+  <QW_LedgerResetConfirm>Effacer tous les comptes du registre et supprimer ses fichiers ?</QW_LedgerResetConfirm>
+  <QW_LedgerLine>Vu {0} fois · {1} par jour de jeu · dernière fois le {2}</QW_LedgerLine>
+  <QW_LedgerNever>Pas encore vu ({0} jours de jeu enregistrés)</QW_LedgerNever>
+  <QW_LedgerCount>{0}×</QW_LedgerCount>
+  <QW_MothsLightsHead>Lumières qui attirent les phalènes ({0} types, {1} exclus)</QW_MothsLightsHead>
+  <QW_MothsSearch>Rechercher par nom</QW_MothsSearch>
+  <QW_MothsNoMatch>Aucune lumière ne correspond.</QW_MothsNoMatch>
+</LanguageData>
