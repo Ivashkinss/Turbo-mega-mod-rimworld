@@ -231,7 +231,7 @@ namespace TurboMegaMod
         }
         public void ProcessOrders(bool findCustomers)
         {
-            foreach (var order in orders.ToArray())
+            if (orders.Count > 0) foreach (var order in orders.ToArray())
             {
                 if (!order.delivered && !order.cancelled && !Valid(order)) order.cancelled = true;
                 if (order.cancelled && order.guest != null && order.guest.inventory != null)

@@ -27,6 +27,28 @@ namespace TurboMegaMod
         private static object Guests(Map map){return map.components.FirstOrDefault(c=>c.GetType().FullName=="Hospitality.Hospitality_MapComponent");}
         private static System.Reflection.FieldInfo guestsWelcomeField;
         private static System.Reflection.MethodInfo hospitalIsOpenMethod;
+        private static System.Reflection.MethodInfo freeMedicalBedsMethod;
+        private static System.Reflection.MethodInfo getNextVisitMethod;
+        private static System.Reflection.PropertyInfo fireTickProp;
+        private static readonly Dictionary<string, System.Reflection.FieldInfo> cachedFields = new Dictionary<string, System.Reflection.FieldInfo>();
+        private static readonly object[] factionArg = new object[1];
+        private static WeakReference cachedNextVisitMapRef;
+        private static int cachedNextVisitTick = int.MaxValue;
+        private static int cachedNextVisitAt = -1000;
+
+        private static System.Reflection.FieldInfo GetCachedField(object target, string fieldName)
+        {
+            if (target == null) return null;
+            Type type = target.GetType();
+            string key = type.FullName + "." + fieldName;
+            System.Reflection.FieldInfo info;
+            if (!cachedFields.TryGetValue(key, out info))
+            {
+                info = AccessTools.Field(type, fieldName);
+                cachedFields[key] = info;
+            }
+            return info;
+        }
 
         public static bool IsGuestsWelcome(Map map)
         {
@@ -47,7 +69,7 @@ namespace TurboMegaMod
         }
         private static void Toggle(object target,string field,string label,string help,Rect rect,ref float y)
         {
-            if(target==null)return;var member=AccessTools.Field(target.GetType(),field);if(member==null)return;
+            if(target==null)return;var member=GetCachedField(target,field);if(member==null)return;
             bool value=(bool)member.GetValue(target);var row=new Rect(0,y,rect.width,32);
             Widgets.CheckboxLabeled(row,label.Translate(),ref value);member.SetValue(target,value);
             if(help!=null)TooltipHandler.TipRegion(row,help.Translate());y+=38;
@@ -61,18 +83,37 @@ namespace TurboMegaMod
             Toggle(comp,"guestsCanTakeFoodForFree","GuestsCanTakeFoodForFree","GuestsCanTakeFoodForFreeTooltip",rect,ref y);
             Toggle(comp,"defaultEntertain","ImproveRelationship",null,rect,ref y);
             Toggle(comp,"defaultMakeFriends","MakeFriends",null,rect,ref y);
-            int next=int.MaxValue;
-            var lookup=comp==null?null:AccessTools.Method(comp.GetType(),"GetNextVisit");
-            if(lookup!=null)foreach(var faction in Find.FactionManager.AllFactionsListForReading){
-                var visit=lookup.Invoke(comp,new object[]{faction});if(visit==null)continue;
-                int due=(int)AccessTools.Property(visit.GetType(),"FireTick").GetValue(visit,null);next=Math.Min(next,due);
+            int now = Find.TickManager.TicksGame;
+            bool sameMap = cachedNextVisitMapRef != null && object.ReferenceEquals(cachedNextVisitMapRef.Target, desk.Map);
+            if (!sameMap || now < cachedNextVisitAt || now - cachedNextVisitAt >= 60)
+            {
+                cachedNextVisitMapRef = new WeakReference(desk.Map);
+                cachedNextVisitAt = now;
+                int next = int.MaxValue;
+                if (comp != null && getNextVisitMethod == null) getNextVisitMethod = AccessTools.Method(comp.GetType(), "GetNextVisit");
+                if (comp != null && getNextVisitMethod != null)
+                {
+                    var factions = Find.FactionManager.AllFactionsListForReading;
+                    for (int i = 0; i < factions.Count; i++)
+                    {
+                        factionArg[0] = factions[i];
+                        var visit = getNextVisitMethod.Invoke(comp, factionArg);
+                        if (visit == null) continue;
+                        if (fireTickProp == null) fireTickProp = AccessTools.Property(visit.GetType(), "FireTick");
+                        if (fireTickProp == null) continue;
+                        int due = (int)fireTickProp.GetValue(visit, null);
+                        if (due < next) next = due;
+                    }
+                    factionArg[0] = null;
+                }
+                cachedNextVisitTick = next;
             }
-            string timing=next==int.MaxValue?"TMM.Services.NoGuestVisit".Translate().ToString():"TMM.Services.NextGuest".Translate((Math.Max(0,next-Find.TickManager.TicksGame)/2500f).ToString("F1")).ToString();
+            string timing=cachedNextVisitTick==int.MaxValue?"TMM.Services.NoGuestVisit".Translate().ToString():"TMM.Services.NextGuest".Translate((Math.Max(0,cachedNextVisitTick-now)/2500f).ToString("F1")).ToString();
             float height=Text.CalcHeight(timing,rect.width);Widgets.Label(new Rect(0,y,rect.width,height),timing);y+=height+15;
         }
         public static void SetHour(object hospital,int hour,bool open)
         {
-            var field=AccessTools.Field(hospital.GetType(),"openingHours");var hours=field.GetValue(hospital) as List<bool>;
+            var field=GetCachedField(hospital,"openingHours");var hours=field.GetValue(hospital) as List<bool>;
             if(hours==null){hours=Enumerable.Repeat(false,24).ToList();field.SetValue(hospital,hours);}
             while(hours.Count<24)hours.Add(false);hours[hour]=open;
         }
@@ -80,15 +121,19 @@ namespace TurboMegaMod
         {
             var hospital=Clinic.Hospital(desk.Map);if(hospital==null)return;
             Toggle(hospital,"openForBusiness","AcceptPatients","AcceptPatientsTooltip",rect,ref y);
-            bool surgery=desk.surgeryAllowed&&(bool)AccessTools.Field(hospital.GetType(),"AcceptSurgery").GetValue(hospital),before=surgery;
+            var acceptSurgeryField=GetCachedField(hospital,"AcceptSurgery");
+            bool surgery=desk.surgeryAllowed&&(acceptSurgeryField!=null&&(bool)acceptSurgeryField.GetValue(hospital)),before=surgery;
             Widgets.CheckboxLabeled(new Rect(0,y,rect.width,32),"TMM.Complex.Surgery".Translate(),ref surgery);y+=38;
-            if(before!=surgery){desk.surgeryAllowed=surgery;AccessTools.Field(hospital.GetType(),"AcceptSurgery").SetValue(hospital,surgery);}
-            bool open=(bool)AccessTools.Method(hospital.GetType(),"IsOpen").Invoke(hospital,null);
-            int beds=(int)AccessTools.Method(hospital.GetType(),"FreeMedicalBeds").Invoke(hospital,null);
+            if(before!=surgery){desk.surgeryAllowed=surgery;if(acceptSurgeryField!=null)acceptSurgeryField.SetValue(hospital,surgery);}
+            if(hospitalIsOpenMethod==null)hospitalIsOpenMethod=AccessTools.Method(hospital.GetType(),"IsOpen");
+            if(freeMedicalBedsMethod==null)freeMedicalBedsMethod=AccessTools.Method(hospital.GetType(),"FreeMedicalBeds");
+            bool open=hospitalIsOpenMethod!=null&&(bool)hospitalIsOpenMethod.Invoke(hospital,null);
+            int beds=freeMedicalBedsMethod!=null?(int)freeMedicalBedsMethod.Invoke(hospital,null):0;
             string status="TMM.Services.ClinicStatus".Translate((open?"TMM.Services.OpenNow":"TMM.Services.ClosedNow").Translate(),Math.Max(0,beds));
             Widgets.Label(new Rect(0,y,rect.width,32),status);y+=42;
             Widgets.Label(new Rect(0,y,rect.width,40),"TMM.Services.HoursHelp".Translate());y+=48;
-            var hours=AccessTools.Field(hospital.GetType(),"openingHours").GetValue(hospital) as List<bool>;
+            var hoursField=GetCachedField(hospital,"openingHours");
+            var hours=hoursField==null?null:hoursField.GetValue(hospital) as List<bool>;
             for(int hour=0;hour<24;hour++){
                 bool enabled=hours!=null&&hours.Count>hour&&hours[hour];var color=GUI.color;
                 GUI.color=enabled?new Color(0.55f,1f,0.65f):Color.gray;

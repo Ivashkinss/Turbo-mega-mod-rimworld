@@ -3,6 +3,32 @@
     "paused":  false,
     "tasks":  [
                   {
+                      "id":  "CodexV024OptimizationUxAuditR2",
+                      "state":  "accepted",
+                      "assignee":  "codex",
+                      "kind":  "accept",
+                      "taskFile":  "Delegation/CodexV024OptimizationUxAuditR2/TASK.md",
+                      "outputDir":  "Tools/Build/CodexV024OptimizationUxAuditR2",
+                      "expectedOutputs":  [
+                                              "REPORT.md"
+                                          ],
+                      "createdUtc":  "2026-12-27T19:14:42Z",
+                      "note":  "Accepted by Codex (ПРИНЯТЬ) on unified DLL 7e8387d218d224523c5236c616e95f1e304afb2b4f79035f6f941e3c22098156: both R1 blockers closed, WeakReference map cache and IMGUI try/finally verified, 9/9 live suites green."
+                  },
+                  {
+                      "id":  "CodexV024OptimizationUxAudit",
+                      "state":  "rejected",
+                      "assignee":  "codex",
+                      "kind":  "accept",
+                      "taskFile":  "Delegation/CodexV024OptimizationUxAudit/TASK.md",
+                      "outputDir":  "Tools/Build/CodexV024OptimizationUxAudit",
+                      "expectedOutputs":  [
+                                              "REPORT.md"
+                                          ],
+                      "createdUtc":  "2026-12-27T18:16:29Z",
+                      "note":  "Rejected in R1: (1) GuestNeedsDialog problemCount counted guests instead of individual low needs; (2) Dialog_WatchtowerGuards duplicated DrawPrimaryWeaponBadge for unassigned patrol-enabled pawns; plus strong static Map reference in ComplexReceptionUI. All fixed in R2."
+                  },
+                  {
                       "id":  "CodexV023OptimizationUxAuditR2",
                       "state":  "accepted",
                       "assignee":  "codex",
@@ -53,7 +79,7 @@
                                               "REPORT.md"
                                           ],
                       "createdUtc":  "2026-12-13T11:25:00Z",
-                      "note":  "2/6 (accepted): Building_ClimatePanel with heating/cooling & room-scaled budget, zero lighting, PNG 256x256. LiveBuildingClimate 10+4, Farming 32/32, SaveFixtures 4/4 on 3ac999b1."
+                      "note":  "2/6 (accepted): Building_ClimatePanel with heating/cooling \u0026 room-scaled budget, zero lighting, PNG 256x256. LiveBuildingClimate 10+4, Farming 32/32, SaveFixtures 4/4 on 3ac999b1."
                   },
                   {
                       "id":  "Codex_ConvertLetterQuestsToQuestsTab",
@@ -67,7 +93,7 @@
                                               "REPORT.md"
                                           ],
                       "createdUtc":  "2026-12-13T11:25:00Z",
-                      "note":  "3/6 (accepted): Native Quests journal bridge for 158 StoryQuestDef & faction event letters. Code + 3061 refs built by Codex (c6ffa8db); Orchestrator completed blocked live runs: LiveQuestJournal 13/13, StoryEngine 54/54, FactionEvents PASS, SaveFixtures 4/4."
+                      "note":  "3/6 (accepted): Native Quests journal bridge for 158 StoryQuestDef \u0026 faction event letters. Code + 3061 refs built by Codex (c6ffa8db); Orchestrator completed blocked live runs: LiveQuestJournal 13/13, StoryEngine 54/54, FactionEvents PASS, SaveFixtures 4/4."
                   },
                   {
                       "id":  "Codex_NuclearReactorAndUpgradeQuests",
@@ -81,7 +107,7 @@
                                               "REPORT.md"
                                           ],
                       "createdUtc":  "2026-12-13T11:25:00Z",
-                      "note":  "4/6 (accepted): Unique Nuclear Reactor (max 1, 10800 W -> 36000 W via 3 Quests-tab upgrades). LiveReactor 27+8, SaveFixtures 4/4 on 939076b0."
+                      "note":  "4/6 (accepted): Unique Nuclear Reactor (max 1, 10800 W -\u003e 36000 W via 3 Quests-tab upgrades). LiveReactor 27+8, SaveFixtures 4/4 on 939076b0."
                   },
                   {
                       "id":  "Codex_WowStyleEquipmentUiAndCraftableGear",
@@ -95,7 +121,7 @@
                                               "REPORT.md"
                                           ],
                       "createdUtc":  "2026-12-13T11:25:00Z",
-                      "note":  "5/6 (accepted): WoW-style paperdoll & layer switcher + +/- replacement stat deltas + crafting recipes for all 77 serial gear items. Equipment 66/66, ColonyRoles 46/46, FactionApparel 266/266, GearUx 26/26, SaveFixtures 4/4 on e435ad20."
+                      "note":  "5/6 (accepted): WoW-style paperdoll \u0026 layer switcher + +/- replacement stat deltas + crafting recipes for all 77 serial gear items. Equipment 66/66, ColonyRoles 46/46, FactionApparel 266/266, GearUx 26/26, SaveFixtures 4/4 on e435ad20."
                   },
                   {
                       "id":  "Codex_RoomCategorizedFurniturePack",
@@ -213,7 +239,7 @@
                                               "REPORT.md"
                                           ],
                       "createdUtc":  "2026-12-12T10:56:00Z",
-                      "note":  "Accepted on unified DLL a62bc508af5016fe6b26271264612f3bbd26e42201db04977e0c1ac52e927ab7 (WallSpotlight 27+7, WatchtowerGuard 11+6, SaveFixtures 4/4, FactionApparel 262 -> 266/266 & Equipment 65/65 with Neon #87, checked 3001 refs missing 0, runtimeErrors 0, unresolvedReferences 0)."
+                      "note":  "Accepted on unified DLL a62bc508af5016fe6b26271264612f3bbd26e42201db04977e0c1ac52e927ab7 (WallSpotlight 27+7, WatchtowerGuard 11+6, SaveFixtures 4/4, FactionApparel 262 -\u003e 266/266 \u0026 Equipment 65/65 with Neon #87, checked 3001 refs missing 0, runtimeErrors 0, unresolvedReferences 0)."
                   },
                   {
                       "id":  "CodexWatchtowerGuardShifts",
@@ -266,7 +292,7 @@
                                               "REPORT.md"
                                           ],
                       "createdUtc":  "2026-12-07T23:34:00Z",
-                      "note":  "Accepted: Codex completed Patches/ModernGearDistribution.xml, GearReference NaN/key stability fixes, FactionApparel 239/239, Equipment 65/65, and LiveUniformsAndEmp fresh+reload on DLL 2bc0e093c0afc0153f9fa04708991c1cf73c477aedf33e7d0f1611a0fd1b8be9 before 5h quota stop; Neon #84 also integrated & verified (FactionApparel 248/248, Equipment 65/65, runtimeErrors=0, missing refs=0)."
+                      "note":  "Accepted: Codex completed Patches/ModernGearDistribution.xml, GearReference NaN/key stability fixes, FactionApparel 239/239, Equipment 65/65, and LiveUniformsAndEmp fresh+reload on DLL 2bc0e093c0afc0153f9fa04708991c1cf73c477aedf33e7d0f1611a0fd1b8be9 before 5h quota stop; Neon #84 also integrated \u0026 verified (FactionApparel 248/248, Equipment 65/65, runtimeErrors=0, missing refs=0)."
                   },
                   {
                       "id":  "CodexFullRegressionAndOldSaves020",
@@ -305,7 +331,7 @@
                                               "REPORT.md"
                                           ],
                       "createdUtc":  "2026-12-07T23:34:00Z",
-                      "note":  "Reviewed (REJECTED with 3 blockers): claimed truck destruction/trading (`Source/VehicleRaids.cs`), drafted pawn erasing `pendingFactionExit` (`Source/FactionRansom.cs`), and 12 unresolved `Lord/ownedPawns` refs + regex gap (`WorkContract`). All 3 fixed & live-verified on unified DLL 1ac1ae664acf63a9453b156730ffd3f8b977214ac804b1f4f12d07f8e763f780; recheck queued in `CodexPreReleaseRecheck020`."
+                      "note":  "Reviewed (REJECTED with 3 blockers): claimed truck destruction/trading (`Source/VehicleRaids.cs`), drafted pawn erasing `pendingFactionExit` (`Source/FactionRansom.cs`), and 12 unresolved `Lord/ownedPawns` refs + regex gap (`WorkContract`). All 3 fixed \u0026 live-verified on unified DLL 1ac1ae664acf63a9453b156730ffd3f8b977214ac804b1f4f12d07f8e763f780; recheck queued in `CodexPreReleaseRecheck020`."
                   },
                   {
                       "id":  "CodexFixPlaytestAuditTail",
@@ -331,7 +357,7 @@
                                               "REPORT.md"
                                           ],
                       "createdUtc":  "2026-12-05T10:12:00Z",
-                      "note":  "Reviewed: Watchtower mid-flight save/load ACCEPTED; Company & FactionRansom core accepted; 5 remaining hardening/probe items (VehicleRaids, FactionRansom live cancel check, Company legacy probe) delegated to CodexFixPlaytestAuditTail."
+                      "note":  "Reviewed: Watchtower mid-flight save/load ACCEPTED; Company \u0026 FactionRansom core accepted; 5 remaining hardening/probe items (VehicleRaids, FactionRansom live cancel check, Company legacy probe) delegated to CodexFixPlaytestAuditTail."
                   },
                   {
                       "id":  "CodexAuditPlaytestFixes",
@@ -344,7 +370,7 @@
                                               "REPORT.md"
                                           ],
                       "createdUtc":  "2026-12-04T23:28:30Z",
-                      "note":  "Rejected initially (driver reseat rollback, Visit departure/cargo budget, one-shot pendingFactionExit & cancellation, legacy Company slots); all findings fixed and verified with Watchtower mid-flight save/load on unified DLL 74032b44f948c2ad4dcc248d7db781680cbf3c1f93f0fbb7401c68c9f616f0c7."
+                      "note":  "Rejected initially (driver reseat rollback, Visit departure/cargo budget, one-shot pendingFactionExit \u0026 cancellation, legacy Company slots); all findings fixed and verified with Watchtower mid-flight save/load on unified DLL 74032b44f948c2ad4dcc248d7db781680cbf3c1f93f0fbb7401c68c9f616f0c7."
                   },
                   {
                       "id":  "CodexRecheckWatchtowerAndPatrolThreats",

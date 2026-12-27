@@ -440,22 +440,60 @@ namespace TurboMegaMod
     }
     public sealed class FarmingMapComponent : MapComponent
     {
+        private static ThingDef cachedLightDef;
+        private readonly List<Zone_Greenhouse> zoneBuf = new List<Zone_Greenhouse>();
         private int nextSync;
         public FarmingMapComponent(Map map) : base(map) { }
+        private void CollectGreenhouses()
+        {
+            zoneBuf.Clear();
+            List<Zone> zones = map.zoneManager.AllZones;
+            for (int i = 0; i < zones.Count; i++)
+            {
+                Zone_Greenhouse g = zones[i] as Zone_Greenhouse;
+                if (g != null) zoneBuf.Add(g);
+            }
+        }
         public override void MapComponentTick()
         {
-            if (Find.TickManager.TicksGame >= nextSync)
+            int ticks = Find.TickManager.TicksGame;
+            if (ticks >= nextSync)
             {
-                nextSync = Find.TickManager.TicksGame + 250;
-                foreach (var zone in map.zoneManager.AllZones.OfType<Zone_Greenhouse>().ToArray()) zone.Synchronize();
-                foreach (string name in new[] { "TMM_GreenhouseLight" })
-                    foreach (var node in map.listerThings.ThingsOfDef(DefDatabase<ThingDef>.GetNamed(name)).OfType<Building_GreenhouseNode>().ToArray())
-                        if (node.Owner == null) node.Destroy();
+                nextSync = ticks + 250;
+                CollectGreenhouses();
+                for (int i = 0; i < zoneBuf.Count; i++) zoneBuf[i].Synchronize();
+                zoneBuf.Clear();
+                if (cachedLightDef == null) cachedLightDef = DefDatabase<ThingDef>.GetNamedSilentFail("TMM_GreenhouseLight");
+                if (cachedLightDef != null)
+                {
+                    List<Thing> lights = map.listerThings.ThingsOfDef(cachedLightDef);
+                    for (int i = lights.Count - 1; i >= 0; i--)
+                    {
+                        Building_GreenhouseNode node = lights[i] as Building_GreenhouseNode;
+                        if (node != null && node.Owner == null) node.Destroy();
+                    }
+                }
             }
-            else if (Find.TickManager.TicksGame % 30 == 0)
-                foreach (var zone in map.zoneManager.AllZones.OfType<Zone_Greenhouse>()) { if (zone.layoutDirty) zone.Synchronize(); else zone.SyncPowerAndLights(); }
+            else if (ticks % 30 == 0)
+            {
+                CollectGreenhouses();
+                for (int i = 0; i < zoneBuf.Count; i++)
+                {
+                    Zone_Greenhouse zone = zoneBuf[i];
+                    if (zone.layoutDirty) zone.Synchronize(); else zone.SyncPowerAndLights();
+                }
+                zoneBuf.Clear();
+            }
         }
-        public override void MapComponentDraw() { foreach (var zone in map.zoneManager.AllZones.OfType<Zone_Greenhouse>()) zone.DrawFrames(); }
+        public override void MapComponentDraw()
+        {
+            List<Zone> zones = map.zoneManager.AllZones;
+            for (int i = 0; i < zones.Count; i++)
+            {
+                Zone_Greenhouse zone = zones[i] as Zone_Greenhouse;
+                if (zone != null) zone.DrawFrames();
+            }
+        }
     }
 
     // Keep the exact native CompPowerTrader: ThingDef.ConnectToPower checks its

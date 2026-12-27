@@ -622,11 +622,36 @@ namespace TurboMegaMod
 
     public sealed class Dialog_RecruitmentTerminal : Window
     {
-        private readonly Building_RecruitmentTerminal terminal;
-        private readonly RecruitmentFilterState filter = new RecruitmentFilterState();
-        private string statusMessage;
+        private sealed class CandidateCardCache
+        {
+            public Pawn pawn;
+            public string header;
+            public string xenoLabel;
+            public Texture2D xenoIcon;
+            public readonly List<SkillEntry> topSkills = new List<SkillEntry>(4);
+            public string traitsText;
+        }
 
-        public override Vector2 InitialSize { get { return new Vector2(720f, 620f); } }
+        private struct SkillEntry
+        {
+            public string label;
+            public int level;
+            public Passion passion;
+        }
+
+        private readonly Building_RecruitmentTerminal terminal;
+        private RecruitmentFilterState filter = new RecruitmentFilterState();
+        private string statusMessage;
+        private int cachedSilver;
+        private Map cachedSilverMap;
+        private int cachedSilverTick = -1000;
+        private readonly CandidateCardCache cacheA = new CandidateCardCache();
+        private readonly CandidateCardCache cacheB = new CandidateCardCache();
+        private static bool passionIconsLoaded;
+        private static Texture2D passionMinorTex;
+        private static Texture2D passionMajorTex;
+
+        public override Vector2 InitialSize { get { return new Vector2(780f, 690f); } }
 
         public Dialog_RecruitmentTerminal(Building_RecruitmentTerminal terminal)
         {
@@ -636,11 +661,69 @@ namespace TurboMegaMod
             absorbInputAroundWindow = true;
         }
 
+        private static void EnsurePassionIcons()
+        {
+            if (passionIconsLoaded) return;
+            passionIconsLoaded = true;
+            passionMinorTex = ContentFinder<Texture2D>.Get("UI/Icons/PassionMinor", false);
+            passionMajorTex = ContentFinder<Texture2D>.Get("UI/Icons/PassionMajor", false);
+        }
+
+        private int GetCachedSilver(Map map)
+        {
+            int now = Find.TickManager != null ? Find.TickManager.TicksGame : 0;
+            if (map != cachedSilverMap || now < cachedSilverTick || now - cachedSilverTick >= 60)
+            {
+                cachedSilver = StoryPayment.CountInColonyStockpiles(map, ThingDefOf.Silver);
+                cachedSilverMap = map;
+                cachedSilverTick = now;
+            }
+            return cachedSilver;
+        }
+
+        private void EnsureCandidateCache(CandidateCardCache cache, Pawn pawn)
+        {
+            if (cache.pawn == pawn) return;
+            cache.pawn = pawn;
+            cache.header = pawn.LabelShortCap + " (" + pawn.ageTracker.AgeBiologicalYears + ", " + pawn.gender.GetLabel() + ")";
+            cache.xenoLabel = null;
+            cache.xenoIcon = null;
+            if (ModsConfig.BiotechActive && pawn.genes != null && pawn.genes.Xenotype != null)
+            {
+                cache.xenoLabel = pawn.genes.Xenotype.LabelCap.ToString();
+                cache.xenoIcon = pawn.genes.XenotypeIcon;
+            }
+            cache.topSkills.Clear();
+            if (pawn.skills != null)
+            {
+                List<SkillRecord> ordered = pawn.skills.skills
+                    .Where(s => !s.TotallyDisabled)
+                    .OrderByDescending(s => s.Level)
+                    .ThenByDescending(s => (int)s.passion)
+                    .Take(4)
+                    .ToList();
+                for (int i = 0; i < ordered.Count; i++)
+                {
+                    cache.topSkills.Add(new SkillEntry
+                    {
+                        label = ordered[i].def.LabelCap.ToString(),
+                        level = ordered[i].Level,
+                        passion = ordered[i].passion
+                    });
+                }
+            }
+            cache.traitsText = (pawn.story != null && pawn.story.traits != null && pawn.story.traits.allTraits.Count > 0)
+                ? string.Join(", ", pawn.story.traits.allTraits.Select(t => t.LabelCap.ToString()).ToArray())
+                : string.Empty;
+        }
+
         public override void DoWindowContents(Rect inRect)
         {
             WorldComponent_RecruitmentTerminal state = WorldComponent_RecruitmentTerminal.Instance;
             Map map = terminal != null && terminal.Spawned ? terminal.Map : Find.CurrentMap;
             if (state == null || map == null) return;
+
+            EnsurePassionIcons();
 
             float y = 0f;
             Text.Font = GameFont.Medium;
@@ -648,7 +731,7 @@ namespace TurboMegaMod
             y += 36f;
 
             Text.Font = GameFont.Small;
-            int silver = StoryPayment.CountInColonyStockpiles(map, ThingDefOf.Silver);
+            int silver = GetCachedSilver(map);
             Widgets.Label(new Rect(0f, y, inRect.width * 0.55f, 24f), "TMM_Recruit_ColonySilver".Translate(silver));
             Widgets.Label(new Rect(inRect.width * 0.55f, y, inRect.width * 0.45f, 24f), "TMM_Recruit_PendingCount".Translate(state.PendingArrivalCount));
             y += 28f;
@@ -664,6 +747,12 @@ namespace TurboMegaMod
             {
                 string err;
                 statusMessage = state.TrySearchCandidates(map, filter, out err) ? null : err;
+                cachedSilverTick = -1000;
+            }
+            if (Widgets.ButtonText(new Rect(230f, y, 150f, 30f), "TMM.UiPolish.RecruitReset".Translate()))
+            {
+                filter = new RecruitmentFilterState();
+                statusMessage = null;
             }
             y += 36f;
 
@@ -680,8 +769,8 @@ namespace TurboMegaMod
                 Widgets.Label(new Rect(0f, y, inRect.width, 24f), "TMM_Recruit_CurrentPair".Translate(state.LockedHireFee));
                 y += 26f;
                 float cardW = (inRect.width - 12f) * 0.5f;
-                DrawCandidateCard(new Rect(0f, y, cardW, 180f), state, map, state.CandidateA);
-                DrawCandidateCard(new Rect(cardW + 12f, y, cardW, 180f), state, map, state.CandidateB);
+                DrawCandidateCard(new Rect(0f, y, cardW, 235f), state, map, state.CandidateA, cacheA);
+                DrawCandidateCard(new Rect(cardW + 12f, y, cardW, 235f), state, map, state.CandidateB, cacheB);
             }
             else
             {
@@ -736,7 +825,7 @@ namespace TurboMegaMod
                 : filter.Implants == ImplantRequirement.SimpleProsthetics ? "TMM_Recruit_ImplantsSimple".Translate().ToString()
                 : "TMM_Recruit_ImplantsBionics".Translate().ToString();
             Widgets.Label(new Rect(268f, y, 76f, 24f), "TMM_Recruit_Implants".Translate());
-            if (Widgets.ButtonText(new Rect(346f, y, 150f, 24f), impLabel))
+            if (Widgets.ButtonText(new Rect(346f, y, 160f, 24f), impLabel))
             {
                 filter.Implants = (ImplantRequirement)(((int)filter.Implants + 1) % 4);
             }
@@ -746,9 +835,9 @@ namespace TurboMegaMod
             {
                 string xenoLabel = filter.Xenotype == null ? "TMM_Recruit_XenotypeAny".Translate().ToString() : filter.Xenotype.LabelCap.ToString();
                 Widgets.Label(new Rect(0f, y, 80f, 24f), "TMM_Recruit_Xenotype".Translate());
-                if (Widgets.ButtonText(new Rect(84f, y, 200f, 24f), xenoLabel))
+                if (Widgets.ButtonText(new Rect(84f, y, 220f, 24f), xenoLabel))
                 {
-                    CycleXenotype(ref filter.Xenotype);
+                    OpenXenotypeMenu();
                 }
                 y += 28f;
             }
@@ -759,59 +848,129 @@ namespace TurboMegaMod
                 float x = col * (width * 0.5f);
                 Widgets.Label(new Rect(x, y, 68f, 24f), "TMM_Recruit_SkillSlot".Translate(i + 1));
                 string sLabel = filter.Skills[i].Skill == null ? "TMM_Recruit_SkillNone".Translate().ToString() : (filter.Skills[i].Skill.LabelCap + " >= " + filter.Skills[i].Level);
-                if (Widgets.ButtonText(new Rect(x + 70f, y, 175f, 24f), sLabel))
+                if (Widgets.ButtonText(new Rect(x + 70f, y, 195f, 24f), sLabel))
                 {
-                    CycleSkill(filter.Skills[i]);
+                    OpenSkillMenu(filter.Skills[i]);
                 }
                 if (filter.Skills[i].Skill != null)
                 {
-                    if (Widgets.ButtonText(new Rect(x + 248f, y, 22f, 24f), "-")) filter.Skills[i].Level = Math.Max(1, filter.Skills[i].Level - 1);
-                    if (Widgets.ButtonText(new Rect(x + 272f, y, 22f, 24f), "+")) filter.Skills[i].Level = Math.Min(20, filter.Skills[i].Level + 1);
+                    if (Widgets.ButtonText(new Rect(x + 269f, y, 22f, 24f), "-")) filter.Skills[i].Level = Math.Max(1, filter.Skills[i].Level - 1);
+                    if (Widgets.ButtonText(new Rect(x + 293f, y, 22f, 24f), "+")) filter.Skills[i].Level = Math.Min(20, filter.Skills[i].Level + 1);
                 }
                 if (col == 1) y += 28f;
             }
         }
 
-        private static void CycleXenotype(ref XenotypeDef xeno)
+        private void OpenXenotypeMenu()
         {
-            List<XenotypeDef> all = DefDatabase<XenotypeDef>.AllDefsListForReading;
-            if (all.NullOrEmpty()) { xeno = null; return; }
-            if (xeno == null) { xeno = all[0]; return; }
-            int idx = all.IndexOf(xeno);
-            xeno = (idx < 0 || idx + 1 >= all.Count) ? null : all[idx + 1];
+            List<FloatMenuOption> options = new List<FloatMenuOption>();
+            options.Add(new FloatMenuOption("TMM_Recruit_XenotypeAny".Translate(), delegate { filter.Xenotype = null; }));
+            List<XenotypeDef> all = DefDatabase<XenotypeDef>.AllDefsListForReading
+                .OrderBy(x => x.LabelCap.ToString())
+                .ToList();
+            for (int i = 0; i < all.Count; i++)
+            {
+                XenotypeDef local = all[i];
+                options.Add(new FloatMenuOption(local.LabelCap.ToString(), delegate { filter.Xenotype = local; }));
+            }
+            Find.WindowStack.Add(new FloatMenu(options));
         }
 
-        private static void CycleSkill(RecruitmentSkillFilter slot)
+        private static void OpenSkillMenu(RecruitmentSkillFilter slot)
         {
-            List<SkillDef> all = DefDatabase<SkillDef>.AllDefsListForReading;
-            if (all.NullOrEmpty()) return;
-            if (slot.Skill == null) { slot.Skill = all[0]; return; }
-            int idx = all.IndexOf(slot.Skill);
-            slot.Skill = (idx < 0 || idx + 1 >= all.Count) ? null : all[idx + 1];
+            List<FloatMenuOption> options = new List<FloatMenuOption>();
+            options.Add(new FloatMenuOption("TMM_Recruit_SkillNone".Translate(), delegate { slot.Skill = null; }));
+            List<SkillDef> all = DefDatabase<SkillDef>.AllDefsListForReading
+                .OrderBy(s => s.LabelCap.ToString())
+                .ToList();
+            for (int i = 0; i < all.Count; i++)
+            {
+                SkillDef local = all[i];
+                options.Add(new FloatMenuOption(local.LabelCap.ToString(), delegate { slot.Skill = local; }));
+            }
+            Find.WindowStack.Add(new FloatMenu(options));
         }
 
-        private void DrawCandidateCard(Rect rect, WorldComponent_RecruitmentTerminal state, Map map, Pawn pawn)
+        private void DrawCandidateCard(Rect rect, WorldComponent_RecruitmentTerminal state, Map map, Pawn pawn, CandidateCardCache cache)
         {
             Widgets.DrawMenuSection(rect);
+            if (pawn == null) return;
+            EnsureCandidateCache(cache, pawn);
+
             Rect inner = rect.ContractedBy(8f);
             float cy = inner.y;
-            Widgets.Label(new Rect(inner.x, cy, inner.width, 22f), pawn.LabelShortCap + " (" + pawn.ageTracker.AgeBiologicalYears + ", " + pawn.gender.GetLabel() + ")");
-            cy += 24f;
-            if (pawn.skills != null)
+
+            // Portrait
+            Rect portraitRect = new Rect(inner.x, cy, 64f, 64f);
+            Widgets.DrawBoxSolid(portraitRect, new Color(0.12f, 0.14f, 0.17f, 0.9f));
+            GUI.DrawTexture(portraitRect.ContractedBy(1f), PortraitsCache.Get(pawn, new Vector2(64f, 64f), Rot4.South, default(Vector3), 1f));
+            Widgets.DrawBox(portraitRect);
+
+            // Header + InfoCard button
+            float textX = portraitRect.xMax + 8f;
+            float textW = inner.xMax - textX - 28f;
+            Widgets.InfoCardButton(inner.xMax - 24f, cy, pawn);
+            Widgets.Label(new Rect(textX, cy, textW, 24f), cache.header);
+
+            if (!string.IsNullOrEmpty(cache.xenoLabel))
             {
-                string topSkills = string.Join(", ", pawn.skills.skills.Where(s => !s.TotallyDisabled).OrderByDescending(s => s.Level).Take(3).Select(s => s.def.LabelCap + " " + s.Level).ToArray());
-                Widgets.Label(new Rect(inner.x, cy, inner.width, 44f), topSkills);
-                cy += 48f;
+                float xenoX = textX;
+                if (cache.xenoIcon != null)
+                {
+                    GUI.DrawTexture(new Rect(xenoX, cy + 26f, 18f, 18f), cache.xenoIcon);
+                    xenoX += 22f;
+                }
+                GUI.color = new Color(0.75f, 0.88f, 1f);
+                Widgets.Label(new Rect(xenoX, cy + 25f, inner.xMax - xenoX, 22f), cache.xenoLabel);
+                GUI.color = Color.white;
             }
-            if (pawn.story != null && pawn.story.traits != null)
+
+            cy = portraitRect.yMax + 8f;
+
+            // Top 4 skills in 2x2 grid with passion icons
+            if (cache.topSkills.Count > 0)
             {
-                string traits = string.Join(", ", pawn.story.traits.allTraits.Take(3).Select(t => t.LabelCap).ToArray());
-                Widgets.Label(new Rect(inner.x, cy, inner.width, 44f), traits);
+                float colW = (inner.width - 8f) * 0.5f;
+                for (int i = 0; i < cache.topSkills.Count; i++)
+                {
+                    SkillEntry entry = cache.topSkills[i];
+                    int col = i % 2;
+                    int row = i / 2;
+                    Rect sRect = new Rect(inner.x + col * (colW + 8f), cy + row * 24f, colW, 22f);
+                    Widgets.DrawAltRect(sRect);
+                    float sx = sRect.x + 4f;
+                    Texture2D pIcon = entry.passion == Passion.Major ? passionMajorTex : (entry.passion == Passion.Minor ? passionMinorTex : null);
+                    if (pIcon != null)
+                    {
+                        GUI.DrawTexture(new Rect(sx, sRect.y + 3f, 16f, 16f), pIcon);
+                        sx += 19f;
+                    }
+                    Widgets.Label(new Rect(sx, sRect.y + 1f, sRect.xMax - sx - 28f, 20f), entry.label);
+                    Color prev = GUI.color;
+                    GUI.color = entry.level >= 12 ? new Color(0.45f, 0.95f, 0.55f) : (entry.level >= 7 ? new Color(0.75f, 0.90f, 1f) : Color.white);
+                    Text.Anchor = TextAnchor.MiddleRight;
+                    Widgets.Label(new Rect(sRect.xMax - 28f, sRect.y, 24f, 22f), entry.level.ToString());
+                    Text.Anchor = TextAnchor.UpperLeft;
+                    GUI.color = prev;
+                }
+                cy += 54f;
             }
+
+            // Traits
+            if (!string.IsNullOrEmpty(cache.traitsText))
+            {
+                Rect traitsRect = new Rect(inner.x, cy, inner.width, 40f);
+                GUI.color = new Color(0.85f, 0.85f, 0.85f);
+                Widgets.Label(traitsRect, cache.traitsText);
+                GUI.color = Color.white;
+                TooltipHandler.TipRegion(traitsRect, cache.traitsText);
+            }
+
             if (Widgets.ButtonText(new Rect(inner.x, inner.yMax - 30f, inner.width, 28f), "TMM_Recruit_HireBtn".Translate(state.LockedHireFee)))
             {
                 string err;
                 statusMessage = state.TryHireCandidate(map, pawn, out err) ? null : err;
+                cachedSilverTick = -1000;
             }
         }
     }

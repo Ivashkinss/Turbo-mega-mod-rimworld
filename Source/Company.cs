@@ -44,9 +44,12 @@ namespace TurboMegaMod
         public override void GameComponentTick()
         {
             if(Find.TickManager.TicksGame%250!=0)return;
+            if(wallets==null||wallets.Count==0)return;
             // Preserve silver from development saves made with the former
             // personal-wallet model. New payments go straight to the colony.
-            foreach(var wallet in wallets.Where(w=>w.Balance>0&&w.pawn!=null&&w.pawn.MapHeld!=null)){
+            for(int i=0;i<wallets.Count;i++){
+                var wallet=wallets[i];
+                if(wallet==null||wallet.Balance<=0||wallet.pawn==null||wallet.pawn.MapHeld==null)continue;
                 var map=wallet.pawn.MapHeld;var desk=ComplexLayout.Desk(map);if(desk==null)continue;
                 int before=wallet.Balance;wallet.GetDirectlyHeldThings().TryDropAll(desk.Position,map,ThingPlaceMode.Near);
                 int received=before-wallet.Balance;

@@ -21,9 +21,36 @@ namespace TurboMegaMod
         private Vector2 scrollPosRaw = Vector2.zero;
         private Vector2 scrollPosProd = Vector2.zero;
 
+        private StrategicOutpost cachedProductsOutpost;
+        private StrategicOutpostSpecialization cachedProductsSpec;
+        private List<StrategicOutpostProductDef> cachedProducts;
+
+        private static Texture2D barBgTex;
+        private static Texture2D barLevelTex;
+        private static Texture2D barStaffTex;
+
         public override Vector2 InitialSize
         {
-            get { return new Vector2(740f, 560f); }
+            get { return new Vector2(780f, 600f); }
+        }
+
+        private static void EnsureBarTextures()
+        {
+            if (barBgTex != null) return;
+            barBgTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.14f, 0.16f, 0.18f, 0.9f));
+            barLevelTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.32f, 0.72f, 0.65f, 0.95f));
+            barStaffTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.38f, 0.62f, 0.88f, 0.95f));
+        }
+
+        private List<StrategicOutpostProductDef> GetCachedProducts()
+        {
+            if (cachedProducts == null || cachedProductsOutpost != outpost || cachedProductsSpec != outpost.specialization)
+            {
+                cachedProductsOutpost = outpost;
+                cachedProductsSpec = outpost.specialization;
+                cachedProducts = outpost.GetAvailableProductsFor(outpost.specialization);
+            }
+            return cachedProducts;
         }
 
         public Dialog_StrategicOutpost(StrategicOutpost outpost, Caravan localCaravan = null)
@@ -60,23 +87,45 @@ namespace TurboMegaMod
                 return;
             }
 
+            EnsureBarTextures();
+
             // Title
             Text.Font = GameFont.Medium;
-            Rect titleRect = new Rect(0f, 0f, inRect.width, 35f);
+            Rect titleRect = new Rect(0f, 0f, inRect.width, 32f);
             Widgets.Label(titleRect, outpost.LabelCap);
 
-            // Subtitle with Mode
+            // Top summary banner
             Text.Font = GameFont.Small;
-            Rect subtitleRect = new Rect(0f, 35f, inRect.width, 24f);
+            Rect bannerRect = new Rect(0f, 34f, inRect.width, 44f);
+            Widgets.DrawMenuSection(bannerRect);
+            Rect bInner = bannerRect.ContractedBy(8f);
             string specLabel = ("StrategicOutpost_Spec_" + outpost.specialization.ToString()).Translate();
             string modeStr = outpost.operationalMode == OutpostOperationalMode.Autonomous ?
                 "StrategicOutpost_Mode_Autonomous".Translate().ToString() :
                 "StrategicOutpost_Mode_Physical".Translate().ToString();
-            string subText = "StrategicOutpost_HeaderInfoFull".Translate(outpost.level, 10, outpost.MaxCapacity, specLabel, modeStr);
-            Widgets.Label(subtitleRect, subText);
+
+            float barWidth = 175f;
+            float staffX = bInner.xMax - barWidth;
+            float levelX = staffX - barWidth - 10f;
+            float labelW = Mathf.Max(120f, levelX - bInner.x - 10f);
+            Text.Anchor = TextAnchor.MiddleLeft;
+            Widgets.Label(new Rect(bInner.x, bInner.y, labelW, bInner.height), specLabel + " · " + modeStr);
+
+            float levelPct = Mathf.Clamp01(outpost.level / 10f);
+            Rect levelBar = new Rect(levelX, bInner.y + 3f, barWidth, bInner.height - 6f);
+            Widgets.FillableBar(levelBar, levelPct, barLevelTex, barBgTex, true);
+            Text.Anchor = TextAnchor.MiddleCenter;
+            Widgets.Label(levelBar, "TMM.UiPolish.OutpostLevelBar".Translate(outpost.level, 10));
+
+            int maxCap = outpost.MaxCapacity;
+            float staffPct = maxCap > 0 ? Mathf.Clamp01((float)outpost.PawnCount / maxCap) : 0f;
+            Rect staffBar = new Rect(staffX, bInner.y + 3f, barWidth, bInner.height - 6f);
+            Widgets.FillableBar(staffBar, staffPct, barStaffTex, barBgTex, true);
+            Widgets.Label(staffBar, "TMM.UiPolish.OutpostStaffBar".Translate(outpost.PawnCount, maxCap));
+            Text.Anchor = TextAnchor.UpperLeft;
 
             // Tab bar
-            Rect tabRect = new Rect(0f, 65f, inRect.width, 32f);
+            Rect tabRect = new Rect(0f, 84f, inRect.width, 32f);
             float tabWidth = inRect.width / (float)tabNames.Length;
             for (int i = 0; i < tabNames.Length; i++)
             {
@@ -85,30 +134,41 @@ namespace TurboMegaMod
                 if (isActive)
                 {
                     Widgets.DrawHighlight(bRect);
+                    GUI.color = new Color(0.45f, 0.85f, 0.72f);
                 }
                 string tabLabel = ("StrategicOutpost_Tab_" + tabNames[i]).Translate();
                 if (Widgets.ButtonText(bRect, tabLabel))
                 {
                     currentTab = i;
                 }
+                if (isActive) GUI.color = Color.white;
             }
 
             // Main body
-            Rect mainRect = new Rect(0f, 105f, inRect.width, inRect.height - 155f);
-            switch (currentTab)
+            Rect mainRect = new Rect(0f, 124f, inRect.width, inRect.height - 174f);
+            Rect bodyRect = new Rect(0f, 0f, mainRect.width, mainRect.height);
+            Widgets.BeginGroup(mainRect);
+            try
             {
-                case 0:
-                    DrawProductionTab(mainRect);
-                    break;
-                case 1:
-                    DrawPersonnelTab(mainRect);
-                    break;
-                case 2:
-                    DrawLogisticsTab(mainRect);
-                    break;
-                case 3:
-                    DrawEvacuationTab(mainRect);
-                    break;
+                switch (currentTab)
+                {
+                    case 0:
+                        DrawProductionTab(bodyRect);
+                        break;
+                    case 1:
+                        DrawPersonnelTab(bodyRect);
+                        break;
+                    case 2:
+                        DrawLogisticsTab(bodyRect);
+                        break;
+                    case 3:
+                        DrawEvacuationTab(bodyRect);
+                        break;
+                }
+            }
+            finally
+            {
+                Widgets.EndGroup();
             }
         }
 
@@ -173,7 +233,7 @@ namespace TurboMegaMod
             {
                 Widgets.Label(new Rect(rightInner.x, rightInner.y, rightInner.width, 24f), "StrategicOutpost_ProductLinesTitle".Translate());
 
-                List<StrategicOutpostProductDef> available = outpost.GetAvailableProductsFor(outpost.specialization);
+                List<StrategicOutpostProductDef> available = GetCachedProducts();
                 Rect scrollRect = new Rect(rightInner.x, rightInner.y + 28f, rightInner.width, rightInner.height - 28f);
                 Rect viewRect = new Rect(0f, 0f, scrollRect.width - 16f, Mathf.Max(scrollRect.height, (float)available.Count * 44f));
 
@@ -184,6 +244,8 @@ namespace TurboMegaMod
                 {
                     StrategicOutpostProductDef p = available[i];
                     Rect pRow = new Rect(0f, curY, viewRect.width, 40f);
+                    if (i % 2 == 1) Widgets.DrawAltRect(pRow);
+                    Widgets.DrawHighlightIfMouseover(pRow);
 
                     string unlockReason;
                     bool unlocked = p.IsUnlocked(out unlockReason);
@@ -196,13 +258,20 @@ namespace TurboMegaMod
                         GUI.color = Color.gray;
                     }
 
+                    Rect checkRect = pRow;
+                    if (p.producedThingDef != null)
+                    {
+                        Widgets.DefIcon(new Rect(pRow.x + 4f, pRow.y + 6f, 28f, 28f), p.producedThingDef);
+                        checkRect = new Rect(pRow.x + 36f, pRow.y, pRow.width - 36f, pRow.height);
+                    }
+
                     string label = "StrategicOutpost_ProductYield".Translate(p.LabelCap, outpost.ExpectedYield(p).ToString("0.#"));
                     if (!unlocked)
                     {
                         label += " [" + unlockReason + "]";
                     }
 
-                    Widgets.CheckboxLabeled(pRow, label, ref isSelected, !unlocked);
+                    Widgets.CheckboxLabeled(checkRect, label, ref isSelected, !unlocked);
                     GUI.color = Color.white;
 
                     if (unlocked && isSelected != wasSelected)
@@ -574,6 +643,7 @@ namespace TurboMegaMod
                         outpost.specialization = localSpec;
                         outpost.selectedProductDefNames.Clear();
                         outpost.EnsureSelectedProductsInitialized();
+                        cachedProducts = null;
                     }
                 }));
             }
