@@ -3,8 +3,21 @@
     "paused":  false,
     "tasks":  [
                   {
-                      "id":  "CodexV025VisualModsIntegrationAudit",
+                      "id":  "CodexV025VisualModsIntegrationAuditR2",
                       "state":  "pending",
+                      "assignee":  "codex",
+                      "kind":  "accept",
+                      "taskFile":  "Delegation/CodexV025VisualModsIntegrationAuditR2/TASK.md",
+                      "outputDir":  "Tools/Build/CodexV025VisualModsIntegrationAuditR2",
+                      "expectedOutputs":  [
+                                              "REPORT.md"
+                                          ],
+                      "createdUtc":  "2026-12-27T21:06:24Z",
+                      "note":  "R2 acceptance audit for v0.25 VisualModsCompatibility.cs fixes on unified DLL 058513695bb9697c90420987e7920a314f492aa049bb18fad2941a4c6e1f35e3 (4/4 live suites green)."
+                  },
+                  {
+                      "id":  "CodexV025VisualModsIntegrationAudit",
+                      "state":  "rejected",
                       "assignee":  "codex",
                       "kind":  "accept",
                       "taskFile":  "Delegation/CodexV025VisualModsIntegrationAudit/TASK.md",
@@ -13,7 +26,7 @@
                                               "REPORT.md"
                                           ],
                       "createdUtc":  "2026-12-27T20:48:33Z",
-                      "note":  "High-risk audit for v0.25 integration of Weather Reimagined, Living Waters, Waves, Quiet Wonders (+ local Weathering outside git, 245/245 RU keys, VisualModsCompatibility.cs) on unified DLL ae38b857842cffcfe14405aee9677cbf6aab66d9c2017dbe47d1bb9a7a04e911."
+                      "note":  "Rejected in R1: (1) RiversRoot/WavesRoot dereferenced pack.RootDir when pack == null; (2) Neuigkeiten and Erststart were resolved via global AccessTools.TypeByName instead of wrAssembly.GetType with DeclaringType.Assembly verification. Both fixed in R2."
                   },
                   {
                       "id":  "CodexV024OptimizationUxAuditR2",

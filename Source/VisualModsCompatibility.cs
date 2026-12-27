@@ -42,10 +42,11 @@ namespace TurboMegaMod
         {
             Type targetType = AccessTools.TypeByName("RimWorldRivers.RiverMaterials");
             if (targetType == null) return;
+            Assembly targetAsm = targetType.Assembly;
             string component = Path.Combine(pack.RootDir, "Components", "LivingWaters");
-            if (!IsInsideDir(targetType.Assembly.Location, component)) return;
+            if (!IsInsideDir(targetAsm.Location, component)) return;
             MethodInfo loadMethod = AccessTools.Method(targetType, "Load");
-            if (loadMethod == null) return;
+            if (!IsMethodInAssembly(loadMethod, targetAsm)) return;
             riversRoot = component;
             Harmony.Patch(loadMethod, transpiler: new HarmonyMethod(typeof(VisualModsCompatibility), "RedirectRiversRoot"));
         }
@@ -54,10 +55,11 @@ namespace TurboMegaMod
         {
             Type targetType = AccessTools.TypeByName("RimWorldWaves.WaveMaterials");
             if (targetType == null) return;
+            Assembly targetAsm = targetType.Assembly;
             string component = Path.Combine(pack.RootDir, "Components", "Waves");
-            if (!IsInsideDir(targetType.Assembly.Location, component)) return;
+            if (!IsInsideDir(targetAsm.Location, component)) return;
             MethodInfo loadMethod = AccessTools.Method(targetType, "Load");
-            if (loadMethod == null) return;
+            if (!IsMethodInAssembly(loadMethod, targetAsm)) return;
             wavesRoot = component;
             Harmony.Patch(loadMethod, transpiler: new HarmonyMethod(typeof(VisualModsCompatibility), "RedirectWavesRoot"));
         }
@@ -66,12 +68,13 @@ namespace TurboMegaMod
         {
             Type previewType = AccessTools.TypeByName("QuietWonders.QWPreview");
             if (previewType == null) return;
+            Assembly targetAsm = previewType.Assembly;
             string component = Path.Combine(pack.RootDir, "Components", "QuietWonders");
-            if (!IsInsideDir(previewType.Assembly.Location, component)) return;
+            if (!IsInsideDir(targetAsm.Location, component)) return;
             quietWondersRoot = component;
             quietWondersEmbedded = true;
             MethodInfo dirGetter = AccessTools.PropertyGetter(previewType, "Dir");
-            if (dirGetter != null)
+            if (IsMethodInAssembly(dirGetter, targetAsm))
                 Harmony.Patch(dirGetter, postfix: new HarmonyMethod(typeof(VisualModsCompatibility), "QuietWondersPreviewDir"));
         }
 
@@ -79,32 +82,42 @@ namespace TurboMegaMod
         {
             Type fremdwetter = AccessTools.TypeByName("WeatherReimagined.Fremdwetter");
             if (fremdwetter == null) return;
+            Assembly wrAssembly = fremdwetter.Assembly;
             string component = Path.Combine(pack.RootDir, "Components", "WeatherReimagined");
-            if (!IsInsideDir(fremdwetter.Assembly.Location, component)) return;
+            if (!IsInsideDir(wrAssembly.Location, component)) return;
 
             MethodInfo setup = AccessTools.Method(fremdwetter, "Einrichten");
-            if (setup != null)
+            if (IsMethodInAssembly(setup, wrAssembly))
                 Harmony.Patch(setup, transpiler: new HarmonyMethod(typeof(VisualModsCompatibility), "RedirectEmbeddedModLookup"));
 
-            Type newsType = AccessTools.TypeByName("WeatherReimagined.Neuigkeiten");
+            Type newsType = wrAssembly.GetType("WeatherReimagined.Neuigkeiten", false);
             MethodInfo newsCheck = newsType == null ? null : AccessTools.Method(newsType, "Pruefen");
-            if (newsCheck != null)
+            if (IsMethodInAssembly(newsCheck, wrAssembly))
                 Harmony.Patch(newsCheck, prefix: new HarmonyMethod(typeof(VisualModsCompatibility), "SuppressPopup"));
 
-            Type firstStartType = AccessTools.TypeByName("WeatherReimagined.Erststart");
+            Type firstStartType = wrAssembly.GetType("WeatherReimagined.Erststart", false);
             MethodInfo firstStartCheck = firstStartType == null ? null : AccessTools.Method(firstStartType, "Pruefen");
-            if (firstStartCheck != null)
+            if (IsMethodInAssembly(firstStartCheck, wrAssembly))
                 Harmony.Patch(firstStartCheck, prefix: new HarmonyMethod(typeof(VisualModsCompatibility), "SuppressFirstStartInTests"));
+        }
+
+        private static bool IsMethodInAssembly(MethodInfo method, Assembly expectedAssembly)
+        {
+            return method != null && expectedAssembly != null && method.DeclaringType != null && method.DeclaringType.Assembly == expectedAssembly;
         }
 
         private static string RiversRoot(ModContentPack pack)
         {
-            return (pack != null && pack.PackageId == "colonyproject.integrated" && riversRoot != null) ? riversRoot : pack.RootDir;
+            if (pack == null) return riversRoot ?? string.Empty;
+            if (pack.PackageId == "colonyproject.integrated" && riversRoot != null) return riversRoot;
+            return pack.RootDir;
         }
 
         private static string WavesRoot(ModContentPack pack)
         {
-            return (pack != null && pack.PackageId == "colonyproject.integrated" && wavesRoot != null) ? wavesRoot : pack.RootDir;
+            if (pack == null) return wavesRoot ?? string.Empty;
+            if (pack.PackageId == "colonyproject.integrated" && wavesRoot != null) return wavesRoot;
+            return pack.RootDir;
         }
 
         private static void QuietWondersPreviewDir(ref string __result)
