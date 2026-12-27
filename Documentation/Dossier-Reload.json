@@ -1,21 +1,23 @@
-{
-  "dossierReload": {
-    "passed": true,
-    "checks": 8,
-    "errors": []
-  },
-  "mapActivity": {
-    "mapLoaded": true,
-    "observedActiveSeconds": 30,
-    "framesAdvanced": 1603,
-    "ticksAdvanced": 1727,
-    "newsWindowsDismissedInTest": 0
-  },
-  "runtimeErrors": 0,
-  "unresolvedReferences": 0,
-  "gpuLost": false,
-  "isolatedFixtureSave": true,
-  "userSaveTested": false,
-  "productionAssemblySha256": "151fa0aa00ba901e8b3c04521edf1e61e2f515ebe18b86dba5d01cae05d78829",
-  "passed": true
+﻿{
+    "dossierReload":  {
+                          "passed":  true,
+                          "checks":  10,
+                          "errors":  [
+
+                                     ]
+                      },
+    "mapActivity":  {
+                        "mapLoaded":  true,
+                        "observedActiveSeconds":  30,
+                        "framesAdvanced":  4204,
+                        "ticksAdvanced":  1785,
+                        "newsWindowsDismissedInTest":  0
+                    },
+    "runtimeErrors":  0,
+    "unresolvedReferences":  0,
+    "gpuLost":  false,
+    "isolatedFixtureSave":  true,
+    "userSaveTested":  false,
+    "productionAssemblySha256":  "a9266a884b93503db27cbf3ef1ab0e4f08a5360ec269d99b1002dd1301fc3b1b",
+    "passed":  true
 }

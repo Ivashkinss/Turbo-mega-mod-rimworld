@@ -73,14 +73,28 @@ public sealed class ServiceReadinessProbe : MapComponent
         for(int h=0;h<24;h++)ComplexReceptionUI.SetHour(hospital,h,true);Set(hospital,"openForBusiness",false);d=ServiceReadinessData.Gather(desk);
         Check(d.clinicOpenHoursCount==24&&d.clinicScheduleHourAllowed&&!d.clinicAdmissionEnabled&&!d.clinicIsOpen,"Open schedule bypassed disabled patient admission");
         Set(hospital,"openForBusiness",true);d=ServiceReadinessData.Gather(desk);Check(d.clinicAdmissionEnabled&&d.clinicIsOpen,"Actual open hospital not reflected");
+        // Verify live status helpers update immediately while paused
+        var hospComp = map.components.FirstOrDefault(c => c.GetType().FullName == "Hospitality.Hospitality_MapComponent");
+        if (hospComp != null)
+        {
+            bool prevWelcome = ComplexReceptionUI.IsGuestsWelcome(map);
+            Set(hospComp, "guestsAreWelcome", !prevWelcome);
+            Check(ComplexReceptionUI.IsGuestsWelcome(map) == !prevWelcome, "IsGuestsWelcome stale while paused");
+            Set(hospComp, "guestsAreWelcome", prevWelcome);
+        }
+        bool prevClinicOpen = ComplexReceptionUI.IsClinicOpenNow(map);
+        Set(hospital, "openForBusiness", false);
+        Check(!ComplexReceptionUI.IsClinicOpenNow(map), "IsClinicOpenNow stale after closing");
+        Set(hospital, "openForBusiness", true);
+        Check(ComplexReceptionUI.IsClinicOpenNow(map) == prevClinicOpen, "IsClinicOpenNow stale after reopening");
         int now=GenLocalDate.HourOfDay(map);ComplexReceptionUI.SetHour(hospital,now,false);d=ServiceReadinessData.Gather(desk);Check(d.clinicOpenHoursCount==23&&!d.clinicScheduleHourAllowed&&!d.clinicIsOpen,"Closed current hour ignored");ComplexReceptionUI.SetHour(hospital,now,true);
         desk.area=null;d=ServiceReadinessData.Gather(desk);Check(!d.deskActive&&d.clinicScheduleHourAllowed&&!d.clinicIsOpen,"Native patched hospital ignored missing complex territory");desk.area=area;
         Set(hospital,"AcceptSurgery",false);Check(!ServiceReadinessData.Gather(desk).surgeryAllowed,"Hospital surgery master switch ignored");Set(hospital,"AcceptSurgery",true);
         for(int i=0;i<20;i++){worker=Person(Faction.OfPlayer,new IntVec3(45,0,50));if(!worker.WorkTypeIsDisabled(ComplexSales.SalesWork)&&!worker.WorkTypeIsDisabled(DefDatabase<WorkTypeDef>.GetNamed("TMM_RestaurantService"))&&!worker.WorkTypeIsDisabled(CompanyRules.Work))break;worker.DeSpawn();Find.WorldPawns.PassToWorld(worker,PawnDiscardDecideMode.Discard);worker=null;}
         Check(worker!=null,"No worker suitable for native eligibility fixture");worker.guest.SetGuestStatus(Faction.OfPlayer,GuestStatus.Slave);Check(worker.IsSlaveOfColony,"Worker did not become a native colony slave");
-        foreach(var w in DefDatabase<WorkTypeDef>.AllDefsListForReading)worker.workSettings.SetPriority(w,0);worker.workSettings.SetPriority(ComplexSales.SalesWork,1);worker.workSettings.SetPriority(DefDatabase<WorkTypeDef>.GetNamed("TMM_RestaurantService"),1);worker.workSettings.SetPriority(CompanyRules.Work,1);
+        foreach(var w in DefDatabase<WorkTypeDef>.AllDefsListForReading)worker.workSettings.SetPriority(w,0);worker.workSettings.SetPriority(ComplexSales.SalesWork,1);worker.workSettings.SetPriority(DefDatabase<WorkTypeDef>.GetNamed("TMM_RestaurantService"),1);
         var employee=desk.Employee(worker,true);employee.mode=ComplexWorkMode.ComplexOnly;employee.company=false;d=ServiceReadinessData.Gather(desk);
-        Check(d.sellersReady==1&&d.waitersReady==1&&d.hostsReady==0,"Slave staff excluded or company opt-in ignored");employee.company=true;Check(ServiceReadinessData.Gather(desk).hostsReady==1,"Opted-in company employee missing");
+        Check(d.sellersReady==1&&d.waitersReady==1&&d.hostsReady==0,"Slave staff excluded or unassigned company work counted");worker.workSettings.SetPriority(CompanyRules.Work,1);Check(ServiceReadinessData.Gather(desk).hostsReady==1,"Company work priority ignored when employee.company is false");employee.company=true;
         employee.mode=ComplexWorkMode.ColonyOnly;d=ServiceReadinessData.Gather(desk);Check(d.sellersReady==0&&d.waitersReady==0&&d.hostsReady==0,"Colony-only worker counted for complex services");employee.mode=ComplexWorkMode.ComplexOnly;
         worker.drafter.Drafted=true;d=ServiceReadinessData.Gather(desk);Check(d.sellersReady==0&&d.waitersReady==0,"Drafted worker counted");worker.drafter.Drafted=false;Wait(worker);
         desk.automaticServices=true;

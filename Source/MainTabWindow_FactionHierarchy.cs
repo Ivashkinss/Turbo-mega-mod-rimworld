@@ -13,6 +13,11 @@ namespace TurboMegaMod
         public Faction selectedFaction = null;
         private Vector2 factionListScroll = Vector2.zero;
         private Vector2 hierarchyTreeScroll = Vector2.zero;
+        private readonly List<Faction> cachedVisibleFactions = new List<Faction>();
+        private readonly Dictionary<Faction, int> cachedSettlementCounts = new Dictionary<Faction, int>();
+        private int lastFactionRefreshTick = -1;
+        private int lastFactionCount = -1;
+        private string searchQuery = string.Empty;
 
         public override Vector2 InitialSize
         {
@@ -27,21 +32,44 @@ namespace TurboMegaMod
             {
                 reg.EnsureLeadersInitialized();
             }
+            RefreshFactionCache();
             EnsureSelection();
+        }
+
+        private void RefreshFactionCache()
+        {
+            cachedVisibleFactions.Clear();
+            cachedSettlementCounts.Clear();
+            lastFactionRefreshTick = Find.TickManager != null ? Find.TickManager.TicksGame : -1;
+            if (Find.FactionManager == null) return;
+            lastFactionCount = Find.FactionManager.AllFactionsListForReading.Count;
+            cachedVisibleFactions.AddRange(GetVisibleFactions());
+            if (Find.WorldObjects != null)
+            {
+                List<Settlement> settlements = Find.WorldObjects.Settlements;
+                for (int i = 0; i < settlements.Count; i++)
+                {
+                    Settlement s = settlements[i];
+                    if (s == null || s.Faction == null) continue;
+                    int c;
+                    cachedSettlementCounts.TryGetValue(s.Faction, out c);
+                    cachedSettlementCounts[s.Faction] = c + 1;
+                }
+            }
         }
 
         private void EnsureSelection()
         {
             if (Find.FactionManager == null) return;
-            List<Faction> visible = GetVisibleFactions();
-            if (visible.Count == 0)
+            if (cachedVisibleFactions.Count == 0) RefreshFactionCache();
+            if (cachedVisibleFactions.Count == 0)
             {
                 selectedFaction = null;
                 return;
             }
-            if (selectedFaction == null || !visible.Contains(selectedFaction))
+            if (selectedFaction == null || !cachedVisibleFactions.Contains(selectedFaction))
             {
-                selectedFaction = visible[0];
+                selectedFaction = cachedVisibleFactions[0];
             }
         }
 
@@ -57,23 +85,55 @@ namespace TurboMegaMod
                        .ToList();
         }
 
+        private static Dictionary<string, List<HeroDef>> cachedHeroesByFaction;
+
+        private static List<HeroDef> GetCachedHeroList(string factionDefName)
+        {
+            if (string.IsNullOrEmpty(factionDefName)) return null;
+            if (cachedHeroesByFaction == null)
+            {
+                cachedHeroesByFaction = new Dictionary<string, List<HeroDef>>();
+                List<HeroDef> all = DefDatabase<HeroDef>.AllDefsListForReading;
+                for (int i = 0; i < all.Count; i++)
+                {
+                    HeroDef d = all[i];
+                    if (d == null || string.IsNullOrEmpty(d.factionDef)) continue;
+                    List<HeroDef> bucket;
+                    if (!cachedHeroesByFaction.TryGetValue(d.factionDef, out bucket))
+                    {
+                        bucket = new List<HeroDef>();
+                        cachedHeroesByFaction[d.factionDef] = bucket;
+                    }
+                    bucket.Add(d);
+                }
+                foreach (var kv in cachedHeroesByFaction)
+                {
+                    kv.Value.Sort(delegate(HeroDef a, HeroDef b)
+                    {
+                        int cmp = b.isLeader.CompareTo(a.isLeader);
+                        if (cmp != 0) return cmp;
+                        cmp = b.councilMember.CompareTo(a.councilMember);
+                        if (cmp != 0) return cmp;
+                        return b.rank.CompareTo(a.rank);
+                    });
+                }
+            }
+            List<HeroDef> found;
+            return cachedHeroesByFaction.TryGetValue(factionDefName, out found) ? found : null;
+        }
+
         public static bool HasHeroDefs(Faction f)
         {
             if (f == null || f.def == null) return false;
-            string fd = f.def.defName;
-            return DefDatabase<HeroDef>.AllDefs.Any(d => d.factionDef == fd);
+            List<HeroDef> list = GetCachedHeroList(f.def.defName);
+            return list != null && list.Count > 0;
         }
 
         public static List<HeroDef> GetFactionHeroDefs(Faction f)
         {
             if (f == null || f.def == null) return new List<HeroDef>();
-            string fd = f.def.defName;
-            return DefDatabase<HeroDef>.AllDefs
-                .Where(d => d.factionDef == fd)
-                .OrderByDescending(d => d.isLeader)
-                .ThenByDescending(d => d.councilMember)
-                .ThenByDescending(d => d.rank)
-                .ToList();
+            List<HeroDef> list = GetCachedHeroList(f.def.defName);
+            return list == null ? new List<HeroDef>() : new List<HeroDef>(list);
         }
 
         public static Pawn GetDisplayedLeader(Faction f)
@@ -139,12 +199,46 @@ namespace TurboMegaMod
             Widgets.DrawMenuSection(rect);
             Rect inner = rect.ContractedBy(4f);
 
-            List<Faction> factions = GetVisibleFactions();
+            int curTick = Find.TickManager != null ? Find.TickManager.TicksGame : -1;
+            int curCount = Find.FactionManager != null ? Find.FactionManager.AllFactionsListForReading.Count : -1;
+            if (lastFactionRefreshTick < 0 || curTick < lastFactionRefreshTick || curTick - lastFactionRefreshTick >= 60 || curCount != lastFactionCount)
+                RefreshFactionCache();
+
+            Rect searchRect = new Rect(inner.x, inner.y, inner.width, 26f);
+            searchQuery = Widgets.TextField(searchRect, searchQuery ?? string.Empty);
+            if (string.IsNullOrEmpty(searchQuery))
+            {
+                Color prevC = GUI.color;
+                GUI.color = new Color(0.65f, 0.68f, 0.72f, 0.7f);
+                Text.Font = GameFont.Tiny;
+                Widgets.Label(new Rect(searchRect.x + 6f, searchRect.y + 4f, searchRect.width - 12f, 18f), "TMM.UiPolish.FactionSearch".Translate());
+                Text.Font = GameFont.Small;
+                GUI.color = prevC;
+            }
+
+            string q = (searchQuery ?? string.Empty).Trim();
+            List<Faction> factions;
+            if (q.Length == 0)
+            {
+                factions = cachedVisibleFactions;
+            }
+            else
+            {
+                factions = new List<Faction>(cachedVisibleFactions.Count);
+                for (int i = 0; i < cachedVisibleFactions.Count; i++)
+                {
+                    Faction cand = cachedVisibleFactions[i];
+                    if (cand != null && cand.Name != null && cand.Name.IndexOf(q, StringComparison.CurrentCultureIgnoreCase) >= 0)
+                        factions.Add(cand);
+                }
+            }
+
+            Rect listRect = new Rect(inner.x, searchRect.yMax + 4f, inner.width, inner.height - 30f);
             float rowHeight = 60f;
             float totalHeight = (float)factions.Count * (rowHeight + 4f);
-            Rect viewRect = new Rect(0f, 0f, inner.width - 16f, Mathf.Max(inner.height, totalHeight));
+            Rect viewRect = new Rect(0f, 0f, listRect.width - 16f, Mathf.Max(listRect.height, totalHeight));
 
-            Widgets.BeginScrollView(inner, ref factionListScroll, viewRect);
+            Widgets.BeginScrollView(listRect, ref factionListScroll, viewRect);
             float curY = 0f;
 
             for (int i = 0; i < factions.Count; i++)
@@ -152,6 +246,7 @@ namespace TurboMegaMod
                 Faction f = factions[i];
                 Rect rowRect = new Rect(0f, curY, viewRect.width, rowHeight);
 
+                if (i % 2 == 1) Widgets.DrawAltRect(rowRect);
                 if (f == selectedFaction)
                 {
                     Widgets.DrawHighlightSelected(rowRect);
@@ -196,7 +291,8 @@ namespace TurboMegaMod
                 Widgets.Label(new Rect(textX, rowRect.y + 24f, textW, 16f), relText);
                 GUI.color = Color.white;
 
-                int settlements = Find.WorldObjects != null ? Find.WorldObjects.Settlements.Count(s => s.Faction == f) : 0;
+                int settlements;
+                cachedSettlementCounts.TryGetValue(f, out settlements);
                 string detail = "TMM_FactionHierarchy_SettlementsCount".Translate(settlements);
                 if (HasHeroDefs(f))
                 {

@@ -130,10 +130,18 @@ namespace TurboMegaMod
             }
         }
 
+        private HediffDef cachedElevationHediff;
+        private bool elevationHediffResolved;
+
         private void SyncOccupantHediffs(Map map)
         {
             if (Props == null || parent == null || map == null) return;
-            HediffDef targetDef = DefDatabase<HediffDef>.GetNamedSilentFail(Props.elevationHediffDefName);
+            if (!elevationHediffResolved)
+            {
+                cachedElevationHediff = DefDatabase<HediffDef>.GetNamedSilentFail(Props.elevationHediffDefName);
+                elevationHediffResolved = true;
+            }
+            HediffDef targetDef = cachedElevationHediff;
             if (targetDef == null) return;
 
             GetEligibleOccupants(map, occupantBuffer);

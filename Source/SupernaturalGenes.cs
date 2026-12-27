@@ -163,6 +163,9 @@ namespace TurboMegaMod
     /// </summary>
     public sealed class Gene_MutantRadRegeneration : Gene
     {
+        private static HediffDef cachedRadBuffDef;
+        private static bool radBuffChecked;
+
         public override void Tick() // CHECK API
         {
             base.Tick();
@@ -173,7 +176,12 @@ namespace TurboMegaMod
         public void RefreshRadiationBuff()
         {
             if (pawn == null || pawn.Dead || pawn.health == null || pawn.health.hediffSet == null) return;
-            HediffDef buffDef = DefDatabase<HediffDef>.GetNamedSilentFail("TMM_Hediff_IrradiatedMetabolism");
+            if (!radBuffChecked)
+            {
+                cachedRadBuffDef = DefDatabase<HediffDef>.GetNamedSilentFail("TMM_Hediff_IrradiatedMetabolism");
+                radBuffChecked = true;
+            }
+            HediffDef buffDef = cachedRadBuffDef;
             if (buffDef == null) return;
 
             bool shouldHave = Active && SupernaturalGeneUtil.IsInRadiation(pawn);

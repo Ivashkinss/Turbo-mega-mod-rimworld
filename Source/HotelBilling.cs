@@ -205,13 +205,19 @@ namespace TurboMegaMod
         public void ProcessPayments()
         {
             if(!HotelBillingHooks.Enabled)return;stays.RemoveAll(s=>!Valid(s));
+            var trackedGuests = stays.Count > 0 ? new HashSet<Pawn>(stays.Select(s => s.guest)) : null;
             // A pre-existing native assignment has already paid on check-in.
-            foreach(var pawn in map.mapPawns.AllPawnsSpawned){
-                if(pawn.Faction==Faction.OfPlayer||pawn.IsPrisoner||pawn.IsSlave||stays.Any(s=>s.guest==pawn))continue;
+            var spawned = map.mapPawns.AllPawnsSpawned;
+            for(int i=0;i<spawned.Count;i++){
+                var pawn=spawned[i];
+                if(pawn.Faction==Faction.OfPlayer||pawn.IsPrisoner||pawn.IsSlave||(trackedGuests!=null&&trackedGuests.Contains(pawn)))continue;
                 var bed=HotelBillingHooks.Bed(pawn);if(bed==null)continue;
                 var imported=new HotelStay{guest=pawn,bed=bed,nextChargeTick=Find.TickManager.TicksGame+DayTicks};
                 var existing=Canonical(Group(bed));if(existing!=null)CopyPeriod(existing,new[]{imported});stays.Add(imported);
+                if(trackedGuests==null)trackedGuests=new HashSet<Pawn>();
+                trackedGuests.Add(pawn);
             }
+            if(stays.Count==0)return;
             foreach(var group in stays.GroupBy(s=>s.bed).Select(g=>g.OrderBy(s=>s.guest.thingIDNumber).ToList()).ToArray()){
                 var period=Canonical(group);if(period==null)continue;CopyPeriod(period,group);
                 // Preserve one shared deadline/debt while any occupant is held.

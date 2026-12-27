@@ -12,6 +12,7 @@ namespace TurboMegaMod
         private readonly Building_ComplexDesk desk;
         private Vector2 scroll;
         public int page;
+        private float lastContentHeight = 600f;
         private static readonly string[] pages={"TMM.Services.General","TMM.Services.Hotel","TMM.Services.Clinic","TMM.Services.Restaurant","TMM.Services.Staff"};
         public Dialog_ComplexServices(Building_ComplexDesk desk){this.desk=desk;doCloseX=true;doCloseButton=true;forcePause=true;absorbInputAroundWindow=true;}
         public override Vector2 InitialSize {get{return new Vector2(780,780);}}
@@ -20,9 +21,33 @@ namespace TurboMegaMod
             if(desk==null||!desk.Spawned){Close();return;}
             for(int i=0;i<pages.Length;i++){
                 var color=GUI.color;if(page==i)GUI.color=new Color(0.65f,1f,0.7f);
-                if(Widgets.ButtonText(new Rect(i*rect.width/5f,0,rect.width/5f-4,34),pages[i].Translate())){page=i;scroll=Vector2.zero;}GUI.color=color;
+                if(Widgets.ButtonText(new Rect(i*rect.width/5f,0,rect.width/5f-4,34),pages[i].Translate())){page=i;scroll=Vector2.zero;lastContentHeight=600f;}GUI.color=color;
             }
-            var body=new Rect(0,48,rect.width,rect.height-92);var inner=new Rect(0,0,body.width-25,2350);
+            var statusBar = new Rect(0, 40, rect.width, 28);
+            Widgets.DrawBoxSolid(statusBar, new Color(0.14f, 0.17f, 0.21f, 0.85f));
+            Text.Font = GameFont.Tiny;
+            float segW = (statusBar.width - 132f) / 3f;
+            bool hotelOn = ComplexReceptionUI.IsGuestsWelcome(desk.Map);
+            bool clinicOn = ComplexReceptionUI.IsClinicOpenNow(desk.Map);
+            bool restOn = desk.restaurantOpen;
+            int dishes = desk.restaurantMenu == null ? 0 : desk.restaurantMenu.Count;
+            GUI.color = hotelOn ? new Color(0.55f, 0.95f, 0.65f) : new Color(1f, 0.72f, 0.40f);
+            Text.Anchor = TextAnchor.MiddleCenter;
+            Widgets.Label(new Rect(statusBar.x + 4f, statusBar.y, segW, statusBar.height),
+                (hotelOn ? "TMM.UiPolish.StatusBarGuestsOn" : "TMM.UiPolish.StatusBarGuestsOff").Translate());
+            GUI.color = clinicOn ? new Color(0.55f, 0.95f, 0.65f) : new Color(1f, 0.72f, 0.40f);
+            Widgets.Label(new Rect(statusBar.x + 4f + segW, statusBar.y, segW, statusBar.height),
+                (clinicOn ? "TMM.UiPolish.StatusBarClinicOn" : "TMM.UiPolish.StatusBarClinicOff").Translate());
+            GUI.color = restOn && dishes > 0 ? new Color(0.55f, 0.95f, 0.65f) : new Color(1f, 0.72f, 0.40f);
+            Widgets.Label(new Rect(statusBar.x + 4f + segW * 2f, statusBar.y, segW, statusBar.height),
+                restOn ? "TMM.UiPolish.StatusBarRestOn".Translate(dishes) : "TMM.UiPolish.StatusBarRestOff".Translate());
+            GUI.color = Color.white;
+            Text.Anchor = TextAnchor.UpperLeft;
+            if (Widgets.ButtonText(new Rect(statusBar.xMax - 124f, statusBar.y + 3f, 120f, 22f), "TMM.UiPolish.StatusBarReadiness".Translate()))
+                Find.WindowStack.Add(new Dialog_ServiceReadiness(desk));
+            Text.Font = GameFont.Small;
+
+            var body=new Rect(0,74,rect.width,rect.height-118);var inner=new Rect(0,0,body.width-25,Math.Max(body.height,lastContentHeight));
             Widgets.BeginScrollView(body,ref scroll,inner);float y=0;
             try{
             if(page==0){
@@ -89,6 +114,7 @@ namespace TurboMegaMod
                 if(Button(inner,ref y,"TMM.Buyout.Menu"))Dialog_WorkBuyout.Show(desk);
                 foreach(var gizmo in CompanyMenus.Gizmos(desk))Command(inner,ref y,(Command)gizmo);
             }
+            lastContentHeight = y + 20f;
             }finally{Widgets.EndScrollView();}
         }
         private static void Help(Rect rect,ref float y,string key){string text=key.Translate();float h=Text.CalcHeight(text,rect.width);Widgets.Label(new Rect(0,y,rect.width,h),text);y+=h+16;}

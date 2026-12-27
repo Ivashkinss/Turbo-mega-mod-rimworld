@@ -1188,6 +1188,10 @@ namespace TurboMegaMod
             lastAvailabilityMap = curMap;
             lastAvailabilityRefreshTick = Find.TickManager != null ? Find.TickManager.TicksGame : -1;
             lastAvailabilityRealtime = Time.realtimeSinceStartup;
+            HashSet<ThingDef> inStockSet = availabilityFilter == AvailabilityFilter.InColonyStock
+                ? GearCraftUtility.BuildInStockSet(curMap) : null;
+            HashSet<ThingDef> craftableSet = availabilityFilter == AvailabilityFilter.CraftableNow
+                ? GearCraftUtility.BuildCraftableNowSet(curMap) : null;
 
             for (int i = 0; i < allRows.Count; i++)
             {
@@ -1208,11 +1212,11 @@ namespace TurboMegaMod
                 {
                     continue;
                 }
-                if (availabilityFilter == AvailabilityFilter.InColonyStock && GearCraftUtility.CountInColonyStock(curMap, row.Def) <= 0)
+                if (inStockSet != null && !inStockSet.Contains(row.Def))
                 {
                     continue;
                 }
-                if (availabilityFilter == AvailabilityFilter.CraftableNow && !GearCraftUtility.IsCraftableNow(curMap, row.Def))
+                if (craftableSet != null && !craftableSet.Contains(row.Def))
                 {
                     continue;
                 }

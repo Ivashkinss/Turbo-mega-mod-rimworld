@@ -4,8 +4,8 @@
     "fullUserModSet":  true,
     "gameVersion":  "1.7.5000 rev1275",
     "localization":  {
-                         "keyed":  3652,
-                         "scalarFields":  4292,
+                         "keyed":  4075,
+                         "scalarFields":  4613,
                          "grammarLines":  94,
                          "displayPatches":  12,
                          "passed":  true,
@@ -16,8 +16,8 @@
     "mapActivity":  {
                         "mapLoaded":  true,
                         "observedActiveSeconds":  30,
-                        "framesAdvanced":  2831,
-                        "ticksAdvanced":  22878,
+                        "framesAdvanced":  2508,
+                        "ticksAdvanced":  23355,
                         "newsWindowsDismissedInTest":  0
                     },
     "settingsUi":  {
@@ -42,7 +42,7 @@
     "gpuLost":  false,
     "visualUiVerified":  false,
     "stoppedByTest":  true,
-    "productionAssemblySha256":  "c41b93198cfe01d58c9e32685ce9b358afb0535fcf4284e4beb38aa2dd35672a",
+    "productionAssemblySha256":  "a9266a884b93503db27cbf3ef1ab0e4f08a5360ec269d99b1002dd1301fc3b1b",
     "factionHierarchy":  {
                              "passed":  true,
                              "checksCount":  122,
@@ -86,8 +86,8 @@
                                             {
                                                 "name":  "Tab count matches the settlements on the map: TMM_BrotherhoodFaction",
                                                 "passed":  true,
-                                                "expected":  "2",
-                                                "actual":  "2"
+                                                "expected":  "4",
+                                                "actual":  "4"
                                             },
                                             {
                                                 "name":  "Faction is listed in the hierarchy tab: TMM_EnclaveFaction",
@@ -98,8 +98,8 @@
                                             {
                                                 "name":  "Tab count matches the settlements on the map: TMM_EnclaveFaction",
                                                 "passed":  true,
-                                                "expected":  "3",
-                                                "actual":  "3"
+                                                "expected":  "2",
+                                                "actual":  "2"
                                             },
                                             {
                                                 "name":  "Faction is listed in the hierarchy tab: TMM_FriendlyMutantsFaction",
@@ -110,8 +110,8 @@
                                             {
                                                 "name":  "Tab count matches the settlements on the map: TMM_FriendlyMutantsFaction",
                                                 "passed":  true,
-                                                "expected":  "2",
-                                                "actual":  "2"
+                                                "expected":  "3",
+                                                "actual":  "3"
                                             },
                                             {
                                                 "name":  "Faction is listed in the hierarchy tab: TMM_GhoulsFaction",
@@ -122,8 +122,8 @@
                                             {
                                                 "name":  "Tab count matches the settlements on the map: TMM_GhoulsFaction",
                                                 "passed":  true,
-                                                "expected":  "2",
-                                                "actual":  "2"
+                                                "expected":  "3",
+                                                "actual":  "3"
                                             },
                                             {
                                                 "name":  "Faction is listed in the hierarchy tab: TMM_GunnersFaction",
@@ -134,8 +134,8 @@
                                             {
                                                 "name":  "Tab count matches the settlements on the map: TMM_GunnersFaction",
                                                 "passed":  true,
-                                                "expected":  "2",
-                                                "actual":  "2"
+                                                "expected":  "3",
+                                                "actual":  "3"
                                             },
                                             {
                                                 "name":  "Faction is listed in the hierarchy tab: TMM_HeavenFaction",
@@ -146,8 +146,8 @@
                                             {
                                                 "name":  "Tab count matches the settlements on the map: TMM_HeavenFaction",
                                                 "passed":  true,
-                                                "expected":  "2",
-                                                "actual":  "2"
+                                                "expected":  "4",
+                                                "actual":  "4"
                                             },
                                             {
                                                 "name":  "Faction is listed in the hierarchy tab: TMM_HellFaction",
@@ -158,8 +158,8 @@
                                             {
                                                 "name":  "Tab count matches the settlements on the map: TMM_HellFaction",
                                                 "passed":  true,
-                                                "expected":  "2",
-                                                "actual":  "2"
+                                                "expected":  "5",
+                                                "actual":  "5"
                                             },
                                             {
                                                 "name":  "Faction is listed in the hierarchy tab: TMM_InstituteFaction",
@@ -182,8 +182,8 @@
                                             {
                                                 "name":  "Tab count matches the settlements on the map: TMM_MenOfLettersFaction",
                                                 "passed":  true,
-                                                "expected":  "3",
-                                                "actual":  "3"
+                                                "expected":  "7",
+                                                "actual":  "7"
                                             },
                                             {
                                                 "name":  "Faction is listed in the hierarchy tab: TMM_MinutemenHuntersFaction",
@@ -206,8 +206,8 @@
                                             {
                                                 "name":  "Tab count matches the settlements on the map: TMM_MonsterClansFaction",
                                                 "passed":  true,
-                                                "expected":  "4",
-                                                "actual":  "4"
+                                                "expected":  "3",
+                                                "actual":  "3"
                                             },
                                             {
                                                 "name":  "Faction is listed in the hierarchy tab: TMM_OutcastsFaction",
@@ -230,8 +230,8 @@
                                             {
                                                 "name":  "Tab count matches the settlements on the map: TMM_RailroadFaction",
                                                 "passed":  true,
-                                                "expected":  "4",
-                                                "actual":  "4"
+                                                "expected":  "3",
+                                                "actual":  "3"
                                             },
                                             {
                                                 "name":  "Faction is listed in the hierarchy tab: TMM_VaultTecFaction",
@@ -254,8 +254,8 @@
                                             {
                                                 "name":  "Tab count matches the settlements on the map: TMM_WildMutantsFaction",
                                                 "passed":  true,
-                                                "expected":  "6",
-                                                "actual":  "6"
+                                                "expected":  "2",
+                                                "actual":  "2"
                                             },
                                             {
                                                 "name":  "Leader not null for TMM_EnclaveFaction",

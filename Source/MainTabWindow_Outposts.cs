@@ -11,10 +11,65 @@ namespace TurboMegaMod
     public class MainTabWindow_Outposts : MainTabWindow
     {
         private Vector2 scrollPosition = Vector2.zero;
+        private readonly List<StrategicOutpost> cachedOutposts = new List<StrategicOutpost>();
+        private readonly Dictionary<StrategicOutpost, int> cachedOutpostSilver = new Dictionary<StrategicOutpost, int>();
+        private Map cachedHomeMap;
+        private int cachedHomeFuel;
+        private int cachedHomeSilver;
+        private int cachedTotalWorkers;
+        private int cachedTotalOutpostSilver;
+        private string cachedHomeName = string.Empty;
+        private int lastRefreshTick = -1;
 
         public override Vector2 InitialSize
         {
             get { return new Vector2(1040f, 680f); }
+        }
+
+        public override void PreOpen()
+        {
+            base.PreOpen();
+            RefreshCache();
+        }
+
+        private void RefreshCache()
+        {
+            cachedOutposts.Clear();
+            cachedOutpostSilver.Clear();
+            cachedTotalWorkers = 0;
+            cachedTotalOutpostSilver = 0;
+            lastRefreshTick = Find.TickManager != null ? Find.TickManager.TicksGame : -1;
+
+            if (Find.WorldObjects != null)
+            {
+                List<WorldObject> all = Find.WorldObjects.AllWorldObjects;
+                for (int i = 0; i < all.Count; i++)
+                {
+                    StrategicOutpost o = all[i] as StrategicOutpost;
+                    if (o != null && o.Spawned)
+                    {
+                        cachedOutposts.Add(o);
+                        int silver = o.RawMaterials != null ? o.RawMaterials.TotalStackCountOfDef(ThingDefOf.Silver) : 0;
+                        cachedOutpostSilver[o] = silver;
+                        cachedTotalWorkers += o.PawnCount;
+                        cachedTotalOutpostSilver += silver;
+                    }
+                }
+            }
+
+            cachedHomeMap = OutpostPodLogistics.GetHomeMap();
+            if (cachedHomeMap != null)
+            {
+                cachedHomeFuel = OutpostPodLogistics.CountResource(cachedHomeMap, ThingDefOf.Chemfuel);
+                cachedHomeSilver = OutpostPodLogistics.CountResource(cachedHomeMap, ThingDefOf.Silver);
+                cachedHomeName = cachedHomeMap.Parent != null ? cachedHomeMap.Parent.LabelCap.ToString() : "Colony".Translate().ToString();
+            }
+            else
+            {
+                cachedHomeFuel = 0;
+                cachedHomeSilver = 0;
+                cachedHomeName = string.Empty;
+            }
         }
 
         public override void DoWindowContents(Rect inRect)
@@ -26,48 +81,42 @@ namespace TurboMegaMod
 
             try
             {
+                int curTick = Find.TickManager != null ? Find.TickManager.TicksGame : -1;
+                if (lastRefreshTick < 0 || curTick < lastRefreshTick || curTick - lastRefreshTick >= 60)
+                    RefreshCache();
+
                 Text.Font = GameFont.Medium;
                 Widgets.Label(new Rect(0f, 0f, 400f, 35f), "StrategicOutpost_TabTitle".Translate());
                 Text.Font = GameFont.Small;
+                if (Widgets.ButtonText(new Rect(inRect.width - 116f, 2f, 116f, 28f), "TMM.UiPolish.OutpostRefresh".Translate()))
+                    RefreshCache();
 
-                List<StrategicOutpost> outposts = new List<StrategicOutpost>();
-                if (Find.WorldObjects != null)
-                {
-                    List<WorldObject> all = Find.WorldObjects.AllWorldObjects;
-                    for (int i = 0; i < all.Count; i++)
-                    {
-                        StrategicOutpost o = all[i] as StrategicOutpost;
-                        if (o != null && o.Spawned)
-                        {
-                            outposts.Add(o);
-                        }
-                    }
-                }
+                float headerY = 38f;
+                Rect strip = new Rect(0f, headerY, inRect.width, 30f);
+                Widgets.DrawBoxSolid(strip, new Color(0.14f, 0.17f, 0.21f, 0.85f));
+                string leftText = cachedHomeMap != null
+                    ? "StrategicOutpost_HomeColonyBalance".Translate(cachedHomeName, cachedHomeFuel, cachedHomeSilver).ToString()
+                    : string.Empty;
+                string rightText = "TMM.UiPolish.OutpostSummary".Translate(cachedOutposts.Count, cachedTotalWorkers, cachedTotalOutpostSilver).ToString();
+                Text.Anchor = TextAnchor.MiddleLeft;
+                GUI.color = new Color(0.82f, 0.86f, 0.90f);
+                Widgets.Label(new Rect(strip.x + 8f, strip.y, strip.width * 0.56f, strip.height), leftText);
+                Text.Anchor = TextAnchor.MiddleRight;
+                GUI.color = new Color(0.55f, 0.92f, 0.72f);
+                Widgets.Label(new Rect(strip.x + strip.width * 0.56f, strip.y, strip.width * 0.44f - 8f, strip.height), rightText);
+                Text.Anchor = TextAnchor.UpperLeft;
+                GUI.color = Color.white;
 
-                Map homeMap = OutpostPodLogistics.GetHomeMap();
-                float headerY = 40f;
-
-                if (homeMap != null)
-                {
-                    int homeFuel = OutpostPodLogistics.CountResource(homeMap, ThingDefOf.Chemfuel);
-                    int homeSilver = OutpostPodLogistics.CountResource(homeMap, ThingDefOf.Silver);
-                    string homeName = homeMap.Parent != null ? homeMap.Parent.LabelCap.ToString() : "Colony".Translate().ToString();
-                    string homeSummary = "StrategicOutpost_HomeColonyBalance".Translate(homeName, homeFuel, homeSilver);
-                    GUI.color = Color.gray;
-                    Widgets.Label(new Rect(0f, headerY, inRect.width, 24f), homeSummary);
-                    GUI.color = Color.white;
-                }
-
-                float mainY = headerY + 28f;
+                float mainY = headerY + 36f;
                 Rect listBounds = new Rect(0f, mainY, inRect.width, inRect.height - mainY);
 
-                if (outposts.Count == 0)
+                if (cachedOutposts.Count == 0)
                 {
                     DrawEmptyState(listBounds);
                 }
                 else
                 {
-                    DrawOutpostsList(listBounds, outposts, homeMap);
+                    DrawOutpostsList(listBounds, cachedOutposts, cachedHomeMap);
                 }
             }
             finally
@@ -115,6 +164,7 @@ namespace TurboMegaMod
         private void DrawOutpostRow(Rect rect, StrategicOutpost outpost, Map homeMap)
         {
             Widgets.DrawMenuSection(rect);
+            Widgets.DrawHighlightIfMouseover(rect);
             Rect inner = rect.ContractedBy(4f);
 
             // Left block: Name, level, specialization
@@ -148,10 +198,15 @@ namespace TurboMegaMod
             string modeStr = outpost.operationalMode == OutpostOperationalMode.Physical
                 ? "StrategicOutpost_Mode_Physical".Translate()
                 : "StrategicOutpost_Mode_Autonomous".Translate();
-            string workersStr = "StrategicOutpost_InspectWorkers".Translate(outpost.PawnCount, outpost.MaxCapacity) + "\n(" + modeStr + ")";
-            Widgets.Label(new Rect(col2.x, col2.y, col2.width, 36f), workersStr);
+            string workersStr = "StrategicOutpost_InspectWorkers".Translate(outpost.PawnCount, outpost.MaxCapacity) + " (" + modeStr + ")";
+            Widgets.Label(new Rect(col2.x, col2.y, col2.width, 20f), workersStr.Truncate(col2.width));
+            Rect capBar = new Rect(col2.x, col2.y + 21f, col2.width - 8f, 12f);
+            float capFill = outpost.MaxCapacity > 0 ? Mathf.Clamp01((float)outpost.PawnCount / outpost.MaxCapacity) : 0f;
+            Widgets.FillableBar(capBar, capFill);
 
-            int silverCount = outpost.RawMaterials != null ? outpost.RawMaterials.TotalStackCountOfDef(ThingDefOf.Silver) : 0;
+            int silverCount;
+            if (!cachedOutpostSilver.TryGetValue(outpost, out silverCount))
+                silverCount = outpost.RawMaterials != null ? outpost.RawMaterials.TotalStackCountOfDef(ThingDefOf.Silver) : 0;
             string silverStr = "StrategicOutpost_SilverCount".Translate(silverCount);
             GUI.color = Color.yellow;
             Widgets.Label(new Rect(col2.x, col2.y + 38f, col2.width, 20f), silverStr);

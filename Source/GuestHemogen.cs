@@ -17,7 +17,7 @@ namespace TurboMegaMod
         public GuestHemogenSearch(Map map):base(map){}
         public bool Waiting(Pawn p){int until;return retry.TryGetValue(p.thingIDNumber,out until)&&GuestDossiers.Now<until;}
         public void Failed(Pawn p){retry[p.thingIDNumber]=GuestDossiers.Now+1000;}
-        public override void MapComponentTick(){if(GuestDossiers.Now%2500==0)foreach(var id in retry.Where(k=>k.Value<=GuestDossiers.Now).Select(k=>k.Key).ToArray())retry.Remove(id);}
+        public override void MapComponentTick(){if(retry.Count>0&&GuestDossiers.Now%2500==0)foreach(var id in retry.Where(k=>k.Value<=GuestDossiers.Now).Select(k=>k.Key).ToArray())retry.Remove(id);}
     }
     [StaticConstructorOnStartup]
     public static class GuestHemogen

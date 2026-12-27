@@ -91,6 +91,46 @@ namespace TurboMegaMod
             return total;
         }
 
+        public static HashSet<ThingDef> BuildInStockSet(Map map)
+        {
+            var result = new HashSet<ThingDef>();
+            if (map == null || map.listerThings == null) return result;
+            List<Thing> all = map.listerThings.AllThings;
+            if (all == null) return result;
+            Faction player = Faction.OfPlayer;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Thing t = all[i];
+                if (t == null || t.Destroyed || !t.Spawned || t.def == null) continue;
+                if (t.stackCount <= 0 || t.IsForbidden(player)) continue;
+                result.Add(t.def);
+            }
+            return result;
+        }
+
+        public static HashSet<ThingDef> BuildCraftableNowSet(Map map)
+        {
+            var result = new HashSet<ThingDef>();
+            if (map == null || map.listerBuildings == null) return result;
+            List<Building> buildings = map.listerBuildings.allBuildingsColonist;
+            if (buildings == null) return result;
+            for (int i = 0; i < buildings.Count; i++)
+            {
+                var bench = buildings[i] as Building_WorkTable;
+                if (bench == null || bench.Destroyed || !bench.Spawned || bench.BillStack == null) continue;
+                if (bench.BillStack.Count >= MaxBenchBills) continue;
+                List<RecipeDef> recipes = bench.def == null ? null : bench.def.AllRecipes;
+                if (recipes == null) continue;
+                for (int r = 0; r < recipes.Count; r++)
+                {
+                    RecipeDef cand = recipes[r];
+                    if (cand != null && cand.ProducedThingDef != null && cand.AvailableNow)
+                        result.Add(cand.ProducedThingDef);
+                }
+            }
+            return result;
+        }
+
         public static int CountQueuedOnBenches(Map map, ThingDef def)
         {
             if (map == null || map.listerBuildings == null || def == null) return 0;

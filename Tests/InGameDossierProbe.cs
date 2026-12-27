@@ -119,7 +119,14 @@ public sealed class DossierProbe : MapComponent
                 DossierProbeLaunch.blockSilver=false;map.GetComponent<ClinicAccounts>().PlaceReceipts();
                 Check(lost.clinic==17&&lost.PersonalTotal==0&&Floor()==savedFloor+17,"Late faction reward lost its saved guest identity or physical coins");
                 map.GetComponent<ClinicAccounts>().PlaceReceipts();Check(lost.clinic==17&&Floor()==savedFloor+17,"Repeated placement duplicated dossier receipt");
-                Book.SetBlocked(b,false,"");Check(!GuestDossiers.Blocked(second),"Unblocking after reload failed");Finish(true);return;
+                var dlg=new Dialog_GuestDossiers(desk);dlg.SetFilterForTest(2);
+                int blockedBefore=dlg.GetVisibleCountForTest(Book);
+                dlg.ToggleBlockForTest(Book,b,"");
+                Check(!GuestDossiers.Blocked(second),"Unblocking after reload failed");
+                Check(dlg.GetVisibleCountForTest(Book)==blockedBefore-1,"Unblocked guest remained in Blocked filter cache");
+                foreach(var stillBlocked in Book.records.Where(r=>r.blocked).ToList())dlg.ToggleBlockForTest(Book,stillBlocked,"");
+                Check(dlg.GetVisibleCountForTest(Book)==0,"Blocked filter did not reach empty list after unblocking all");
+                Finish(true);return;
             }
             if(stage==0){Setup();return;}
             if(stage==1){

@@ -4,8 +4,8 @@
     "fullUserModSet":  true,
     "gameVersion":  "1.7.5000 rev1275",
     "localization":  {
-                         "keyed":  4020,
-                         "scalarFields":  4570,
+                         "keyed":  4072,
+                         "scalarFields":  4613,
                          "grammarLines":  94,
                          "displayPatches":  12,
                          "passed":  true,
@@ -16,8 +16,8 @@
     "mapActivity":  {
                         "mapLoaded":  true,
                         "observedActiveSeconds":  30,
-                        "framesAdvanced":  3462,
-                        "ticksAdvanced":  26383,
+                        "framesAdvanced":  3107,
+                        "ticksAdvanced":  24920,
                         "newsWindowsDismissedInTest":  0
                     },
     "settingsUi":  {
@@ -41,7 +41,7 @@
     "gpuLost":  false,
     "visualUiVerified":  false,
     "stoppedByTest":  true,
-    "productionAssemblySha256":  "c6ffa8db1d9234b46f3af5f2202bc5d484959d0bfa6cd75bfba245a93f05aebf",
+    "productionAssemblySha256":  "495f44836228cb3724f91c7742223a7b7de31c80278410a4c562d90b6a041a6b",
     "storyEngine":  {
                         "passed":  true,
                         "checksCount":  54,
@@ -50,8 +50,8 @@
                                       "case=delayed",
                                       "fixtureRelationsCleaned=true",
                                       "unsavedReferences=2",
-                                      "guestWalkTicks=2998",
-                                      "goodwill before=0 natural=20 expected=19 real=19"
+                                      "guestWalkTicks=2756",
+                                      "goodwill before=0 natural=0 expected=15 real=15"
                                   ],
                         "checks":  [
                                        {
@@ -112,7 +112,7 @@
                                            "name":  "AdvancedToWait",
                                            "passed":  true,
                                            "expected":  "stage #1 with deadline",
-                                           "actual":  "#1/60688"
+                                           "actual":  "#1/60704"
                                        },
                                        {
                                            "name":  "StaleLetterOnlyCloses",
@@ -321,8 +321,8 @@
                                        {
                                            "name":  "HeavenGoodwillExact",
                                            "passed":  true,
-                                           "expected":  "19",
-                                           "actual":  "19"
+                                           "expected":  "15",
+                                           "actual":  "15"
                                        },
                                        {
                                            "name":  "RepeatedChoiceNoEffect",

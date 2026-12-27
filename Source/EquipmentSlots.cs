@@ -1744,7 +1744,8 @@ namespace TurboMegaMod
             float centerX = rect.x + 89f;
             float centerWidth = rect.width - 178f;
             EquipmentPaperDoll.DrawPortrait(new Rect(centerX, topY + 4f, centerWidth, 134f), pawn);
-            torsoLayer = EquipmentPaperDoll.DrawLayers(new Rect(centerX, topY + 142f, centerWidth, 30f), torsoLayer);
+            torsoLayer = EquipmentPaperDoll.DrawLayers(new Rect(centerX, topY + 142f, centerWidth, 30f), torsoLayer,
+                slot => { Apparel a = FindSlotApparel(pawn, slot); return a != null ? a.LabelCap.ToString() : null; });
 
             Apparel selected = FindSlotApparel(pawn, torsoLayer);
             string label = EquipmentPaperDoll.SlotLabel(torsoLayer);

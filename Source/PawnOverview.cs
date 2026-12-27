@@ -29,7 +29,23 @@ namespace TurboMegaMod
             return Find.Selector==null?null:Find.Selector.SingleSelectedThing as Pawn;
         }}
         public static bool Active {get{var p=Selected;return Settings!=null&&Settings.enabled&&!ExternalHUD&&p!=null&&!p.Destroyed;}}
-        public static List<Need> Needs(Pawn pawn){return pawn.needs==null?new List<Need>():pawn.needs.AllNeeds.Where(n=>n is Need_Mood||n.ShowOnNeedList).OrderBy(n=>n is Need_Mood?0:1).ToList();}
+        public static List<Need> Needs(Pawn pawn){var list=new List<Need>();FillNeeds(pawn,list);return list;}
+        private static readonly List<Need> needsBuf=new List<Need>();
+        private static int CountVisibleNeeds(Pawn pawn)
+        {
+            if(pawn==null||pawn.needs==null)return 0;
+            int count=0;var all=pawn.needs.AllNeeds;
+            for(int i=0;i<all.Count;i++){var n=all[i];if(n is Need_Mood||n.ShowOnNeedList)count++;}
+            return count;
+        }
+        private static void FillNeeds(Pawn pawn,List<Need> dest)
+        {
+            dest.Clear();
+            if(pawn==null||pawn.needs==null)return;
+            var all=pawn.needs.AllNeeds;
+            for(int i=0;i<all.Count;i++){var n=all[i];if(n is Need_Mood)dest.Insert(0,n);else if(n.ShowOnNeedList)dest.Add(n);}
+        }
+        private static void DrawMoodTick(float width,float y,float threshold){Widgets.DrawBoxSolid(new Rect(width*Mathf.Clamp01(threshold),y,1,13),Color.black);}
         static PawnOverview()
         {
             var h=new Harmony("turbomegamod.pawn.overview");
@@ -39,7 +55,7 @@ namespace TurboMegaMod
             h.Patch(AccessTools.PropertyGetter(typeof(MainTabWindow_Inspect),"PaneTopY"),postfix:new HarmonyMethod(typeof(PawnOverview),"Top"));
             h.Patch(AccessTools.Method(typeof(InspectPaneUtility),"InspectPaneOnGUI"),postfix:new HarmonyMethod(typeof(PawnOverview),"Recent"));
         }
-        public static float HeightFor(Pawn pawn){return pawn.skills!=null?Height:Math.Max(165,Math.Min(Height,92+Math.Min(6,Needs(pawn).Count)*14));}
+        public static float HeightFor(Pawn pawn){return pawn.skills!=null?Height:Math.Max(165,Math.Min(Height,92+Math.Min(6,CountVisibleNeeds(pawn))*14));}
         private static void Size(IInspectPane pane,ref Vector2 __result){if(pane is MainTabWindow_Inspect&&Active){__result.x=Math.Max(__result.x,Math.Min(460,UI.screenWidth-40));__result.y=HeightFor(Selected);}}
         private static void Top(ref float __result){if(Active)__result=UI.screenHeight-35-HeightFor(Selected);}
         private static void Recent(IInspectPane pane){if(pane is MainTabWindow_Inspect&&Active)pane.RecentHeight=HeightFor(Selected);}
@@ -64,7 +80,7 @@ namespace TurboMegaMod
         }
         private static void Bar(Rect rect,string name,float value,string tip,bool warning=false)
         {
-            Color color=warning||value<0.2f?new Color(0.8f,0.25f,0.18f):new Color(0.27f,0.55f,0.2f);
+            Color color=warning||value<0.2f?new Color(0.8f,0.25f,0.18f):(value<0.45f?new Color(0.75f,0.58f,0.18f):new Color(0.27f,0.55f,0.2f));
             Widgets.DrawBoxSolid(rect,new Color(0.13f,0.14f,0.15f));Widgets.DrawBoxSolid(new Rect(rect.x,rect.y,rect.width*Mathf.Clamp01(value),rect.height),color);
             Text.Anchor=TextAnchor.MiddleLeft;Widgets.Label(new Rect(rect.x+3,rect.y,rect.width-36,rect.height),name);
             Text.Anchor=TextAnchor.MiddleRight;Widgets.Label(new Rect(rect.x,rect.y,rect.width-2,rect.height),value.ToStringPercent());Text.Anchor=TextAnchor.UpperLeft;
@@ -107,13 +123,14 @@ namespace TurboMegaMod
                     Bar(new Rect(rect.x,left,half,13),"TMM.HUD.Health".Translate(),pawn.health.summaryHealth.SummaryHealthPercent,bleeding?"TMM.HUD.Bleeding".Translate():"TMM.HUD.HealthTip".Translate(),bleeding);left+=14;
                     Widgets.Label(new Rect(rect.x,left,half,12),HealthUtility.GetGeneralConditionLabel(pawn,false));left+=12;
                 }
-                var needs=Needs(pawn);float needed=needs.Count*14+(pawn.needs!=null&&pawn.needs.mood!=null?12:0);
+                FillNeeds(pawn,needsBuf);float needed=needsBuf.Count*14+(pawn.needs!=null&&pawn.needs.mood!=null?12:0);
                 var bounds=new Rect(rect.x,left,half,Math.Max(20,rect.yMax-left-16));
                 var view=new Rect(0,0,half-(needed>bounds.height?18:0),Math.Max(bounds.height,needed));
                 Widgets.BeginScrollView(bounds,ref needScroll,view);
-                try{float y=0;foreach(var need in needs){
+                try{float y=0;for(int i=0;i<needsBuf.Count;i++){
+                    var need=needsBuf[i];
                     Bar(new Rect(0,y,view.width,13),need.LabelCap,need.CurLevelPercentage,need.GetTipString());
-                    if(need is Need_Mood&&pawn.mindState!=null){var b=pawn.mindState.mentalBreaker;if(b!=null)foreach(float threshold in new float[]{b.BreakThresholdMinor,b.BreakThresholdMajor,b.BreakThresholdExtreme})Widgets.DrawBoxSolid(new Rect(view.width*Mathf.Clamp01(threshold),y,1,13),Color.black);}
+                    if(need is Need_Mood&&pawn.mindState!=null){var b=pawn.mindState.mentalBreaker;if(b!=null){DrawMoodTick(view.width,y,b.BreakThresholdMinor);DrawMoodTick(view.width,y,b.BreakThresholdMajor);DrawMoodTick(view.width,y,b.BreakThresholdExtreme);}}
                     y+=14;if(need is Need_Mood){Widgets.Label(new Rect(0,y,view.width,12),pawn.needs.mood.MoodString);y+=12;}
                 }}finally{Widgets.EndScrollView();}
                 string activity=pawn.CurJob==null?"TMM.HUD.Idle".Translate().ToString():pawn.GetJobReport();
@@ -126,6 +143,7 @@ namespace TurboMegaMod
                     Widgets.BeginScrollView(box,ref skillScroll,content);
                     try{float colWidth=(content.width-5)/2;for(int i=0;i<skills.Count;i++){
                         var skill=skills[i];var line=new Rect((i%2)*(colWidth+5),(i/2)*14,colWidth,13);
+                        Widgets.DrawHighlightIfMouseover(line);
                         GUI.color=skill.TotallyDisabled?Color.gray:Color.white;
                         Widgets.Label(new Rect(line.x,line.y,line.width-(skill.passion==Passion.None?12:24),line.height),skill.def.LabelCap);
                         if(skill.passion!=Passion.None)GUI.DrawTexture(new Rect(line.xMax-27,line.y+1,12,12),skill.passion==Passion.Major?SkillUI.PassionMajorIcon:SkillUI.PassionMinorIcon);

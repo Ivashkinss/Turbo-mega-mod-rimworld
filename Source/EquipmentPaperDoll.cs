@@ -1,3 +1,4 @@
+using System;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -11,20 +12,36 @@ namespace TurboMegaMod
             { "TMM.GearLayers.Skin", "TMM.GearLayers.Middle", "TMM.GearLayers.Shell", "TMM.GearLayers.Power" };
         private static readonly Color Panel = new Color(0.105f, 0.145f, 0.16f);
         private static readonly Color Accent = new Color(0.39f, 0.76f, 0.69f);
+        private static readonly Color FilledDot = new Color(0.45f, 0.95f, 0.65f);
+        private static readonly Color EmptyDot = new Color(0.35f, 0.38f, 0.42f, 0.70f);
 
-        internal static string DrawLayers(Rect rect, string selected)
+        internal static string DrawLayers(Rect rect, string selected, Func<string, string> slotItemLabel = null)
         {
+            Widgets.DrawBoxSolid(rect, new Color(0.10f, 0.12f, 0.14f, 0.85f));
             float width = rect.width / TorsoSlots.Length;
             GameFont oldFont = Text.Font;
             Color oldColor = GUI.color;
             Text.Font = GameFont.Tiny;
             for (int i = 0; i < TorsoSlots.Length; i++)
             {
-                Rect button = new Rect(rect.x + i * width, rect.y, width - 2f, rect.height);
-                GUI.color = TorsoSlots[i] == selected ? Accent : Color.white;
+                string slot = TorsoSlots[i];
+                string equipped = slotItemLabel != null ? slotItemLabel(slot) : null;
+                Rect button = new Rect(rect.x + i * width + 1f, rect.y + 1f, width - 3f, rect.height - 2f);
+                GUI.color = slot == selected ? Accent : Color.white;
                 if (Widgets.ButtonText(button, LayerKeys[i].Translate()))
-                    selected = TorsoSlots[i];
-                TooltipHandler.TipRegion(button, SlotLabel(TorsoSlots[i]));
+                    selected = slot;
+                if (slotItemLabel != null)
+                {
+                    GUI.color = Color.white;
+                    Widgets.DrawBoxSolid(new Rect(button.xMax - 8f, button.y + 3f, 5f, 5f),
+                        string.IsNullOrEmpty(equipped) ? EmptyDot : FilledDot);
+                }
+                string tip = SlotLabel(slot);
+                if (slotItemLabel != null)
+                    tip += "\n" + (string.IsNullOrEmpty(equipped)
+                        ? "TMM.UiPolish.LayerEmpty".Translate().ToString()
+                        : equipped);
+                TooltipHandler.TipRegion(button, tip);
             }
             GUI.color = oldColor;
             Text.Font = oldFont;

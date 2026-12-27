@@ -17,7 +17,7 @@ namespace TurboMegaMod
         public GuestOutdoorSearch(Map map):base(map){}
         public bool Waiting(Pawn pawn){int until;return retry.TryGetValue(pawn.thingIDNumber,out until)&&GuestDossiers.Now<until;}
         public void Failed(Pawn pawn){retry[pawn.thingIDNumber]=GuestDossiers.Now+1000;}
-        public override void MapComponentTick(){if(GuestDossiers.Now%500==0)foreach(var pawn in map.mapPawns.AllPawnsSpawned.Where(GuestDossiers.Arrived))GuestOutdoor.Refresh(pawn);if(GuestDossiers.Now%2500==0)foreach(var key in retry.Where(p=>p.Value<=GuestDossiers.Now).Select(p=>p.Key).ToArray())retry.Remove(key);}
+        public override void MapComponentTick(){if(GuestDossiers.Now%500==0){var pawns=map.mapPawns.AllPawnsSpawned;for(int i=0;i<pawns.Count;i++){var pawn=pawns[i];if(GuestDossiers.Arrived(pawn))GuestOutdoor.Refresh(pawn);}}if(retry.Count>0&&GuestDossiers.Now%2500==0)foreach(var key in retry.Where(p=>p.Value<=GuestDossiers.Now).Select(p=>p.Key).ToArray())retry.Remove(key);}
     }
     [StaticConstructorOnStartup]
     public static class GuestOutdoor

@@ -3,6 +3,32 @@
     "paused":  false,
     "tasks":  [
                   {
+                      "id":  "CodexV023OptimizationUxAuditR2",
+                      "state":  "accepted",
+                      "assignee":  "codex",
+                      "kind":  "accept",
+                      "taskFile":  "Delegation/CodexV023OptimizationUxAuditR2/TASK.md",
+                      "outputDir":  "Tools/Build/CodexV023OptimizationUxAuditR2",
+                      "expectedOutputs":  [
+                                              "REPORT.md"
+                                          ],
+                      "createdUtc":  "2026-12-27T09:14:00Z",
+                      "note":  "Accepted by Codex (ПРИНЯТЬ) on unified DLL 495f44836228cb3724f91c7742223a7b7de31c80278410a4c562d90b6a041a6b: all 3 R1 UI blockers closed, LiveGearUx 30/30, Equipment 66/66, ColonyRoles 46/46, StoryEngine 54/54, ServiceReadiness 38/38, Dossier 30/30, LiveGarrisonUx 28/28, SaveFixtures 4/4."
+                  },
+                  {
+                      "id":  "CodexV023OptimizationUxAudit",
+                      "state":  "rejected",
+                      "assignee":  "codex",
+                      "kind":  "accept",
+                      "taskFile":  "Delegation/CodexV023OptimizationUxAudit/TASK.md",
+                      "outputDir":  "Tools/Build/CodexV023OptimizationUxAudit",
+                      "expectedOutputs":  [
+                                              "REPORT.md"
+                                          ],
+                      "createdUtc":  "2026-12-26T21:54:00Z",
+                      "note":  "Rejected in R1: (1) Dialog_UniformGearPicker double-click skipped EndScrollView; (2) Dialog_ComplexServices 120-tick status cache went stale while paused; (3) Dialog_GuestDossiers kept unblocked guests in Blocked filter cache. All 3 fixed in R2."
+                  },
+                  {
                       "id":  "Codex_PromotionCeremonyArrivalFix",
                       "state":  "accepted",
                       "assignee":  "codex",

@@ -20,6 +20,11 @@ namespace TurboMegaMod
         private readonly List<ThingDef> apparel;
         private readonly List<ThingDef> weapons;
         private readonly BodyDef body;
+        private readonly Dictionary<string, ThingDef> slotFirstItem = new Dictionary<string, ThingDef>();
+        private readonly Dictionary<string, int> slotItemCount = new Dictionary<string, int>();
+        private readonly Dictionary<ThingDef, int> cachedStock = new Dictionary<ThingDef, int>();
+        private Map lastStockMap;
+        private int lastStockRefreshTick = -1;
         private EquipmentLoadoutStats stats;
         private string torsoLayer = "shell";
 
@@ -50,10 +55,18 @@ namespace TurboMegaMod
         {
             Text.Font = GameFont.Medium;
             Widgets.Label(new Rect(rect.x, rect.y, rect.width, 34f), "TMM_Loadout_UniformTitle".Translate(policy.label));
-            Text.Font = GameFont.Small;
+            RefreshStockCacheIfNeeded();
             const float size = 68f;
             const float step = 73f;
             float sideWidth = Mathf.Min(168f, rect.width * 0.26f);
+            Text.Font = GameFont.Tiny;
+            GUI.color = new Color(0.70f, 0.78f, 0.84f);
+            Widgets.Label(new Rect(rect.x, rect.y + 42f, sideWidth, 18f), "TMM.UiPolish.SlotGroupGear".Translate());
+            Widgets.Label(new Rect(rect.xMax - sideWidth, rect.y + 42f, sideWidth, 18f), "TMM.UiPolish.SlotGroupUtility".Translate());
+            Widgets.Label(new Rect(rect.x, rect.y + 294f, sideWidth, 18f), "TMM.UiPolish.SlotGroupWeapons".Translate());
+            Widgets.Label(new Rect(rect.xMax - sideWidth, rect.y + 294f, sideWidth, 18f), "TMM.UiPolish.SlotGroupWeapons".Translate());
+            GUI.color = Color.white;
+            Text.Font = GameFont.Small;
             for (int i = 0; i < LeftSlots.Length; i++)
                 DrawApparelSlot(new Rect(rect.x, rect.y + 62f + i * step, sideWidth, size), LeftSlots[i]);
             for (int i = 0; i < RightSlots.Length; i++)
@@ -62,7 +75,12 @@ namespace TurboMegaMod
             float centerWidth = rect.width - sideWidth * 2f - 18f;
             float centerX = rect.x + sideWidth + 9f;
             EquipmentPaperDoll.DrawPortrait(new Rect(centerX, rect.y + 39f, centerWidth, 148f), pawn);
-            torsoLayer = EquipmentPaperDoll.DrawLayers(new Rect(centerX, rect.y + 191f, centerWidth, 32f), torsoLayer);
+            torsoLayer = EquipmentPaperDoll.DrawLayers(new Rect(centerX, rect.y + 191f, centerWidth, 32f), torsoLayer,
+                slot =>
+                {
+                    ThingDef d;
+                    return slotFirstItem.TryGetValue(slot, out d) && d != null ? d.LabelCap.ToString() : null;
+                });
             DrawApparelSlot(new Rect(centerX + 6f, rect.y + 230f, centerWidth - 12f, size), torsoLayer);
             Rect center = new Rect(centerX, rect.y + 303f, centerWidth, 140f);
             Widgets.DrawBoxSolid(center, new Color(0.14f, 0.15f, 0.17f, 0.9f));
@@ -107,9 +125,12 @@ namespace TurboMegaMod
         private void DrawApparelSlot(Rect rect, string slot)
         {
             Func<ThingDef, bool> matches = def => Matches(def, slot);
-            ThingDef current = apparel.FirstOrDefault(matches);
+            ThingDef current;
+            slotFirstItem.TryGetValue(slot, out current);
+            int count;
+            slotItemCount.TryGetValue(slot, out count);
             string label = EquipmentPaperDoll.SlotLabel(slot);
-            DrawSlot(rect, label, current, apparel.Count(matches), delegate
+            DrawSlot(rect, label, current, count, delegate
             {
                 Thing worn = pawn == null || pawn.apparel == null ? null :
                     pawn.apparel.WornApparel.FirstOrDefault(a => matches(a.def));
@@ -120,9 +141,13 @@ namespace TurboMegaMod
         private void DrawWeaponSlot(Rect rect, bool ranged)
         {
             Func<ThingDef, bool> matches = def => ranged ? def.IsRangedWeapon : def.IsMeleeWeapon;
+            string slotKey = ranged ? "_ranged" : "_melee";
             string label = (ranged ? "TMM.GearLayers.MainRanged" : "TMM.GearLayers.BackupMelee").Translate();
-            ThingDef current = weapons.FirstOrDefault(matches);
-            DrawSlot(rect, label, current, weapons.Count(matches), delegate
+            ThingDef current;
+            slotFirstItem.TryGetValue(slotKey, out current);
+            int count;
+            slotItemCount.TryGetValue(slotKey, out count);
+            DrawSlot(rect, label, current, count, delegate
             {
                 Thing equipped = pawn == null || pawn.equipment == null ? null : pawn.equipment.Primary;
                 Thing worn = equipped != null && matches(equipped.def) ? equipped : null;
@@ -142,8 +167,9 @@ namespace TurboMegaMod
             });
         }
 
-        private static void DrawSlot(Rect rect, string label, ThingDef item, int options, Action choose)
+        private void DrawSlot(Rect rect, string label, ThingDef item, int options, Action choose)
         {
+            Widgets.DrawHighlightIfMouseover(rect);
             Rect icon = new Rect(rect.x, rect.y, 62f, 62f);
             ITab_TMM_Equipment.DrawSlotFrame(icon, item != null);
             if (item != null) Widgets.DefIcon(icon.ContractedBy(6f), item, item.MadeFromStuff ? GenStuff.DefaultStuffFor(item) : null);
@@ -154,10 +180,10 @@ namespace TurboMegaMod
             {
                 string name = options > 1 ? "TMM_Loadout_Alternatives".Translate(item.LabelCap, options - 1).ToString() : item.LabelCap.ToString();
                 Widgets.Label(new Rect(content.x, content.y + 18f, content.width, 28f), name.Truncate(content.width));
-                Map curMap = Find.CurrentMap;
-                if (curMap != null)
+                if (Find.CurrentMap != null)
                 {
-                    int stock = GearCraftUtility.CountInColonyStock(curMap, item);
+                    int stock;
+                    cachedStock.TryGetValue(item, out stock);
                     GUI.color = stock > 0 ? new Color(0.55f, 0.95f, 0.62f) : new Color(0.95f, 0.84f, 0.45f);
                     Widgets.Label(new Rect(content.x, content.y + 46f, content.width, 18f),
                         stock > 0 ? "TMM.GearUx.StockHave".Translate(stock) : "TMM.GearUx.StockMissing".Translate());
@@ -211,6 +237,64 @@ namespace TurboMegaMod
             foreach (ThingDef def in apparel)
                 if (compatible.All(other => ApparelUtility.CanWearTogether(def, other, body))) compatible.Add(def);
             stats = EquipmentLoadoutStats.Planned(pawn, compatible, weapons);
+            RefreshSlotCache();
+        }
+
+        private void RefreshSlotCache()
+        {
+            slotFirstItem.Clear();
+            slotItemCount.Clear();
+            for (int i = 0; i < apparel.Count; i++)
+            {
+                ThingDef d = apparel[i];
+                if (d == null) continue;
+                string s = ITab_TMM_Equipment.ApparelSlot(d);
+                if (!slotFirstItem.ContainsKey(s)) slotFirstItem[s] = d;
+                int c;
+                slotItemCount.TryGetValue(s, out c);
+                slotItemCount[s] = c + 1;
+            }
+            for (int i = 0; i < weapons.Count; i++)
+            {
+                ThingDef w = weapons[i];
+                if (w == null) continue;
+                if (w.IsRangedWeapon)
+                {
+                    if (!slotFirstItem.ContainsKey("_ranged")) slotFirstItem["_ranged"] = w;
+                    int c;
+                    slotItemCount.TryGetValue("_ranged", out c);
+                    slotItemCount["_ranged"] = c + 1;
+                }
+                if (w.IsMeleeWeapon)
+                {
+                    if (!slotFirstItem.ContainsKey("_melee")) slotFirstItem["_melee"] = w;
+                    int c;
+                    slotItemCount.TryGetValue("_melee", out c);
+                    slotItemCount["_melee"] = c + 1;
+                }
+            }
+            RefreshStockCache(Find.CurrentMap);
+        }
+
+        private void RefreshStockCacheIfNeeded()
+        {
+            Map curMap = Find.CurrentMap;
+            int curTick = Find.TickManager != null ? Find.TickManager.TicksGame : -1;
+            if (curMap != lastStockMap || lastStockRefreshTick < 0 || curTick < lastStockRefreshTick || curTick - lastStockRefreshTick >= 60)
+                RefreshStockCache(curMap);
+        }
+
+        private void RefreshStockCache(Map map)
+        {
+            cachedStock.Clear();
+            lastStockMap = map;
+            lastStockRefreshTick = Find.TickManager != null ? Find.TickManager.TicksGame : -1;
+            if (map == null) return;
+            foreach (ThingDef def in slotFirstItem.Values)
+            {
+                if (def != null && !cachedStock.ContainsKey(def))
+                    cachedStock[def] = GearCraftUtility.CountInColonyStock(map, def);
+            }
         }
 
         private void Save()

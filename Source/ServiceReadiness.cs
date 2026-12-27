@@ -371,7 +371,18 @@ namespace TurboMegaMod
                 Text.WordWrap = true;
 
                 // Title
-                Widgets.Label(new Rect(0, 0, rect.width - 150, 34), "TMM.ServiceReadiness.Title".Translate());
+                Widgets.Label(new Rect(0, 0, rect.width - 330, 34), "TMM.ServiceReadiness.Title".Translate());
+
+                // Summary warning badge
+                int warnCount = CountWarnings(data);
+                Text.Font = GameFont.Tiny;
+                Rect badge = new Rect(rect.width - 318, 5, 168, 24);
+                Widgets.DrawBoxSolid(badge, warnCount == 0 ? new Color(0.16f, 0.34f, 0.22f, 0.90f) : new Color(0.45f, 0.25f, 0.14f, 0.90f));
+                GUI.color = warnCount == 0 ? new Color(0.55f, 0.95f, 0.65f) : new Color(1f, 0.80f, 0.40f);
+                Text.Anchor = TextAnchor.MiddleCenter;
+                Widgets.Label(badge, warnCount == 0 ? "TMM.UiPolish.ReadinessOk".Translate() : "TMM.UiPolish.ReadinessWarnings".Translate(warnCount));
+                Text.Anchor = TextAnchor.UpperLeft;
+                GUI.color = Color.white;
 
                 // Refresh Button
                 Text.Font = GameFont.Small;
@@ -395,7 +406,8 @@ namespace TurboMegaMod
                     float y = 0f;
 
                     // Section: General
-                    DrawSectionHeader(innerRect, ref y, "TMM.ServiceReadiness.SectionGeneral".Translate());
+                    DrawSectionHeader(innerRect, ref y, "TMM.ServiceReadiness.SectionGeneral".Translate(),
+                        "TMM.UiPolish.JumpGeneral".Translate(), () => OpenServicesPage(0));
                     string deskStatusText = data.deskActive
                         ? (string)"TMM.ServiceReadiness.ActiveDesk".Translate()
                         : (string)"TMM.ServiceReadiness.InactiveDesk".Translate();
@@ -421,7 +433,8 @@ namespace TurboMegaMod
                     y += 10f;
 
                     // Section: Hotel
-                    DrawSectionHeader(innerRect, ref y, "TMM.ServiceReadiness.SectionHotel".Translate());
+                    DrawSectionHeader(innerRect, ref y, "TMM.ServiceReadiness.SectionHotel".Translate(),
+                        "TMM.UiPolish.JumpHotel".Translate(), () => OpenServicesPage(1));
 
                     DrawRow(innerRect, ref y, "TMM.ServiceReadiness.GuestsWelcomeLabel".Translate(),
                         (data.guestsWelcome ? "TMM.ServiceReadiness.Allowed" : "TMM.ServiceReadiness.Forbidden").Translate(), !data.guestsWelcome);
@@ -452,7 +465,8 @@ namespace TurboMegaMod
                     y += 10f;
 
                     // Section: Clinic
-                    DrawSectionHeader(innerRect, ref y, "TMM.ServiceReadiness.SectionClinic".Translate());
+                    DrawSectionHeader(innerRect, ref y, "TMM.ServiceReadiness.SectionClinic".Translate(),
+                        "TMM.UiPolish.JumpClinic".Translate(), () => OpenServicesPage(2));
                     DrawRow(innerRect, ref y, "TMM.ServiceReadiness.ClinicAdmissionLabel".Translate(),
                         (data.clinicAdmissionEnabled ? "TMM.ServiceReadiness.Enabled" : "TMM.ServiceReadiness.Disabled").Translate(), !data.clinicAdmissionEnabled);
                     DrawRow(innerRect, ref y, "TMM.ServiceReadiness.NativeIsOpenLabel".Translate(),
@@ -480,7 +494,8 @@ namespace TurboMegaMod
                     y += 10f;
 
                     // Section: Restaurant
-                    DrawSectionHeader(innerRect, ref y, "TMM.ServiceReadiness.SectionRestaurant".Translate());
+                    DrawSectionHeader(innerRect, ref y, "TMM.ServiceReadiness.SectionRestaurant".Translate(),
+                        "TMM.UiPolish.JumpRestaurant".Translate(), () => OpenServicesPage(3));
                     DrawRow(innerRect, ref y, "TMM.ServiceReadiness.RestaurantOrders".Translate(),
                         (data.restaurantOpen ? "TMM.ServiceReadiness.Enabled" : "TMM.ServiceReadiness.Disabled").Translate(), !data.restaurantOpen);
                     DrawRow(innerRect, ref y, "TMM.ServiceReadiness.PricePercent".Translate(), data.restaurantPercent + "%");
@@ -505,7 +520,8 @@ namespace TurboMegaMod
                     y += 10f;
 
                     // Section: Sales
-                    DrawSectionHeader(innerRect, ref y, "TMM.ServiceReadiness.SectionSales".Translate());
+                    DrawSectionHeader(innerRect, ref y, "TMM.ServiceReadiness.SectionSales".Translate(),
+                        "TMM.UiPolish.JumpPrices".Translate(), () => Find.WindowStack.Add(new Dialog_ComplexPrices(desk)));
                     DrawRow(innerRect, ref y, "TMM.ServiceReadiness.StoresTotal".Translate(), data.storesTotal.ToString(), data.storesTotal == 0);
                     DrawRow(innerRect, ref y, "TMM.ServiceReadiness.StoresPublic".Translate(), data.storesPublic.ToString());
                     DrawRow(innerRect, ref y, "TMM.ServiceReadiness.StoresStaffOnly".Translate(), data.storesStaffOnly.ToString());
@@ -523,7 +539,8 @@ namespace TurboMegaMod
                     y += 10f;
 
                     // Section: Staff
-                    DrawSectionHeader(innerRect, ref y, "TMM.ServiceReadiness.SectionStaff".Translate());
+                    DrawSectionHeader(innerRect, ref y, "TMM.ServiceReadiness.SectionStaff".Translate(),
+                        "TMM.UiPolish.JumpStaff".Translate(), () => OpenServicesPage(4));
                     DrawRow(innerRect, ref y, "TMM.ServiceReadiness.TotalEmployees".Translate(), data.totalEmployees.ToString());
                     DrawRow(innerRect, ref y, "TMM.ServiceReadiness.ResidentEmployees".Translate(), data.residentEmployees.ToString());
                     if (desk.companyOpen)
@@ -553,11 +570,45 @@ namespace TurboMegaMod
             }
         }
 
-        private static void DrawSectionHeader(Rect inner, ref float y, string title)
+        public void OpenServicesPage(int targetPage)
+        {
+            if (desk == null || !desk.Spawned) return;
+            var existing = Find.WindowStack.WindowOfType<Dialog_ComplexServices>();
+            if (existing != null)
+            {
+                existing.page = targetPage;
+                Close(false);
+                return;
+            }
+            var win = new Dialog_ComplexServices(desk);
+            win.page = targetPage;
+            Find.WindowStack.Add(win);
+            Close(false);
+        }
+
+        private static int CountWarnings(ServiceReadinessData d)
+        {
+            if (d == null) return 0;
+            int w = 0;
+            if (!d.deskActive) w++;
+            if (!d.guestsWelcome) w++;
+            if (d.guestSlotsAvailable == 0) w++;
+            if (d.clinicBedsTotal == 0) w++;
+            if (d.doctorsReady == 0) w++;
+            if (!d.restaurantOpen) w++;
+            if (d.counterCount == 0) w++;
+            if (d.menuCount == 0 || d.mealsInStockTotal == 0) w++;
+            if (d.waitersReady == 0) w++;
+            if (d.storesTotal == 0 || (d.storesStaffOnly > 0 && d.sellersReady == 0)) w++;
+            return w;
+        }
+
+        private static void DrawSectionHeader(Rect inner, ref float y, string title, string actionLabel = null, Action onAction = null)
         {
             var bar = new Rect(0, y, inner.width, 28);
             Widgets.DrawBoxSolid(bar, new Color(0.2f, 0.25f, 0.32f, 0.5f));
-            var labelRect = new Rect(8, y + 2, inner.width - 16, 24);
+            float btnW = !string.IsNullOrEmpty(actionLabel) && onAction != null ? 124f : 0f;
+            var labelRect = new Rect(8, y + 2, inner.width - 16 - btnW, 24);
             Text.Font = GameFont.Medium;
             Text.Anchor = TextAnchor.MiddleLeft;
             GUI.color = new Color(0.9f, 0.95f, 1f);
@@ -565,6 +616,13 @@ namespace TurboMegaMod
             Text.Font = GameFont.Small;
             Text.Anchor = TextAnchor.UpperLeft;
             GUI.color = Color.white;
+            if (btnW > 0f)
+            {
+                Text.Font = GameFont.Tiny;
+                if (Widgets.ButtonText(new Rect(bar.xMax - btnW - 4, y + 3, btnW, 22), actionLabel))
+                    onAction();
+                Text.Font = GameFont.Small;
+            }
             y += 32;
         }
 

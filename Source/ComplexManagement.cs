@@ -145,7 +145,9 @@ namespace TurboMegaMod
         }
         public ComplexEmployee Employee(Pawn pawn, bool create = false)
         {
-            var result = employees.FirstOrDefault(e => e.pawn == pawn);
+            if (pawn == null) return null;
+            if (employees == null) employees = new List<ComplexEmployee>();
+            var result = employees.FirstOrDefault(e => e != null && e.pawn == pawn);
             if (result == null && create) { result = new ComplexEmployee { pawn = pawn }; employees.Add(result); }
             return result;
         }

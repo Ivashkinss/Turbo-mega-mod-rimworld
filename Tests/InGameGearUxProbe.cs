@@ -23,6 +23,9 @@ public sealed class GearUxProbe : MapComponent
     private Dialog_UniformLoadout uniformWin;
     private Building_WorkTable testMachining;
     private Thing dynamicScar;
+    private Thing spawnedCoatForPicker;
+    private int pickerApplyCount;
+    private ThingDef pickerAppliedDef;
     private Window replacement;
     private Thing comparisonCoat;
 
@@ -374,11 +377,14 @@ public sealed class GearUxProbe : MapComponent
             {
                 var coat = DefDatabase<ThingDef>.GetNamed("TMM_Apparel_OfficerGreatcoat");
                 var armor = DefDatabase<ThingDef>.GetNamed("TMM_Apparel_HeavyEodArmor");
+                spawnedCoatForPicker = GenSpawn.Spawn(ThingMaker.MakeThing(coat, coat.MadeFromStuff ? GenStuff.DefaultStuffFor(coat) : null), new IntVec3(48, 0, 50), map);
                 comparisonCoat = ThingMaker.MakeThing(coat, coat.MadeFromStuff ? GenStuff.DefaultStuffFor(coat) : null);
+                pickerApplyCount = 0;
+                pickerAppliedDef = null;
                 AccessTools.Method(typeof(Dialog_UniformLoadout), "Pick").Invoke(null, new object[]
                 {
                     "Replacement", new Func<ThingDef, bool>(def => def == armor || def == coat), true,
-                    coat, comparisonCoat, new Action<ThingDef>(_ => {})
+                    coat, comparisonCoat, new Action<ThingDef>(d => { pickerApplyCount++; pickerAppliedDef = d; })
                 });
                 replacement = Find.WindowStack.Windows.LastOrDefault(w => w.GetType().Name == "Dialog_UniformGearPicker");
                 if (replacement != null)
@@ -389,10 +395,65 @@ public sealed class GearUxProbe : MapComponent
         }
         else if (stage == 8 && tick == 235)
         {
-            try { CheckReplacement(); }
+            try
+            {
+                CheckReplacement();
+                var scar = DefDatabase<ThingDef>.GetNamed("TMM_Gun_SCAR_Heavy");
+                var coat = DefDatabase<ThingDef>.GetNamed("TMM_Apparel_OfficerGreatcoat");
+                var armor = DefDatabase<ThingDef>.GetNamed("TMM_Apparel_HeavyEodArmor");
+                var stockSet = GearCraftUtility.BuildInStockSet(map);
+                var craftSet = GearCraftUtility.BuildCraftableNowSet(map);
+                bool parityOk = stockSet.Contains(scar) == (GearCraftUtility.CountInColonyStock(map, scar) > 0) &&
+                    craftSet.Contains(scar) == GearCraftUtility.IsCraftableNow(map, scar);
+                Assert(parityOk, "GearCraftSetsMatchScalarHelpers",
+                    "stock=" + stockSet.Contains(scar) + ",craft=" + craftSet.Contains(scar));
+
+                if (replacement != null)
+                {
+                    var setFilter = AccessTools.Method(replacement.GetType(), "SetAvailabilityFilter");
+                    var visProp = AccessTools.Property(replacement.GetType(), "VisibleCount");
+                    var hasDef = AccessTools.Method(replacement.GetType(), "ContainsVisibleDef");
+                    setFilter.Invoke(replacement, new object[] { 0 });
+                    int allVis = (int)visProp.GetValue(replacement, null);
+                    bool allOk = allVis == 2 && (bool)hasDef.Invoke(replacement, new object[] { coat }) && (bool)hasDef.Invoke(replacement, new object[] { armor });
+                    setFilter.Invoke(replacement, new object[] { 1 });
+                    int stockVis = (int)visProp.GetValue(replacement, null);
+                    bool stockOk = stockVis == 1 && (bool)hasDef.Invoke(replacement, new object[] { coat }) && !(bool)hasDef.Invoke(replacement, new object[] { armor });
+                    setFilter.Invoke(replacement, new object[] { 2 });
+                    int craftVis = (int)visProp.GetValue(replacement, null);
+                    bool craftOk = craftVis == 1 && !(bool)hasDef.Invoke(replacement, new object[] { coat }) && (bool)hasDef.Invoke(replacement, new object[] { armor });
+                    Assert(allOk && stockOk && craftOk,
+                        "PickerAvailabilityFiltersWork",
+                        "all=" + allVis + ",stock=" + stockVis + ",craft=" + craftVis);
+
+                    setFilter.Invoke(replacement, new object[] { 0 });
+                    AccessTools.Method(replacement.GetType(), "SetScrollForTest").Invoke(replacement, new object[] { 12f });
+                    AccessTools.Method(replacement.GetType(), "QueueTestDoubleClick").Invoke(replacement, new object[] { armor });
+                }
+            }
             catch (Exception ex) { Assert(false, "ReplacementPreview", ex.Message); }
-            if (replacement != null) replacement.Close(false);
+            stage = 9;
+        }
+        else if (stage == 9 && tick == 245)
+        {
+            var armor = DefDatabase<ThingDef>.GetNamed("TMM_Apparel_HeavyEodArmor");
+            bool pickerClosed = replacement == null || !Find.WindowStack.IsOpen(replacement);
+            Assert(pickerClosed && pickerApplyCount == 1 && pickerAppliedDef == armor,
+                "PickerDoubleClickAppliesOnceAfterEndScrollView",
+                "closed=" + pickerClosed + ",count=" + pickerApplyCount + ",applied=" + (pickerAppliedDef != null ? pickerAppliedDef.defName : "null"));
+            if (!pickerClosed) replacement.Close(false);
             if (comparisonCoat != null) comparisonCoat.Destroy(DestroyMode.Vanish);
+            if (spawnedCoatForPicker != null && !spawnedCoatForPicker.Destroyed) spawnedCoatForPicker.Destroy(DestroyMode.Vanish);
+
+            MainButtonDef chronBtn = DefDatabase<MainButtonDef>.GetNamedSilentFail("TMM_Chronicle");
+            if (chronBtn != null) Find.MainTabsRoot.SetCurrentTab(chronBtn, false);
+            stage = 10;
+        }
+        else if (stage == 10 && tick == 255)
+        {
+            var chron = Find.WindowStack.WindowOfType<MainTabWindow_Chronicle>();
+            Assert(chron != null, "ChronicleTabOpenedAndRendered", "open=" + (chron != null));
+            if (chron != null) Find.MainTabsRoot.EscapeCurrentTab(false);
             WriteReport();
             finished = true;
             Root.Shutdown();

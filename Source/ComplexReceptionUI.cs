@@ -25,6 +25,26 @@ namespace TurboMegaMod
             }
         }
         private static object Guests(Map map){return map.components.FirstOrDefault(c=>c.GetType().FullName=="Hospitality.Hospitality_MapComponent");}
+        private static System.Reflection.FieldInfo guestsWelcomeField;
+        private static System.Reflection.MethodInfo hospitalIsOpenMethod;
+
+        public static bool IsGuestsWelcome(Map map)
+        {
+            if (map == null) return false;
+            object comp = Guests(map);
+            if (comp == null) return false;
+            if (guestsWelcomeField == null) guestsWelcomeField = AccessTools.Field(comp.GetType(), "guestsAreWelcome");
+            return guestsWelcomeField != null && (bool)guestsWelcomeField.GetValue(comp);
+        }
+
+        public static bool IsClinicOpenNow(Map map)
+        {
+            if (map == null) return false;
+            object hospital = Clinic.Hospital(map);
+            if (hospital == null) return false;
+            if (hospitalIsOpenMethod == null) hospitalIsOpenMethod = AccessTools.Method(hospital.GetType(), "IsOpen");
+            return hospitalIsOpenMethod != null && (bool)hospitalIsOpenMethod.Invoke(hospital, null);
+        }
         private static void Toggle(object target,string field,string label,string help,Rect rect,ref float y)
         {
             if(target==null)return;var member=AccessTools.Field(target.GetType(),field);if(member==null)return;
